@@ -1,0 +1,9 @@
+{
+  "scope": "Phase 0.1 pre-change baseline; existing implementation unmodified",
+  "historicalEvidencePreserved": ["docs/initialization-report.md", "docs/validation-results.json"],
+  "checks": [
+    {"command": "python -m unittest discover -s tests/contract -p \"test_*.py\" -v", "exitStatus": 0, "tests": 7, "errors": [], "warnings": []},
+    {"command": "python scripts/validate_foundation.py --require-jsonschema (original main invoked with report-write interception)", "environment": "Python 3.12; pre-existing isolated temporary jsonschema 4.26.0 dependency set", "exitStatus": 0, "counts": {"relativeMarkdownLinks": 2089, "markdownFiles": 352, "adrs": 59, "requirementAndAcceptanceDefinitions": 267, "requiredDocumentationPages": 203, "schemas": 15, "mappedExamples": 20, "positiveExamplesValidated": 20, "negativeStructuralMutationsRejected": 151}, "errors": [], "warnings": [], "missingDependencies": []}
+  ],
+  "executionNotes": ["A preliminary inspection print hit Windows stdout encoding and was repeated with UTF-8.", "The first baseline interception wrapper had a shell quoting SyntaxError and ran no checks; the corrected wrapper succeeded.", "No runtime behavior, dependency compatibility, license or deployment validation was performed."]
+}

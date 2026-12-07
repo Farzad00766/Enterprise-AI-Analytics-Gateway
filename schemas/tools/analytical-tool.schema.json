@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/eaag/v1alpha1/tools/analytical-tool.schema.json",
+  "title": "analytical-tool",
+  "$comment": "Draft v1alpha1; unimplemented specification. Shape validation is not authorization.",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "const": "analytics.gateway/v1alpha1"
+    },
+    "kind": {
+      "const": "AnalyticalTool"
+    },
+    "metadata": {
+      "$ref": "../resources/resource.schema.json#/$defs/metadata"
+    },
+    "spec": {
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "toolType": {
+          "enum": [
+            "generic",
+            "semantic",
+            "metric",
+            "saved-query",
+            "pipeline",
+            "approved-algorithm",
+            "approved-plugin"
+          ]
+        },
+        "sourceRef": {
+          "type": "object",
+          "properties": {
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+            }
+          },
+          "required": [
+            "resourceId",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "minProperties": 1,
+          "description": "A JSON Schema object; recursively checked by application validation. Never execute embedded expressions."
+        },
+        "outputSchema": {
+          "type": "object",
+          "minProperties": 1,
+          "description": "A JSON Schema object; recursively checked by application validation. Never execute embedded expressions."
+        },
+        "requiredPermissions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+          },
+          "minItems": 1
+        },
+        "limits": {
+          "type": "object",
+          "properties": {
+            "timeoutSeconds": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maxRows": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "memoryMiB": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "timeoutSeconds",
+            "maxRows",
+            "memoryMiB"
+          ],
+          "additionalProperties": false
+        },
+        "dataExposurePolicy": {
+          "type": "object",
+          "properties": {
+            "policyRef": {
+              "type": "object",
+              "properties": {
+                "resourceId": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                },
+                "revision": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                }
+              },
+              "required": [
+                "resourceId",
+                "revision"
+              ],
+              "additionalProperties": false
+            },
+            "allowedChannels": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "rest",
+                  "mcp",
+                  "assistant",
+                  "bi"
+                ]
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "policyRef",
+            "allowedChannels"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "displayName",
+        "description",
+        "toolType",
+        "sourceRef",
+        "inputSchema",
+        "outputSchema",
+        "requiredPermissions",
+        "limits",
+        "dataExposurePolicy"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "additionalProperties": false
+}

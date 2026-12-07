@@ -1,0 +1,21 @@
+{
+  "principal": {
+    "principalId": "user-manager",
+    "principalType": "human-user"
+  },
+  "authenticationContext": {
+    "issuer": "local-synthetic",
+    "subject": "user-manager",
+    "sessionId": "session-1",
+    "authenticatedAt": "2026-01-01T00:00:00Z",
+    "expiresAt": "2026-01-01T01:00:00Z",
+    "methods": [
+      "password"
+    ],
+    "strength": "single-factor"
+  },
+  "requestId": "request-1",
+  "correlationId": "corr-1",
+  "authorizationContextReference": "authz-current-1",
+  "scopeType": "platform"
+}

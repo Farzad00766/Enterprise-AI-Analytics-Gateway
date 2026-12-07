@@ -1,0 +1,510 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "kind": "SemanticModel",
+  "metadata": {
+    "id": "model-bank",
+    "name": "Synthetic Banking Model",
+    "organizationId": "org-bank",
+    "workspaceId": "ws-branch",
+    "ownerId": "user-synthetic"
+  },
+  "spec": {
+    "physical": [
+      {
+        "connectionRef": {
+          "resourceId": "conn-bank",
+          "revision": "rev-1"
+        },
+        "table": "synthetic.customer",
+        "columns": [
+          {
+            "name": "customer_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "home_branch_id",
+            "type": "string",
+            "nullable": false
+          }
+        ]
+      },
+      {
+        "connectionRef": {
+          "resourceId": "conn-bank",
+          "revision": "rev-1"
+        },
+        "table": "synthetic.account",
+        "columns": [
+          {
+            "name": "account_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "customer_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "branch_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "deposit",
+            "type": "number",
+            "nullable": false
+          },
+          {
+            "name": "revenue",
+            "type": "number",
+            "nullable": false
+          },
+          {
+            "name": "operating_cost",
+            "type": "number",
+            "nullable": false
+          },
+          {
+            "name": "loan_balance",
+            "type": "number",
+            "nullable": false
+          },
+          {
+            "name": "non_performing_balance",
+            "type": "number",
+            "nullable": false
+          }
+        ]
+      },
+      {
+        "connectionRef": {
+          "resourceId": "conn-bank",
+          "revision": "rev-1"
+        },
+        "table": "synthetic.transaction",
+        "columns": [
+          {
+            "name": "transaction_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "account_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "amount",
+            "type": "number",
+            "nullable": false
+          },
+          {
+            "name": "approved",
+            "type": "boolean",
+            "nullable": false
+          }
+        ]
+      },
+      {
+        "connectionRef": {
+          "resourceId": "conn-bank",
+          "revision": "rev-1"
+        },
+        "table": "synthetic.daily_snapshot",
+        "columns": [
+          {
+            "name": "business_date",
+            "type": "date",
+            "nullable": false
+          },
+          {
+            "name": "branch_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "balance",
+            "type": "number",
+            "nullable": false
+          }
+        ]
+      },
+      {
+        "connectionRef": {
+          "resourceId": "conn-bank",
+          "revision": "rev-1"
+        },
+        "table": "synthetic.branch",
+        "columns": [
+          {
+            "name": "branch_id",
+            "type": "string",
+            "nullable": false
+          }
+        ]
+      }
+    ],
+    "logical": {
+      "entities": [
+        {
+          "id": "customer",
+          "physicalTable": "synthetic.customer",
+          "attributes": [
+            "customer-id",
+            "home-branch-id"
+          ],
+          "grain": [
+            "customer-id"
+          ],
+          "primaryIdentifiers": [
+            "customer-id"
+          ],
+          "candidateKeys": [
+            [
+              "customer-id"
+            ]
+          ],
+          "attributeDefinitions": [
+            {
+              "name": "customer-id",
+              "logicalType": {
+                "name": "string",
+                "nullable": false
+              },
+              "physicalColumn": "customer_id",
+              "timeDimension": false
+            },
+            {
+              "name": "home-branch-id",
+              "logicalType": {
+                "name": "string",
+                "nullable": false
+              },
+              "physicalColumn": "home_branch_id",
+              "timeDimension": false
+            }
+          ]
+        },
+        {
+          "id": "account",
+          "physicalTable": "synthetic.account",
+          "attributes": [
+            "account-id",
+            "customer-id",
+            "branch-id",
+            "deposit",
+            "revenue",
+            "operating-cost",
+            "loan-balance",
+            "non-performing-balance"
+          ],
+          "grain": [
+            "account-id"
+          ],
+          "primaryIdentifiers": [
+            "account-id"
+          ],
+          "candidateKeys": [
+            [
+              "account-id"
+            ]
+          ],
+          "attributeDefinitions": [
+            {
+              "name": "account-id",
+              "logicalType": {
+                "name": "string",
+                "nullable": false
+              },
+              "physicalColumn": "account_id",
+              "timeDimension": false
+            },
+            {
+              "name": "customer-id",
+              "logicalType": {
+                "name": "string",
+                "nullable": false
+              },
+              "physicalColumn": "customer_id",
+              "timeDimension": false
+            },
+            {
+              "name": "branch-id",
+              "logicalType": {
+                "name": "string",
+                "nullable": false
+              },
+              "physicalColumn": "branch_id",
+              "timeDimension": false
+            },
+            {
+              "name": "deposit",
+              "logicalType": {
+                "name": "decimal",
+                "nullable": false,
+                "precision": 20,
+                "scale": 2,
+                "currency": "USD"
+              },
+              "physicalColumn": "deposit",
+              "timeDimension": false
+            },
+            {
+              "name": "revenue",
+              "logicalType": {
+                "name": "decimal",
+                "nullable": false,
+                "precision": 20,
+                "scale": 2,
+                "currency": "USD"
+              },
+              "physicalColumn": "revenue",
+              "timeDimension": false
+            },
+            {
+              "name": "operating-cost",
+              "logicalType": {
+                "name": "decimal",
+                "nullable": false,
+                "precision": 20,
+                "scale": 2,
+                "currency": "USD"
+              },
+              "physicalColumn": "operating_cost",
+              "timeDimension": false
+            },
+            {
+              "name": "loan-balance",
+              "logicalType": {
+                "name": "decimal",
+                "nullable": false,
+                "precision": 20,
+                "scale": 2,
+                "currency": "USD"
+              },
+              "physicalColumn": "loan_balance",
+              "timeDimension": false
+            },
+            {
+              "name": "non-performing-balance",
+              "logicalType": {
+                "name": "decimal",
+                "nullable": false,
+                "precision": 20,
+                "scale": 2,
+                "currency": "USD"
+              },
+              "physicalColumn": "non_performing_balance",
+              "timeDimension": false
+            }
+          ]
+        },
+        {
+          "id": "transaction",
+          "physicalTable": "synthetic.transaction",
+          "attributes": [
+            "transaction-id",
+            "account-id",
+            "amount",
+            "approved"
+          ],
+          "grain": [
+            "transaction-id"
+          ],
+          "primaryIdentifiers": [
+            "transaction-id"
+          ],
+          "candidateKeys": [
+            [
+              "transaction-id"
+            ]
+          ],
+          "attributeDefinitions": [
+            {
+              "name": "transaction-id",
+              "logicalType": {
+                "name": "string",
+                "nullable": false
+              },
+              "physicalColumn": "transaction_id",
+              "timeDimension": false
+            },
+            {
+              "name": "account-id",
+              "logicalType": {
+                "name": "string",
+                "nullable": false
+              },
+              "physicalColumn": "account_id",
+              "timeDimension": false
+            },
+            {
+              "name": "amount",
+              "logicalType": {
+                "name": "decimal",
+                "nullable": false,
+                "precision": 20,
+                "scale": 2,
+                "currency": "USD"
+              },
+              "physicalColumn": "amount",
+              "timeDimension": false
+            },
+            {
+              "name": "approved",
+              "logicalType": {
+                "name": "boolean",
+                "nullable": false
+              },
+              "physicalColumn": "approved",
+              "timeDimension": false
+            }
+          ]
+        },
+        {
+          "id": "daily-snapshot",
+          "physicalTable": "synthetic.daily_snapshot",
+          "attributes": [
+            "business-date",
+            "branch-id",
+            "balance"
+          ],
+          "grain": [
+            "branch-id",
+            "business-date"
+          ],
+          "primaryIdentifiers": [
+            "branch-id",
+            "business-date"
+          ],
+          "candidateKeys": [
+            [
+              "branch-id",
+              "business-date"
+            ]
+          ],
+          "attributeDefinitions": [
+            {
+              "name": "business-date",
+              "logicalType": {
+                "name": "date",
+                "nullable": false
+              },
+              "physicalColumn": "business_date",
+              "timeDimension": true
+            },
+            {
+              "name": "branch-id",
+              "logicalType": {
+                "name": "string",
+                "nullable": false
+              },
+              "physicalColumn": "branch_id",
+              "timeDimension": false
+            },
+            {
+              "name": "balance",
+              "logicalType": {
+                "name": "decimal",
+                "nullable": false,
+                "precision": 20,
+                "scale": 2,
+                "currency": "USD"
+              },
+              "physicalColumn": "balance",
+              "timeDimension": false
+            }
+          ]
+        },
+        {
+          "id": "branch",
+          "physicalTable": "synthetic.branch",
+          "attributes": [
+            "branch-id"
+          ],
+          "grain": [
+            "branch-id"
+          ],
+          "primaryIdentifiers": [
+            "branch-id"
+          ],
+          "candidateKeys": [
+            [
+              "branch-id"
+            ]
+          ],
+          "attributeDefinitions": [
+            {
+              "name": "branch-id",
+              "logicalType": {
+                "name": "string",
+                "nullable": false
+              },
+              "physicalColumn": "branch_id",
+              "timeDimension": false
+            }
+          ]
+        }
+      ],
+      "relationships": [
+        {
+          "id": "customer-accounts",
+          "fromEntity": "account",
+          "fromAttribute": "customer-id",
+          "toEntity": "customer",
+          "toAttribute": "customer-id",
+          "cardinality": "many-to-one",
+          "joinType": "left",
+          "direction": "both",
+          "crossSource": false
+        },
+        {
+          "id": "account-transactions",
+          "fromEntity": "transaction",
+          "fromAttribute": "account-id",
+          "toEntity": "account",
+          "toAttribute": "account-id",
+          "cardinality": "many-to-one",
+          "joinType": "left",
+          "direction": "both",
+          "crossSource": false
+        },
+        {
+          "id": "account-branch",
+          "fromEntity": "account",
+          "fromAttribute": "branch-id",
+          "toEntity": "branch",
+          "toAttribute": "branch-id",
+          "cardinality": "many-to-one",
+          "joinType": "left",
+          "direction": "both",
+          "crossSource": false
+        },
+        {
+          "id": "customer-home-branch",
+          "fromEntity": "customer",
+          "fromAttribute": "home-branch-id",
+          "toEntity": "branch",
+          "toAttribute": "branch-id",
+          "cardinality": "many-to-one",
+          "joinType": "left",
+          "direction": "both",
+          "crossSource": false
+        }
+      ]
+    },
+    "business": {
+      "concepts": [
+        {
+          "name": "deposit-balance",
+          "description": "Synthetic account deposits at declared account grain",
+          "entityId": "account"
+        }
+      ]
+    },
+    "dependencies": [],
+    "imports": []
+  }
+}

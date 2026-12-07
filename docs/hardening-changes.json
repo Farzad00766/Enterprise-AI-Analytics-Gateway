@@ -1,0 +1,516 @@
+{
+  "scope": "Actual Phase 0.1 content changes relative to pre-change snapshot; not Git history",
+  "created": [
+    "docs/01-product/commercial-entitlement-options.md",
+    "docs/06-contracts/audit-event.md",
+    "docs/06-contracts/platform-foundation.md",
+    "docs/06-contracts/schema-inventory.md",
+    "docs/06-contracts/secret-management.md",
+    "docs/06-contracts/tenant-context.md",
+    "docs/08-security/local-identity-bootstrap.md",
+    "docs/08-security/plane-communication.md",
+    "docs/10-infrastructure/service-level-objectives.md",
+    "docs/10-infrastructure/technical-validation-plan.md",
+    "docs/10-infrastructure/technology-evidence.json",
+    "docs/12-mvp/priority-baseline.json",
+    "docs/13-development/adr-reconciliation.md",
+    "docs/13-development/architecture-hardening-audit.md",
+    "docs/13-development/architecture-hardening-report.md",
+    "docs/13-development/phase-01-backlog.md",
+    "docs/13-development/phase-01-persistence.md",
+    "docs/13-development/phase-01-platform-foundation.md",
+    "docs/13-development/readiness-gates.md",
+    "docs/13-development/technical-validation-coverage.md",
+    "docs/13-development/validation-coverage.json",
+    "docs/14-diagrams/foundation-security-flows.md",
+    "docs/hardening-baseline.json",
+    "docs/hardening-changes.json",
+    "docs/hardening-test-results.json",
+    "docs/hardening-validation-results.json",
+    "examples/metrics/average-balance.json",
+    "examples/metrics/conditional-volume.json",
+    "examples/metrics/expression.json",
+    "examples/metrics/growth-rate.json",
+    "examples/metrics/invalid-aggregation.json",
+    "examples/metrics/invalid-function.json",
+    "examples/metrics/invalid-grain.json",
+    "examples/metrics/npl-ratio.json",
+    "examples/metrics/profit-margin.json",
+    "examples/metrics/profit.json",
+    "examples/metrics/semantic-negative-cases.json",
+    "examples/metrics/total-deposits.json",
+    "examples/metrics/unique-customers.json",
+    "examples/platform/AuditEvent-unresolved.json",
+    "examples/platform/AuditEvent.json",
+    "examples/platform/AuthenticatedIdentity.json",
+    "examples/platform/AuthenticationContext.json",
+    "examples/platform/ConcurrencyVersion.json",
+    "examples/platform/DelegationContext.json",
+    "examples/platform/Error.json",
+    "examples/platform/GroupMembership.json",
+    "examples/platform/Organization.json",
+    "examples/platform/OrganizationMembership.json",
+    "examples/platform/OrganizationSettings.json",
+    "examples/platform/Pagination.json",
+    "examples/platform/Permission.json",
+    "examples/platform/PlatformContext.json",
+    "examples/platform/PlatformResourceOwnership.json",
+    "examples/platform/Principal.json",
+    "examples/platform/PrincipalReference.json",
+    "examples/platform/PrincipalType.json",
+    "examples/platform/README.md",
+    "examples/platform/ResourceOwnership.json",
+    "examples/platform/ResourceReference.json",
+    "examples/platform/Role.json",
+    "examples/platform/RoleAssignment.json",
+    "examples/platform/Scope.json",
+    "examples/platform/SecretAccessContext.json",
+    "examples/platform/SecretReference.json",
+    "examples/platform/SecretResolutionResult.json",
+    "examples/platform/SecretRotationPolicy.json",
+    "examples/platform/ServiceAccount.json",
+    "examples/platform/SharingGrant.json",
+    "examples/platform/TenantContext.json",
+    "examples/platform/Workspace.json",
+    "examples/platform/WorkspaceMembership.json",
+    "examples/platform/invalid-AuditEvent.json",
+    "examples/platform/invalid-Organization.json",
+    "examples/platform/invalid-RoleAssignment.json",
+    "examples/platform/invalid-SecretReference.json",
+    "examples/platform/invalid-TenantContext.json",
+    "examples/platform/invalid-WorkspaceMembership.json",
+    "examples/platform/invalid-plaintext.json",
+    "examples/platform/invalid-principal-type.json",
+    "examples/policies/branch-manager.json",
+    "examples/policies/cross-tenant-deny.json",
+    "examples/policies/decision-request.json",
+    "examples/policies/decision-response.json",
+    "examples/policies/deny-bi-export.json",
+    "examples/policies/deny-external-llm.json",
+    "examples/policies/expression.json",
+    "examples/policies/invalid-expression.json",
+    "examples/policies/invalid-obligation.json",
+    "examples/policies/mcp-discovery.json",
+    "examples/policies/national-id-mask.json",
+    "examples/policies/obligation.json",
+    "examples/policies/organization-override.json",
+    "examples/policies/platform-decision-request.json",
+    "examples/policies/result-size.json",
+    "examples/policies/scenarios.json",
+    "examples/policies/service-tool.json",
+    "examples/policies/workspace-restriction.json",
+    "examples/queries/README.md",
+    "examples/queries/direct-sql.json",
+    "examples/queries/execution-context.json",
+    "examples/queries/invalid-direct-sql.json",
+    "examples/queries/invalid-result.json",
+    "examples/queries/result-cancelled.json",
+    "examples/queries/result-failed.json",
+    "examples/queries/result-fallback.json",
+    "examples/queries/result-partial.json",
+    "examples/queries/validation-result.json",
+    "examples/resources/bi-publication.json",
+    "examples/resources/dashboard.json",
+    "examples/resources/dataset.json",
+    "examples/resources/invalid-bi-publication.json",
+    "examples/resources/invalid-dashboard.json",
+    "examples/resources/invalid-dataset.json",
+    "examples/resources/invalid-monitor.json",
+    "examples/resources/monitor.json",
+    "examples/sample-data/banking.json",
+    "examples/semantic-models/banking.json",
+    "examples/semantic-models/decimal-type.json",
+    "packages/contracts/openapi/README.md",
+    "packages/contracts/openapi/platform-foundation.yaml",
+    "schemas/inventory.json",
+    "schemas/platform/README.md",
+    "schemas/platform/foundation.schema.json",
+    "schemas/policies/decision.schema.json",
+    "schemas/policies/expression.schema.json",
+    "schemas/query/governed-query.schema.json",
+    "schemas/resources/bi-publication.schema.json",
+    "schemas/resources/dashboard.schema.json",
+    "schemas/resources/dataset.schema.json",
+    "schemas/resources/monitor.schema.json",
+    "schemas/semantic/logical-type.schema.json",
+    "schemas/semantic/metric-expression.schema.json",
+    "scripts/validate_hardening.py",
+    "tests/contract/test_hardening_contracts.py"
+  ],
+  "modified": [
+    ".gitignore",
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "docs/02-requirements/requirements-traceability.md",
+    "docs/03-architecture/architecture-overview.md",
+    "docs/03-architecture/execution-architecture.md",
+    "docs/04-domain/resource-model.md",
+    "docs/04-domain/resource-ownership.md",
+    "docs/04-domain/resource-sharing.md",
+    "docs/04-domain/tenant-isolation.md",
+    "docs/05-subsystems/audit-and-observability.md",
+    "docs/05-subsystems/execution-runtime.md",
+    "docs/05-subsystems/identity-management.md",
+    "docs/05-subsystems/metrics-engine.md",
+    "docs/05-subsystems/organization-management.md",
+    "docs/05-subsystems/policy-engine.md",
+    "docs/05-subsystems/query-engine.md",
+    "docs/05-subsystems/semantic-engine.md",
+    "docs/05-subsystems/workspace-management.md",
+    "docs/06-contracts/contract-conventions.md",
+    "docs/06-contracts/execution-job.md",
+    "docs/06-contracts/metric-dsl.md",
+    "docs/06-contracts/policy-dsl.md",
+    "docs/06-contracts/query-dsl.md",
+    "docs/06-contracts/resource-schema.md",
+    "docs/06-contracts/result-envelope.md",
+    "docs/06-contracts/semantic-dsl.md",
+    "docs/07-api/api-conventions.md",
+    "docs/07-api/authentication-api.md",
+    "docs/07-api/organization-api.md",
+    "docs/07-api/policy-api.md",
+    "docs/07-api/workspace-api.md",
+    "docs/08-security/audit-security.md",
+    "docs/08-security/authentication.md",
+    "docs/08-security/policy-evaluation.md",
+    "docs/08-security/secret-management.md",
+    "docs/10-infrastructure/air-gapped-deployment.md",
+    "docs/10-infrastructure/backup-and-recovery.md",
+    "docs/10-infrastructure/capacity-planning.md",
+    "docs/10-infrastructure/technology-evaluation.md",
+    "docs/11-testing/contract-testing.md",
+    "docs/12-mvp/feature-priorities.md",
+    "docs/13-development/definition-of-done.md",
+    "docs/13-development/definition-of-ready.md",
+    "docs/13-development/development-roadmap.md",
+    "docs/13-development/implementation-backlog.md",
+    "docs/13-development/implementation-dependencies.md",
+    "docs/13-development/open-issues-and-validation.md",
+    "docs/14-diagrams/data-lineage.md",
+    "docs/14-diagrams/deployment-topology.md",
+    "docs/14-diagrams/resource-relationships.md",
+    "docs/README.md",
+    "docs/adr/ADR-036-definition-revision-publication-execution-separation.md",
+    "docs/adr/README.md",
+    "docs/adr/index.md",
+    "docs/documentation-index.md",
+    "docs/foundation-manifest.json",
+    "examples/policies/README.md",
+    "examples/policies/sales.json",
+    "examples/resources/policy.example.json",
+    "examples/schema-map.json",
+    "schemas/README.md",
+    "schemas/policies/policy.schema.json",
+    "schemas/results/result-envelope.schema.json",
+    "schemas/semantic/metric.schema.json",
+    "schemas/semantic/semantic-model.schema.json",
+    "scripts/validate_foundation.py",
+    "tooling/requirements-validation.txt"
+  ],
+  "deleted": [],
+  "counts": {
+    "filesCreated": 135,
+    "filesModified": 69,
+    "filesDeleted": 0
+  },
+  "historicalEvidence": {
+    "docs/initialization-report.md": {
+      "before": "a7eee9b898b1810ab6c587f913fb67d35d37476c6dd7d3a9d78e1385a7f18b13",
+      "after": "a7eee9b898b1810ab6c587f913fb67d35d37476c6dd7d3a9d78e1385a7f18b13",
+      "unchanged": true
+    },
+    "docs/validation-results.json": {
+      "before": "741a65a9fabdc3832a08a562c43cc2d633821fedcc396bc5fd257deee54780c4",
+      "after": "741a65a9fabdc3832a08a562c43cc2d633821fedcc396bc5fd257deee54780c4",
+      "unchanged": true
+    }
+  },
+  "historicalEvidencePreserved": true,
+  "userImages": {
+    "count": 80,
+    "beforeManifestSha256": "a53dfe983dc8e8237a64906bdb1f259d13ff8d2a470f7162ea951cbf9720699b",
+    "afterManifestSha256": "a53dfe983dc8e8237a64906bdb1f259d13ff8d2a470f7162ea951cbf9720699b"
+  },
+  "userImagesPreserved": true,
+  "modifiedContentHashes": {
+    ".gitignore": {
+      "before": "21160a6bd9bad3c5897ab217772f769962c8bc2e14d6c1b8be9a0a33b854bae8",
+      "after": "a64d7cb6bee006c761ba348f3d127ff54fd7602bc88a7eb9d5d43c3fbd6b4ee7"
+    },
+    "AGENTS.md": {
+      "before": "7b98289be6076ae36d53f5ebab49a1231aedf4ac5198728f381c4b3e1344b2d0",
+      "after": "0355f21c827ee7486a38d7a720c7916e040c1386f2a2ee19acbd19c54d396a65"
+    },
+    "CONTRIBUTING.md": {
+      "before": "69e70beabe2e8098278e27a8a709aed1c1f7f3d41fcbce6d30ac92fafdd6d0a2",
+      "after": "9052fc69efc6da99647eaf849b1ed75e5cd74f0e094041ebccd2ccfc10ed0cde"
+    },
+    "README.md": {
+      "before": "7c3dd228fb116fe6c70b99e179df54def4a48f4e2b87e538d801d3f526593d39",
+      "after": "54f40a9895ff5d155a5c6d543d9caa5c3be28a6e1bc4d66058f5109662d365fa"
+    },
+    "docs/02-requirements/requirements-traceability.md": {
+      "before": "1bc47da7fe18462474cb8cc22a5b34c974a5bc3e5c0eaf142348a742b8b5de13",
+      "after": "cd965eb6b6e5f9f02d6dec3e72ec0d5a8f1cd27904b3e5a95c634e6bf7d78bb4"
+    },
+    "docs/03-architecture/architecture-overview.md": {
+      "before": "2a0d83988ecc37ee8f0324a0925004058d4bdc9ec11aec74674e09a842ca3d2a",
+      "after": "89df3ba0cdb653fd191d7786b1fb2495974bef2cfeaae6e516c91ee137ae0e4b"
+    },
+    "docs/03-architecture/execution-architecture.md": {
+      "before": "a886e58bb7ae994b4f37c5619c2e1d8e52a079686d8cf316bed5053949b6d132",
+      "after": "ddb753711005c9f60a1b229b13cc5153fccb259179ea13f0737f093372241210"
+    },
+    "docs/04-domain/resource-model.md": {
+      "before": "d57ac403120abf7ca96fb22df970de2cceaf8a7fc8aa6463ead47dbadd724afd",
+      "after": "0cc24811b499a068bf3e461d3734f1f0e076b5fb156e933f788462e733995bfb"
+    },
+    "docs/04-domain/resource-ownership.md": {
+      "before": "c110a8954c457e05b373a0e6ad234e741cd5b0ed8354ccacba94dc4dd166c774",
+      "after": "d294ec62e352dc8721dbc6849dd333819ea4b41bc6bcbcc9dde60e535d605757"
+    },
+    "docs/04-domain/resource-sharing.md": {
+      "before": "067d68680d1007173e2c909628a546f05d5864938a3accf0d4e346961407c565",
+      "after": "09137ae04145287bd68e3a2ce29a3ea89ca476f15549776aad8a2c0472a33058"
+    },
+    "docs/04-domain/tenant-isolation.md": {
+      "before": "dad41636a05d200fdc5d9fa5cd7355d390c8a15760378777d8ab4376df473dcd",
+      "after": "f352a3c36e66b74073a0f1d797d838759f0cf0165bcbbb42a87d04c6847700bf"
+    },
+    "docs/05-subsystems/audit-and-observability.md": {
+      "before": "896f54ec93703dd9a507856924c337eb6df67503e883cd2434bbec2a7c8d2582",
+      "after": "ba024b6f65c6c77e71b25acbcece1c5044280156a79d064db11657bf23757d95"
+    },
+    "docs/05-subsystems/execution-runtime.md": {
+      "before": "5c994b0f7ec5034b20242825be5393067c118d966f5830ac943b2b752a0e88fb",
+      "after": "2b76102fbd1a078cbf93ab9af71d705b9c8511aa2b7c881350ba8799e1981290"
+    },
+    "docs/05-subsystems/identity-management.md": {
+      "before": "dd86ad0021069629ecb03f2e828785679a943ec5a61c9d5ab28161895be69abf",
+      "after": "fa14f62be46a135de3da59c76f003debc29f8449fbc635408e43ca6ee975f1ab"
+    },
+    "docs/05-subsystems/metrics-engine.md": {
+      "before": "20ae06973b5275ef499996839d64c85e7c46d97a96d9c330fc7d7e4e059fd9cf",
+      "after": "47e1fc1b062ebc1d945ae0c36bcf09372264ca85e091d35b1deaf25c5741a140"
+    },
+    "docs/05-subsystems/organization-management.md": {
+      "before": "3ae9f395273f51447cd12f5e4d68efceeedc27998df20cf278d452ebc59247d2",
+      "after": "e3473af6295dddadc60b5f86855c1d99aeb69e4e0c41eaad30d8297f3851252a"
+    },
+    "docs/05-subsystems/policy-engine.md": {
+      "before": "b227bce4e92a3b10e26d41e91fe502006bc595d25556802a32a52c1fe2c6310c",
+      "after": "8a8d3662d1479eb29a2782b121b5149ff8ec1f87f36ea4a6b31b7fab562362ea"
+    },
+    "docs/05-subsystems/query-engine.md": {
+      "before": "85350dd516ce228ea708d399065e0bc434cbcd2a4d6b4254f752686dd8e79906",
+      "after": "d36c75db6cb093b7f1e43364762be2748d06343f8dfd3687fac3bc3cd08f8560"
+    },
+    "docs/05-subsystems/semantic-engine.md": {
+      "before": "ce75742c525860825ef4ae24a064e6270fdc5bf081cb065f5d6f05c1f40ceeb9",
+      "after": "de521d0d2696cd4f0954b8f15c04a7bbf3365aa73f9842496def53251553d8fd"
+    },
+    "docs/05-subsystems/workspace-management.md": {
+      "before": "ac68ad65cf6f6009776d24e40f8be2d6cadfc8ca7e461db6b4bf9ec2c75ba751",
+      "after": "228fc75101f8de8c2d4bee9d268f7990cbabfa3654fdbf84d1ea17a9f7561da4"
+    },
+    "docs/06-contracts/contract-conventions.md": {
+      "before": "38a0dd524a3d6cda0321c04d6abd8e1f32e70dd80b6afcc81aba7ebc12e6a04a",
+      "after": "bada94f64b6de84e4d75fec8d60b9bc677454b5b8e7ede8552bc138fd8d12ea5"
+    },
+    "docs/06-contracts/execution-job.md": {
+      "before": "bca65bf8cf47b237aaabbd4215f0efd5987d7b408a063b138b9e0859f7e5fad3",
+      "after": "6e4d06838c8498449f51b3c1f0c6c4355b2f7b08f6012c9170c064d74eb8dd21"
+    },
+    "docs/06-contracts/metric-dsl.md": {
+      "before": "2b139b832dd080caa0e3c912e371fe13f3ed5d8785609272216d2dc5f929555a",
+      "after": "e797f28de7c014c118a18c784c9fb9e74cbd1a9ed9391492ec7c23909bc8f3b7"
+    },
+    "docs/06-contracts/policy-dsl.md": {
+      "before": "77a9400439a046f95f6ee3bda7744a0c1176b4b1db2be73c680530ae3821963d",
+      "after": "40fc2e5115b8ada84ab4164b90669d26eaf7457496fdacf48067b1e7785c518d"
+    },
+    "docs/06-contracts/query-dsl.md": {
+      "before": "cead57c6e89bc734dc5f79e49803fcb9d54c6cb34548aa36a72a63023511d601",
+      "after": "2f3e4bc81cafefa149b1c863ffb6611a56b5dae82e0c7ac8867d61837bf2f597"
+    },
+    "docs/06-contracts/resource-schema.md": {
+      "before": "72a70093c14370c2ae1933f4c95984a3c73e97da8ce4cb4918ecbae91d2c64aa",
+      "after": "4a7272c7e25cf09a541aeda0d51c16613b7fa03054b517eea1e77f51b74d90bc"
+    },
+    "docs/06-contracts/result-envelope.md": {
+      "before": "a818f2cec1b6163de62b84b14d72d6b4bb3dfc60997b1856c5746f248773f097",
+      "after": "e19dddf31335a3f68829879b905f06c2ddfb5f35b47ccffef65cd968b32a22d0"
+    },
+    "docs/06-contracts/semantic-dsl.md": {
+      "before": "d74811c0f5d1583c0a1e8167bf13a269e052f346384a01660d851060054123fe",
+      "after": "2f60be9758280f2c9cc315351aa4c7b39a91ace7b1ee6f3350a69909ea79ae7f"
+    },
+    "docs/07-api/api-conventions.md": {
+      "before": "c4cd0cdd810a383841662f5b9c86688d7c4edb54428d60357f1d0fb34f1a18f2",
+      "after": "0acdfedc595f412bbb059a591d890701dde9789d0910341862ce0b3444d06309"
+    },
+    "docs/07-api/authentication-api.md": {
+      "before": "ff20fcc9dc27f6ea7749db60fd6360f2f23bda54b04b670b67fe6f5e5c3ae7d9",
+      "after": "2b0129ebc8389e89e2171754e227542b6c5aab52477af8751c027752d9fbe032"
+    },
+    "docs/07-api/organization-api.md": {
+      "before": "1c74a0357d2846db55f496a9ebcb86d0e6e1d5872bd41534c015b9dd1c04aec9",
+      "after": "2d0fae2cde0e09be9f12f9610b999c922fba045732c6a0cb963f51d8f0e024e1"
+    },
+    "docs/07-api/policy-api.md": {
+      "before": "0734160f391b40760b80a691cb6b438a3e073c3ae9da4bd5ff843eee602b2979",
+      "after": "ebea50d2203e1691643536cdca7eaf098bef4a7afed64c42c958e8a507980484"
+    },
+    "docs/07-api/workspace-api.md": {
+      "before": "5975ae53905830bf3006b8e3a99f6e85e1332a7423aa74336029deec58f3f84c",
+      "after": "75c3d6e44ed7deba2b0084fce90c3860c701c8b10bffaead2d736f4c2eefee77"
+    },
+    "docs/08-security/audit-security.md": {
+      "before": "5bf1cd9161b1da48016431064c20d3ec7491f680f862de1d085a00a79ba52fcb",
+      "after": "8e81081d2b0308f038b9a906edc99460debe1277a7eb9ffd70d3dcad09ac010e"
+    },
+    "docs/08-security/authentication.md": {
+      "before": "50c2b7e1b3f63a14e83364571b2b5cd0db362fab2851d300281cc091067d3735",
+      "after": "39c4e7bb518fd77125bdffee23cd36c22b66da94e921ac0cf85a6e94b93a365c"
+    },
+    "docs/08-security/policy-evaluation.md": {
+      "before": "d21ab8f41047d95cb10f941d60107f5270e16c9bb8ac9bed7c31414a2630bd8f",
+      "after": "84c0cf6c93c575634420e5236574334ef1526ceb7cdd71a5007001bfcab8831e"
+    },
+    "docs/08-security/secret-management.md": {
+      "before": "ce016412a8c7b954a2b9c372575020be1154713cefcaeb7b9018e1c4edf54e34",
+      "after": "30b4f0f980cb07a70aa451eb89ae84851c0e3a3a9e955895a3d8dfc9b5bbd4dc"
+    },
+    "docs/10-infrastructure/air-gapped-deployment.md": {
+      "before": "f85968471fd9db9f862cee051441599c20febaeaa3dae117777ce3203d3f0f60",
+      "after": "69e4f44975895e5c56ca041b8f29b5607c60e847c45c0de3db2bc65fe58afa9f"
+    },
+    "docs/10-infrastructure/backup-and-recovery.md": {
+      "before": "dfcc6c55cb1e90a3a6fca272e5ae7cd8f1c0727336276a4b29072af6de1b0967",
+      "after": "68c8c3df46d00073263ad1650cadf5545a1ab671526aa7ee1162236241821d94"
+    },
+    "docs/10-infrastructure/capacity-planning.md": {
+      "before": "b564ea72c83d7dab27a8bfab7fbbf7ef8eb2933772b4c90ab7947f3688a33407",
+      "after": "bea5d94f0455035fc8fee9732ee66a85a28049fe1ff003594be0c2e6fa1a158a"
+    },
+    "docs/10-infrastructure/technology-evaluation.md": {
+      "before": "3a7b4601e0bb3dd1544039942e769ccf6639b71084a0f59ab650fbb052d6ebcb",
+      "after": "42fff877db5e410361b5abae735d4b832d01729678149666951085f62390f8ad"
+    },
+    "docs/11-testing/contract-testing.md": {
+      "before": "03ffdcc62f68e2d05f636fa3f9b655ada9fda43393aab5b3ba052baf7dd5ca3e",
+      "after": "306c3415129390fa414fe64a0a35dc666666d293f10c4cc8bed848ced5f23e7a"
+    },
+    "docs/12-mvp/feature-priorities.md": {
+      "before": "bb8d9cbd3c73ca8bc544aced27f246815767cae64746b13a84a8dcf5c9c0f491",
+      "after": "c4705716b42ee7749a9eded3780484ce6631b6ee1a148306f0926da09d9066b6"
+    },
+    "docs/13-development/definition-of-done.md": {
+      "before": "4b74dcc5b2df7f3efd33c57355e75c42a283b6bef089bd8a8427a1bd4cfbadd6",
+      "after": "b705f7d30c1555a5924b21dd279f3b191f788b73345803faf6f8b14a377416e9"
+    },
+    "docs/13-development/definition-of-ready.md": {
+      "before": "76df474164d4af0f0ae368177310669fc0009ec6ba1a6ea17a7c41bd8a3dae37",
+      "after": "bc686d59f8c572d9fd1001be64fcbf009c9ac87e7d065aa72d62d41b5a048923"
+    },
+    "docs/13-development/development-roadmap.md": {
+      "before": "f2ec0c2d5b5f2830b75f40685e03f2334d2770580ff6547ca0bb5fa7529d5bb0",
+      "after": "2d73fed237ac516821bf34c9dbf7147f22190bc7483061b50a1af78232dea738"
+    },
+    "docs/13-development/implementation-backlog.md": {
+      "before": "7ce53dd3a61feb103fe12309caf681608ccf41a2fcf97a4393530e1892c3011e",
+      "after": "3d46016f4f27e24d0c5c03e6592e0de19410d96a959c3169317460e64eef772f"
+    },
+    "docs/13-development/implementation-dependencies.md": {
+      "before": "3be33c59f2bce4a27918d6acfea686c6d2bc259de301ddb97d4492a175c7f073",
+      "after": "097441acdc68df4e60c1d3d361223808f853f69627095aa05f314b505b2d6204"
+    },
+    "docs/13-development/open-issues-and-validation.md": {
+      "before": "5ba32a4b8072a8320399beeccfe35ffa0890170116764e4c0553e101ad6ff811",
+      "after": "c0b6f209d509337647187e7401dac5624c468a44621e2c4a9c247284d5895ef3"
+    },
+    "docs/14-diagrams/data-lineage.md": {
+      "before": "57b514c3b5ce47abee2f50aa3a5278876c7d1d4354335653ec9e26e48525582a",
+      "after": "8e09fe36fc2a7ba68988d3d5836764bff6ab2d5cacf5b2a7c5fe8eada7d64392"
+    },
+    "docs/14-diagrams/deployment-topology.md": {
+      "before": "10093fd82defa5ab569c9a6307f1091b00729311a659810a596aa73c281e08a9",
+      "after": "da6e7f04750f81c82f85e285f10d4db985bf26d5d9a8ffec4eb417d6b0b074d9"
+    },
+    "docs/14-diagrams/resource-relationships.md": {
+      "before": "3bdb2bacc47950a41f927ad637510a73641adec1934eb2f49c6ea459bac2db63",
+      "after": "7f13c9796a550cec6d01aa1dcc8414c497d171db75a58c32ca3674dab7c008d3"
+    },
+    "docs/README.md": {
+      "before": "02e7386519a8510479eaca8ee18dac71c3e23bd37709809378233bb77262ba2f",
+      "after": "829f7e2e794977032c7de1fdc0345fda53a860076b650fa1f0078ae20881abb9"
+    },
+    "docs/adr/ADR-036-definition-revision-publication-execution-separation.md": {
+      "before": "d362af224ddb558220168fea59d69b6d54de8185e52152f549f8a76820a3ef62",
+      "after": "525302c1b59fc58e19f03a2b4d02dcfdc3ec45ef30cf266fec8515eec9367beb"
+    },
+    "docs/adr/README.md": {
+      "before": "93a3de488dc88b651d259da007cb385fcf7c124cabc4112124df655bbb816e59",
+      "after": "d455707e84338d44c0390553845b2e9af34bccff3b39f0fec5e7bf2d9c065cea"
+    },
+    "docs/adr/index.md": {
+      "before": "6b14b21e8aff585076172c6298a7032228d29aa58de447174b54b001b927b6a9",
+      "after": "2b90f88c5aca7a7a635ff2b38d219e3e4fb6dbe04d305a6700e1c2dfb62661f3"
+    },
+    "docs/documentation-index.md": {
+      "before": "519cdedd80678dbfe0653e03f2e684b1c0e3ffd801f545a34dd7c36caea87cc4",
+      "after": "24ca927d839d76f30a7271aacd2b38e15ab8fae1f1c95213eb639660561d06b8"
+    },
+    "docs/foundation-manifest.json": {
+      "before": "00f35b8fc42201a8cbae18d19d690b9f678033a9b771e54d6e7f7d0eaa4e1024",
+      "after": "0b10972d40fdff10260c3230b1c13932c6455935ee690a9bc4682491c9a8daa7"
+    },
+    "examples/policies/README.md": {
+      "before": "ad98f8a1136c61d783c62afb97378d75fa6a6d3c4f883b81684142b887ceb5e5",
+      "after": "0a345f9ea2df85bbb254c68db20977a12d370ddf9cbe8dc2cbff5857dece7699"
+    },
+    "examples/policies/sales.json": {
+      "before": "d816ca39c4b9a678d871b77542490d5bcf23a79b0a9ab57a2845d0660d4061c8",
+      "after": "b71f238b354e3ad23d125bbc6527e143eb5ca3d44613fddffe6db2c1c7e1818c"
+    },
+    "examples/resources/policy.example.json": {
+      "before": "d816ca39c4b9a678d871b77542490d5bcf23a79b0a9ab57a2845d0660d4061c8",
+      "after": "b71f238b354e3ad23d125bbc6527e143eb5ca3d44613fddffe6db2c1c7e1818c"
+    },
+    "examples/schema-map.json": {
+      "before": "e2ec565c34d80713de72c21db4309d91b2b95db79eb77eaafa1dbb6222b7def5",
+      "after": "a14ac0d91ee5c5a9934a526f530859df7a13e7fbf53309c571ae641fef6e67c8"
+    },
+    "schemas/README.md": {
+      "before": "e5a2fdbc55a58814e96fdc6d3be3546ec9020571237a541059cc13ffd8274793",
+      "after": "879038f3997cd902e9557335cfa0bbf64da7fd8b51bcb2ac9830b35c52dc1719"
+    },
+    "schemas/policies/policy.schema.json": {
+      "before": "29e54370450022d1bd950998c96144467a04a3886ceb7859bc06a695c106e1fc",
+      "after": "3a52f251f663a5c751e4429e8176bb26f1602cba441275fb18bf96ad9b910df8"
+    },
+    "schemas/results/result-envelope.schema.json": {
+      "before": "cf22e4fdc0ee07bac338043e527de241e203fe66965c551f85ba2a95f9b263a4",
+      "after": "b8a55e511bf43c330f0d3af88bfb9717d8dcc2769b3ea3a27d1916be00cbf733"
+    },
+    "schemas/semantic/metric.schema.json": {
+      "before": "693512e71a8471d9f0b6e1c7aa29b4a31b08261470060c2c11279d7f6f0990c9",
+      "after": "44881c6a0830cb14f7f7f99d4574a5cffd7ff3a54e54c8b611263d3f8e6c4acb"
+    },
+    "schemas/semantic/semantic-model.schema.json": {
+      "before": "d8ab44070f5fae94388dce2ad70c370119864dedf6f2e111549af4c0e4948a8d",
+      "after": "d0d7c31e50c8f372256764673a88b6f84f5561041360b1fbbe09f62864eade53"
+    },
+    "scripts/validate_foundation.py": {
+      "before": "765637c608109f6ae263df78b33453fedf51dafbc6823df5868f092748705887",
+      "after": "6d6997edaf1b0a520632346eee3ecd80503209fe2597bc64dc8b05962848df7c"
+    },
+    "tooling/requirements-validation.txt": {
+      "before": "7ef3051e619953f375ef2f8d8bf9d2e8e6d30ee1081320c64cdd696578e5d515",
+      "after": "c7a099a73a6c5248e04faf4e85e5727a7df26ed146b9593501e3fc66e52fe0e9"
+    }
+  },
+  "gitOperations": "No stage, commit, push or history/branch modification; working tree remains uncommitted",
+  "noProductionBusinessImplementation": true
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/eaag/v1alpha1/resources/dataset.schema.json",
+  "title": "dataset.schema",
+  "$comment": "Draft Phase 0.1 contract; no runtime behavior implemented.",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "const": "analytics.gateway/v1alpha1"
+    },
+    "kind": {
+      "const": "Dataset"
+    },
+    "metadata": {
+      "$ref": "resource.schema.json#/$defs/metadata"
+    },
+    "spec": {
+      "type": "object",
+      "properties": {
+        "sourceRef": {
+          "$ref": "../platform/foundation.schema.json#/$defs/ResourceReference"
+        },
+        "storageMode": {
+          "enum": [
+            "virtual",
+            "managed"
+          ]
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+              },
+              "logicalType": {
+                "$ref": "../semantic/logical-type.schema.json"
+              }
+            },
+            "required": [
+              "name",
+              "logicalType"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 256
+        }
+      },
+      "required": [
+        "sourceRef",
+        "storageMode",
+        "columns"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "additionalProperties": false
+}

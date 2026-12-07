@@ -1,0 +1,18 @@
+{
+  "type": "shell-execute",
+  "mandatory": true,
+  "parameters": {
+    "value": 100
+  },
+  "scope": {
+    "type": "workspace",
+    "organizationId": "org-bank",
+    "workspaceId": "ws-branch"
+  },
+  "enforcementPoints": [
+    "query-runtime",
+    "result-manager"
+  ],
+  "failureBehavior": "deny",
+  "auditRequired": true
+}

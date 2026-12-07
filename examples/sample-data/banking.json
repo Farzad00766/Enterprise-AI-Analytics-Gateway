@@ -1,0 +1,82 @@
+{
+  "accounts": [
+    {
+      "accountId": "a1",
+      "customerId": "c1",
+      "branchId": "b1",
+      "deposit": 100,
+      "revenue": 20,
+      "operatingCost": 5,
+      "loanBalance": 100,
+      "nonPerformingBalance": 10
+    },
+    {
+      "accountId": "a2",
+      "customerId": "c1",
+      "branchId": "b1",
+      "deposit": 200,
+      "revenue": 30,
+      "operatingCost": 10,
+      "loanBalance": 300,
+      "nonPerformingBalance": 0
+    }
+  ],
+  "transactions": [
+    {
+      "transactionId": "t1",
+      "accountId": "a1",
+      "amount": 10,
+      "approved": true
+    },
+    {
+      "transactionId": "t2",
+      "accountId": "a1",
+      "amount": 20,
+      "approved": false
+    },
+    {
+      "transactionId": "t3",
+      "accountId": "a2",
+      "amount": 30,
+      "approved": true
+    }
+  ],
+  "dailySnapshots": [
+    {
+      "businessDate": "2026-01-01",
+      "branchId": "b1",
+      "balance": 100
+    },
+    {
+      "businessDate": "2026-01-02",
+      "branchId": "b1",
+      "balance": 200
+    }
+  ],
+  "previousPeriodDeposits": 240,
+  "expected": {
+    "totalDeposits": 300,
+    "uniqueCustomers": 1,
+    "profit": 35,
+    "profitMargin": "0.700000",
+    "nplRatio": "0.025000",
+    "growthRate": "0.250000",
+    "averageBalance": 150,
+    "conditionalVolume": 40,
+    "unsafeJoinedDeposits": 400
+  },
+  "customers": [
+    {
+      "customerId": "c1",
+      "homeBranchId": "b2"
+    }
+  ],
+  "branches": [
+    {
+      "branchId": "b1"
+    },
+    {
+      "branchId": "b2"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "kind": "BIPublication",
+  "metadata": {
+    "id": "bi-publication-synthetic",
+    "name": "dataset-sales",
+    "organizationId": "org-synthetic",
+    "workspaceId": "ws-synthetic",
+    "ownerId": "user-synthetic"
+  },
+  "spec": {
+    "datasetRef": {
+      "resourceId": "dataset-sales",
+      "revision": "rev-1"
+    },
+    "accessMode": "extract",
+    "consumerId": "bi-synthetic",
+    "policyRef": {
+      "resourceId": "policy-sales",
+      "revision": "rev-1"
+    },
+    "shell": "forbidden"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "resultId": "result-1",
+  "executionId": "job-synthetic",
+  "status": "partial",
+  "data": [
+    {
+      "region": "synthetic-north",
+      "revenue": 42.0
+    }
+  ],
+  "outputSchema": {
+    "fields": [
+      {
+        "name": "region",
+        "type": "string",
+        "nullable": false
+      },
+      {
+        "name": "revenue",
+        "type": "number",
+        "nullable": false
+      }
+    ]
+  },
+  "dataTimestamps": [
+    "2026-01-01T00:00:00Z"
+  ],
+  "executionDurationMs": 1,
+  "quality": {
+    "policy": "best-effort",
+    "completeness": "partial",
+    "freshness": "unknown",
+    "evaluations": [
+      "synthetic-fixture-only"
+    ]
+  },
+  "warnings": [
+    {
+      "code": "partial-data",
+      "message": "Synthetic limited source output; not complete"
+    }
+  ],
+  "artifacts": [],
+  "pagination": {
+    "hasMore": false,
+    "nextCursor": null
+  }
+}

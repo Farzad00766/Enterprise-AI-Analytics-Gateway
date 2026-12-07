@@ -1,0 +1,48 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "resultId": "result-1",
+  "executionId": "job-synthetic",
+  "status": "failed",
+  "data": [],
+  "outputSchema": {
+    "fields": [
+      {
+        "name": "region",
+        "type": "string",
+        "nullable": false
+      },
+      {
+        "name": "revenue",
+        "type": "number",
+        "nullable": false
+      }
+    ]
+  },
+  "dataTimestamps": [],
+  "executionDurationMs": 1,
+  "quality": {
+    "policy": "strict",
+    "completeness": "unknown",
+    "freshness": "unknown",
+    "evaluations": [
+      "synthetic-fixture-only"
+    ]
+  },
+  "warnings": [
+    {
+      "code": "execution-failed",
+      "message": "Synthetic failed execution; no protected rows returned"
+    }
+  ],
+  "artifacts": [],
+  "pagination": {
+    "hasMore": false,
+    "nextCursor": null
+  },
+  "error": {
+    "code": "INTERNAL_ERROR",
+    "message": "Synthetic execution failure",
+    "correlationId": "corr-1",
+    "retryable": false
+  }
+}

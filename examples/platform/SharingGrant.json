@@ -1,0 +1,13 @@
+{
+  "grantId": "sharing-1",
+  "organizationId": "org-bank",
+  "resourceRef": {
+    "resourceId": "model-bank",
+    "revision": "rev-1"
+  },
+  "consumerWorkspaceId": "ws-branch",
+  "actions": [
+    "resource.read"
+  ],
+  "version": 1
+}

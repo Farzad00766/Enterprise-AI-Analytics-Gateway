@@ -1,0 +1,7 @@
+{
+  "principalId": "user-manager",
+  "principalType": "human-user",
+  "displayName": "Synthetic Manager",
+  "status": "active",
+  "version": 1
+}

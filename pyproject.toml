@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eaag-isolated-core-slice"
+version = "0.0.0"
+description = "Development-only isolated organization domain slice; no enabled service"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[tool.setuptools]
+packages = ["eaag_domain", "eaag_domain.organizations", "eaag_application", "eaag_application.organizations", "eaag_application.testing", "eaag_control_plane"]
+
+[tool.setuptools.package-dir]
+eaag_domain = "packages/domain/src/eaag_domain"
+eaag_application = "packages/application/src/eaag_application"
+eaag_control_plane = "apps/control-plane/src/eaag_control_plane"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+include = ["packages/*/src/**/*.py", "apps/control-plane/src/**/*.py", "tests/unit/*.py", "tests/architecture/*.py", "tests/parity/*.py", "scripts/check_import_boundaries.py", "scripts/run_slice_tests.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["packages/domain/src", "packages/application/src", "apps/control-plane/src", "scripts/check_import_boundaries.py"]
+mypy_path = ["packages/domain/src", "packages/application/src", "apps/control-plane/src"]
+explicit_package_bases = true

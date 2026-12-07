@@ -1,0 +1,24 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "kind": "Dashboard",
+  "metadata": {
+    "id": "dashboard-synthetic",
+    "name": "dataset-sales",
+    "organizationId": "org-synthetic",
+    "workspaceId": "ws-synthetic",
+    "ownerId": "user-synthetic"
+  },
+  "spec": {
+    "analyses": [
+      {
+        "resourceId": "analysis-sales",
+        "revision": "rev-1"
+      }
+    ],
+    "policyRef": {
+      "resourceId": "policy-sales",
+      "revision": "rev-1"
+    },
+    "shell": "forbidden"
+  }
+}

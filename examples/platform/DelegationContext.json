@@ -1,0 +1,16 @@
+{
+  "originalPrincipal": {
+    "principalId": "user-manager",
+    "principalType": "human-user"
+  },
+  "runtimePrincipal": {
+    "principalId": "runtime-query",
+    "principalType": "runtime-identity"
+  },
+  "audience": "query-runtime",
+  "capabilityId": "capability-1",
+  "expiresAt": "2026-01-01T00:01:00Z",
+  "allowedActions": [
+    "query.execute"
+  ]
+}

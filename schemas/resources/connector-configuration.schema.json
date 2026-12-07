@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/eaag/v1alpha1/resources/connector-configuration.schema.json",
+  "title": "connector-configuration",
+  "$comment": "Draft v1alpha1; unimplemented specification. Shape validation is not authorization.",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "const": "analytics.gateway/v1alpha1"
+    },
+    "kind": {
+      "const": "Connection"
+    },
+    "metadata": {
+      "$ref": "../resources/resource.schema.json#/$defs/metadata"
+    },
+    "spec": {
+      "type": "object",
+      "properties": {
+        "direction": {
+          "const": "inbound"
+        },
+        "connectorType": {
+          "enum": [
+            "postgresql",
+            "sqlserver",
+            "oracle"
+          ]
+        },
+        "host": {
+          "type": "string",
+          "format": "hostname"
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "database": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "credentialRef": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "tlsRequired": {
+          "const": true
+        },
+        "readOnly": {
+          "const": true
+        }
+      },
+      "required": [
+        "direction",
+        "connectorType",
+        "host",
+        "port",
+        "database",
+        "credentialRef",
+        "tlsRequired",
+        "readOnly"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/eaag/v1alpha1/query/execution-job.schema.json",
+  "title": "execution-job",
+  "$comment": "Draft v1alpha1; unimplemented specification. Shape validation is not authorization.",
+  "type": "object",
+  "properties": {
+    "jobId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+    },
+    "organizationId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+    },
+    "workspaceId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+    },
+    "subjectId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+    },
+    "targetRef": {
+      "type": "object",
+      "properties": {
+        "resourceId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        }
+      },
+      "required": [
+        "resourceId",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "input": {
+      "type": "object",
+      "description": "Must additionally validate against the target revision's input schema; never include credential material."
+    },
+    "state": {
+      "enum": [
+        "accepted",
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "policyDecisionId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "timeoutSeconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxRows": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "memoryMiB": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "timeoutSeconds",
+        "maxRows",
+        "memoryMiB"
+      ],
+      "additionalProperties": false
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "deadlineAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlationId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+    }
+  },
+  "required": [
+    "jobId",
+    "organizationId",
+    "workspaceId",
+    "subjectId",
+    "targetRef",
+    "input",
+    "state",
+    "attempt",
+    "idempotencyKey",
+    "policyDecisionId",
+    "limits",
+    "createdAt",
+    "deadlineAt",
+    "correlationId"
+  ],
+  "additionalProperties": false
+}

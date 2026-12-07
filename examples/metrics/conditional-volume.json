@@ -1,0 +1,60 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "kind": "Metric",
+  "metadata": {
+    "id": "conditional-volume",
+    "name": "metric-revenue",
+    "organizationId": "org-synthetic",
+    "workspaceId": "ws-synthetic",
+    "ownerId": "user-synthetic"
+  },
+  "spec": {
+    "semanticModelRef": {
+      "resourceId": "model-bank",
+      "revision": "rev-1"
+    },
+    "entity": "transaction",
+    "dimensions": [
+      "branch-id"
+    ],
+    "unit": "USD",
+    "category": "conditional",
+    "expression": {
+      "node": "aggregation",
+      "function": "sum",
+      "operand": {
+        "node": "attribute_ref",
+        "entity": "transaction",
+        "attribute": "amount"
+      },
+      "filter": {
+        "node": "binary_op",
+        "operator": "eq",
+        "left": {
+          "node": "attribute_ref",
+          "entity": "transaction",
+          "attribute": "approved"
+        },
+        "right": {
+          "node": "literal",
+          "type": {
+            "name": "boolean",
+            "nullable": false
+          },
+          "value": true
+        }
+      }
+    },
+    "grain": [
+      "branch-id"
+    ],
+    "outputType": {
+      "name": "decimal",
+      "nullable": true,
+      "precision": 28,
+      "scale": 6,
+      "currency": "USD"
+    },
+    "dependencies": []
+  }
+}

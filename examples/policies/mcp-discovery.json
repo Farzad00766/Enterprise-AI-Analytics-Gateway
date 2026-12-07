@@ -1,0 +1,40 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "kind": "Policy",
+  "metadata": {
+    "id": "policy-mcp-discovery",
+    "name": "policy-sales",
+    "organizationId": "org-bank",
+    "workspaceId": "ws-branch",
+    "ownerId": "user-manager"
+  },
+  "spec": {
+    "effect": "permit",
+    "subjects": [
+      "group-analysts"
+    ],
+    "actions": [
+      "tool.discover"
+    ],
+    "resources": [
+      "tool-bank"
+    ],
+    "conditions": [
+      {
+        "op": "eq",
+        "left": {
+          "kind": "attribute",
+          "namespace": "context",
+          "path": "consumerType",
+          "valueType": "string"
+        },
+        "right": {
+          "kind": "literal",
+          "valueType": "string",
+          "value": "mcp"
+        }
+      }
+    ],
+    "obligations": []
+  }
+}

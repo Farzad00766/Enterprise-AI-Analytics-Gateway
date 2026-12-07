@@ -1,0 +1,30 @@
+{
+  "valid": true,
+  "diagnostics": [],
+  "requiredObligations": [
+    {
+      "type": "max-rows",
+      "mandatory": true,
+      "parameters": {
+        "value": 100
+      },
+      "scope": {
+        "type": "workspace",
+        "organizationId": "org-bank",
+        "workspaceId": "ws-branch"
+      },
+      "enforcementPoints": [
+        "query-runtime",
+        "result-manager"
+      ],
+      "failureBehavior": "deny",
+      "auditRequired": true
+    }
+  ],
+  "resolvedRevisions": [
+    {
+      "resourceId": "conn-sales",
+      "revision": "rev-1"
+    }
+  ]
+}

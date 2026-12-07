@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/eaag/v1alpha1/resources/resource.schema.json",
+  "title": "resource",
+  "$comment": "Draft v1alpha1; unimplemented specification. Shape validation is not authorization.",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "const": "analytics.gateway/v1alpha1"
+    },
+    "kind": {
+      "enum": [
+        "Connection",
+        "Dataset",
+        "SemanticModel",
+        "Metric",
+        "Pipeline",
+        "AnalyticalTool",
+        "MCPEndpoint",
+        "BIPublication",
+        "Monitor",
+        "Dashboard",
+        "Policy",
+        "Assistant",
+        "Extension",
+        "ResourcePack"
+      ]
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    },
+    "spec": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "organizationId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "workspaceId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "labels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 256
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "organizationId",
+        "ownerId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "description": "Common envelope only. Known kind-specific schemas must also validate the spec; unknown/unsupported specs cannot be imported based on this envelope alone."
+}

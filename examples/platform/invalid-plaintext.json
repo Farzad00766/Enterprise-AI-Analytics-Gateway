@@ -1,0 +1,12 @@
+{
+  "secretId": "secret-db",
+  "providerId": "provider-synthetic",
+  "scope": {
+    "type": "workspace",
+    "organizationId": "org-bank",
+    "workspaceId": "ws-branch"
+  },
+  "version": "version-1",
+  "purpose": "source-read",
+  "plaintext": "synthetic-not-a-secret"
+}

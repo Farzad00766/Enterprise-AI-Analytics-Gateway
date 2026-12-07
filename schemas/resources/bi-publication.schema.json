@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/eaag/v1alpha1/resources/bi-publication.schema.json",
+  "title": "bi-publication.schema",
+  "$comment": "Draft Phase 0.1 contract; no runtime behavior implemented.",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "const": "analytics.gateway/v1alpha1"
+    },
+    "kind": {
+      "const": "BIPublication"
+    },
+    "metadata": {
+      "$ref": "resource.schema.json#/$defs/metadata"
+    },
+    "spec": {
+      "type": "object",
+      "properties": {
+        "datasetRef": {
+          "$ref": "../platform/foundation.schema.json#/$defs/ResourceReference"
+        },
+        "accessMode": {
+          "enum": [
+            "live",
+            "extract"
+          ]
+        },
+        "consumerId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "policyRef": {
+          "$ref": "../platform/foundation.schema.json#/$defs/ResourceReference"
+        }
+      },
+      "required": [
+        "datasetRef",
+        "accessMode",
+        "consumerId",
+        "policyRef"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "additionalProperties": false
+}

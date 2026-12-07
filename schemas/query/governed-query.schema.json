@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/eaag/v1alpha1/query/governed-query.schema.json",
+  "title": "governed-query.schema",
+  "$comment": "Draft Phase 0.1 contract; no runtime behavior implemented.",
+  "$defs": {
+    "Parameter": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "logicalType": {
+          "$ref": "../semantic/logical-type.schema.json"
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "logicalType",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "DirectSQLRequest": {
+      "type": "object",
+      "properties": {
+        "sourceRef": {
+          "$ref": "../platform/foundation.schema.json#/$defs/ResourceReference"
+        },
+        "sql": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "dialect": {
+          "enum": [
+            "postgresql",
+            "tsql",
+            "oracle"
+          ]
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Parameter"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "requestedLimits": {
+          "type": "object",
+          "properties": {
+            "timeoutSeconds": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maxRows": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maxBytes": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "timeoutSeconds",
+            "maxRows",
+            "maxBytes"
+          ],
+          "additionalProperties": false
+        },
+        "executionMode": {
+          "enum": [
+            "sync",
+            "async"
+          ]
+        },
+        "outputPreferences": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "result-envelope"
+            },
+            "includeProvenance": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "format",
+            "includeProvenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "sourceRef",
+        "sql",
+        "dialect",
+        "parameters",
+        "requestedLimits",
+        "executionMode",
+        "outputPreferences"
+      ],
+      "additionalProperties": false
+    },
+    "ExecutionContext": {
+      "type": "object",
+      "properties": {
+        "tenantContext": {
+          "$ref": "../platform/foundation.schema.json#/$defs/TenantContext"
+        },
+        "runtimeIdentity": {
+          "$ref": "../platform/foundation.schema.json#/$defs/PrincipalReference"
+        },
+        "environmentId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "capabilityId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "capabilityAudience": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "capabilityExpiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "policyDecisionId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "sourceRevisions": {
+          "type": "array",
+          "items": {
+            "$ref": "../platform/foundation.schema.json#/$defs/ResourceReference"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "deadlineAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "tenantContext",
+        "runtimeIdentity",
+        "environmentId",
+        "capabilityId",
+        "capabilityAudience",
+        "capabilityExpiresAt",
+        "policyDecisionId",
+        "sourceRevisions",
+        "deadlineAt"
+      ],
+      "additionalProperties": false
+    },
+    "ValidationResult": {
+      "type": "object",
+      "properties": {
+        "valid": {
+          "type": "boolean"
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "path"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "requiredObligations": {
+          "type": "array",
+          "items": {
+            "$ref": "../policies/decision.schema.json#/$defs/Obligation"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "resolvedRevisions": {
+          "type": "array",
+          "items": {
+            "$ref": "../platform/foundation.schema.json#/$defs/ResourceReference"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        }
+      },
+      "required": [
+        "valid",
+        "diagnostics",
+        "requiredObligations",
+        "resolvedRevisions"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$ref": "#/$defs/DirectSQLRequest"
+}

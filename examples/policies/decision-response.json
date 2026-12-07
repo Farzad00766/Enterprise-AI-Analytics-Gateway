@@ -1,0 +1,40 @@
+{
+  "decisionId": "decision-1",
+  "effect": "allow",
+  "reasonCodes": [
+    "permitted"
+  ],
+  "policies": [
+    {
+      "resourceId": "policy-sales",
+      "revision": "rev-1"
+    }
+  ],
+  "evaluatedAt": "2026-01-01T00:00:00Z",
+  "expiresAt": "2026-01-01T00:01:00Z",
+  "obligations": [
+    {
+      "type": "max-rows",
+      "mandatory": true,
+      "parameters": {
+        "value": 100
+      },
+      "scope": {
+        "type": "workspace",
+        "organizationId": "org-bank",
+        "workspaceId": "ws-branch"
+      },
+      "enforcementPoints": [
+        "query-runtime",
+        "result-manager"
+      ],
+      "failureBehavior": "deny",
+      "auditRequired": true
+    }
+  ],
+  "enforcementRequirements": [
+    "query-runtime",
+    "result-manager"
+  ],
+  "correlationId": "corr-1"
+}

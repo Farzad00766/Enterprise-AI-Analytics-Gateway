@@ -1,0 +1,23 @@
+{
+  "jobId": "job-synthetic",
+  "organizationId": "org-synthetic",
+  "workspaceId": "ws-synthetic",
+  "subjectId": "user-synthetic",
+  "targetRef": {
+    "resourceId": "pipeline-sales",
+    "revision": "rev-1"
+  },
+  "input": {},
+  "state": "accepted",
+  "attempt": 0,
+  "idempotencyKey": "request-synthetic-1",
+  "policyDecisionId": "decision-1",
+  "limits": {
+    "timeoutSeconds": 30,
+    "maxRows": 100,
+    "memoryMiB": 256
+  },
+  "createdAt": "2026-01-01T00:00:00Z",
+  "deadlineAt": "2026-01-01T00:00:30Z",
+  "correlationId": "corr-1"
+}

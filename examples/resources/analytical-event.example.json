@@ -1,0 +1,20 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "eventId": "event-1",
+  "type": "metric.threshold",
+  "organizationId": "org-synthetic",
+  "workspaceId": "ws-synthetic",
+  "classification": "internal",
+  "deduplicationKey": "metric-revenue-synthetic-1",
+  "occurredAt": "2026-01-01T00:00:00Z",
+  "sourceRef": {
+    "resourceId": "metric-revenue",
+    "revision": "rev-1"
+  },
+  "resultRef": "result-1",
+  "payload": {
+    "summary": "Synthetic threshold evaluation",
+    "observedValue": 42,
+    "threshold": 40
+  }
+}

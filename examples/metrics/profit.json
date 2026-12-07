@@ -1,0 +1,56 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "kind": "Metric",
+  "metadata": {
+    "id": "profit",
+    "name": "metric-revenue",
+    "organizationId": "org-synthetic",
+    "workspaceId": "ws-synthetic",
+    "ownerId": "user-synthetic"
+  },
+  "spec": {
+    "semanticModelRef": {
+      "resourceId": "model-bank",
+      "revision": "rev-1"
+    },
+    "entity": "account",
+    "dimensions": [
+      "branch-id"
+    ],
+    "unit": "USD",
+    "category": "calculated",
+    "expression": {
+      "node": "binary_op",
+      "operator": "subtract",
+      "left": {
+        "node": "aggregation",
+        "function": "sum",
+        "operand": {
+          "node": "attribute_ref",
+          "entity": "account",
+          "attribute": "revenue"
+        }
+      },
+      "right": {
+        "node": "aggregation",
+        "function": "sum",
+        "operand": {
+          "node": "attribute_ref",
+          "entity": "account",
+          "attribute": "operating-cost"
+        }
+      }
+    },
+    "grain": [
+      "branch-id"
+    ],
+    "outputType": {
+      "name": "decimal",
+      "nullable": true,
+      "precision": 28,
+      "scale": 6,
+      "currency": "USD"
+    },
+    "dependencies": []
+  }
+}

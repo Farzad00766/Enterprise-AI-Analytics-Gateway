@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/eaag/v1alpha1/resources/monitor.schema.json",
+  "title": "monitor.schema",
+  "$comment": "Draft Phase 0.1 contract; no runtime behavior implemented.",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "const": "analytics.gateway/v1alpha1"
+    },
+    "kind": {
+      "const": "Monitor"
+    },
+    "metadata": {
+      "$ref": "resource.schema.json#/$defs/metadata"
+    },
+    "spec": {
+      "type": "object",
+      "properties": {
+        "targetRef": {
+          "$ref": "../platform/foundation.schema.json#/$defs/ResourceReference"
+        },
+        "evaluationMode": {
+          "enum": [
+            "scheduled",
+            "continuous"
+          ]
+        },
+        "policyRef": {
+          "$ref": "../platform/foundation.schema.json#/$defs/ResourceReference"
+        }
+      },
+      "required": [
+        "targetRef",
+        "evaluationMode",
+        "policyRef"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "additionalProperties": false
+}

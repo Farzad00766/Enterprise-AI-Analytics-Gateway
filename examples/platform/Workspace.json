@@ -1,0 +1,16 @@
+{
+  "workspaceId": "ws-branch",
+  "organizationId": "org-bank",
+  "name": "Synthetic Branch",
+  "owner": {
+    "principalId": "user-manager",
+    "principalType": "human-user"
+  },
+  "status": "active",
+  "settings": {
+    "policyRefs": []
+  },
+  "version": 1,
+  "createdAt": "2026-01-01T00:00:00Z",
+  "updatedAt": "2026-01-01T00:00:00Z"
+}

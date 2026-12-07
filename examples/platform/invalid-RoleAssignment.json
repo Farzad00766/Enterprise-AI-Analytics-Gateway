@@ -1,0 +1,10 @@
+{
+  "assignmentId": "assignment-1",
+  "principal": {
+    "principalId": "user-manager",
+    "principalType": "human-user"
+  },
+  "roleId": "role-manager",
+  "version": 1,
+  "status": "active"
+}

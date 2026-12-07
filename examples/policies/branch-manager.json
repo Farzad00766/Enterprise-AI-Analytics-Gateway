@@ -1,0 +1,76 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "kind": "Policy",
+  "metadata": {
+    "id": "policy-branch-manager",
+    "name": "policy-sales",
+    "organizationId": "org-bank",
+    "workspaceId": "ws-branch",
+    "ownerId": "user-manager"
+  },
+  "spec": {
+    "effect": "permit",
+    "subjects": [
+      "group-analysts"
+    ],
+    "actions": [
+      "resource.read",
+      "query.execute"
+    ],
+    "resources": [
+      "model-bank"
+    ],
+    "conditions": [
+      {
+        "op": "eq",
+        "left": {
+          "kind": "attribute",
+          "namespace": "resource",
+          "path": "organizationId",
+          "valueType": "string"
+        },
+        "right": {
+          "kind": "attribute",
+          "namespace": "subject",
+          "path": "organizationId",
+          "valueType": "string"
+        }
+      }
+    ],
+    "obligations": [
+      {
+        "type": "row-filter",
+        "mandatory": true,
+        "parameters": {
+          "predicate": {
+            "op": "eq",
+            "left": {
+              "kind": "attribute",
+              "namespace": "data",
+              "path": "branchId",
+              "valueType": "string"
+            },
+            "right": {
+              "kind": "attribute",
+              "namespace": "subject",
+              "path": "branchId",
+              "valueType": "string"
+            }
+          }
+        },
+        "scope": {
+          "type": "workspace",
+          "organizationId": "org-bank",
+          "workspaceId": "ws-branch"
+        },
+        "enforcementPoints": [
+          "query-planner",
+          "query-runtime",
+          "native-sql"
+        ],
+        "failureBehavior": "deny",
+        "auditRequired": true
+      }
+    ]
+  }
+}

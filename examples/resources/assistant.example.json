@@ -1,0 +1,38 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "kind": "Assistant",
+  "metadata": {
+    "id": "assistant-sales",
+    "name": "assistant-sales",
+    "organizationId": "org-synthetic",
+    "workspaceId": "ws-synthetic",
+    "ownerId": "user-synthetic"
+  },
+  "spec": {
+    "description": "Synthetic analytics assistant",
+    "systemInstructions": "Use authorized tools and cite result evidence; never infer privileges.",
+    "providerRef": "provider-local-synthetic",
+    "model": "model-synthetic",
+    "allowedTools": [
+      {
+        "resourceId": "tool-revenue",
+        "revision": "rev-1"
+      }
+    ],
+    "allowedSemanticModels": [
+      {
+        "resourceId": "model-sales",
+        "revision": "rev-1"
+      }
+    ],
+    "context": {
+      "maxMessages": 10,
+      "allowMetadataExposure": false,
+      "allowDataExposure": false
+    },
+    "conversationRetentionDays": 0,
+    "memoryEnabled": false,
+    "responseFormat": "text-with-evidence",
+    "sharing": []
+  }
+}

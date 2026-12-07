@@ -1,0 +1,51 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "kind": "Metric",
+  "metadata": {
+    "id": "average-balance",
+    "name": "metric-revenue",
+    "organizationId": "org-synthetic",
+    "workspaceId": "ws-synthetic",
+    "ownerId": "user-synthetic"
+  },
+  "spec": {
+    "semanticModelRef": {
+      "resourceId": "model-bank",
+      "revision": "rev-1"
+    },
+    "entity": "daily-snapshot",
+    "dimensions": [
+      "branch-id"
+    ],
+    "unit": "USD",
+    "category": "semi-additive",
+    "expression": {
+      "node": "aggregation",
+      "function": "avg",
+      "operand": {
+        "node": "attribute_ref",
+        "entity": "daily-snapshot",
+        "attribute": "balance"
+      }
+    },
+    "grain": [
+      "branch-id"
+    ],
+    "outputType": {
+      "name": "decimal",
+      "nullable": true,
+      "precision": 28,
+      "scale": 6,
+      "currency": "USD"
+    },
+    "dependencies": [],
+    "timeBehavior": {
+      "mode": "snapshot-average",
+      "dimension": "business-date",
+      "timezone": "UTC",
+      "calendar": "calendar-synthetic",
+      "missingPeriod": "null",
+      "incompletePeriod": "warn"
+    }
+  }
+}

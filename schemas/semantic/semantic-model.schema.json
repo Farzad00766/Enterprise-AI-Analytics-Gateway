@@ -1,0 +1,366 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/eaag/v1alpha1/semantic/semantic-model.schema.json",
+  "title": "semantic-model",
+  "$comment": "Draft v1alpha1; unimplemented specification. Shape validation is not authorization.",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "const": "analytics.gateway/v1alpha1"
+    },
+    "kind": {
+      "const": "SemanticModel"
+    },
+    "metadata": {
+      "$ref": "../resources/resource.schema.json#/$defs/metadata"
+    },
+    "spec": {
+      "type": "object",
+      "properties": {
+        "physical": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "connectionRef": {
+                "type": "object",
+                "properties": {
+                  "resourceId": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "revision": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  }
+                },
+                "required": [
+                  "resourceId",
+                  "revision"
+                ],
+                "additionalProperties": false
+              },
+              "table": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "columns": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                    },
+                    "type": {
+                      "enum": [
+                        "string",
+                        "integer",
+                        "number",
+                        "boolean",
+                        "date",
+                        "datetime"
+                      ]
+                    },
+                    "nullable": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "type",
+                    "nullable"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "connectionRef",
+              "table",
+              "columns"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "logical": {
+          "type": "object",
+          "properties": {
+            "entities": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "physicalTable": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "attributes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                    },
+                    "minItems": 1
+                  },
+                  "grain": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                    },
+                    "minItems": 1
+                  },
+                  "primaryIdentifiers": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                    },
+                    "minItems": 1,
+                    "maxItems": 256
+                  },
+                  "candidateKeys": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                      },
+                      "minItems": 1,
+                      "maxItems": 256
+                    },
+                    "minItems": 0,
+                    "maxItems": 256
+                  },
+                  "attributeDefinitions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                        },
+                        "logicalType": {
+                          "$ref": "logical-type.schema.json"
+                        },
+                        "physicalColumn": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                        },
+                        "calculation": {
+                          "$ref": "metric-expression.schema.json"
+                        },
+                        "timeDimension": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "logicalType"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 0,
+                    "maxItems": 256
+                  }
+                },
+                "required": [
+                  "id",
+                  "physicalTable",
+                  "attributes",
+                  "grain"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "relationships": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "fromEntity": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "fromAttribute": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "toEntity": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "toAttribute": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "cardinality": {
+                    "enum": [
+                      "one-to-one",
+                      "many-to-one",
+                      "one-to-many",
+                      "many-to-many"
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "joinType": {
+                    "enum": [
+                      "inner",
+                      "left"
+                    ]
+                  },
+                  "direction": {
+                    "enum": [
+                      "forward",
+                      "reverse",
+                      "both"
+                    ]
+                  },
+                  "bridgeEntity": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "crossSource": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "fromEntity",
+                  "fromAttribute",
+                  "toEntity",
+                  "toAttribute",
+                  "cardinality"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "entities",
+            "relationships"
+          ],
+          "additionalProperties": false
+        },
+        "business": {
+          "type": "object",
+          "properties": {
+            "concepts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "entityId": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  }
+                },
+                "required": [
+                  "name",
+                  "description",
+                  "entityId"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "concepts"
+          ],
+          "additionalProperties": false
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "resourceId": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+              },
+              "revision": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+              }
+            },
+            "required": [
+              "resourceId",
+              "revision"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "imports": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "alias": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+              },
+              "modelRef": {
+                "$ref": "../platform/foundation.schema.json#/$defs/ResourceReference"
+              },
+              "mode": {
+                "enum": [
+                  "reference",
+                  "extend"
+                ]
+              }
+            },
+            "required": [
+              "alias",
+              "modelRef",
+              "mode"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 256
+        }
+      },
+      "required": [
+        "physical",
+        "logical",
+        "business",
+        "dependencies"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "additionalProperties": false
+}

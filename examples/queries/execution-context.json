@@ -1,0 +1,40 @@
+{
+  "tenantContext": {
+    "principal": {
+      "principalId": "user-manager",
+      "principalType": "human-user"
+    },
+    "organizationId": "org-bank",
+    "workspaceId": "ws-branch",
+    "authenticationContext": {
+      "issuer": "local-synthetic",
+      "subject": "user-manager",
+      "sessionId": "session-1",
+      "authenticatedAt": "2026-01-01T00:00:00Z",
+      "expiresAt": "2026-01-01T01:00:00Z",
+      "methods": [
+        "password"
+      ],
+      "strength": "single-factor"
+    },
+    "requestId": "request-1",
+    "correlationId": "corr-1",
+    "authorizationContextReference": "authz-current-1"
+  },
+  "runtimeIdentity": {
+    "principalId": "runtime-query",
+    "principalType": "runtime-identity"
+  },
+  "environmentId": "plane-local",
+  "capabilityId": "capability-1",
+  "capabilityAudience": "query-runtime",
+  "capabilityExpiresAt": "2026-01-01T00:01:00Z",
+  "policyDecisionId": "decision-1",
+  "sourceRevisions": [
+    {
+      "resourceId": "conn-sales",
+      "revision": "rev-1"
+    }
+  ],
+  "deadlineAt": "2026-01-01T00:00:30Z"
+}

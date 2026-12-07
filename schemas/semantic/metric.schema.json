@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/eaag/v1alpha1/semantic/metric.schema.json",
+  "title": "metric",
+  "$comment": "Draft v1alpha1; unimplemented specification. Shape validation is not authorization.",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "const": "analytics.gateway/v1alpha1"
+    },
+    "kind": {
+      "const": "Metric"
+    },
+    "metadata": {
+      "$ref": "../resources/resource.schema.json#/$defs/metadata"
+    },
+    "spec": {
+      "type": "object",
+      "properties": {
+        "semanticModelRef": {
+          "type": "object",
+          "properties": {
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+            }
+          },
+          "required": [
+            "resourceId",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "entity": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "aggregation": {
+          "enum": [
+            "sum",
+            "count",
+            "avg",
+            "min",
+            "max"
+          ]
+        },
+        "attribute": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "dimensions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+          },
+          "minItems": 0
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "category": {
+          "enum": [
+            "simple",
+            "calculated",
+            "ratio",
+            "conditional",
+            "time-based",
+            "semi-additive",
+            "derived"
+          ]
+        },
+        "expression": {
+          "$ref": "metric-expression.schema.json"
+        },
+        "grain": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+          },
+          "minItems": 1,
+          "maxItems": 256
+        },
+        "outputType": {
+          "$ref": "logical-type.schema.json"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "../platform/foundation.schema.json#/$defs/ResourceReference"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "timeBehavior": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "period",
+                "previous-period",
+                "snapshot-average"
+              ]
+            },
+            "dimension": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+            },
+            "timezone": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "calendar": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+            },
+            "missingPeriod": {
+              "enum": [
+                "null",
+                "error"
+              ]
+            },
+            "incompletePeriod": {
+              "enum": [
+                "warn",
+                "error"
+              ]
+            }
+          },
+          "required": [
+            "mode",
+            "dimension",
+            "timezone",
+            "calendar",
+            "missingPeriod",
+            "incompletePeriod"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "semanticModelRef",
+        "entity",
+        "dimensions",
+        "unit"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "aggregation",
+            "attribute"
+          ],
+          "not": {
+            "required": [
+              "expression"
+            ]
+          }
+        },
+        {
+          "required": [
+            "expression",
+            "category",
+            "grain",
+            "outputType",
+            "dependencies"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "aggregation"
+                ]
+              },
+              {
+                "required": [
+                  "attribute"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "additionalProperties": false
+}

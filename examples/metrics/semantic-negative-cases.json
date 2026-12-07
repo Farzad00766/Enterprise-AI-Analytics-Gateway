@@ -1,0 +1,53 @@
+{
+  "status": "Specification fixtures only; future semantic/runtime tests, not JSON Schema failures",
+  "cases": [
+    {
+      "id": "MET-NEG-001",
+      "mutation": "profit references margin which references profit",
+      "expected": "Reject before protected execution; no result/privilege expansion",
+      "validationLayer": "dependency cycle"
+    },
+    {
+      "id": "MET-NEG-002",
+      "mutation": "sum references missing account attribute",
+      "expected": "Reject before protected execution; no result/privilege expansion",
+      "validationLayer": "reference resolution"
+    },
+    {
+      "id": "MET-NEG-003",
+      "mutation": "sum string customer-id",
+      "expected": "Reject before protected execution; no result/privilege expansion",
+      "validationLayer": "type inference"
+    },
+    {
+      "id": "MET-NEG-004",
+      "mutation": "unsafe function eval",
+      "expected": "Reject before protected execution; no result/privilege expansion",
+      "validationLayer": "shape and allowlist"
+    },
+    {
+      "id": "MET-NEG-005",
+      "mutation": "sum of already aggregated incompatible grain",
+      "expected": "Reject before protected execution; no result/privilege expansion",
+      "validationLayer": "aggregation/grain"
+    },
+    {
+      "id": "MET-NEG-006",
+      "mutation": "account and transaction measure joined without preserving grain",
+      "expected": "Reject before protected execution; no result/privilege expansion",
+      "validationLayer": "fan-out planner"
+    },
+    {
+      "id": "MET-NEG-007",
+      "mutation": "rolling-window function not supported by selected engine",
+      "expected": "Reject before protected execution; no result/privilege expansion",
+      "validationLayer": "capability/time semantics"
+    },
+    {
+      "id": "MET-NEG-008",
+      "mutation": "metric_ref points to foreign organization",
+      "expected": "Reject before protected execution; no result/privilege expansion",
+      "validationLayer": "current authorization"
+    }
+  ]
+}

@@ -1,0 +1,1400 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/eaag/v1alpha1/policies/decision.schema.json",
+  "title": "decision.schema",
+  "$comment": "Draft Phase 0.1 contract; no runtime behavior implemented.",
+  "$defs": {
+    "Request": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "tenantContext": {
+          "oneOf": [
+            {
+              "$ref": "../platform/foundation.schema.json#/$defs/TenantContext"
+            },
+            {
+              "$ref": "../platform/foundation.schema.json#/$defs/PlatformContext"
+            }
+          ]
+        },
+        "subject": {
+          "type": "object",
+          "properties": {
+            "principal": {
+              "$ref": "../platform/foundation.schema.json#/$defs/PrincipalReference"
+            },
+            "organizationMembership": {
+              "$ref": "../platform/foundation.schema.json#/$defs/OrganizationMembership"
+            },
+            "workspaceMembership": {
+              "$ref": "../platform/foundation.schema.json#/$defs/WorkspaceMembership"
+            },
+            "groupIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+              },
+              "minItems": 0,
+              "maxItems": 256
+            },
+            "roleAssignments": {
+              "type": "array",
+              "items": {
+                "$ref": "../platform/foundation.schema.json#/$defs/RoleAssignment"
+              },
+              "minItems": 0,
+              "maxItems": 256
+            },
+            "trustedAttributes": {
+              "type": "object",
+              "properties": {
+                "branchId": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                },
+                "organizationId": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                },
+                "workspaceId": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                },
+                "classification": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                },
+                "consumerType": {
+                  "enum": [
+                    "human",
+                    "service",
+                    "mcp",
+                    "assistant",
+                    "bi",
+                    "runtime"
+                  ]
+                },
+                "destinationId": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                },
+                "external": {
+                  "type": "boolean"
+                },
+                "authenticationStrength": {
+                  "enum": [
+                    "single-factor",
+                    "multi-factor",
+                    "workload"
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "principal",
+            "groupIds",
+            "roleAssignments",
+            "trustedAttributes"
+          ],
+          "additionalProperties": false
+        },
+        "action": {
+          "enum": [
+            "resource.discover",
+            "resource.read",
+            "resource.create",
+            "resource.edit",
+            "resource.delete",
+            "query.execute",
+            "pipeline.execute",
+            "tool.discover",
+            "tool.execute",
+            "data.sample",
+            "data.export",
+            "ai.expose",
+            "bi.expose",
+            "data.materialize",
+            "resource.publish",
+            "extension.install"
+          ]
+        },
+        "resource": {
+          "type": "object",
+          "properties": {
+            "ownership": {
+              "oneOf": [
+                {
+                  "$ref": "../platform/foundation.schema.json#/$defs/ResourceOwnership"
+                },
+                {
+                  "$ref": "../platform/foundation.schema.json#/$defs/PlatformResourceOwnership"
+                }
+              ]
+            },
+            "classification": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+            },
+            "trustedAttributes": {
+              "type": "object",
+              "properties": {
+                "branchId": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                },
+                "organizationId": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                },
+                "workspaceId": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                },
+                "classification": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                },
+                "consumerType": {
+                  "enum": [
+                    "human",
+                    "service",
+                    "mcp",
+                    "assistant",
+                    "bi",
+                    "runtime"
+                  ]
+                },
+                "destinationId": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                },
+                "external": {
+                  "type": "boolean"
+                },
+                "authenticationStrength": {
+                  "enum": [
+                    "single-factor",
+                    "multi-factor",
+                    "workload"
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "ownership",
+            "classification",
+            "trustedAttributes"
+          ],
+          "additionalProperties": false
+        },
+        "context": {
+          "type": "object",
+          "properties": {
+            "origin": {
+              "enum": [
+                "rest",
+                "mcp",
+                "job",
+                "query",
+                "pipeline",
+                "scheduler",
+                "assistant",
+                "extension",
+                "event"
+              ]
+            },
+            "consumerType": {
+              "enum": [
+                "human",
+                "service",
+                "mcp",
+                "assistant",
+                "bi",
+                "runtime"
+              ]
+            },
+            "environmentId": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+            },
+            "destinationId": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+            },
+            "requestedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "trustedAttributes": {
+              "type": "object",
+              "properties": {
+                "branchId": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                },
+                "organizationId": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                },
+                "workspaceId": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                },
+                "classification": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                },
+                "consumerType": {
+                  "enum": [
+                    "human",
+                    "service",
+                    "mcp",
+                    "assistant",
+                    "bi",
+                    "runtime"
+                  ]
+                },
+                "destinationId": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                },
+                "external": {
+                  "type": "boolean"
+                },
+                "authenticationStrength": {
+                  "enum": [
+                    "single-factor",
+                    "multi-factor",
+                    "workload"
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "origin",
+            "consumerType",
+            "environmentId",
+            "requestedAt",
+            "trustedAttributes"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requestId",
+        "tenantContext",
+        "subject",
+        "action",
+        "resource",
+        "context"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "resource": {
+                "properties": {
+                  "ownership": {
+                    "properties": {
+                      "scope": {
+                        "const": "platform"
+                      }
+                    },
+                    "required": [
+                      "scope"
+                    ]
+                  }
+                }
+              }
+            },
+            "required": [
+              "resource"
+            ]
+          },
+          "then": {
+            "properties": {
+              "tenantContext": {
+                "$ref": "../platform/foundation.schema.json#/$defs/PlatformContext"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "tenantContext": {
+                "$ref": "../platform/foundation.schema.json#/$defs/TenantContext"
+              },
+              "subject": {
+                "required": [
+                  "organizationMembership"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Response": {
+      "type": "object",
+      "properties": {
+        "decisionId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "effect": {
+          "enum": [
+            "allow",
+            "deny",
+            "not-applicable",
+            "indeterminate",
+            "evaluation-failure"
+          ]
+        },
+        "reasonCodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+          },
+          "minItems": 1,
+          "maxItems": 256
+        },
+        "policies": {
+          "type": "array",
+          "items": {
+            "$ref": "../platform/foundation.schema.json#/$defs/ResourceReference"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "evaluatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "obligations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Obligation"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "enforcementRequirements": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "rest",
+              "mcp",
+              "query-planner",
+              "query-runtime",
+              "native-sql",
+              "pipeline-runtime",
+              "result-manager",
+              "assistant",
+              "bi-gateway",
+              "cache",
+              "analytical-storage",
+              "extension-runtime"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "correlationId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        }
+      },
+      "required": [
+        "decisionId",
+        "effect",
+        "reasonCodes",
+        "policies",
+        "evaluatedAt",
+        "obligations",
+        "enforcementRequirements",
+        "correlationId"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "effect": {
+                "const": "allow"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "expiresAt"
+            ]
+          }
+        }
+      ]
+    },
+    "Obligation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "row-filter"
+            },
+            "mandatory": {
+              "const": true
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "predicate": {
+                  "$ref": "expression.schema.json"
+                }
+              },
+              "required": [
+                "predicate"
+              ],
+              "additionalProperties": false
+            },
+            "scope": {
+              "$ref": "../platform/foundation.schema.json#/$defs/Scope"
+            },
+            "enforcementPoints": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "rest",
+                  "mcp",
+                  "query-planner",
+                  "query-runtime",
+                  "native-sql",
+                  "pipeline-runtime",
+                  "result-manager",
+                  "assistant",
+                  "bi-gateway",
+                  "cache",
+                  "analytical-storage",
+                  "extension-runtime"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 256
+            },
+            "failureBehavior": {
+              "const": "deny"
+            },
+            "auditRequired": {
+              "const": true
+            }
+          },
+          "required": [
+            "type",
+            "mandatory",
+            "parameters",
+            "scope",
+            "enforcementPoints",
+            "failureBehavior",
+            "auditRequired"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "column-allowlist"
+            },
+            "mandatory": {
+              "const": true
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "columns": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "minItems": 1,
+                  "maxItems": 256
+                }
+              },
+              "required": [
+                "columns"
+              ],
+              "additionalProperties": false
+            },
+            "scope": {
+              "$ref": "../platform/foundation.schema.json#/$defs/Scope"
+            },
+            "enforcementPoints": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "rest",
+                  "mcp",
+                  "query-planner",
+                  "query-runtime",
+                  "native-sql",
+                  "pipeline-runtime",
+                  "result-manager",
+                  "assistant",
+                  "bi-gateway",
+                  "cache",
+                  "analytical-storage",
+                  "extension-runtime"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 256
+            },
+            "failureBehavior": {
+              "const": "deny"
+            },
+            "auditRequired": {
+              "const": true
+            }
+          },
+          "required": [
+            "type",
+            "mandatory",
+            "parameters",
+            "scope",
+            "enforcementPoints",
+            "failureBehavior",
+            "auditRequired"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "column-denylist"
+            },
+            "mandatory": {
+              "const": true
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "columns": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "minItems": 1,
+                  "maxItems": 256
+                }
+              },
+              "required": [
+                "columns"
+              ],
+              "additionalProperties": false
+            },
+            "scope": {
+              "$ref": "../platform/foundation.schema.json#/$defs/Scope"
+            },
+            "enforcementPoints": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "rest",
+                  "mcp",
+                  "query-planner",
+                  "query-runtime",
+                  "native-sql",
+                  "pipeline-runtime",
+                  "result-manager",
+                  "assistant",
+                  "bi-gateway",
+                  "cache",
+                  "analytical-storage",
+                  "extension-runtime"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 256
+            },
+            "failureBehavior": {
+              "const": "deny"
+            },
+            "auditRequired": {
+              "const": true
+            }
+          },
+          "required": [
+            "type",
+            "mandatory",
+            "parameters",
+            "scope",
+            "enforcementPoints",
+            "failureBehavior",
+            "auditRequired"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "column-mask"
+            },
+            "mandatory": {
+              "const": true
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "column": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                },
+                "strategy": {
+                  "enum": [
+                    "redact",
+                    "last-four",
+                    "tokenize"
+                  ]
+                }
+              },
+              "required": [
+                "column",
+                "strategy"
+              ],
+              "additionalProperties": false
+            },
+            "scope": {
+              "$ref": "../platform/foundation.schema.json#/$defs/Scope"
+            },
+            "enforcementPoints": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "rest",
+                  "mcp",
+                  "query-planner",
+                  "query-runtime",
+                  "native-sql",
+                  "pipeline-runtime",
+                  "result-manager",
+                  "assistant",
+                  "bi-gateway",
+                  "cache",
+                  "analytical-storage",
+                  "extension-runtime"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 256
+            },
+            "failureBehavior": {
+              "const": "deny"
+            },
+            "auditRequired": {
+              "const": true
+            }
+          },
+          "required": [
+            "type",
+            "mandatory",
+            "parameters",
+            "scope",
+            "enforcementPoints",
+            "failureBehavior",
+            "auditRequired"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "max-rows"
+            },
+            "mandatory": {
+              "const": true
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            "scope": {
+              "$ref": "../platform/foundation.schema.json#/$defs/Scope"
+            },
+            "enforcementPoints": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "rest",
+                  "mcp",
+                  "query-planner",
+                  "query-runtime",
+                  "native-sql",
+                  "pipeline-runtime",
+                  "result-manager",
+                  "assistant",
+                  "bi-gateway",
+                  "cache",
+                  "analytical-storage",
+                  "extension-runtime"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 256
+            },
+            "failureBehavior": {
+              "const": "deny"
+            },
+            "auditRequired": {
+              "const": true
+            }
+          },
+          "required": [
+            "type",
+            "mandatory",
+            "parameters",
+            "scope",
+            "enforcementPoints",
+            "failureBehavior",
+            "auditRequired"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "max-bytes"
+            },
+            "mandatory": {
+              "const": true
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            "scope": {
+              "$ref": "../platform/foundation.schema.json#/$defs/Scope"
+            },
+            "enforcementPoints": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "rest",
+                  "mcp",
+                  "query-planner",
+                  "query-runtime",
+                  "native-sql",
+                  "pipeline-runtime",
+                  "result-manager",
+                  "assistant",
+                  "bi-gateway",
+                  "cache",
+                  "analytical-storage",
+                  "extension-runtime"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 256
+            },
+            "failureBehavior": {
+              "const": "deny"
+            },
+            "auditRequired": {
+              "const": true
+            }
+          },
+          "required": [
+            "type",
+            "mandatory",
+            "parameters",
+            "scope",
+            "enforcementPoints",
+            "failureBehavior",
+            "auditRequired"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "query-timeout"
+            },
+            "mandatory": {
+              "const": true
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "seconds": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "seconds"
+              ],
+              "additionalProperties": false
+            },
+            "scope": {
+              "$ref": "../platform/foundation.schema.json#/$defs/Scope"
+            },
+            "enforcementPoints": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "rest",
+                  "mcp",
+                  "query-planner",
+                  "query-runtime",
+                  "native-sql",
+                  "pipeline-runtime",
+                  "result-manager",
+                  "assistant",
+                  "bi-gateway",
+                  "cache",
+                  "analytical-storage",
+                  "extension-runtime"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 256
+            },
+            "failureBehavior": {
+              "const": "deny"
+            },
+            "auditRequired": {
+              "const": true
+            }
+          },
+          "required": [
+            "type",
+            "mandatory",
+            "parameters",
+            "scope",
+            "enforcementPoints",
+            "failureBehavior",
+            "auditRequired"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "resource-limits"
+            },
+            "mandatory": {
+              "const": true
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "cpuMillis": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "memoryMiB": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "temporaryBytes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "concurrency": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "cpuMillis",
+                "memoryMiB",
+                "temporaryBytes",
+                "concurrency"
+              ],
+              "additionalProperties": false
+            },
+            "scope": {
+              "$ref": "../platform/foundation.schema.json#/$defs/Scope"
+            },
+            "enforcementPoints": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "rest",
+                  "mcp",
+                  "query-planner",
+                  "query-runtime",
+                  "native-sql",
+                  "pipeline-runtime",
+                  "result-manager",
+                  "assistant",
+                  "bi-gateway",
+                  "cache",
+                  "analytical-storage",
+                  "extension-runtime"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 256
+            },
+            "failureBehavior": {
+              "const": "deny"
+            },
+            "auditRequired": {
+              "const": true
+            }
+          },
+          "required": [
+            "type",
+            "mandatory",
+            "parameters",
+            "scope",
+            "enforcementPoints",
+            "failureBehavior",
+            "auditRequired"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "data-locality"
+            },
+            "mandatory": {
+              "const": true
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allowedEnvironmentIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "minItems": 1,
+                  "maxItems": 256
+                }
+              },
+              "required": [
+                "allowedEnvironmentIds"
+              ],
+              "additionalProperties": false
+            },
+            "scope": {
+              "$ref": "../platform/foundation.schema.json#/$defs/Scope"
+            },
+            "enforcementPoints": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "rest",
+                  "mcp",
+                  "query-planner",
+                  "query-runtime",
+                  "native-sql",
+                  "pipeline-runtime",
+                  "result-manager",
+                  "assistant",
+                  "bi-gateway",
+                  "cache",
+                  "analytical-storage",
+                  "extension-runtime"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 256
+            },
+            "failureBehavior": {
+              "const": "deny"
+            },
+            "auditRequired": {
+              "const": true
+            }
+          },
+          "required": [
+            "type",
+            "mandatory",
+            "parameters",
+            "scope",
+            "enforcementPoints",
+            "failureBehavior",
+            "auditRequired"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "classification"
+            },
+            "mandatory": {
+              "const": true
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allowedLabels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "minItems": 1,
+                  "maxItems": 256
+                }
+              },
+              "required": [
+                "allowedLabels"
+              ],
+              "additionalProperties": false
+            },
+            "scope": {
+              "$ref": "../platform/foundation.schema.json#/$defs/Scope"
+            },
+            "enforcementPoints": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "rest",
+                  "mcp",
+                  "query-planner",
+                  "query-runtime",
+                  "native-sql",
+                  "pipeline-runtime",
+                  "result-manager",
+                  "assistant",
+                  "bi-gateway",
+                  "cache",
+                  "analytical-storage",
+                  "extension-runtime"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 256
+            },
+            "failureBehavior": {
+              "const": "deny"
+            },
+            "auditRequired": {
+              "const": true
+            }
+          },
+          "required": [
+            "type",
+            "mandatory",
+            "parameters",
+            "scope",
+            "enforcementPoints",
+            "failureBehavior",
+            "auditRequired"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "export-restriction"
+            },
+            "mandatory": {
+              "const": true
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allowed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "allowed"
+              ],
+              "additionalProperties": false
+            },
+            "scope": {
+              "$ref": "../platform/foundation.schema.json#/$defs/Scope"
+            },
+            "enforcementPoints": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "rest",
+                  "mcp",
+                  "query-planner",
+                  "query-runtime",
+                  "native-sql",
+                  "pipeline-runtime",
+                  "result-manager",
+                  "assistant",
+                  "bi-gateway",
+                  "cache",
+                  "analytical-storage",
+                  "extension-runtime"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 256
+            },
+            "failureBehavior": {
+              "const": "deny"
+            },
+            "auditRequired": {
+              "const": true
+            }
+          },
+          "required": [
+            "type",
+            "mandatory",
+            "parameters",
+            "scope",
+            "enforcementPoints",
+            "failureBehavior",
+            "auditRequired"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "ai-exposure"
+            },
+            "mandatory": {
+              "const": true
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allowed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "allowed"
+              ],
+              "additionalProperties": false
+            },
+            "scope": {
+              "$ref": "../platform/foundation.schema.json#/$defs/Scope"
+            },
+            "enforcementPoints": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "rest",
+                  "mcp",
+                  "query-planner",
+                  "query-runtime",
+                  "native-sql",
+                  "pipeline-runtime",
+                  "result-manager",
+                  "assistant",
+                  "bi-gateway",
+                  "cache",
+                  "analytical-storage",
+                  "extension-runtime"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 256
+            },
+            "failureBehavior": {
+              "const": "deny"
+            },
+            "auditRequired": {
+              "const": true
+            }
+          },
+          "required": [
+            "type",
+            "mandatory",
+            "parameters",
+            "scope",
+            "enforcementPoints",
+            "failureBehavior",
+            "auditRequired"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "bi-exposure"
+            },
+            "mandatory": {
+              "const": true
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allowed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "allowed"
+              ],
+              "additionalProperties": false
+            },
+            "scope": {
+              "$ref": "../platform/foundation.schema.json#/$defs/Scope"
+            },
+            "enforcementPoints": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "rest",
+                  "mcp",
+                  "query-planner",
+                  "query-runtime",
+                  "native-sql",
+                  "pipeline-runtime",
+                  "result-manager",
+                  "assistant",
+                  "bi-gateway",
+                  "cache",
+                  "analytical-storage",
+                  "extension-runtime"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 256
+            },
+            "failureBehavior": {
+              "const": "deny"
+            },
+            "auditRequired": {
+              "const": true
+            }
+          },
+          "required": [
+            "type",
+            "mandatory",
+            "parameters",
+            "scope",
+            "enforcementPoints",
+            "failureBehavior",
+            "auditRequired"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "approved-destinations"
+            },
+            "mandatory": {
+              "const": true
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "destinationIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "minItems": 1,
+                  "maxItems": 256
+                }
+              },
+              "required": [
+                "destinationIds"
+              ],
+              "additionalProperties": false
+            },
+            "scope": {
+              "$ref": "../platform/foundation.schema.json#/$defs/Scope"
+            },
+            "enforcementPoints": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "rest",
+                  "mcp",
+                  "query-planner",
+                  "query-runtime",
+                  "native-sql",
+                  "pipeline-runtime",
+                  "result-manager",
+                  "assistant",
+                  "bi-gateway",
+                  "cache",
+                  "analytical-storage",
+                  "extension-runtime"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 256
+            },
+            "failureBehavior": {
+              "const": "deny"
+            },
+            "auditRequired": {
+              "const": true
+            }
+          },
+          "required": [
+            "type",
+            "mandatory",
+            "parameters",
+            "scope",
+            "enforcementPoints",
+            "failureBehavior",
+            "auditRequired"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "$ref": "#/$defs/Request"
+}

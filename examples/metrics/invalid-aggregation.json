@@ -1,0 +1,9 @@
+{
+  "node": "aggregation",
+  "function": "arbitrary_sql",
+  "operand": {
+    "node": "attribute_ref",
+    "entity": "account",
+    "attribute": "deposit"
+  }
+}

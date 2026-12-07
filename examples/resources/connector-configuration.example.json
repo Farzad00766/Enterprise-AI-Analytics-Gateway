@@ -1,0 +1,21 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "kind": "Connection",
+  "metadata": {
+    "id": "conn-sales",
+    "name": "conn-sales",
+    "organizationId": "org-synthetic",
+    "workspaceId": "ws-synthetic",
+    "ownerId": "user-synthetic"
+  },
+  "spec": {
+    "direction": "inbound",
+    "connectorType": "postgresql",
+    "host": "db.example.invalid",
+    "port": 5432,
+    "database": "synthetic",
+    "credentialRef": "secret-ref-synthetic",
+    "tlsRequired": true,
+    "readOnly": true
+  }
+}

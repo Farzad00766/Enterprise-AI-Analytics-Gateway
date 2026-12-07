@@ -1,0 +1,55 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "kind": "AnalyticalTool",
+  "metadata": {
+    "id": "tool-revenue",
+    "name": "tool-revenue",
+    "organizationId": "org-synthetic",
+    "workspaceId": "ws-synthetic",
+    "ownerId": "user-synthetic"
+  },
+  "spec": {
+    "displayName": "Synthetic regional revenue",
+    "description": "Returns governed regional revenue totals",
+    "toolType": "pipeline",
+    "sourceRef": {
+      "resourceId": "pipeline-sales",
+      "revision": "rev-1"
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "resultId"
+      ],
+      "properties": {
+        "resultId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "requiredPermissions": [
+      "analytics.execute"
+    ],
+    "limits": {
+      "timeoutSeconds": 30,
+      "maxRows": 100,
+      "memoryMiB": 256
+    },
+    "dataExposurePolicy": {
+      "policyRef": {
+        "resourceId": "policy-sales",
+        "revision": "rev-1"
+      },
+      "allowedChannels": [
+        "rest",
+        "mcp"
+      ]
+    }
+  }
+}

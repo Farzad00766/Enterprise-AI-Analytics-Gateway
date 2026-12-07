@@ -1,0 +1,40 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "kind": "Policy",
+  "metadata": {
+    "id": "policy-deny-external-llm",
+    "name": "policy-sales",
+    "organizationId": "org-bank",
+    "workspaceId": "ws-branch",
+    "ownerId": "user-manager"
+  },
+  "spec": {
+    "effect": "deny",
+    "subjects": [
+      "group-analysts"
+    ],
+    "actions": [
+      "ai.expose"
+    ],
+    "resources": [
+      "model-bank"
+    ],
+    "conditions": [
+      {
+        "op": "eq",
+        "left": {
+          "kind": "attribute",
+          "namespace": "context",
+          "path": "external",
+          "valueType": "boolean"
+        },
+        "right": {
+          "kind": "literal",
+          "valueType": "boolean",
+          "value": true
+        }
+      }
+    ],
+    "obligations": []
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "kind": "Monitor",
+  "metadata": {
+    "id": "monitor-synthetic",
+    "name": "dataset-sales",
+    "organizationId": "org-synthetic",
+    "workspaceId": "ws-synthetic",
+    "ownerId": "user-synthetic"
+  },
+  "spec": {
+    "targetRef": {
+      "resourceId": "metric-revenue",
+      "revision": "rev-1"
+    },
+    "evaluationMode": "continuous",
+    "policyRef": {
+      "resourceId": "policy-sales",
+      "revision": "rev-1"
+    },
+    "shell": "forbidden"
+  }
+}

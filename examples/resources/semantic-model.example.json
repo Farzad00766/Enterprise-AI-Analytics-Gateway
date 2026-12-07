@@ -1,0 +1,60 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "kind": "SemanticModel",
+  "metadata": {
+    "id": "model-sales",
+    "name": "model-sales",
+    "organizationId": "org-synthetic",
+    "workspaceId": "ws-synthetic",
+    "ownerId": "user-synthetic"
+  },
+  "spec": {
+    "physical": [
+      {
+        "connectionRef": {
+          "resourceId": "conn-sales",
+          "revision": "rev-1"
+        },
+        "table": "public.synthetic_sales",
+        "columns": [
+          {
+            "name": "region",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "amount",
+            "type": "number",
+            "nullable": false
+          }
+        ]
+      }
+    ],
+    "logical": {
+      "entities": [
+        {
+          "id": "sales",
+          "physicalTable": "public.synthetic_sales",
+          "attributes": [
+            "region",
+            "amount"
+          ],
+          "grain": [
+            "region"
+          ]
+        }
+      ],
+      "relationships": []
+    },
+    "business": {
+      "concepts": [
+        {
+          "name": "sales",
+          "description": "Synthetic regional sales totals",
+          "entityId": "sales"
+        }
+      ]
+    },
+    "dependencies": []
+  }
+}

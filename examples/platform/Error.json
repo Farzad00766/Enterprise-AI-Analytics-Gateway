@@ -1,0 +1,6 @@
+{
+  "code": "FORBIDDEN",
+  "message": "Operation not permitted",
+  "correlationId": "corr-1",
+  "retryable": false
+}

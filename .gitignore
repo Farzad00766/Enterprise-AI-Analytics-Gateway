@@ -1,0 +1,31 @@
+# Secrets and local state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.venv/
+.venv-validation/
+__pycache__/
+*.egg-info/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+dist/
+build/
+coverage/
+.coverage
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.sqlite*
+*.duckdb*
+.local/
+# User-owned screenshots require separate publication review
+/resources/images/

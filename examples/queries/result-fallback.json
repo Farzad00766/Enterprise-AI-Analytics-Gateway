@@ -1,0 +1,54 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "resultId": "result-1",
+  "executionId": "job-synthetic",
+  "status": "succeeded",
+  "data": [
+    {
+      "region": "synthetic-north",
+      "revenue": 42.0
+    }
+  ],
+  "outputSchema": {
+    "fields": [
+      {
+        "name": "region",
+        "type": "string",
+        "nullable": false
+      },
+      {
+        "name": "revenue",
+        "type": "number",
+        "nullable": false
+      }
+    ]
+  },
+  "dataTimestamps": [
+    "2026-01-01T00:00:00Z"
+  ],
+  "executionDurationMs": 1,
+  "quality": {
+    "policy": "authorized-previous",
+    "completeness": "complete",
+    "freshness": "stale",
+    "evaluations": [
+      "synthetic-fixture-only"
+    ]
+  },
+  "warnings": [
+    {
+      "code": "stale-fallback",
+      "message": "Authorized previous synthetic result; not current"
+    }
+  ],
+  "artifacts": [],
+  "pagination": {
+    "hasMore": false,
+    "nextCursor": null
+  },
+  "fallback": {
+    "originalResultId": "result-previous",
+    "reason": "Synthetic source unavailable",
+    "authorizedAt": "2026-01-01T00:01:00Z"
+  }
+}

@@ -1,0 +1,721 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/eaag/v1alpha1/pipeline/pipeline.schema.json",
+  "title": "pipeline",
+  "$comment": "Draft v1alpha1; unimplemented specification. Shape validation is not authorization.",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "const": "analytics.gateway/v1alpha1"
+    },
+    "kind": {
+      "const": "Pipeline"
+    },
+    "metadata": {
+      "$ref": "../resources/resource.schema.json#/$defs/metadata"
+    },
+    "spec": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "type": {
+                    "const": "DatasetInput"
+                  },
+                  "config": {
+                    "type": "object",
+                    "properties": {
+                      "datasetRef": {
+                        "type": "object",
+                        "properties": {
+                          "resourceId": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                          },
+                          "revision": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                          }
+                        },
+                        "required": [
+                          "resourceId",
+                          "revision"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "datasetRef"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "id",
+                  "type",
+                  "config"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "type": {
+                    "const": "SemanticQuery"
+                  },
+                  "config": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "object",
+                        "properties": {
+                          "semanticModelRef": {
+                            "type": "object",
+                            "properties": {
+                              "resourceId": {
+                                "type": "string",
+                                "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                              },
+                              "revision": {
+                                "type": "string",
+                                "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                              }
+                            },
+                            "required": [
+                              "resourceId",
+                              "revision"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "metrics": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "resourceId": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                                },
+                                "revision": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                                }
+                              },
+                              "required": [
+                                "resourceId",
+                                "revision"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "minItems": 1
+                          },
+                          "dimensions": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                            },
+                            "minItems": 0
+                          },
+                          "filters": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "attribute": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                                },
+                                "operator": {
+                                  "enum": [
+                                    "eq",
+                                    "ne",
+                                    "lt",
+                                    "lte",
+                                    "gt",
+                                    "gte"
+                                  ]
+                                },
+                                "value": {
+                                  "type": [
+                                    "string",
+                                    "number",
+                                    "boolean",
+                                    "null"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "attribute",
+                                "operator",
+                                "value"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "minItems": 0
+                          },
+                          "sort": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "field": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                                },
+                                "direction": {
+                                  "enum": [
+                                    "asc",
+                                    "desc"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "field",
+                                "direction"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "minItems": 0
+                          },
+                          "limit": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100000
+                          },
+                          "qualityPolicy": {
+                            "enum": [
+                              "strict",
+                              "best-effort",
+                              "authorized-previous"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "semanticModelRef",
+                          "metrics",
+                          "dimensions",
+                          "filters",
+                          "limit",
+                          "qualityPolicy"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "id",
+                  "type",
+                  "config"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "type": {
+                    "const": "MetricInput"
+                  },
+                  "config": {
+                    "type": "object",
+                    "properties": {
+                      "metricRef": {
+                        "type": "object",
+                        "properties": {
+                          "resourceId": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                          },
+                          "revision": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                          }
+                        },
+                        "required": [
+                          "resourceId",
+                          "revision"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "metricRef"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "id",
+                  "type",
+                  "config"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "type": {
+                    "const": "Filter"
+                  },
+                  "config": {
+                    "type": "object",
+                    "properties": {
+                      "filters": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "attribute": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                            },
+                            "operator": {
+                              "enum": [
+                                "eq",
+                                "ne",
+                                "lt",
+                                "lte",
+                                "gt",
+                                "gte"
+                              ]
+                            },
+                            "value": {
+                              "type": [
+                                "string",
+                                "number",
+                                "boolean",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "attribute",
+                            "operator",
+                            "value"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "minItems": 1
+                      }
+                    },
+                    "required": [
+                      "filters"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "id",
+                  "type",
+                  "config"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "type": {
+                    "const": "SelectColumns"
+                  },
+                  "config": {
+                    "type": "object",
+                    "properties": {
+                      "columns": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                        },
+                        "minItems": 1
+                      }
+                    },
+                    "required": [
+                      "columns"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "id",
+                  "type",
+                  "config"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "type": {
+                    "const": "Join"
+                  },
+                  "config": {
+                    "type": "object",
+                    "properties": {
+                      "joinType": {
+                        "enum": [
+                          "inner",
+                          "left"
+                        ]
+                      },
+                      "leftKey": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                      },
+                      "rightKey": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                      }
+                    },
+                    "required": [
+                      "joinType",
+                      "leftKey",
+                      "rightKey"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "id",
+                  "type",
+                  "config"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "type": {
+                    "const": "Aggregate"
+                  },
+                  "config": {
+                    "type": "object",
+                    "properties": {
+                      "groupBy": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                        },
+                        "minItems": 0
+                      },
+                      "attribute": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                      },
+                      "operation": {
+                        "enum": [
+                          "sum",
+                          "count",
+                          "avg",
+                          "min",
+                          "max"
+                        ]
+                      },
+                      "as": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                      }
+                    },
+                    "required": [
+                      "groupBy",
+                      "attribute",
+                      "operation",
+                      "as"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "id",
+                  "type",
+                  "config"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "type": {
+                    "const": "Sort"
+                  },
+                  "config": {
+                    "type": "object",
+                    "properties": {
+                      "field": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                      },
+                      "direction": {
+                        "enum": [
+                          "asc",
+                          "desc"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "field",
+                      "direction"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "id",
+                  "type",
+                  "config"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "type": {
+                    "const": "Calculate"
+                  },
+                  "config": {
+                    "type": "object",
+                    "properties": {
+                      "left": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                      },
+                      "operator": {
+                        "enum": [
+                          "add",
+                          "subtract",
+                          "multiply",
+                          "divide"
+                        ]
+                      },
+                      "right": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                      },
+                      "as": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                      }
+                    },
+                    "required": [
+                      "left",
+                      "operator",
+                      "right",
+                      "as"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "id",
+                  "type",
+                  "config"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "type": {
+                    "const": "Chart"
+                  },
+                  "config": {
+                    "type": "object",
+                    "properties": {
+                      "chartType": {
+                        "enum": [
+                          "bar",
+                          "line",
+                          "scatter"
+                        ]
+                      },
+                      "x": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                      },
+                      "y": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                      }
+                    },
+                    "required": [
+                      "chartType",
+                      "x",
+                      "y"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "id",
+                  "type",
+                  "config"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                  },
+                  "type": {
+                    "const": "StructuredOutput"
+                  },
+                  "config": {
+                    "type": "object",
+                    "properties": {
+                      "columns": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+                        },
+                        "minItems": 1
+                      }
+                    },
+                    "required": [
+                      "columns"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "id",
+                  "type",
+                  "config"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "minItems": 1
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "fromNode": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+              },
+              "fromPort": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+              },
+              "toNode": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+              },
+              "toPort": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+              }
+            },
+            "required": [
+              "fromNode",
+              "fromPort",
+              "toNode",
+              "toPort"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "parameters": {
+          "type": "object",
+          "minProperties": 1,
+          "description": "A JSON Schema object; recursively checked by application validation. Never execute embedded expressions."
+        },
+        "limits": {
+          "type": "object",
+          "properties": {
+            "timeoutSeconds": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maxRows": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "memoryMiB": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "timeoutSeconds",
+            "maxRows",
+            "memoryMiB"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "nodes",
+        "edges",
+        "parameters",
+        "limits"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,28 @@
+{
+  "sourceRef": {
+    "resourceId": "conn-sales",
+    "revision": "rev-1"
+  },
+  "sql": "SELECT region, SUM(amount) AS revenue FROM public.synthetic_sales WHERE region = :region GROUP BY region",
+  "dialect": "postgresql",
+  "parameters": [
+    {
+      "name": "region",
+      "logicalType": {
+        "name": "string",
+        "nullable": false
+      },
+      "value": "synthetic-north"
+    }
+  ],
+  "requestedLimits": {
+    "timeoutSeconds": 30,
+    "maxRows": 100,
+    "maxBytes": 65536
+  },
+  "executionMode": "async",
+  "outputPreferences": {
+    "format": "result-envelope",
+    "includeProvenance": false
+  }
+}

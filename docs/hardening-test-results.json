@@ -1,0 +1,14 @@
+{
+  "scope": "Documentation validator and structural contract tests only; no product runtime tests",
+  "command": ".\\.venv-validation\\Scripts\\python.exe -m unittest discover -s tests/contract -p \"test_*.py\" -v",
+  "exitStatus": 0,
+  "testsRun": 41,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "originalTestsPreserved": 7,
+  "newStructuralTests": 34,
+  "environment": {"python": "3.12.10", "platform": "win32", "machine": "AMD64", "dependencyScope": "isolated .venv-validation; development-only"},
+  "additionalCommand": {"command": ".\\.venv-validation\\Scripts\\python.exe -m pip check", "exitStatus": 0, "output": "No broken requirements found."},
+  "limitations": ["Schema acceptance does not enforce authorization", "SQL statements are not executed or proven safe", "No PostgreSQL isolation, authentication, secret-provider, audit-store, MCP, BI, plugin, LLM or deployment runtime was implemented/tested"]
+}

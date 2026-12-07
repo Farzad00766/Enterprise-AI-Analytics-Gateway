@@ -1,0 +1,5389 @@
+openapi: 3.1.0
+info:
+  title: Enterprise AI Analytics Gateway Platform Foundation
+  version: 0.1.0-draft
+  description: Phase 1 contract only; no handlers implemented. Internal tenant/PDP/secret-resolution
+    contracts are never client authority.
+servers:
+- url: /
+security:
+- bearerAuth: []
+paths:
+  /api/v1/auth/me:
+    get:
+      operationId: getCurrentPrincipal
+      summary: Get the current authenticated principal
+      description: 'Authorization: identity.read-self. Scope: verified principal.
+        Resolve requested IDs from authoritative ownership/membership; visibility
+        is not authorization. Return 404 for concealed resource existence. No client
+        tenant/PDP decision field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: &id001
+          type: string
+          pattern: ^[a-z][a-z0-9._-]{0,127}$
+        description: Untrusted correlation hint; server validates or replaces it.
+      responses:
+        '200':
+          description: Get the current authenticated principal completed under current
+            policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Principal'
+              example:
+                principalId: user-manager
+                principalType: human-user
+                displayName: Synthetic Manager
+                status: active
+                version: 1
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: &id002
+                code: POLICY_UNAVAILABLE
+                message: Operation not permitted
+                correlationId: corr-1
+                retryable: false
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '403':
+          description: Action denied without revealing resource existence.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: identity.read-self
+      x-tenant-scope: verified principal
+      x-audit:
+        eventType: resource-read
+        required: false
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+  /api/v1/auth/organizations:
+    get:
+      operationId: listAvailableOrganizations
+      summary: List organizations available to the principal
+      description: 'Authorization: organization.discover. Scope: verified memberships.
+        Resolve requested IDs from authoritative ownership/membership; visibility
+        is not authorization. Return 404 for concealed resource existence. No client
+        tenant/PDP decision field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 4096
+        description: Opaque scoped cursor; reauthorize each page.
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+        description: Server may reduce the requested size.
+      - name: sort
+        in: query
+        schema:
+          enum:
+          - id
+          - -id
+        description: Stable identifier order only.
+      responses:
+        '200':
+          description: List organizations available to the principal completed under
+            current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Organization'
+                    minItems: 0
+                    maxItems: 256
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+                required:
+                - items
+                - pagination
+                additionalProperties: false
+              example:
+                items:
+                - organizationId: org-bank
+                  name: Synthetic Bank
+                  status: active
+                  owner:
+                    principalId: user-manager
+                    principalType: human-user
+                  settings:
+                    businessTimezone: UTC
+                    locale: en
+                  version: 1
+                  createdAt: '2026-01-01T00:00:00Z'
+                  updatedAt: '2026-01-01T00:00:00Z'
+                pagination:
+                  hasMore: false
+                  nextCursor: null
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '403':
+          description: Action denied without revealing resource existence.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Invalid cursor, filter, sorting or requested page size.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: INVALID_ARGUMENT
+                message: Operation not permitted
+                correlationId: corr-1
+                retryable: false
+      x-authorization: organization.discover
+      x-tenant-scope: verified memberships
+      x-audit:
+        eventType: organization-change
+        required: false
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+  /api/v1/auth/workspaces:
+    get:
+      operationId: listAvailableWorkspaces
+      summary: List workspaces available to the principal
+      description: 'Authorization: workspace.discover. Scope: verified memberships.
+        Resolve requested IDs from authoritative ownership/membership; visibility
+        is not authorization. Return 404 for concealed resource existence. No client
+        tenant/PDP decision field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 4096
+        description: Opaque scoped cursor; reauthorize each page.
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+        description: Server may reduce the requested size.
+      - name: sort
+        in: query
+        schema:
+          enum:
+          - id
+          - -id
+        description: Stable identifier order only.
+      responses:
+        '200':
+          description: List workspaces available to the principal completed under
+            current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Workspace'
+                    minItems: 0
+                    maxItems: 256
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+                required:
+                - items
+                - pagination
+                additionalProperties: false
+              example:
+                items:
+                - workspaceId: ws-branch
+                  organizationId: org-bank
+                  name: Synthetic Branch
+                  owner:
+                    principalId: user-manager
+                    principalType: human-user
+                  status: active
+                  settings:
+                    policyRefs: []
+                  version: 1
+                  createdAt: '2026-01-01T00:00:00Z'
+                  updatedAt: '2026-01-01T00:00:00Z'
+                pagination:
+                  hasMore: false
+                  nextCursor: null
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '403':
+          description: Action denied without revealing resource existence.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Invalid cursor, filter, sorting or requested page size.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: INVALID_ARGUMENT
+                message: Operation not permitted
+                correlationId: corr-1
+                retryable: false
+      x-authorization: workspace.discover
+      x-tenant-scope: verified memberships
+      x-audit:
+        eventType: workspace-change
+        required: false
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+  /api/v1/organizations:
+    post:
+      operationId: createOrganization
+      summary: Create organization
+      description: 'Authorization: organization.create. Scope: platform. Resolve requested
+        IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema: &id003
+          type: string
+          minLength: 1
+          maxLength: 512
+        example: request-synthetic-1
+        description: Scoped to verified subject, action and tenant; digest mismatch
+          is 409.
+      responses:
+        '201':
+          description: Create organization completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Organization'
+              example: &id004
+                organizationId: org-bank
+                name: Synthetic Bank
+                status: active
+                owner: &id007
+                  principalId: user-manager
+                  principalType: human-user
+                settings:
+                  businessTimezone: UTC
+                  locale: en
+                version: 1
+                createdAt: '2026-01-01T00:00:00Z'
+                updatedAt: '2026-01-01T00:00:00Z'
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Malformed request or idempotency header.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '409':
+          description: Version, uniqueness or idempotency conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '422':
+          description: Structurally/semantically invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '403':
+          description: Action denied without revealing resource existence.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: organization.create
+      x-tenant-scope: platform
+      x-audit:
+        eventType: organization-change
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: &id005
+              type: object
+              properties:
+                name: *id003
+                settings:
+                  $ref: ../../../schemas/platform/foundation.schema.json#/$defs/OrganizationSettings
+              required:
+              - name
+              - settings
+              additionalProperties: false
+            example:
+              name: synthetic-name
+              settings:
+                businessTimezone: UTC
+                locale: en
+    get:
+      operationId: listOrganizations
+      summary: List authorized organizations
+      description: 'Authorization: organization.discover. Scope: verified organizations.
+        Resolve requested IDs from authoritative ownership/membership; visibility
+        is not authorization. Return 404 for concealed resource existence. No client
+        tenant/PDP decision field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 4096
+        description: Opaque scoped cursor; reauthorize each page.
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+        description: Server may reduce the requested size.
+      - name: sort
+        in: query
+        schema:
+          enum:
+          - id
+          - -id
+        description: Stable identifier order only.
+      responses:
+        '200':
+          description: List authorized organizations completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Organization'
+                    minItems: 0
+                    maxItems: 256
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+                required:
+                - items
+                - pagination
+                additionalProperties: false
+              example:
+                items:
+                - organizationId: org-bank
+                  name: Synthetic Bank
+                  status: active
+                  owner:
+                    principalId: user-manager
+                    principalType: human-user
+                  settings:
+                    businessTimezone: UTC
+                    locale: en
+                  version: 1
+                  createdAt: '2026-01-01T00:00:00Z'
+                  updatedAt: '2026-01-01T00:00:00Z'
+                pagination:
+                  hasMore: false
+                  nextCursor: null
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '403':
+          description: Action denied without revealing resource existence.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Invalid cursor, filter, sorting or requested page size.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: INVALID_ARGUMENT
+                message: Operation not permitted
+                correlationId: corr-1
+                retryable: false
+      x-authorization: organization.discover
+      x-tenant-scope: verified organizations
+      x-audit:
+        eventType: organization-change
+        required: false
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+  /api/v1/organizations/{id}:
+    get:
+      operationId: getOrganization
+      summary: Get organization
+      description: 'Authorization: organization.read. Scope: organization. Resolve
+        requested IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      responses:
+        '200':
+          description: Get organization completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Organization'
+              example: *id004
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: organization.read
+      x-tenant-scope: organization
+      x-audit:
+        eventType: organization-change
+        required: false
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+    patch:
+      operationId: updateOrganization
+      summary: Update organization settings
+      description: 'Authorization: organization.edit. Scope: organization. Resolve
+        requested IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: If-Match
+        in: header
+        required: true
+        schema:
+          type: string
+          pattern: ^"[1-9][0-9]*"$
+        example: '"1"'
+        description: Strong concurrency version; stale value produces 409.
+      responses:
+        '200':
+          description: Update organization settings completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Organization'
+              example: *id004
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Malformed request or idempotency header.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '409':
+          description: Version, uniqueness or idempotency conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '422':
+          description: Structurally/semantically invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: organization.edit
+      x-tenant-scope: organization
+      x-audit:
+        eventType: organization-change
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: *id005
+            example:
+              name: synthetic-name
+              settings:
+                businessTimezone: UTC
+                locale: en
+  /api/v1/organizations/{id}/members:
+    get:
+      operationId: listOrganizationMembers
+      summary: List organization memberships
+      description: 'Authorization: membership.read. Scope: organization. Resolve requested
+        IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 4096
+        description: Opaque scoped cursor; reauthorize each page.
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+        description: Server may reduce the requested size.
+      - name: sort
+        in: query
+        schema:
+          enum:
+          - id
+          - -id
+        description: Stable identifier order only.
+      responses:
+        '200':
+          description: List organization memberships completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/OrganizationMembership'
+                    minItems: 0
+                    maxItems: 256
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+                required:
+                - items
+                - pagination
+                additionalProperties: false
+              example:
+                items:
+                - organizationId: org-bank
+                  principalId: user-manager
+                  status: active
+                  version: 1
+                pagination:
+                  hasMore: false
+                  nextCursor: null
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Invalid cursor, filter, sorting or requested page size.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: INVALID_ARGUMENT
+                message: Operation not permitted
+                correlationId: corr-1
+                retryable: false
+      x-authorization: membership.read
+      x-tenant-scope: organization
+      x-audit:
+        eventType: membership-change
+        required: false
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+    post:
+      operationId: addOrganizationMember
+      summary: Add organization member
+      description: 'Authorization: membership.create. Scope: organization. Resolve
+        requested IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema: *id003
+        example: request-synthetic-1
+        description: Scoped to verified subject, action and tenant; digest mismatch
+          is 409.
+      responses:
+        '201':
+          description: Add organization member completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganizationMembership'
+              example: &id006
+                organizationId: org-bank
+                principalId: user-manager
+                status: active
+                version: 1
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Malformed request or idempotency header.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '409':
+          description: Version, uniqueness or idempotency conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '422':
+          description: Structurally/semantically invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: membership.create
+      x-tenant-scope: organization
+      x-audit:
+        eventType: membership-change
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                principalId: *id001
+              required:
+              - principalId
+              additionalProperties: false
+            example:
+              principalId: user-manager
+  /api/v1/organizations/{id}/members/{principalId}:
+    patch:
+      operationId: updateOrganizationMember
+      summary: Revoke or reactivate organization member
+      description: 'Authorization: membership.edit. Scope: organization. Resolve requested
+        IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: principalId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: If-Match
+        in: header
+        required: true
+        schema:
+          type: string
+          pattern: ^"[1-9][0-9]*"$
+        example: '"1"'
+        description: Strong concurrency version; stale value produces 409.
+      responses:
+        '200':
+          description: Revoke or reactivate organization member completed under current
+            policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganizationMembership'
+              example: *id006
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Malformed request or idempotency header.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '409':
+          description: Version, uniqueness or idempotency conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '422':
+          description: Structurally/semantically invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: membership.edit
+      x-tenant-scope: organization
+      x-audit:
+        eventType: membership-change
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  enum:
+                  - active
+                  - revoked
+              required:
+              - status
+              additionalProperties: false
+            example:
+              status: active
+  /api/v1/organizations/{orgId}/workspaces:
+    post:
+      operationId: createWorkspace
+      summary: Create workspace
+      description: 'Authorization: workspace.create. Scope: organization. Resolve
+        requested IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: orgId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema: *id003
+        example: request-synthetic-1
+        description: Scoped to verified subject, action and tenant; digest mismatch
+          is 409.
+      responses:
+        '201':
+          description: Create workspace completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Workspace'
+              example: &id008
+                workspaceId: ws-branch
+                organizationId: org-bank
+                name: Synthetic Branch
+                owner: *id007
+                status: active
+                settings:
+                  policyRefs: []
+                version: 1
+                createdAt: '2026-01-01T00:00:00Z'
+                updatedAt: '2026-01-01T00:00:00Z'
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Malformed request or idempotency header.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '409':
+          description: Version, uniqueness or idempotency conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '422':
+          description: Structurally/semantically invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: workspace.create
+      x-tenant-scope: organization
+      x-audit:
+        eventType: workspace-change
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: &id009
+              type: object
+              properties:
+                name: *id003
+                settings:
+                  type: object
+                  properties:
+                    businessTimezone: *id003
+                  required: []
+                  additionalProperties: false
+              required:
+              - name
+              - settings
+              additionalProperties: false
+            example:
+              name: synthetic-name
+              settings: {}
+    get:
+      operationId: listWorkspaces
+      summary: List authorized workspaces
+      description: 'Authorization: workspace.discover. Scope: organization. Resolve
+        requested IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: orgId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 4096
+        description: Opaque scoped cursor; reauthorize each page.
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+        description: Server may reduce the requested size.
+      - name: sort
+        in: query
+        schema:
+          enum:
+          - id
+          - -id
+        description: Stable identifier order only.
+      responses:
+        '200':
+          description: List authorized workspaces completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Workspace'
+                    minItems: 0
+                    maxItems: 256
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+                required:
+                - items
+                - pagination
+                additionalProperties: false
+              example:
+                items:
+                - workspaceId: ws-branch
+                  organizationId: org-bank
+                  name: Synthetic Branch
+                  owner:
+                    principalId: user-manager
+                    principalType: human-user
+                  status: active
+                  settings:
+                    policyRefs: []
+                  version: 1
+                  createdAt: '2026-01-01T00:00:00Z'
+                  updatedAt: '2026-01-01T00:00:00Z'
+                pagination:
+                  hasMore: false
+                  nextCursor: null
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Invalid cursor, filter, sorting or requested page size.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: INVALID_ARGUMENT
+                message: Operation not permitted
+                correlationId: corr-1
+                retryable: false
+      x-authorization: workspace.discover
+      x-tenant-scope: organization
+      x-audit:
+        eventType: workspace-change
+        required: false
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+  /api/v1/workspaces/{id}:
+    get:
+      operationId: getWorkspace
+      summary: Get workspace
+      description: 'Authorization: workspace.read. Scope: workspace. Resolve requested
+        IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      responses:
+        '200':
+          description: Get workspace completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Workspace'
+              example: *id008
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: workspace.read
+      x-tenant-scope: workspace
+      x-audit:
+        eventType: workspace-change
+        required: false
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+    patch:
+      operationId: updateWorkspace
+      summary: Update workspace settings
+      description: 'Authorization: workspace.edit. Scope: workspace. Resolve requested
+        IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: If-Match
+        in: header
+        required: true
+        schema:
+          type: string
+          pattern: ^"[1-9][0-9]*"$
+        example: '"1"'
+        description: Strong concurrency version; stale value produces 409.
+      responses:
+        '200':
+          description: Update workspace settings completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Workspace'
+              example: *id008
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Malformed request or idempotency header.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '409':
+          description: Version, uniqueness or idempotency conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '422':
+          description: Structurally/semantically invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: workspace.edit
+      x-tenant-scope: workspace
+      x-audit:
+        eventType: workspace-change
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: *id009
+            example:
+              name: synthetic-name
+              settings: {}
+  /api/v1/workspaces/{id}/members:
+    get:
+      operationId: listWorkspaceMembers
+      summary: List workspace memberships
+      description: 'Authorization: membership.read. Scope: workspace. Resolve requested
+        IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 4096
+        description: Opaque scoped cursor; reauthorize each page.
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+        description: Server may reduce the requested size.
+      - name: sort
+        in: query
+        schema:
+          enum:
+          - id
+          - -id
+        description: Stable identifier order only.
+      responses:
+        '200':
+          description: List workspace memberships completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/WorkspaceMembership'
+                    minItems: 0
+                    maxItems: 256
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+                required:
+                - items
+                - pagination
+                additionalProperties: false
+              example:
+                items:
+                - organizationId: org-bank
+                  workspaceId: ws-branch
+                  principalId: user-manager
+                  status: active
+                  version: 1
+                pagination:
+                  hasMore: false
+                  nextCursor: null
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Invalid cursor, filter, sorting or requested page size.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: INVALID_ARGUMENT
+                message: Operation not permitted
+                correlationId: corr-1
+                retryable: false
+      x-authorization: membership.read
+      x-tenant-scope: workspace
+      x-audit:
+        eventType: membership-change
+        required: false
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+    post:
+      operationId: addWorkspaceMember
+      summary: Add workspace member
+      description: 'Authorization: membership.create. Scope: workspace. Resolve requested
+        IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema: *id003
+        example: request-synthetic-1
+        description: Scoped to verified subject, action and tenant; digest mismatch
+          is 409.
+      responses:
+        '201':
+          description: Add workspace member completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkspaceMembership'
+              example: &id010
+                organizationId: org-bank
+                workspaceId: ws-branch
+                principalId: user-manager
+                status: active
+                version: 1
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Malformed request or idempotency header.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '409':
+          description: Version, uniqueness or idempotency conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '422':
+          description: Structurally/semantically invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: membership.create
+      x-tenant-scope: workspace
+      x-audit:
+        eventType: membership-change
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                principalId: *id001
+              required:
+              - principalId
+              additionalProperties: false
+            example:
+              principalId: user-manager
+  /api/v1/workspaces/{id}/members/{principalId}:
+    patch:
+      operationId: updateWorkspaceMember
+      summary: Revoke or reactivate workspace member
+      description: 'Authorization: membership.edit. Scope: workspace. Resolve requested
+        IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: principalId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: If-Match
+        in: header
+        required: true
+        schema:
+          type: string
+          pattern: ^"[1-9][0-9]*"$
+        example: '"1"'
+        description: Strong concurrency version; stale value produces 409.
+      responses:
+        '200':
+          description: Revoke or reactivate workspace member completed under current
+            policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkspaceMembership'
+              example: *id010
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Malformed request or idempotency header.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '409':
+          description: Version, uniqueness or idempotency conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '422':
+          description: Structurally/semantically invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: membership.edit
+      x-tenant-scope: workspace
+      x-audit:
+        eventType: membership-change
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  enum:
+                  - active
+                  - revoked
+              required:
+              - status
+              additionalProperties: false
+            example:
+              status: active
+  /api/v1/permissions:
+    get:
+      operationId: listPermissions
+      summary: Discover assignable permissions
+      description: 'Authorization: permission.discover. Scope: caller grant authority.
+        Resolve requested IDs from authoritative ownership/membership; visibility
+        is not authorization. Return 404 for concealed resource existence. No client
+        tenant/PDP decision field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 4096
+        description: Opaque scoped cursor; reauthorize each page.
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+        description: Server may reduce the requested size.
+      - name: sort
+        in: query
+        schema:
+          enum:
+          - id
+          - -id
+        description: Stable identifier order only.
+      responses:
+        '200':
+          description: Discover assignable permissions completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Permission'
+                    minItems: 0
+                    maxItems: 256
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+                required:
+                - items
+                - pagination
+                additionalProperties: false
+              example:
+                items:
+                - permissionId: resource.read
+                  description: Read permitted resource definition
+                  scopeType: resource
+                pagination:
+                  hasMore: false
+                  nextCursor: null
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '403':
+          description: Action denied without revealing resource existence.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Invalid cursor, filter, sorting or requested page size.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: INVALID_ARGUMENT
+                message: Operation not permitted
+                correlationId: corr-1
+                retryable: false
+      x-authorization: permission.discover
+      x-tenant-scope: caller grant authority
+      x-audit:
+        eventType: resource-read
+        required: false
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+  /api/v1/organizations/{orgId}/roles:
+    get:
+      operationId: listRoles
+      summary: List roles
+      description: 'Authorization: role.read. Scope: organization. Resolve requested
+        IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: orgId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 4096
+        description: Opaque scoped cursor; reauthorize each page.
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+        description: Server may reduce the requested size.
+      - name: sort
+        in: query
+        schema:
+          enum:
+          - id
+          - -id
+        description: Stable identifier order only.
+      responses:
+        '200':
+          description: List roles completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Role'
+                    minItems: 0
+                    maxItems: 256
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+                required:
+                - items
+                - pagination
+                additionalProperties: false
+              example:
+                items:
+                - roleId: role-manager
+                  name: Branch Manager
+                  scope:
+                    type: organization
+                    organizationId: org-bank
+                  permissions:
+                  - resource.read
+                  version: 1
+                pagination:
+                  hasMore: false
+                  nextCursor: null
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Invalid cursor, filter, sorting or requested page size.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: INVALID_ARGUMENT
+                message: Operation not permitted
+                correlationId: corr-1
+                retryable: false
+      x-authorization: role.read
+      x-tenant-scope: organization
+      x-audit:
+        eventType: role-assignment
+        required: false
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+    post:
+      operationId: createRole
+      summary: Create role
+      description: 'Authorization: role.create. Scope: organization. Resolve requested
+        IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: orgId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema: *id003
+        example: request-synthetic-1
+        description: Scoped to verified subject, action and tenant; digest mismatch
+          is 409.
+      responses:
+        '201':
+          description: Create role completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+              example: &id011
+                roleId: role-manager
+                name: Branch Manager
+                scope:
+                  type: organization
+                  organizationId: org-bank
+                permissions:
+                - resource.read
+                version: 1
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Malformed request or idempotency header.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '409':
+          description: Version, uniqueness or idempotency conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '422':
+          description: Structurally/semantically invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: role.create
+      x-tenant-scope: organization
+      x-audit:
+        eventType: role-assignment
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: *id003
+                permissions:
+                  type: array
+                  items: *id001
+                  minItems: 1
+                  maxItems: 256
+              required:
+              - name
+              - permissions
+              additionalProperties: false
+            example:
+              name: synthetic-name
+              permissions:
+              - synthetic-value
+  /api/v1/organizations/{orgId}/roles/{id}:
+    patch:
+      operationId: updateRole
+      summary: Update role permissions
+      description: 'Authorization: role.edit. Scope: organization. Resolve requested
+        IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: orgId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: If-Match
+        in: header
+        required: true
+        schema:
+          type: string
+          pattern: ^"[1-9][0-9]*"$
+        example: '"1"'
+        description: Strong concurrency version; stale value produces 409.
+      responses:
+        '200':
+          description: Update role permissions completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+              example: *id011
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Malformed request or idempotency header.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '409':
+          description: Version, uniqueness or idempotency conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '422':
+          description: Structurally/semantically invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: role.edit
+      x-tenant-scope: organization
+      x-audit:
+        eventType: role-assignment
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: *id003
+                permissions:
+                  type: array
+                  items: *id001
+                  minItems: 1
+                  maxItems: 256
+              required:
+              - name
+              - permissions
+              additionalProperties: false
+            example:
+              name: synthetic-name
+              permissions:
+              - synthetic-value
+  /api/v1/organizations/{orgId}/role-assignments:
+    get:
+      operationId: listRoleAssignments
+      summary: List role assignments
+      description: 'Authorization: role-assignment.read. Scope: organization. Resolve
+        requested IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: orgId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 4096
+        description: Opaque scoped cursor; reauthorize each page.
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+        description: Server may reduce the requested size.
+      - name: sort
+        in: query
+        schema:
+          enum:
+          - id
+          - -id
+        description: Stable identifier order only.
+      responses:
+        '200':
+          description: List role assignments completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/RoleAssignment'
+                    minItems: 0
+                    maxItems: 256
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+                required:
+                - items
+                - pagination
+                additionalProperties: false
+              example:
+                items:
+                - assignmentId: assignment-1
+                  principal:
+                    principalId: user-manager
+                    principalType: human-user
+                  roleId: role-manager
+                  scope:
+                    type: workspace
+                    organizationId: org-bank
+                    workspaceId: ws-branch
+                  version: 1
+                  status: active
+                pagination:
+                  hasMore: false
+                  nextCursor: null
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Invalid cursor, filter, sorting or requested page size.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: INVALID_ARGUMENT
+                message: Operation not permitted
+                correlationId: corr-1
+                retryable: false
+      x-authorization: role-assignment.read
+      x-tenant-scope: organization
+      x-audit:
+        eventType: role-assignment
+        required: false
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+    post:
+      operationId: assignRole
+      summary: Assign a role
+      description: 'Authorization: role-assignment.create. Scope: organization and
+        target scope. Resolve requested IDs from authoritative ownership/membership;
+        visibility is not authorization. Return 404 for concealed resource existence.
+        No client tenant/PDP decision field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: orgId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema: *id003
+        example: request-synthetic-1
+        description: Scoped to verified subject, action and tenant; digest mismatch
+          is 409.
+      responses:
+        '201':
+          description: Assign a role completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoleAssignment'
+              example: &id012
+                assignmentId: assignment-1
+                principal: *id007
+                roleId: role-manager
+                scope:
+                  type: workspace
+                  organizationId: org-bank
+                  workspaceId: ws-branch
+                version: 1
+                status: revoked
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Malformed request or idempotency header.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '409':
+          description: Version, uniqueness or idempotency conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '422':
+          description: Structurally/semantically invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: role-assignment.create
+      x-tenant-scope: organization and target scope
+      x-audit:
+        eventType: role-assignment
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                principal:
+                  $ref: ../../../schemas/platform/foundation.schema.json#/$defs/PrincipalReference
+                roleId: *id001
+                scope:
+                  $ref: ../../../schemas/platform/foundation.schema.json#/$defs/Scope
+              required:
+              - principal
+              - roleId
+              - scope
+              additionalProperties: false
+            example:
+              principal:
+                principalId: user-manager
+                principalType: human-user
+              roleId: role-manager
+              scope:
+                type: workspace
+                organizationId: org-bank
+                workspaceId: ws-branch
+  /api/v1/organizations/{orgId}/role-assignments/{id}:
+    patch:
+      operationId: revokeRoleAssignment
+      summary: Revoke role assignment
+      description: 'Authorization: role-assignment.revoke. Scope: organization. Resolve
+        requested IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: orgId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: If-Match
+        in: header
+        required: true
+        schema:
+          type: string
+          pattern: ^"[1-9][0-9]*"$
+        example: '"1"'
+        description: Strong concurrency version; stale value produces 409.
+      responses:
+        '200':
+          description: Revoke role assignment completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoleAssignment'
+              example: *id012
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Malformed request or idempotency header.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '409':
+          description: Version, uniqueness or idempotency conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '422':
+          description: Structurally/semantically invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: role-assignment.revoke
+      x-tenant-scope: organization
+      x-audit:
+        eventType: role-assignment
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                revoke:
+                  const: true
+              required:
+              - revoke
+              additionalProperties: false
+            example:
+              revoke: true
+  /api/v1/organizations/{orgId}/policies:
+    get:
+      operationId: listPolicies
+      summary: List permitted policy definitions
+      description: 'Authorization: policy.read. Scope: organization. Resolve requested
+        IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: orgId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 4096
+        description: Opaque scoped cursor; reauthorize each page.
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+        description: Server may reduce the requested size.
+      - name: sort
+        in: query
+        schema:
+          enum:
+          - id
+          - -id
+        description: Stable identifier order only.
+      responses:
+        '200':
+          description: List permitted policy definitions completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Policy'
+                    minItems: 0
+                    maxItems: 256
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+                required:
+                - items
+                - pagination
+                additionalProperties: false
+              example:
+                items:
+                - apiVersion: analytics.gateway/v1alpha1
+                  kind: Policy
+                  metadata:
+                    id: policy-sales
+                    name: policy-sales
+                    organizationId: org-synthetic
+                    workspaceId: ws-synthetic
+                    ownerId: user-synthetic
+                  spec:
+                    effect: permit
+                    subjects:
+                    - group-analysts
+                    actions:
+                    - analytics.execute
+                    resources:
+                    - tool-revenue
+                    conditions: []
+                    obligations:
+                    - type: max-rows
+                      mandatory: true
+                      parameters:
+                        value: 100
+                      scope:
+                        type: workspace
+                        organizationId: org-synthetic
+                        workspaceId: ws-synthetic
+                      enforcementPoints:
+                      - query-runtime
+                      - result-manager
+                      failureBehavior: deny
+                      auditRequired: true
+                pagination:
+                  hasMore: false
+                  nextCursor: null
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Invalid cursor, filter, sorting or requested page size.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: INVALID_ARGUMENT
+                message: Operation not permitted
+                correlationId: corr-1
+                retryable: false
+      x-authorization: policy.read
+      x-tenant-scope: organization
+      x-audit:
+        eventType: policy-change
+        required: false
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+    post:
+      operationId: createPolicy
+      summary: Create validated policy draft
+      description: 'Authorization: policy.create. Scope: organization. Resolve requested
+        IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: orgId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema: *id003
+        example: request-synthetic-1
+        description: Scoped to verified subject, action and tenant; digest mismatch
+          is 409.
+      responses:
+        '201':
+          description: Create validated policy draft completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Policy'
+              example:
+                apiVersion: analytics.gateway/v1alpha1
+                kind: Policy
+                metadata:
+                  id: policy-sales
+                  name: policy-sales
+                  organizationId: org-synthetic
+                  workspaceId: ws-synthetic
+                  ownerId: user-synthetic
+                spec:
+                  effect: permit
+                  subjects:
+                  - group-analysts
+                  actions:
+                  - analytics.execute
+                  resources:
+                  - tool-revenue
+                  conditions: []
+                  obligations:
+                  - type: max-rows
+                    mandatory: true
+                    parameters:
+                      value: 100
+                    scope:
+                      type: workspace
+                      organizationId: org-synthetic
+                      workspaceId: ws-synthetic
+                    enforcementPoints:
+                    - query-runtime
+                    - result-manager
+                    failureBehavior: deny
+                    auditRequired: true
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Malformed request or idempotency header.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '409':
+          description: Version, uniqueness or idempotency conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '422':
+          description: Structurally/semantically invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: policy.create
+      x-tenant-scope: organization
+      x-audit:
+        eventType: policy-change
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Policy'
+            example:
+              apiVersion: analytics.gateway/v1alpha1
+              kind: Policy
+              metadata:
+                id: policy-sales
+                name: policy-sales
+                organizationId: org-synthetic
+                workspaceId: ws-synthetic
+                ownerId: user-synthetic
+              spec:
+                effect: permit
+                subjects:
+                - group-analysts
+                actions:
+                - analytics.execute
+                resources:
+                - tool-revenue
+                conditions: []
+                obligations:
+                - type: max-rows
+                  mandatory: true
+                  parameters:
+                    value: 100
+                  scope:
+                    type: workspace
+                    organizationId: org-synthetic
+                    workspaceId: ws-synthetic
+                  enforcementPoints:
+                  - query-runtime
+                  - result-manager
+                  failureBehavior: deny
+                  auditRequired: true
+  /api/v1/organizations/{orgId}/policies/{id}:
+    patch:
+      operationId: updatePolicy
+      summary: Update policy draft
+      description: 'Authorization: policy.edit. Scope: organization. Resolve requested
+        IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: orgId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: If-Match
+        in: header
+        required: true
+        schema:
+          type: string
+          pattern: ^"[1-9][0-9]*"$
+        example: '"1"'
+        description: Strong concurrency version; stale value produces 409.
+      responses:
+        '200':
+          description: Update policy draft completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Policy'
+              example:
+                apiVersion: analytics.gateway/v1alpha1
+                kind: Policy
+                metadata:
+                  id: policy-sales
+                  name: policy-sales
+                  organizationId: org-synthetic
+                  workspaceId: ws-synthetic
+                  ownerId: user-synthetic
+                spec:
+                  effect: permit
+                  subjects:
+                  - group-analysts
+                  actions:
+                  - analytics.execute
+                  resources:
+                  - tool-revenue
+                  conditions: []
+                  obligations:
+                  - type: max-rows
+                    mandatory: true
+                    parameters:
+                      value: 100
+                    scope:
+                      type: workspace
+                      organizationId: org-synthetic
+                      workspaceId: ws-synthetic
+                    enforcementPoints:
+                    - query-runtime
+                    - result-manager
+                    failureBehavior: deny
+                    auditRequired: true
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Malformed request or idempotency header.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '409':
+          description: Version, uniqueness or idempotency conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '422':
+          description: Structurally/semantically invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: policy.edit
+      x-tenant-scope: organization
+      x-audit:
+        eventType: policy-change
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Policy'
+            example:
+              apiVersion: analytics.gateway/v1alpha1
+              kind: Policy
+              metadata:
+                id: policy-sales
+                name: policy-sales
+                organizationId: org-synthetic
+                workspaceId: ws-synthetic
+                ownerId: user-synthetic
+              spec:
+                effect: permit
+                subjects:
+                - group-analysts
+                actions:
+                - analytics.execute
+                resources:
+                - tool-revenue
+                conditions: []
+                obligations:
+                - type: max-rows
+                  mandatory: true
+                  parameters:
+                    value: 100
+                  scope:
+                    type: workspace
+                    organizationId: org-synthetic
+                    workspaceId: ws-synthetic
+                  enforcementPoints:
+                  - query-runtime
+                  - result-manager
+                  failureBehavior: deny
+                  auditRequired: true
+    get:
+      operationId: getPolicy
+      summary: Get permitted policy definition
+      description: 'Authorization: policy.read. Verify organization and hide inaccessible
+        resource existence.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: orgId
+        in: path
+        required: true
+        schema: &id013
+          type: string
+          pattern: ^[a-z][a-z0-9._-]{0,127}$
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: id
+        in: path
+        required: true
+        schema: *id013
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id013
+        description: Untrusted correlation hint; server validates or replaces it.
+      responses:
+        '200':
+          description: Update policy draft completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id013
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Policy'
+              example:
+                apiVersion: analytics.gateway/v1alpha1
+                kind: Policy
+                metadata:
+                  id: policy-sales
+                  name: policy-sales
+                  organizationId: org-synthetic
+                  workspaceId: ws-synthetic
+                  ownerId: user-synthetic
+                spec:
+                  effect: permit
+                  subjects:
+                  - group-analysts
+                  actions:
+                  - analytics.execute
+                  resources:
+                  - tool-revenue
+                  conditions: []
+                  obligations:
+                  - type: max-rows
+                    mandatory: true
+                    parameters:
+                      value: 100
+                    scope:
+                      type: workspace
+                      organizationId: org-synthetic
+                      workspaceId: ws-synthetic
+                    enforcementPoints:
+                    - query-runtime
+                    - result-manager
+                    failureBehavior: deny
+                    auditRequired: true
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: &id014
+                code: POLICY_UNAVAILABLE
+                message: Operation not permitted
+                correlationId: corr-1
+                retryable: false
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id014
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id014
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id014
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id014
+      x-authorization: policy.read
+      x-tenant-scope: organization
+      x-audit:
+        eventType: policy-change
+        required: false
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+  /api/v1/organizations/{orgId}/policies/{id}/preview:
+    post:
+      operationId: policyPreview
+      summary: Preview policy with server-owned synthetic fixture
+      description: 'Authorization: policy.simulate. Scope: organization; no arbitrary
+        subject evaluation. Resolve requested IDs from authoritative ownership/membership;
+        visibility is not authorization. Return 404 for concealed resource existence.
+        No client tenant/PDP decision field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: orgId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema: *id003
+        example: request-synthetic-1
+        description: Scoped to verified subject, action and tenant; digest mismatch
+          is 409.
+      responses:
+        '200':
+          description: Preview policy with server-owned synthetic fixture completed
+            under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  effect:
+                    enum:
+                    - allow
+                    - deny
+                    - indeterminate
+                  reasonCodes:
+                    type: array
+                    items: *id001
+                    minItems: 0
+                    maxItems: 256
+                  obligationTypes:
+                    type: array
+                    items: *id001
+                    minItems: 0
+                    maxItems: 256
+                required:
+                - effect
+                - reasonCodes
+                - obligationTypes
+                additionalProperties: false
+              example:
+                effect: deny
+                reasonCodes:
+                - synthetic-preview
+                obligationTypes: []
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Malformed request or idempotency header.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '409':
+          description: Version, uniqueness or idempotency conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '422':
+          description: Structurally/semantically invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: policy.simulate
+      x-tenant-scope: organization; no arbitrary subject evaluation
+      x-audit:
+        eventType: policy-preview
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                policyRevision:
+                  $ref: ../../../schemas/platform/foundation.schema.json#/$defs/ResourceReference
+                fixtureId: *id001
+              required:
+              - policyRevision
+              - fixtureId
+              additionalProperties: false
+            example:
+              policyRevision:
+                resourceId: policy-sales
+                revision: rev-1
+              fixtureId: synthetic-fixtureid
+  /api/v1/organizations/{orgId}/service-accounts:
+    get:
+      operationId: listServiceAccounts
+      summary: Manage scoped service account
+      description: 'Authorization: service-account.manage. Scope: organization. Resolve
+        requested IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: orgId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 4096
+        description: Opaque scoped cursor; reauthorize each page.
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+        description: Server may reduce the requested size.
+      - name: sort
+        in: query
+        schema:
+          enum:
+          - id
+          - -id
+        description: Stable identifier order only.
+      responses:
+        '200':
+          description: Manage scoped service account completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ServiceAccount'
+                    minItems: 0
+                    maxItems: 256
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+                required:
+                - items
+                - pagination
+                additionalProperties: false
+              example:
+                items:
+                - principal:
+                    principalId: service-reader
+                    principalType: service-account
+                    displayName: Synthetic Reader
+                    status: active
+                    version: 1
+                  organizationId: org-bank
+                  credentialRef: credential-ref-1
+                pagination:
+                  hasMore: false
+                  nextCursor: null
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Invalid cursor, filter, sorting or requested page size.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: INVALID_ARGUMENT
+                message: Operation not permitted
+                correlationId: corr-1
+                retryable: false
+      x-authorization: service-account.manage
+      x-tenant-scope: organization
+      x-audit:
+        eventType: principal-change
+        required: false
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+    post:
+      operationId: createServiceAccount
+      summary: Manage scoped service account
+      description: 'Authorization: service-account.manage. Scope: organization. Resolve
+        requested IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: orgId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema: *id003
+        example: request-synthetic-1
+        description: Scoped to verified subject, action and tenant; digest mismatch
+          is 409.
+      responses:
+        '201':
+          description: Manage scoped service account completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceAccount'
+              example: &id015
+                principal:
+                  principalId: service-reader
+                  principalType: service-account
+                  displayName: Synthetic Reader
+                  status: active
+                  version: 1
+                organizationId: org-bank
+                credentialRef: credential-ref-1
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Malformed request or idempotency header.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '409':
+          description: Version, uniqueness or idempotency conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '422':
+          description: Structurally/semantically invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: service-account.manage
+      x-tenant-scope: organization
+      x-audit:
+        eventType: principal-change
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                displayName: *id003
+              required:
+              - displayName
+              additionalProperties: false
+            example:
+              displayName: synthetic-displayname
+  /api/v1/organizations/{orgId}/service-accounts/{id}:
+    get:
+      operationId: getServiceAccount
+      summary: Manage scoped service account
+      description: 'Authorization: service-account.manage. Scope: organization. Resolve
+        requested IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: orgId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      responses:
+        '200':
+          description: Manage scoped service account completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceAccount'
+              example: *id015
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: service-account.manage
+      x-tenant-scope: organization
+      x-audit:
+        eventType: principal-change
+        required: false
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+    patch:
+      operationId: updateServiceAccount
+      summary: Manage scoped service account
+      description: 'Authorization: service-account.manage. Scope: organization. Resolve
+        requested IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: orgId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: If-Match
+        in: header
+        required: true
+        schema:
+          type: string
+          pattern: ^"[1-9][0-9]*"$
+        example: '"1"'
+        description: Strong concurrency version; stale value produces 409.
+      responses:
+        '200':
+          description: Manage scoped service account completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceAccount'
+              example: *id015
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Malformed request or idempotency header.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '409':
+          description: Version, uniqueness or idempotency conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '422':
+          description: Structurally/semantically invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: service-account.manage
+      x-tenant-scope: organization
+      x-audit:
+        eventType: principal-change
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  enum:
+                  - active
+                  - disabled
+              required:
+              - status
+              additionalProperties: false
+            example:
+              status: active
+  /api/v1/workspaces/{workspaceId}/secret-references:
+    get:
+      operationId: listSecretReferences
+      summary: Manage secret reference metadata without returning secret values
+      description: 'Authorization: secret.manage. Scope: workspace. Resolve requested
+        IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: workspaceId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 4096
+        description: Opaque scoped cursor; reauthorize each page.
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+        description: Server may reduce the requested size.
+      - name: sort
+        in: query
+        schema:
+          enum:
+          - id
+          - -id
+        description: Stable identifier order only.
+      responses:
+        '200':
+          description: Manage secret reference metadata without returning secret values
+            completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SecretReference'
+                    minItems: 0
+                    maxItems: 256
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+                required:
+                - items
+                - pagination
+                additionalProperties: false
+              example:
+                items:
+                - secretId: secret-db
+                  providerId: provider-synthetic
+                  scope:
+                    type: workspace
+                    organizationId: org-bank
+                    workspaceId: ws-branch
+                  version: version-1
+                  purpose: source-read
+                pagination:
+                  hasMore: false
+                  nextCursor: null
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Invalid cursor, filter, sorting or requested page size.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: INVALID_ARGUMENT
+                message: Operation not permitted
+                correlationId: corr-1
+                retryable: false
+      x-authorization: secret.manage
+      x-tenant-scope: workspace
+      x-audit:
+        eventType: secret-metadata-change
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+    post:
+      operationId: createSecretReference
+      summary: Manage secret reference metadata without returning secret values
+      description: 'Authorization: secret.manage. Scope: workspace. Resolve requested
+        IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: workspaceId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema: *id003
+        example: request-synthetic-1
+        description: Scoped to verified subject, action and tenant; digest mismatch
+          is 409.
+      responses:
+        '201':
+          description: Manage secret reference metadata without returning secret values
+            completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SecretReference'
+              example: &id016
+                secretId: secret-db
+                providerId: provider-synthetic
+                scope:
+                  type: workspace
+                  organizationId: org-bank
+                  workspaceId: ws-branch
+                version: version-1
+                purpose: source-read
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Malformed request or idempotency header.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '409':
+          description: Version, uniqueness or idempotency conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '422':
+          description: Structurally/semantically invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: secret.manage
+      x-tenant-scope: workspace
+      x-audit:
+        eventType: secret-metadata-change
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                secretId: *id001
+                providerId: *id001
+                purpose:
+                  enum:
+                  - source-read
+                  - identity-signing
+                  - service-auth
+                  - llm-provider
+                  - analytical-export
+              required:
+              - secretId
+              - providerId
+              - purpose
+              additionalProperties: false
+            example:
+              secretId: secret-db
+              providerId: provider-synthetic
+              purpose: source-read
+  /api/v1/workspaces/{workspaceId}/secret-references/{id}:
+    patch:
+      operationId: updateSecretReference
+      summary: Manage secret reference metadata without returning secret values
+      description: 'Authorization: secret.manage. Scope: workspace. Resolve requested
+        IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: workspaceId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: If-Match
+        in: header
+        required: true
+        schema:
+          type: string
+          pattern: ^"[1-9][0-9]*"$
+        example: '"1"'
+        description: Strong concurrency version; stale value produces 409.
+      responses:
+        '200':
+          description: Manage secret reference metadata without returning secret values
+            completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SecretReference'
+              example: *id016
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Malformed request or idempotency header.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '409':
+          description: Version, uniqueness or idempotency conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '422':
+          description: Structurally/semantically invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: secret.manage
+      x-tenant-scope: workspace
+      x-audit:
+        eventType: secret-metadata-change
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                providerId: *id001
+              required:
+              - providerId
+              additionalProperties: false
+            example:
+              providerId: provider-synthetic
+  /api/v1/workspaces/{workspaceId}/secret-references/{id}/rotate:
+    post:
+      operationId: rotateSecretReference
+      summary: Manage secret reference metadata without returning secret values
+      description: 'Authorization: secret.manage. Scope: workspace. Resolve requested
+        IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: workspaceId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema: *id003
+        example: request-synthetic-1
+        description: Scoped to verified subject, action and tenant; digest mismatch
+          is 409.
+      responses:
+        '200':
+          description: Manage secret reference metadata without returning secret values
+            completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SecretReference'
+              example: *id016
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Malformed request or idempotency header.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '409':
+          description: Version, uniqueness or idempotency conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '422':
+          description: Structurally/semantically invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: secret.manage
+      x-tenant-scope: workspace
+      x-audit:
+        eventType: secret-metadata-change
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                providerOperationReference: *id001
+              required:
+              - providerOperationReference
+              additionalProperties: false
+            example:
+              providerOperationReference: synthetic-provideroperationreference
+  /api/v1/workspaces/{workspaceId}/secret-references/{id}/revoke:
+    post:
+      operationId: revokeSecretReference
+      summary: Manage secret reference metadata without returning secret values
+      description: 'Authorization: secret.manage. Scope: workspace. Resolve requested
+        IDs from authoritative ownership/membership; visibility is not authorization.
+        Return 404 for concealed resource existence. No client tenant/PDP decision
+        field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: workspaceId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema: *id003
+        example: request-synthetic-1
+        description: Scoped to verified subject, action and tenant; digest mismatch
+          is 409.
+      responses:
+        '200':
+          description: Manage secret reference metadata without returning secret values
+            completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SecretReference'
+              example: *id016
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Malformed request or idempotency header.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '409':
+          description: Version, uniqueness or idempotency conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '422':
+          description: Structurally/semantically invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: secret.manage
+      x-tenant-scope: workspace
+      x-audit:
+        eventType: secret-metadata-change
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                providerOperationReference: *id001
+              required:
+              - providerOperationReference
+              additionalProperties: false
+            example:
+              providerOperationReference: synthetic-provideroperationreference
+  /api/v1/organizations/{orgId}/audit-events:
+    get:
+      operationId: listAuditEvents
+      summary: List authorized filtered audit events
+      description: 'Authorization: audit.read. Scope: organization; per-event filtering.
+        Resolve requested IDs from authoritative ownership/membership; visibility
+        is not authorization. Return 404 for concealed resource existence. No client
+        tenant/PDP decision field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: orgId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 4096
+        description: Opaque scoped cursor; reauthorize each page.
+      - name: pageSize
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+        description: Server may reduce the requested size.
+      - name: sort
+        in: query
+        schema:
+          enum:
+          - id
+          - -id
+        description: Stable identifier order only.
+      - name: eventType
+        in: query
+        schema: *id003
+        description: Authorized allowlisted audit filter.
+      - name: outcome
+        in: query
+        schema: *id003
+        description: Authorized allowlisted audit filter.
+      - name: principalId
+        in: query
+        schema: *id003
+        description: Authorized allowlisted audit filter.
+      - name: resourceId
+        in: query
+        schema: *id003
+        description: Authorized allowlisted audit filter.
+      - name: from
+        in: query
+        schema: *id003
+        description: Authorized allowlisted audit filter.
+      - name: to
+        in: query
+        schema: *id003
+        description: Authorized allowlisted audit filter.
+      responses:
+        '200':
+          description: List authorized filtered audit events completed under current
+            policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AuditEvent'
+                    minItems: 0
+                    maxItems: 256
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+                required:
+                - items
+                - pagination
+                additionalProperties: false
+              example:
+                items:
+                - schemaVersion: v1alpha1
+                  auditEventId: audit-1
+                  eventType: authorization-denied
+                  occurredAt: '2026-01-01T00:00:00Z'
+                  principal:
+                    principalId: user-manager
+                    principalType: human-user
+                  scope:
+                    type: workspace
+                    organizationId: org-bank
+                    workspaceId: ws-branch
+                  action: query.execute
+                  outcome: denied
+                  reasonCode: missing-permission
+                  requestId: request-1
+                  correlationId: corr-1
+                  classification: internal
+                  redactedMetadata: {}
+                  actorResolution: authenticated
+                pagination:
+                  hasMore: false
+                  nextCursor: null
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '400':
+          description: Invalid cursor, filter, sorting or requested page size.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: INVALID_ARGUMENT
+                message: Operation not permitted
+                correlationId: corr-1
+                retryable: false
+      x-authorization: audit.read
+      x-tenant-scope: organization; per-event filtering
+      x-audit:
+        eventType: audit-read
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+  /api/v1/organizations/{orgId}/audit-events/{id}:
+    get:
+      operationId: getAuditEvent
+      summary: Get permitted audit event details
+      description: 'Authorization: audit.read. Scope: organization and event scope.
+        Resolve requested IDs from authoritative ownership/membership; visibility
+        is not authorization. Return 404 for concealed resource existence. No client
+        tenant/PDP decision field is trusted.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: orgId
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id001
+        description: Untrusted correlation hint; server validates or replaces it.
+      responses:
+        '200':
+          description: Get permitted audit event details completed under current policy.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditEvent'
+              example:
+                schemaVersion: v1alpha1
+                auditEventId: audit-1
+                eventType: authorization-denied
+                occurredAt: '2026-01-01T00:00:00Z'
+                principal: *id007
+                scope:
+                  type: workspace
+                  organizationId: org-bank
+                  workspaceId: ws-branch
+                action: query.execute
+                outcome: denied
+                reasonCode: missing-permission
+                requestId: request-1
+                correlationId: corr-1
+                classification: internal
+                redactedMetadata: {}
+                actorResolution: authenticated
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id002
+      x-authorization: audit.read
+      x-tenant-scope: organization and event scope
+      x-audit:
+        eventType: audit-read
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+  /api/v1/organizations/{orgId}/policies/{id}/publications:
+    post:
+      operationId: publishPolicy
+      summary: Publish validated policy revision
+      description: 'Authorization: policy.publish. Direct publishing remains available
+        under organization policy, with mandatory validation/security; human approval
+        only when configured.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: orgId
+        in: path
+        required: true
+        schema: &id017
+          type: string
+          pattern: ^[a-z][a-z0-9._-]{0,127}$
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: id
+        in: path
+        required: true
+        schema: *id017
+        description: Requested resource selector; server verifies authoritative scope/membership.
+      - name: X-Correlation-ID
+        in: header
+        required: false
+        schema: *id017
+        description: Untrusted correlation hint; server validates or replaces it.
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+        example: publish-policy-synthetic-1
+        description: Verified subject/action/tenant and request digest binding.
+      responses:
+        '401':
+          description: Missing/invalid/revoked authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: &id018
+                code: POLICY_UNAVAILABLE
+                message: Operation not permitted
+                correlationId: corr-1
+                retryable: false
+        '404':
+          description: Resource missing or deliberately concealed from this caller.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id018
+        '429':
+          description: Admission or rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id018
+        '500':
+          description: Sanitized internal failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id018
+        '503':
+          description: Required policy, audit, identity or persistence dependency
+            unavailable; fail closed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id018
+        '400':
+          description: Malformed request or idempotency header.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id018
+        '409':
+          description: Version, uniqueness or idempotency conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id018
+        '422':
+          description: Structurally/semantically invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id018
+        '201':
+          description: Authorized immutable policy revision publication; no client-supplied
+            policy decision is trusted.
+          headers:
+            X-Correlation-ID:
+              description: Server correlation identifier.
+              schema: *id017
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  publicationId:
+                    type: string
+                    pattern: ^[a-z][a-z0-9._-]{0,127}$
+                  policyRevision:
+                    $ref: ../../../schemas/platform/foundation.schema.json#/$defs/ResourceReference
+                  version:
+                    type: integer
+                    minimum: 1
+                required:
+                - publicationId
+                - policyRevision
+                - version
+                additionalProperties: false
+              example:
+                publicationId: publication-1
+                policyRevision:
+                  resourceId: policy-sales
+                  revision: rev-1
+                version: 1
+      x-authorization: policy.publish
+      x-tenant-scope: organization
+      x-audit:
+        eventType: policy-change
+        required: true
+      x-validation:
+      - Reject unknown fields; apply referenced JSON Schema.
+      - Verify all cross-resource scope relationships.
+      - Require current permission and enforce organization constraints.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                policyRevision:
+                  $ref: ../../../schemas/platform/foundation.schema.json#/$defs/ResourceReference
+              required:
+              - policyRevision
+              additionalProperties: false
+            example:
+              policyRevision:
+                resourceId: policy-sales
+                revision: rev-1
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Provider-independent verified platform session or service credential;
+        OIDC integration is provisional.
+  schemas:
+    Principal:
+      $ref: ../../../schemas/platform/foundation.schema.json#/$defs/Principal
+    Organization:
+      $ref: ../../../schemas/platform/foundation.schema.json#/$defs/Organization
+    Workspace:
+      $ref: ../../../schemas/platform/foundation.schema.json#/$defs/Workspace
+    OrganizationMembership:
+      $ref: ../../../schemas/platform/foundation.schema.json#/$defs/OrganizationMembership
+    WorkspaceMembership:
+      $ref: ../../../schemas/platform/foundation.schema.json#/$defs/WorkspaceMembership
+    Role:
+      $ref: ../../../schemas/platform/foundation.schema.json#/$defs/Role
+    RoleAssignment:
+      $ref: ../../../schemas/platform/foundation.schema.json#/$defs/RoleAssignment
+    Permission:
+      $ref: ../../../schemas/platform/foundation.schema.json#/$defs/Permission
+    SecretReference:
+      $ref: ../../../schemas/platform/foundation.schema.json#/$defs/SecretReference
+    AuditEvent:
+      $ref: ../../../schemas/platform/foundation.schema.json#/$defs/AuditEvent
+    Error:
+      $ref: ../../../schemas/platform/foundation.schema.json#/$defs/Error
+    Pagination:
+      $ref: ../../../schemas/platform/foundation.schema.json#/$defs/Pagination
+    ServiceAccount:
+      $ref: ../../../schemas/platform/foundation.schema.json#/$defs/ServiceAccount
+    Policy:
+      $ref: ../../../schemas/policies/policy.schema.json

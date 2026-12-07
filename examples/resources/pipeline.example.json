@@ -1,0 +1,67 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "kind": "Pipeline",
+  "metadata": {
+    "id": "pipeline-sales",
+    "name": "pipeline-sales",
+    "organizationId": "org-synthetic",
+    "workspaceId": "ws-synthetic",
+    "ownerId": "user-synthetic"
+  },
+  "spec": {
+    "nodes": [
+      {
+        "id": "input",
+        "type": "SemanticQuery",
+        "config": {
+          "query": {
+            "semanticModelRef": {
+              "resourceId": "model-sales",
+              "revision": "rev-1"
+            },
+            "metrics": [
+              {
+                "resourceId": "metric-revenue",
+                "revision": "rev-1"
+              }
+            ],
+            "dimensions": [
+              "region"
+            ],
+            "filters": [],
+            "limit": 100,
+            "qualityPolicy": "strict"
+          }
+        }
+      },
+      {
+        "id": "output",
+        "type": "StructuredOutput",
+        "config": {
+          "columns": [
+            "region",
+            "revenue"
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "fromNode": "input",
+        "fromPort": "dataset",
+        "toNode": "output",
+        "toPort": "dataset"
+      }
+    ],
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "limits": {
+      "timeoutSeconds": 30,
+      "maxRows": 100,
+      "memoryMiB": 256
+    }
+  }
+}

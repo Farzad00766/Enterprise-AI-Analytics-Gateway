@@ -1,0 +1,1382 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/eaag/v1alpha1/platform/foundation.schema.json",
+  "title": "foundation.schema",
+  "$comment": "Draft Phase 0.1 contract; no runtime behavior implemented.",
+  "$defs": {
+    "PrincipalType": {
+      "enum": [
+        "human-user",
+        "service-account",
+        "external-application",
+        "mcp-client",
+        "runtime-identity"
+      ]
+    },
+    "PrincipalReference": {
+      "type": "object",
+      "properties": {
+        "principalId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "principalType": {
+          "$ref": "#/$defs/PrincipalType"
+        }
+      },
+      "required": [
+        "principalId",
+        "principalType"
+      ],
+      "additionalProperties": false
+    },
+    "ResourceReference": {
+      "type": "object",
+      "properties": {
+        "resourceId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        }
+      },
+      "required": [
+        "resourceId",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "ConcurrencyVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "OrganizationSettings": {
+      "type": "object",
+      "properties": {
+        "businessTimezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "locale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "retentionPolicyRef": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "localityPolicyRef": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        }
+      },
+      "required": [
+        "businessTimezone",
+        "locale"
+      ],
+      "additionalProperties": false
+    },
+    "Organization": {
+      "type": "object",
+      "properties": {
+        "organizationId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "status": {
+          "enum": [
+            "active",
+            "suspended"
+          ]
+        },
+        "owner": {
+          "$ref": "#/$defs/PrincipalReference"
+        },
+        "settings": {
+          "$ref": "#/$defs/OrganizationSettings"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "organizationId",
+        "name",
+        "status",
+        "owner",
+        "settings",
+        "version",
+        "createdAt",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "OrganizationMembership": {
+      "type": "object",
+      "properties": {
+        "organizationId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "principalId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "revoked"
+          ]
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "organizationId",
+        "principalId",
+        "status",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "Workspace": {
+      "type": "object",
+      "properties": {
+        "workspaceId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "organizationId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "owner": {
+          "$ref": "#/$defs/PrincipalReference"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "archived"
+          ]
+        },
+        "settings": {
+          "type": "object",
+          "properties": {
+            "businessTimezone": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "policyRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ResourceReference"
+              },
+              "minItems": 0,
+              "maxItems": 256
+            }
+          },
+          "required": [
+            "policyRefs"
+          ],
+          "additionalProperties": false
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "workspaceId",
+        "organizationId",
+        "name",
+        "owner",
+        "status",
+        "settings",
+        "version",
+        "createdAt",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "WorkspaceMembership": {
+      "type": "object",
+      "properties": {
+        "organizationId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "workspaceId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "principalId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "revoked"
+          ]
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "organizationId",
+        "workspaceId",
+        "principalId",
+        "status",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "GroupMembership": {
+      "type": "object",
+      "properties": {
+        "organizationId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "groupId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "principalId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "organizationId",
+        "groupId",
+        "principalId",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "Permission": {
+      "type": "object",
+      "properties": {
+        "permissionId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "scopeType": {
+          "enum": [
+            "platform",
+            "organization",
+            "workspace",
+            "resource"
+          ]
+        }
+      },
+      "required": [
+        "permissionId",
+        "description",
+        "scopeType"
+      ],
+      "additionalProperties": false
+    },
+    "Scope": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "platform"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "organization"
+            },
+            "organizationId": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+            }
+          },
+          "required": [
+            "type",
+            "organizationId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "workspace"
+            },
+            "organizationId": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+            },
+            "workspaceId": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+            }
+          },
+          "required": [
+            "type",
+            "organizationId",
+            "workspaceId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "resource"
+            },
+            "organizationId": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+            },
+            "workspaceId": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+            }
+          },
+          "required": [
+            "type",
+            "organizationId",
+            "resourceId"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Role": {
+      "type": "object",
+      "properties": {
+        "roleId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "permissions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+          },
+          "minItems": 1,
+          "maxItems": 256
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "roleId",
+        "name",
+        "scope",
+        "permissions",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "RoleAssignment": {
+      "type": "object",
+      "properties": {
+        "assignmentId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "principal": {
+          "$ref": "#/$defs/PrincipalReference"
+        },
+        "roleId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "enum": [
+            "active",
+            "revoked"
+          ]
+        }
+      },
+      "required": [
+        "assignmentId",
+        "principal",
+        "roleId",
+        "scope",
+        "version",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "Principal": {
+      "type": "object",
+      "properties": {
+        "principalId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "principalType": {
+          "$ref": "#/$defs/PrincipalType"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "status": {
+          "enum": [
+            "active",
+            "disabled"
+          ]
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "principalId",
+        "principalType",
+        "displayName",
+        "status",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "ServiceAccount": {
+      "type": "object",
+      "properties": {
+        "principal": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Principal"
+            },
+            {
+              "properties": {
+                "principalType": {
+                  "const": "service-account"
+                }
+              }
+            }
+          ]
+        },
+        "organizationId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "credentialRef": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "principal",
+        "organizationId",
+        "credentialRef"
+      ],
+      "additionalProperties": false
+    },
+    "AuthenticationContext": {
+      "type": "object",
+      "properties": {
+        "issuer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "sessionId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "authenticatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "methods": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "password",
+              "oidc",
+              "certificate",
+              "service-token"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 256
+        },
+        "strength": {
+          "enum": [
+            "single-factor",
+            "multi-factor",
+            "workload"
+          ]
+        }
+      },
+      "required": [
+        "issuer",
+        "subject",
+        "sessionId",
+        "authenticatedAt",
+        "expiresAt",
+        "methods",
+        "strength"
+      ],
+      "additionalProperties": false
+    },
+    "AuthenticatedIdentity": {
+      "type": "object",
+      "properties": {
+        "principal": {
+          "$ref": "#/$defs/PrincipalReference"
+        },
+        "authentication": {
+          "$ref": "#/$defs/AuthenticationContext"
+        }
+      },
+      "required": [
+        "principal",
+        "authentication"
+      ],
+      "additionalProperties": false
+    },
+    "DelegationContext": {
+      "type": "object",
+      "properties": {
+        "originalPrincipal": {
+          "$ref": "#/$defs/PrincipalReference"
+        },
+        "runtimePrincipal": {
+          "$ref": "#/$defs/PrincipalReference"
+        },
+        "audience": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "capabilityId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "allowedActions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+          },
+          "minItems": 1,
+          "maxItems": 256
+        }
+      },
+      "required": [
+        "originalPrincipal",
+        "runtimePrincipal",
+        "audience",
+        "capabilityId",
+        "expiresAt",
+        "allowedActions"
+      ],
+      "additionalProperties": false
+    },
+    "TenantContext": {
+      "type": "object",
+      "properties": {
+        "principal": {
+          "$ref": "#/$defs/PrincipalReference"
+        },
+        "organizationId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "workspaceId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "authenticationContext": {
+          "$ref": "#/$defs/AuthenticationContext"
+        },
+        "requestId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "correlationId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "authorizationContextReference": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "delegationContext": {
+          "$ref": "#/$defs/DelegationContext"
+        }
+      },
+      "required": [
+        "principal",
+        "organizationId",
+        "authenticationContext",
+        "requestId",
+        "correlationId",
+        "authorizationContextReference"
+      ],
+      "additionalProperties": false
+    },
+    "ResourceOwnership": {
+      "type": "object",
+      "properties": {
+        "resourceId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "resourceKind": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "organizationId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "workspaceId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "owner": {
+          "$ref": "#/$defs/PrincipalReference"
+        },
+        "creator": {
+          "$ref": "#/$defs/PrincipalReference"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "scope": {
+          "enum": [
+            "organization",
+            "workspace"
+          ]
+        },
+        "sharingGrantIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        }
+      },
+      "required": [
+        "resourceId",
+        "resourceKind",
+        "organizationId",
+        "owner",
+        "creator",
+        "createdAt",
+        "updatedAt",
+        "scope",
+        "sharingGrantIds"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "scope": {
+                "const": "workspace"
+              }
+            },
+            "required": [
+              "scope"
+            ]
+          },
+          "then": {
+            "required": [
+              "workspaceId"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "workspaceId"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "PlatformResourceOwnership": {
+      "type": "object",
+      "properties": {
+        "resourceId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "resourceKind": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "scope": {
+          "const": "platform"
+        },
+        "owner": {
+          "$ref": "#/$defs/PrincipalReference"
+        },
+        "creator": {
+          "$ref": "#/$defs/PrincipalReference"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "resourceId",
+        "resourceKind",
+        "scope",
+        "owner",
+        "creator",
+        "createdAt",
+        "updatedAt",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "SharingGrant": {
+      "type": "object",
+      "properties": {
+        "grantId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "organizationId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "resourceRef": {
+          "$ref": "#/$defs/ResourceReference"
+        },
+        "consumerWorkspaceId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+          },
+          "minItems": 1,
+          "maxItems": 256
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "grantId",
+        "organizationId",
+        "resourceRef",
+        "consumerWorkspaceId",
+        "actions",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "SecretReference": {
+      "type": "object",
+      "properties": {
+        "secretId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "providerId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "purpose": {
+          "enum": [
+            "source-read",
+            "identity-signing",
+            "service-auth",
+            "llm-provider",
+            "analytical-export"
+          ]
+        }
+      },
+      "required": [
+        "secretId",
+        "providerId",
+        "scope",
+        "version",
+        "purpose"
+      ],
+      "additionalProperties": false
+    },
+    "SecretAccessContext": {
+      "type": "object",
+      "properties": {
+        "tenantContext": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/TenantContext"
+            },
+            {
+              "$ref": "#/$defs/PlatformContext"
+            }
+          ]
+        },
+        "workload": {
+          "$ref": "#/$defs/PrincipalReference"
+        },
+        "audience": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "capabilityId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "tenantContext",
+        "workload",
+        "audience",
+        "capabilityId",
+        "purpose",
+        "expiresAt"
+      ],
+      "additionalProperties": false
+    },
+    "SecretRotationPolicy": {
+      "type": "object",
+      "properties": {
+        "rotationMode": {
+          "enum": [
+            "manual",
+            "scheduled"
+          ]
+        },
+        "maxAgeSeconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "revokePriorVersion": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "rotationMode",
+        "revokePriorVersion"
+      ],
+      "additionalProperties": false
+    },
+    "SecretResolutionResult": {
+      "type": "object",
+      "properties": {
+        "handleId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "secretReference": {
+          "$ref": "#/$defs/SecretReference"
+        },
+        "audience": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "connect-read-only",
+              "sign",
+              "authenticate-provider"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 256
+        }
+      },
+      "required": [
+        "handleId",
+        "secretReference",
+        "audience",
+        "expiresAt",
+        "capabilities"
+      ],
+      "additionalProperties": false
+    },
+    "Error": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "enum": [
+            "INVALID_ARGUMENT",
+            "UNAUTHENTICATED",
+            "FORBIDDEN",
+            "NOT_FOUND",
+            "CONFLICT",
+            "POLICY_UNAVAILABLE",
+            "UNSUPPORTED_CAPABILITY",
+            "LIMIT_EXCEEDED",
+            "DEADLINE_EXCEEDED",
+            "CANCELLED",
+            "INTERNAL_ERROR"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "requestId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "correlationId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              }
+            },
+            "required": [
+              "field",
+              "reason"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 256
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "correlationId",
+        "retryable"
+      ],
+      "additionalProperties": false
+    },
+    "Pagination": {
+      "type": "object",
+      "properties": {
+        "hasMore": {
+          "type": "boolean"
+        },
+        "nextCursor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "hasMore",
+        "nextCursor"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "hasMore": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "nextCursor": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "nextCursor": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AuditEvent": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "v1alpha1"
+        },
+        "auditEventId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "eventType": {
+          "enum": [
+            "authentication",
+            "authorization-denied",
+            "membership-change",
+            "role-assignment",
+            "policy-change",
+            "secret-access",
+            "resource-publish",
+            "discovery",
+            "query-execution",
+            "tool-execution",
+            "pipeline-execution",
+            "ai-exposure",
+            "bi-export",
+            "configuration-import",
+            "configuration-export",
+            "extension-install",
+            "organization-change",
+            "workspace-change",
+            "principal-change",
+            "secret-metadata-change",
+            "audit-read",
+            "resource-read",
+            "policy-preview"
+          ]
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "principal": {
+          "$ref": "#/$defs/PrincipalReference"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "action": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "resource": {
+          "type": "object",
+          "properties": {
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+            },
+            "kind": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+            }
+          },
+          "required": [
+            "resourceId",
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        "outcome": {
+          "enum": [
+            "succeeded",
+            "denied",
+            "failed",
+            "cancelled"
+          ]
+        },
+        "reasonCode": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "requestId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "correlationId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "executionId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "policyDecisionId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "classification": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "redactedMetadata": {
+          "type": "object",
+          "properties": {
+            "changedFieldNames": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+              },
+              "minItems": 0,
+              "maxItems": 256
+            },
+            "attemptId": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+            },
+            "destinationId": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "actorResolution": {
+          "enum": [
+            "authenticated",
+            "unresolved"
+          ]
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "auditEventId",
+        "eventType",
+        "occurredAt",
+        "scope",
+        "action",
+        "outcome",
+        "reasonCode",
+        "requestId",
+        "correlationId",
+        "classification",
+        "redactedMetadata",
+        "actorResolution"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "actorResolution": {
+                "const": "authenticated"
+              }
+            },
+            "required": [
+              "actorResolution"
+            ]
+          },
+          "then": {
+            "required": [
+              "principal"
+            ]
+          },
+          "else": {
+            "properties": {
+              "eventType": {
+                "const": "authentication"
+              },
+              "outcome": {
+                "enum": [
+                  "denied",
+                  "failed"
+                ]
+              }
+            },
+            "not": {
+              "required": [
+                "principal"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "PlatformContext": {
+      "type": "object",
+      "properties": {
+        "principal": {
+          "$ref": "#/$defs/PrincipalReference"
+        },
+        "authenticationContext": {
+          "$ref": "#/$defs/AuthenticationContext"
+        },
+        "requestId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "correlationId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "authorizationContextReference": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "delegationContext": {
+          "$ref": "#/$defs/DelegationContext"
+        },
+        "scopeType": {
+          "const": "platform"
+        }
+      },
+      "required": [
+        "principal",
+        "authenticationContext",
+        "requestId",
+        "correlationId",
+        "authorizationContextReference",
+        "scopeType"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$ref": "#/$defs/TenantContext"
+}

@@ -1,0 +1,36 @@
+{
+  "scope": "engineering foundation only; no production behavior tested",
+  "command": "python scripts/validate_foundation.py --require-jsonschema",
+  "passed": true,
+  "counts": {
+    "relativeMarkdownLinks": 2089,
+    "markdownFiles": 352,
+    "adrs": 59,
+    "requirementAndAcceptanceDefinitions": 267,
+    "requiredDocumentationPages": 203,
+    "schemas": 15,
+    "mappedExamples": 20,
+    "positiveExamplesValidated": 20,
+    "negativeStructuralMutationsRejected": 151
+  },
+  "validationDependencyVersions": {
+    "jsonschema": "4.26.0",
+    "referencing": "0.37.0",
+    "jsonschema-specifications": "2025.9.1",
+    "attrs": "26.1.0",
+    "rpds-py": "2026.9.1",
+    "typing-extensions": "4.16.0"
+  },
+  "errors": [],
+  "warnings": [],
+  "notValidated": [
+    "production functionality/security",
+    "technology licensing",
+    "dependency compatibility",
+    "MCP/BI/SQL integration",
+    "deployment/air-gap/recovery",
+    "performance/SLO",
+    "Mermaid rendering",
+    "semantic authorization/referential integrity by JSON Schema"
+  ]
+}

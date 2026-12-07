@@ -1,0 +1,10 @@
+{
+  "scope": "Isolated domain/fake adapters and structural checks; no enabled service",
+  "suite": "architecture",
+  "testsRun": 11,
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "passed": true,
+  "output": "test_actual_graph_has_no_forbidden_edges_or_cycles (test_slice_boundaries.ImportBoundaryTests.test_actual_graph_has_no_forbidden_edges_or_cycles) ... ok\ntest_all_implemented_modules_import_without_network_initialization (test_slice_boundaries.ImportBoundaryTests.test_all_implemented_modules_import_without_network_initialization) ... ok\ntest_application_cannot_import_host (test_slice_boundaries.ImportBoundaryTests.test_application_cannot_import_host) ... ok\ntest_cycle_fixture_detected (test_slice_boundaries.ImportBoundaryTests.test_cycle_fixture_detected) ... ok\ntest_dynamic_execution_imports_detected (test_slice_boundaries.ImportBoundaryTests.test_dynamic_execution_imports_detected) ... ok\ntest_fake_import_only_in_explicit_isolated_host (test_slice_boundaries.ImportBoundaryTests.test_fake_import_only_in_explicit_isolated_host) ... ok\ntest_foreign_context_internals_detected (test_slice_boundaries.ImportBoundaryTests.test_foreign_context_internals_detected) ... ok\ntest_from_import_alias_cannot_hide_foreign_internal_module (test_slice_boundaries.ImportBoundaryTests.test_from_import_alias_cannot_hide_foreign_internal_module) ... ok\ntest_production_and_implicit_modes_cannot_wire_fakes (test_slice_boundaries.ImportBoundaryTests.test_production_and_implicit_modes_cannot_wire_fakes) ... ok\ntest_prohibited_domain_imports_detected (test_slice_boundaries.ImportBoundaryTests.test_prohibited_domain_imports_detected) ... ok\ntest_relative_imports_are_resolved (test_slice_boundaries.ImportBoundaryTests.test_relative_imports_are_resolved) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.325s\n\nOK\n"
+}

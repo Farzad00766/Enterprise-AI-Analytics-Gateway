@@ -1,0 +1,18 @@
+{
+  "resourceId": "model-bank",
+  "resourceKind": "SemanticModel",
+  "organizationId": "org-bank",
+  "workspaceId": "ws-branch",
+  "owner": {
+    "principalId": "user-manager",
+    "principalType": "human-user"
+  },
+  "creator": {
+    "principalId": "user-manager",
+    "principalType": "human-user"
+  },
+  "createdAt": "2026-01-01T00:00:00Z",
+  "updatedAt": "2026-01-01T00:00:00Z",
+  "scope": "workspace",
+  "sharingGrantIds": []
+}

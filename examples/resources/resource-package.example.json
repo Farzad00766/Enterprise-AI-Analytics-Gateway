@@ -1,0 +1,29 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "kind": "ResourcePack",
+  "metadata": {
+    "id": "pack-synthetic",
+    "name": "pack-synthetic",
+    "organizationId": "org-synthetic",
+    "workspaceId": "ws-synthetic",
+    "ownerId": "user-synthetic"
+  },
+  "spec": {
+    "packageVersion": "0.1.0",
+    "resources": [
+      {
+        "path": "resources/model-sales.json",
+        "resourceRef": {
+          "resourceId": "model-sales",
+          "revision": "rev-1"
+        },
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "dependencies": [],
+    "secretBindingsRequired": [
+      "secret-ref-synthetic"
+    ],
+    "containsBusinessData": false
+  }
+}

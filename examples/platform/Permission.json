@@ -1,0 +1,5 @@
+{
+  "permissionId": "resource.read",
+  "description": "Read permitted resource definition",
+  "scopeType": "resource"
+}

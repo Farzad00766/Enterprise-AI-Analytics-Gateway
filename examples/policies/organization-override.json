@@ -1,0 +1,40 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "kind": "Policy",
+  "metadata": {
+    "id": "policy-organization-override",
+    "name": "policy-sales",
+    "organizationId": "org-bank",
+    "ownerId": "user-manager"
+  },
+  "spec": {
+    "effect": "deny",
+    "subjects": [
+      "group-analysts"
+    ],
+    "actions": [
+      "resource.read",
+      "query.execute"
+    ],
+    "resources": [
+      "model-bank"
+    ],
+    "conditions": [
+      {
+        "op": "eq",
+        "left": {
+          "kind": "attribute",
+          "namespace": "resource",
+          "path": "classification",
+          "valueType": "string"
+        },
+        "right": {
+          "kind": "literal",
+          "valueType": "string",
+          "value": "restricted"
+        }
+      }
+    ],
+    "obligations": []
+  }
+}

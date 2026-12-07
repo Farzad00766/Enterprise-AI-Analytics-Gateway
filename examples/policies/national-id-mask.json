@@ -1,0 +1,55 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "kind": "Policy",
+  "metadata": {
+    "id": "policy-national-id-mask",
+    "name": "policy-sales",
+    "organizationId": "org-bank",
+    "workspaceId": "ws-branch",
+    "ownerId": "user-manager"
+  },
+  "spec": {
+    "effect": "permit",
+    "subjects": [
+      "group-analysts"
+    ],
+    "actions": [
+      "resource.read",
+      "query.execute"
+    ],
+    "resources": [
+      "model-bank"
+    ],
+    "conditions": [
+      {
+        "op": "exists",
+        "operand": {
+          "kind": "attribute",
+          "namespace": "resource",
+          "path": "classification",
+          "valueType": "string"
+        }
+      }
+    ],
+    "obligations": [
+      {
+        "type": "column-mask",
+        "mandatory": true,
+        "parameters": {
+          "column": "national-id",
+          "strategy": "last-four"
+        },
+        "scope": {
+          "type": "workspace",
+          "organizationId": "org-bank",
+          "workspaceId": "ws-branch"
+        },
+        "enforcementPoints": [
+          "result-manager"
+        ],
+        "failureBehavior": "deny",
+        "auditRequired": true
+      }
+    ]
+  }
+}

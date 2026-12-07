@@ -1,0 +1,65 @@
+{
+  "status": "Future policy semantic/runtime fixtures; structural schema validation does not evaluate these outcomes",
+  "cases": [
+    {
+      "policyExample": "branch-manager.json",
+      "positiveAssertion": "Branch A manager sees only Branch A rows",
+      "negativeAssertion": "Query branch B rows; row predicate filters or rejects according to request semantics",
+      "runtimeEvidence": "Not executed"
+    },
+    {
+      "policyExample": "national-id-mask.json",
+      "positiveAssertion": "Permitted user sees last-four masked identifier",
+      "negativeAssertion": "Attempt original identifier export, predicate or derived recovery; deny without separate approved policy",
+      "runtimeEvidence": "Not executed"
+    },
+    {
+      "policyExample": "deny-external-llm.json",
+      "positiveAssertion": "Non-AI authorized read remains usable",
+      "negativeAssertion": "Send result to external LLM without exposure grant; deny egress",
+      "runtimeEvidence": "Not executed"
+    },
+    {
+      "policyExample": "deny-bi-export.json",
+      "positiveAssertion": "Authorized governed internal read succeeds",
+      "negativeAssertion": "BI extraction/export without independent grant; deny",
+      "runtimeEvidence": "Not executed"
+    },
+    {
+      "policyExample": "workspace-restriction.json",
+      "positiveAssertion": "Resource and active verified workspace match",
+      "negativeAssertion": "Foreign workspace ID even under same organization; deny",
+      "runtimeEvidence": "Not executed"
+    },
+    {
+      "policyExample": "result-size.json",
+      "positiveAssertion": "Bounded result below max rows/bytes delivered",
+      "negativeAssertion": "Excess output denied or explicitly labelled permitted truncation, never silent completeness",
+      "runtimeEvidence": "Not executed"
+    },
+    {
+      "policyExample": "organization-override.json",
+      "positiveAssertion": "Workspace grant within organization constraints",
+      "negativeAssertion": "Workspace permit conflicts with organization deny; deny wins",
+      "runtimeEvidence": "Not executed"
+    },
+    {
+      "policyExample": "service-tool.json",
+      "positiveAssertion": "Scoped permitted service invokes approved tool",
+      "negativeAssertion": "Disabled/revoked/foreign service identity; deny",
+      "runtimeEvidence": "Not executed"
+    },
+    {
+      "policyExample": "mcp-discovery.json",
+      "positiveAssertion": "Allowed consumer sees approved descriptor",
+      "negativeAssertion": "Known hidden tool ID not disclosed or callable",
+      "runtimeEvidence": "Not executed"
+    },
+    {
+      "policyExample": "cross-tenant-deny.json",
+      "positiveAssertion": "Verified principal and resource same organization",
+      "negativeAssertion": "Foreign organization reference/header/cursor; deny",
+      "runtimeEvidence": "Not executed"
+    }
+  ]
+}

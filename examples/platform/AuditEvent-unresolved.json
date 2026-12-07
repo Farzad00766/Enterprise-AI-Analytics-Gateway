@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "v1alpha1",
+  "auditEventId": "audit-1",
+  "eventType": "authentication",
+  "occurredAt": "2026-01-01T00:00:00Z",
+  "scope": {
+    "type": "platform"
+  },
+  "action": "authentication.login",
+  "outcome": "denied",
+  "reasonCode": "missing-permission",
+  "requestId": "request-1",
+  "correlationId": "corr-1",
+  "classification": "internal",
+  "redactedMetadata": {},
+  "actorResolution": "unresolved"
+}

@@ -1,0 +1,852 @@
+{
+  "status": "draft inventory; no runtime behavior certified",
+  "schemas": [
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/events/analytical-event.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "analytical-event",
+      "owner": "Intelligence Monitoring",
+      "path": "schemas/events/analytical-event.schema.json",
+      "documentation": "docs/06-contracts/event-envelope.md",
+      "relatedAdrs": [
+        "ADR-002",
+        "ADR-015",
+        "ADR-032"
+      ],
+      "phase": "P2 analytical event delivery",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/resources/analytical-event.example.json"
+      ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/extensions/extension-manifest.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "extension-manifest",
+      "owner": "Extension Management",
+      "path": "schemas/extensions/extension-manifest.schema.json",
+      "documentation": "docs/06-contracts/extension-manifest.md",
+      "relatedAdrs": [
+        "ADR-024",
+        "ADR-025",
+        "ADR-032"
+      ],
+      "phase": "Contract boundary now; executable/marketplace enablement independently gated",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/resources/extension-manifest.example.json"
+      ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/pipeline/pipeline.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "pipeline",
+      "owner": "Analytics Pipeline",
+      "path": "schemas/pipeline/pipeline.schema.json",
+      "documentation": "docs/06-contracts/pipeline-dsl.md",
+      "relatedAdrs": [
+        "ADR-013",
+        "ADR-014",
+        "ADR-032"
+      ],
+      "phase": "6",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/resources/pipeline.example.json",
+        "examples/pipelines/sales.json"
+      ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/platform/foundation.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "foundation.schema",
+      "owner": "Organization/Identity/Governance/Secret/Audit (definition-owned)",
+      "path": "schemas/platform/foundation.schema.json",
+      "documentation": "docs/06-contracts/platform-foundation.md",
+      "relatedAdrs": [
+        "ADR-007",
+        "ADR-020",
+        "ADR-032",
+        "ADR-035",
+        "ADR-039",
+        "ADR-040"
+      ],
+      "phase": "1",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/platform/PrincipalType.json",
+        "examples/platform/PrincipalReference.json",
+        "examples/platform/ResourceReference.json",
+        "examples/platform/ConcurrencyVersion.json",
+        "examples/platform/OrganizationSettings.json",
+        "examples/platform/Organization.json",
+        "examples/platform/OrganizationMembership.json",
+        "examples/platform/Workspace.json",
+        "examples/platform/WorkspaceMembership.json",
+        "examples/platform/GroupMembership.json",
+        "examples/platform/Permission.json",
+        "examples/platform/Scope.json",
+        "examples/platform/Role.json",
+        "examples/platform/RoleAssignment.json",
+        "examples/platform/Principal.json",
+        "examples/platform/ServiceAccount.json",
+        "examples/platform/AuthenticationContext.json",
+        "examples/platform/AuthenticatedIdentity.json",
+        "examples/platform/DelegationContext.json",
+        "examples/platform/TenantContext.json",
+        "examples/platform/ResourceOwnership.json",
+        "examples/platform/PlatformResourceOwnership.json",
+        "examples/platform/SharingGrant.json",
+        "examples/platform/SecretReference.json",
+        "examples/platform/SecretAccessContext.json",
+        "examples/platform/SecretRotationPolicy.json",
+        "examples/platform/Error.json",
+        "examples/platform/Pagination.json",
+        "examples/platform/AuditEvent.json",
+        "examples/platform/SecretResolutionResult.json",
+        "examples/platform/invalid-Organization.json",
+        "examples/platform/invalid-WorkspaceMembership.json",
+        "examples/platform/invalid-TenantContext.json",
+        "examples/platform/invalid-RoleAssignment.json",
+        "examples/platform/invalid-SecretReference.json",
+        "examples/platform/invalid-AuditEvent.json",
+        "examples/platform/invalid-principal-type.json",
+        "examples/platform/invalid-plaintext.json",
+        "examples/platform/PlatformContext.json",
+        "examples/platform/AuditEvent-unresolved.json"
+      ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/policies/decision.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "decision.schema",
+      "owner": "Data Governance",
+      "path": "schemas/policies/decision.schema.json",
+      "documentation": "docs/06-contracts/policy-dsl.md",
+      "relatedAdrs": [
+        "ADR-020",
+        "ADR-021",
+        "ADR-032",
+        "ADR-039"
+      ],
+      "phase": "1",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/policies/decision-request.json",
+        "examples/policies/decision-response.json",
+        "examples/policies/obligation.json",
+        "examples/policies/invalid-obligation.json",
+        "examples/policies/platform-decision-request.json"
+      ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/policies/expression.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "expression.schema",
+      "owner": "Data Governance",
+      "path": "schemas/policies/expression.schema.json",
+      "documentation": "docs/06-contracts/policy-dsl.md",
+      "relatedAdrs": [
+        "ADR-020",
+        "ADR-021",
+        "ADR-032",
+        "ADR-039"
+      ],
+      "phase": "1",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/policies/invalid-expression.json",
+        "examples/policies/expression.json"
+      ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/policies/policy.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "policy",
+      "owner": "Data Governance",
+      "path": "schemas/policies/policy.schema.json",
+      "documentation": "docs/06-contracts/policy-dsl.md",
+      "relatedAdrs": [
+        "ADR-020",
+        "ADR-021",
+        "ADR-032",
+        "ADR-039"
+      ],
+      "phase": "1",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/resources/policy.example.json",
+        "examples/policies/sales.json",
+        "examples/policies/branch-manager.json",
+        "examples/policies/national-id-mask.json",
+        "examples/policies/deny-external-llm.json",
+        "examples/policies/deny-bi-export.json",
+        "examples/policies/workspace-restriction.json",
+        "examples/policies/result-size.json",
+        "examples/policies/organization-override.json",
+        "examples/policies/service-tool.json",
+        "examples/policies/mcp-discovery.json",
+        "examples/policies/cross-tenant-deny.json"
+      ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/query/execution-job.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "execution-job",
+      "owner": "Analytical Query / Execution Management",
+      "path": "schemas/query/execution-job.schema.json",
+      "documentation": "docs/06-contracts/query-dsl.md",
+      "relatedAdrs": [
+        "ADR-031",
+        "ADR-032",
+        "ADR-046"
+      ],
+      "phase": "4",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/resources/execution-job.example.json"
+      ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/query/governed-query.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "governed-query.schema",
+      "owner": "Analytical Query / Execution Management",
+      "path": "schemas/query/governed-query.schema.json",
+      "documentation": "docs/06-contracts/query-dsl.md",
+      "relatedAdrs": [
+        "ADR-031",
+        "ADR-032",
+        "ADR-046"
+      ],
+      "phase": "4",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/queries/direct-sql.json",
+        "examples/queries/execution-context.json",
+        "examples/queries/validation-result.json",
+        "examples/queries/invalid-direct-sql.json"
+      ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/query/semantic-query.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "semantic-query",
+      "owner": "Analytical Query / Execution Management",
+      "path": "schemas/query/semantic-query.schema.json",
+      "documentation": "docs/06-contracts/query-dsl.md",
+      "relatedAdrs": [
+        "ADR-031",
+        "ADR-032",
+        "ADR-046"
+      ],
+      "phase": "4",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/resources/semantic-query.example.json"
+      ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/resources/assistant.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "assistant",
+      "owner": "AI Assistant",
+      "path": "schemas/resources/assistant.schema.json",
+      "documentation": "docs/06-contracts/resource-schema.md",
+      "relatedAdrs": [
+        "ADR-032",
+        "ADR-053",
+        "ADR-054",
+        "ADR-056",
+        "ADR-057"
+      ],
+      "phase": "Phase 7",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/resources/assistant.example.json"
+      ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/resources/bi-publication.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "bi-publication.schema",
+      "owner": "BI Integration",
+      "path": "schemas/resources/bi-publication.schema.json",
+      "documentation": "docs/06-contracts/resource-schema.md",
+      "relatedAdrs": [
+        "ADR-017",
+        "ADR-032",
+        "ADR-035"
+      ],
+      "phase": "P1 BI implementation",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/resources/bi-publication.json",
+        "examples/resources/invalid-bi-publication.json"
+      ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/resources/connector-configuration.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "connector-configuration",
+      "owner": "Data Connectivity",
+      "path": "schemas/resources/connector-configuration.schema.json",
+      "documentation": "docs/06-contracts/resource-schema.md",
+      "relatedAdrs": [
+        "ADR-018",
+        "ADR-019",
+        "ADR-032"
+      ],
+      "phase": "Phase 2",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/resources/connector-configuration.example.json"
+      ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/resources/dashboard.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "dashboard.schema",
+      "owner": "Result Management / Analytics Workspace",
+      "path": "schemas/resources/dashboard.schema.json",
+      "documentation": "docs/06-contracts/resource-schema.md",
+      "relatedAdrs": [
+        "ADR-016",
+        "ADR-032",
+        "ADR-035"
+      ],
+      "phase": "P1 dashboard builder",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/resources/dashboard.json",
+        "examples/resources/invalid-dashboard.json"
+      ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/resources/dataset.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "dataset.schema",
+      "owner": "Data Catalog / Result Management",
+      "path": "schemas/resources/dataset.schema.json",
+      "documentation": "docs/06-contracts/resource-schema.md",
+      "relatedAdrs": [
+        "ADR-005",
+        "ADR-032",
+        "ADR-035",
+        "ADR-049"
+      ],
+      "phase": "Phase 2 virtual dataset; P1 managed materialization",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/resources/dataset.json",
+        "examples/resources/invalid-dataset.json"
+      ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/resources/monitor.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "monitor.schema",
+      "owner": "Intelligence Monitoring",
+      "path": "schemas/resources/monitor.schema.json",
+      "documentation": "docs/06-contracts/resource-schema.md",
+      "relatedAdrs": [
+        "ADR-015",
+        "ADR-032",
+        "ADR-035"
+      ],
+      "phase": "P2 continuous monitoring; P1 scheduling separate",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/resources/monitor.json",
+        "examples/resources/invalid-monitor.json"
+      ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/resources/resource-package.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "resource-package",
+      "owner": "Configuration Management",
+      "path": "schemas/resources/resource-package.schema.json",
+      "documentation": "docs/06-contracts/resource-schema.md",
+      "relatedAdrs": [
+        "ADR-032",
+        "ADR-042",
+        "ADR-043",
+        "ADR-045"
+      ],
+      "phase": "P1 import/export; draft foundation only in P0",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/resources/resource-package.example.json"
+      ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/resources/resource.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "resource",
+      "owner": "Configuration Management; kind owners",
+      "path": "schemas/resources/resource.schema.json",
+      "documentation": "docs/06-contracts/resource-schema.md",
+      "relatedAdrs": [
+        "ADR-032",
+        "ADR-036",
+        "ADR-043"
+      ],
+      "phase": "Phase 0/1 contract foundation",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/resources/resource.example.json"
+      ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/results/result-envelope.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "result-envelope",
+      "owner": "Result Management",
+      "path": "schemas/results/result-envelope.schema.json",
+      "documentation": "docs/06-contracts/result-envelope.md",
+      "relatedAdrs": [
+        "ADR-032",
+        "ADR-048",
+        "ADR-049",
+        "ADR-051"
+      ],
+      "phase": "4",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/resources/result-envelope.example.json",
+        "examples/queries/invalid-result.json",
+        "examples/queries/result-failed.json",
+        "examples/queries/result-cancelled.json",
+        "examples/queries/result-partial.json",
+        "examples/queries/result-fallback.json"
+      ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/semantic/logical-type.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "logical-type.schema",
+      "owner": "Semantic Modeling / Business Metrics",
+      "path": "schemas/semantic/logical-type.schema.json",
+      "documentation": "docs/06-contracts/semantic-dsl.md",
+      "relatedAdrs": [
+        "ADR-008",
+        "ADR-031",
+        "ADR-032",
+        "ADR-052"
+      ],
+      "phase": "3",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/semantic-models/decimal-type.json"
+      ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/semantic/metric-expression.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "metric-expression.schema",
+      "owner": "Semantic Modeling / Business Metrics",
+      "path": "schemas/semantic/metric-expression.schema.json",
+      "documentation": "docs/06-contracts/semantic-dsl.md",
+      "relatedAdrs": [
+        "ADR-008",
+        "ADR-031",
+        "ADR-032",
+        "ADR-052"
+      ],
+      "phase": "3",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/metrics/expression.json",
+        "examples/metrics/invalid-function.json",
+        "examples/metrics/invalid-aggregation.json"
+      ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/semantic/metric.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "metric",
+      "owner": "Semantic Modeling / Business Metrics",
+      "path": "schemas/semantic/metric.schema.json",
+      "documentation": "docs/06-contracts/semantic-dsl.md",
+      "relatedAdrs": [
+        "ADR-008",
+        "ADR-031",
+        "ADR-032",
+        "ADR-052"
+      ],
+      "phase": "3",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/resources/metric.example.json",
+        "examples/metrics/revenue.json",
+        "examples/metrics/total-deposits.json",
+        "examples/metrics/unique-customers.json",
+        "examples/metrics/profit.json",
+        "examples/metrics/profit-margin.json",
+        "examples/metrics/npl-ratio.json",
+        "examples/metrics/growth-rate.json",
+        "examples/metrics/average-balance.json",
+        "examples/metrics/conditional-volume.json",
+        "examples/metrics/invalid-grain.json"
+      ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/semantic/semantic-model.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "semantic-model",
+      "owner": "Semantic Modeling / Business Metrics",
+      "path": "schemas/semantic/semantic-model.schema.json",
+      "documentation": "docs/06-contracts/semantic-dsl.md",
+      "relatedAdrs": [
+        "ADR-008",
+        "ADR-031",
+        "ADR-032",
+        "ADR-052"
+      ],
+      "phase": "3",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/resources/semantic-model.example.json",
+        "examples/semantic-models/model-sales.json",
+        "examples/semantic-models/banking.json"
+      ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/tools/analytical-tool.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "analytical-tool",
+      "owner": "AI Tool Management",
+      "path": "schemas/tools/analytical-tool.schema.json",
+      "documentation": "docs/06-contracts/analytical-tool-dsl.md",
+      "relatedAdrs": [
+        "ADR-010",
+        "ADR-011",
+        "ADR-012",
+        "ADR-032"
+      ],
+      "phase": "5",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/resources/analytical-tool.example.json",
+        "examples/mcp-tools/revenue.json"
+      ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/tools/mcp-endpoint.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "mcp-endpoint",
+      "owner": "AI Tool Management",
+      "path": "schemas/tools/mcp-endpoint.schema.json",
+      "documentation": "docs/06-contracts/analytical-tool-dsl.md",
+      "relatedAdrs": [
+        "ADR-010",
+        "ADR-011",
+        "ADR-012",
+        "ADR-032"
+      ],
+      "phase": "5",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/resources/mcp-endpoint.example.json"
+      ]
+    }
+  ],
+  "contracts": [
+    {
+      "contract": "schemas/events/analytical-event.schema.json",
+      "kind": "document",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/extensions/extension-manifest.schema.json",
+      "kind": "document",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/pipeline/pipeline.schema.json",
+      "kind": "document",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/AuditEvent",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/AuthenticatedIdentity",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/AuthenticationContext",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/ConcurrencyVersion",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/DelegationContext",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/Error",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/GroupMembership",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/Organization",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/OrganizationMembership",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/OrganizationSettings",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/Pagination",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/Permission",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/PlatformContext",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/PlatformResourceOwnership",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/Principal",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/PrincipalReference",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/PrincipalType",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/ResourceOwnership",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/ResourceReference",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/Role",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/RoleAssignment",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/Scope",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/SecretAccessContext",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/SecretReference",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/SecretResolutionResult",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/SecretRotationPolicy",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/ServiceAccount",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/SharingGrant",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/TenantContext",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/Workspace",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/foundation.schema.json#/$defs/WorkspaceMembership",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/policies/decision.schema.json#/$defs/Obligation",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/policies/decision.schema.json#/$defs/Request",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/policies/decision.schema.json#/$defs/Response",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/policies/expression.schema.json",
+      "kind": "document",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/policies/policy.schema.json",
+      "kind": "document",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/query/execution-job.schema.json",
+      "kind": "document",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/query/governed-query.schema.json#/$defs/DirectSQLRequest",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/query/governed-query.schema.json#/$defs/ExecutionContext",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/query/governed-query.schema.json#/$defs/ValidationResult",
+      "kind": "definition",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/query/semantic-query.schema.json",
+      "kind": "document",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/resources/assistant.schema.json",
+      "kind": "document",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/resources/bi-publication.schema.json",
+      "kind": "document",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/resources/connector-configuration.schema.json",
+      "kind": "document",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/resources/dashboard.schema.json",
+      "kind": "document",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/resources/dataset.schema.json",
+      "kind": "document",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/resources/monitor.schema.json",
+      "kind": "document",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/resources/resource-package.schema.json",
+      "kind": "document",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/resources/resource.schema.json",
+      "kind": "document",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/results/result-envelope.schema.json",
+      "kind": "document",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/semantic/logical-type.schema.json",
+      "kind": "document",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/semantic/metric-expression.schema.json",
+      "kind": "document",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/semantic/metric.schema.json",
+      "kind": "document",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/semantic/semantic-model.schema.json",
+      "kind": "document",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/tools/analytical-tool.schema.json",
+      "kind": "document",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/tools/mcp-endpoint.schema.json",
+      "kind": "document",
+      "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    }
+  ]
+}

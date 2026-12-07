@@ -1,0 +1,58 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "kind": "Metric",
+  "metadata": {
+    "id": "npl-ratio",
+    "name": "metric-revenue",
+    "organizationId": "org-synthetic",
+    "workspaceId": "ws-synthetic",
+    "ownerId": "user-synthetic"
+  },
+  "spec": {
+    "semanticModelRef": {
+      "resourceId": "model-bank",
+      "revision": "rev-1"
+    },
+    "entity": "account",
+    "dimensions": [
+      "branch-id"
+    ],
+    "unit": "ratio",
+    "category": "ratio",
+    "expression": {
+      "node": "function_call",
+      "function": "safe_divide",
+      "args": [
+        {
+          "node": "aggregation",
+          "function": "sum",
+          "operand": {
+            "node": "attribute_ref",
+            "entity": "account",
+            "attribute": "non-performing-balance"
+          }
+        },
+        {
+          "node": "aggregation",
+          "function": "sum",
+          "operand": {
+            "node": "attribute_ref",
+            "entity": "account",
+            "attribute": "loan-balance"
+          }
+        }
+      ],
+      "onZero": "null"
+    },
+    "grain": [
+      "branch-id"
+    ],
+    "outputType": {
+      "name": "decimal",
+      "nullable": true,
+      "precision": 28,
+      "scale": 6
+    },
+    "dependencies": []
+  }
+}

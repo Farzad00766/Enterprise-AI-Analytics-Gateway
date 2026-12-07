@@ -1,0 +1,65 @@
+{
+  "requestId": "request-1",
+  "tenantContext": {
+    "principal": {
+      "principalId": "user-manager",
+      "principalType": "human-user"
+    },
+    "authenticationContext": {
+      "issuer": "local-synthetic",
+      "subject": "user-manager",
+      "sessionId": "session-1",
+      "authenticatedAt": "2026-01-01T00:00:00Z",
+      "expiresAt": "2026-01-01T01:00:00Z",
+      "methods": [
+        "password"
+      ],
+      "strength": "single-factor"
+    },
+    "requestId": "request-1",
+    "correlationId": "corr-1",
+    "authorizationContextReference": "authz-current-1",
+    "scopeType": "platform"
+  },
+  "subject": {
+    "principal": {
+      "principalId": "user-manager",
+      "principalType": "human-user"
+    },
+    "groupIds": [
+      "group-manager"
+    ],
+    "roleAssignments": [],
+    "trustedAttributes": {
+      "branchId": "branch-a"
+    }
+  },
+  "action": "resource.create",
+  "resource": {
+    "ownership": {
+      "resourceId": "deployment-1",
+      "resourceKind": "Deployment",
+      "scope": "platform",
+      "owner": {
+        "principalId": "user-manager",
+        "principalType": "human-user"
+      },
+      "creator": {
+        "principalId": "user-manager",
+        "principalType": "human-user"
+      },
+      "createdAt": "2026-01-01T00:00:00Z",
+      "updatedAt": "2026-01-01T00:00:00Z",
+      "version": 1
+    },
+    "classification": "internal",
+    "trustedAttributes": {}
+  },
+  "context": {
+    "origin": "rest",
+    "consumerType": "human",
+    "environmentId": "plane-local",
+    "requestedAt": "2026-01-01T00:00:00Z",
+    "trustedAttributes": {}
+  }
+}

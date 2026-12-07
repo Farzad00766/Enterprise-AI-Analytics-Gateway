@@ -1,0 +1,42 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "kind": "Policy",
+  "metadata": {
+    "id": "policy-workspace-restriction",
+    "name": "policy-sales",
+    "organizationId": "org-bank",
+    "workspaceId": "ws-branch",
+    "ownerId": "user-manager"
+  },
+  "spec": {
+    "effect": "permit",
+    "subjects": [
+      "group-analysts"
+    ],
+    "actions": [
+      "resource.read",
+      "query.execute"
+    ],
+    "resources": [
+      "model-bank"
+    ],
+    "conditions": [
+      {
+        "op": "eq",
+        "left": {
+          "kind": "attribute",
+          "namespace": "resource",
+          "path": "workspaceId",
+          "valueType": "string"
+        },
+        "right": {
+          "kind": "attribute",
+          "namespace": "context",
+          "path": "workspaceId",
+          "valueType": "string"
+        }
+      }
+    ],
+    "obligations": []
+  }
+}

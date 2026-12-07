@@ -1,0 +1,688 @@
+{
+  "scope": "Phase 0.1 reconciliation; original nineteen issues preserved",
+  "issues": [
+    {
+      "id": "VAL-001",
+      "title": "Technology licensing review",
+      "originalDescription": "Technology licensing review",
+      "owner": "Authorized legal/engineering reviewer",
+      "originalEvidence": "Exact artifacts, upstream license texts, transitive notices and commercial redistribution assessment",
+      "originalGate": "Before adding/releasing dependencies",
+      "adrs": [
+        "ADR-027",
+        "ADR-032"
+      ],
+      "contexts": "Build, all dependency consumers",
+      "specifications": [
+        "docs/10-infrastructure/technology-evaluation.md",
+        "docs/10-infrastructure/technical-validation-plan.md"
+      ],
+      "status": "Technical validation pending",
+      "architecturalStatus": "Accepted direction; implementation choices unverified",
+      "decision": "Approve exact artifacts, transitive licenses/notices, redistribution and SBOM with authorized legal/engineering review",
+      "requiredTests": "Acquire upstream license texts for pinned wheels/npm/container layers; compare transitive notices and offline redistribution obligations",
+      "availableEvidence": "29 authoritative PyPI/npm candidate metadata snapshots in docs/10-infrastructure/technology-evidence.json, including declared license/dependency/integrity fields where published. No full transitive license/text/legal approval or product runtime evidence.",
+      "missingEvidence": "No license/legal approval, SBOM or released artifact review exists",
+      "dependencies": "Owning context contracts and reviewed dependency/security adapter choices; retain original gate: Before adding/releasing dependencies",
+      "readinessGate": "A / production",
+      "blocking": "Blocks original gate/effect, not unrelated isolated domain work",
+      "resolutionCriteria": "Required decision explicitly reviewed and original required evidence plus listed tests actually executed/approved; documentation/schema validation alone is insufficient",
+      "remainingActions": "Approve exact artifacts, transitive licenses/notices, redistribution and SBOM with authorized legal/engineering review; execute Acquire upstream license texts for pinned wheels/npm/container layers; compare transitive notices and offline redistribution obligations",
+      "severity": "High",
+      "phase": "1, all releases",
+      "category": "Technical validation required",
+      "relatedContracts": [
+        "schemas/inventory.json (artifact inventory, not license approval)"
+      ]
+    },
+    {
+      "id": "VAL-002",
+      "title": "Dependency version compatibility",
+      "originalDescription": "Dependency version compatibility",
+      "owner": "Build/architecture owner",
+      "originalEvidence": "Pinned Python/Node/driver/UI/analytics matrix and clean reproducible build",
+      "originalGate": "Before production dependency selection",
+      "adrs": [
+        "ADR-027",
+        "ADR-028",
+        "ADR-032"
+      ],
+      "contexts": "Build and deployment",
+      "specifications": [
+        "docs/10-infrastructure/technology-evaluation.md",
+        "docs/10-infrastructure/technical-validation-plan.md"
+      ],
+      "status": "Technical validation pending",
+      "architecturalStatus": "Accepted direction; implementation choices unverified",
+      "decision": "Approve reproducible Python/Node/driver/OS/architecture matrix with lock/integrity and upgrade policy",
+      "requiredTests": "Clean locked installs, pip/npm consistency, reproducible offline builds, supported OS/container architectures and vulnerability triage",
+      "availableEvidence": "29 candidate metadata records; actual development-only resolver conflict and compatible referencing 0.36.2 solution; isolated pinned validator suite and pip check. No product dependency matrix/build/runtime evidence.",
+      "missingEvidence": "Only documentation-validator venv resolved/tested locally; product dependencies and OS matrix unvalidated",
+      "dependencies": "Owning context contracts and reviewed dependency/security adapter choices; retain original gate: Before production dependency selection",
+      "readinessGate": "A",
+      "blocking": "Blocks original gate/effect, not unrelated isolated domain work",
+      "resolutionCriteria": "Required decision explicitly reviewed and original required evidence plus listed tests actually executed/approved; documentation/schema validation alone is insufficient",
+      "remainingActions": "Approve reproducible Python/Node/driver/OS/architecture matrix with lock/integrity and upgrade policy; execute Clean locked installs, pip/npm consistency, reproducible offline builds, supported OS/container architectures and vulnerability triage",
+      "severity": "High",
+      "phase": "1, later candidate phases",
+      "category": "Technical validation required",
+      "relatedContracts": [
+        "tooling/requirements-validation.txt (validation tooling only)"
+      ]
+    },
+    {
+      "id": "VAL-003",
+      "title": "MCP protocol compatibility",
+      "originalDescription": "MCP protocol compatibility",
+      "owner": "Integration owner",
+      "originalEvidence": "Selected spec/official SDK versions, auth/session/negotiation/tool-result tests",
+      "originalGate": "Before MCP implementation claims",
+      "adrs": [
+        "ADR-010",
+        "ADR-011",
+        "ADR-012",
+        "ADR-033"
+      ],
+      "contexts": "AI Tool Management",
+      "specifications": [
+        "docs/05-subsystems/mcp-gateway.md",
+        "docs/10-infrastructure/technical-validation-plan.md"
+      ],
+      "status": "Technical validation pending",
+      "architecturalStatus": "Accepted direction; implementation choices unverified",
+      "decision": "Choose official SDK/spec/transport/auth versions before protocol support claim",
+      "requiredTests": "Initialize/negotiation, auth/session reuse, capability negotiation, filtered discovery, typed inputs/result/error representation and original consumer identity propagation across logical endpoints",
+      "availableEvidence": "Existing foundation design plus Phase 0.1 structural contracts; see baseline/current validation outputs. No product runtime evidence.",
+      "missingEvidence": "No MCP SDK selected or interoperability test executed",
+      "dependencies": "Owning context contracts and reviewed dependency/security adapter choices; retain original gate: Before MCP implementation claims",
+      "readinessGate": "E",
+      "blocking": "Blocks original gate/effect, not unrelated isolated domain work",
+      "resolutionCriteria": "Required decision explicitly reviewed and original required evidence plus listed tests actually executed/approved; documentation/schema validation alone is insufficient",
+      "remainingActions": "Choose official SDK/spec/transport/auth versions before protocol support claim; execute Initialize/negotiation, auth/session reuse, capability negotiation, filtered discovery, typed inputs/result/error representation and original consumer identity propagation across logical endpoints",
+      "severity": "High",
+      "phase": "5",
+      "category": "Technical validation required",
+      "relatedContracts": [
+        "schemas/tools/analytical-tool.schema.json",
+        "schemas/tools/mcp-endpoint.schema.json"
+      ]
+    },
+    {
+      "id": "VAL-004",
+      "title": "SQL dialect support",
+      "originalDescription": "SQL dialect support",
+      "owner": "Query/connector owner",
+      "originalEvidence": "Per-dialect AST, rewrite, safe-function, read-only and cancellation tests",
+      "originalGate": "Before enabling each SQL adapter",
+      "adrs": [
+        "ADR-018",
+        "ADR-031",
+        "ADR-046"
+      ],
+      "contexts": "Data Connectivity, Analytical Query",
+      "specifications": [
+        "docs/08-security/query-security.md",
+        "docs/10-infrastructure/technical-validation-plan.md"
+      ],
+      "status": "Technical validation pending",
+      "architecturalStatus": "Accepted direction; implementation choices unverified",
+      "decision": "Approve each dialect/driver supported safety/type/operator surface or keep adapter disabled",
+      "requiredTests": "PostgreSQL/T-SQL/Oracle AST and safe rewrite, bind/read-only accounts, unsafe functions/file/network/database-link restrictions, cancel/timeout/row-byte limits and RLS/columns",
+      "availableEvidence": "Existing foundation design plus Phase 0.1 structural contracts; see baseline/current validation outputs. No product runtime evidence.",
+      "missingEvidence": "No driver/server AST or enforcement proof",
+      "dependencies": "Owning context contracts and reviewed dependency/security adapter choices; retain original gate: Before enabling each SQL adapter",
+      "readinessGate": "B / D",
+      "blocking": "Blocks original gate/effect, not unrelated isolated domain work",
+      "resolutionCriteria": "Required decision explicitly reviewed and original required evidence plus listed tests actually executed/approved; documentation/schema validation alone is insufficient",
+      "remainingActions": "Approve each dialect/driver supported safety/type/operator surface or keep adapter disabled; execute PostgreSQL/T-SQL/Oracle AST and safe rewrite, bind/read-only accounts, unsafe functions/file/network/database-link restrictions, cancel/timeout/row-byte limits and RLS/columns",
+      "severity": "Critical",
+      "phase": "2/4",
+      "category": "Security validation required",
+      "relatedContracts": [
+        "schemas/query/governed-query.schema.json"
+      ]
+    },
+    {
+      "id": "VAL-005",
+      "title": "Cross-source query limitations",
+      "originalDescription": "Cross-source query limitations",
+      "owner": "Query/semantic owner",
+      "originalEvidence": "Supported operator/type/join matrix, transfer permission/locality and deny behavior",
+      "originalGate": "Before federation capability enabled",
+      "adrs": [
+        "ADR-005",
+        "ADR-008",
+        "ADR-031",
+        "ADR-046"
+      ],
+      "contexts": "Semantic Modeling, Analytical Query",
+      "specifications": [
+        "docs/06-contracts/semantic-dsl.md",
+        "docs/10-infrastructure/technical-validation-plan.md"
+      ],
+      "status": "Technical validation pending",
+      "architecturalStatus": "Accepted direction; implementation choices unverified",
+      "decision": "Define allowed cross-source operator/type/locality/transfer surface; reject all unsupported combinations",
+      "requiredTests": "Join/filter/group/sort precision/timezone, transfer rights, temporary storage/materialization, quota/mask/inference and deny behavior",
+      "availableEvidence": "Existing foundation design plus Phase 0.1 structural contracts; see baseline/current validation outputs. No product runtime evidence.",
+      "missingEvidence": "No engine/operator federation compatibility measured",
+      "dependencies": "Owning context contracts and reviewed dependency/security adapter choices; retain original gate: Before federation capability enabled",
+      "readinessGate": "C / D",
+      "blocking": "Blocks original gate/effect, not unrelated isolated domain work",
+      "resolutionCriteria": "Required decision explicitly reviewed and original required evidence plus listed tests actually executed/approved; documentation/schema validation alone is insufficient",
+      "remainingActions": "Define allowed cross-source operator/type/locality/transfer surface; reject all unsupported combinations; execute Join/filter/group/sort precision/timezone, transfer rights, temporary storage/materialization, quota/mask/inference and deny behavior",
+      "severity": "High",
+      "phase": "3/4",
+      "category": "Security validation required",
+      "relatedContracts": [
+        "schemas/semantic/logical-type.schema.json",
+        "schemas/query/governed-query.schema.json"
+      ]
+    },
+    {
+      "id": "VAL-006",
+      "title": "Policy enforcement design",
+      "originalDescription": "Policy enforcement design",
+      "owner": "Security/Governance owner",
+      "originalEvidence": "Combining/obligation contract, revocation races, row/column enforcement and candidate evaluator review",
+      "originalGate": "Before protected execution",
+      "adrs": [
+        "ADR-020",
+        "ADR-021",
+        "ADR-039",
+        "ADR-046"
+      ],
+      "contexts": "Data Governance and every PEP",
+      "specifications": [
+        "docs/06-contracts/policy-dsl.md",
+        "docs/10-infrastructure/technical-validation-plan.md"
+      ],
+      "status": "Technical validation pending",
+      "architecturalStatus": "Accepted direction; implementation choices unverified",
+      "decision": "Review restrictive composition, trusted attributes, enforceable obligations, lease/revocation and evaluator port",
+      "requiredTests": "Compare basic evaluator/OPA; REST/MCP/query/pipeline/AI/BI denials, concurrent policies, stale context, revocation mid-run, cache invalidation, row/column masks/destination/unknown obligation tests",
+      "availableEvidence": "Existing foundation design plus Phase 0.1 structural contracts; see baseline/current validation outputs. No product runtime evidence.",
+      "missingEvidence": "Schemas/examples and enforcement matrix only; no runtime evaluator or negative integration evidence",
+      "dependencies": "Owning context contracts and reviewed dependency/security adapter choices; retain original gate: Before protected execution",
+      "readinessGate": "A / D / F",
+      "blocking": "Blocks original gate/effect, not unrelated isolated domain work",
+      "resolutionCriteria": "Required decision explicitly reviewed and original required evidence plus listed tests actually executed/approved; documentation/schema validation alone is insufficient",
+      "remainingActions": "Review restrictive composition, trusted attributes, enforceable obligations, lease/revocation and evaluator port; execute Compare basic evaluator/OPA; REST/MCP/query/pipeline/AI/BI denials, concurrent policies, stale context, revocation mid-run, cache invalidation, row/column masks/destination/unknown obligation tests",
+      "severity": "Critical",
+      "phase": "1 protected effects; 4 analytical obligations",
+      "category": "Security validation required",
+      "relatedContracts": [
+        "schemas/policies/expression.schema.json",
+        "schemas/policies/decision.schema.json"
+      ]
+    },
+    {
+      "id": "VAL-007",
+      "title": "Plugin sandbox implementation",
+      "originalDescription": "Plugin sandbox implementation",
+      "owner": "Runtime/security owner",
+      "originalEvidence": "Threat-driven process/container/WASM evaluation with breakout/resource tests",
+      "originalGate": "Before executable untrusted extensions",
+      "adrs": [
+        "ADR-014",
+        "ADR-024",
+        "ADR-026"
+      ],
+      "contexts": "Extension/Execution Management",
+      "specifications": [
+        "docs/08-security/plugin-isolation.md",
+        "docs/10-infrastructure/technical-validation-plan.md"
+      ],
+      "status": "Technical validation pending",
+      "architecturalStatus": "Accepted direction; implementation choices unverified",
+      "decision": "Select threat-appropriate process/container/WASM boundary and broker model",
+      "requiredTests": "Filesystem/network/secret/process denial, CPU/memory/time/disk limits, signed artifact verification, tenant reuse, emergency kill, breakout and exhaustion resistance",
+      "availableEvidence": "Existing foundation design plus Phase 0.1 structural contracts; see baseline/current validation outputs. No product runtime evidence.",
+      "missingEvidence": "No sandbox selected or hostile plugin executed",
+      "dependencies": "Owning context contracts and reviewed dependency/security adapter choices; retain original gate: Before executable untrusted extensions",
+      "readinessGate": "F / extension enablement",
+      "blocking": "Blocks original gate/effect, not unrelated isolated domain work",
+      "resolutionCriteria": "Required decision explicitly reviewed and original required evidence plus listed tests actually executed/approved; documentation/schema validation alone is insufficient",
+      "remainingActions": "Select threat-appropriate process/container/WASM boundary and broker model; execute Filesystem/network/secret/process denial, CPU/memory/time/disk limits, signed artifact verification, tenant reuse, emergency kill, breakout and exhaustion resistance",
+      "severity": "Critical",
+      "phase": "before executable extensions; P2 third-party",
+      "category": "Security validation required",
+      "relatedContracts": [
+        "schemas/extensions/extension-manifest.schema.json"
+      ]
+    },
+    {
+      "id": "VAL-008",
+      "title": "BI protocol compatibility",
+      "originalDescription": "BI protocol compatibility",
+      "owner": "BI owner",
+      "originalEvidence": "Named consumer/version/mode/protocol test including identity and downstream caching",
+      "originalGate": "Before P1 BI support claims",
+      "adrs": [
+        "ADR-017",
+        "ADR-033"
+      ],
+      "contexts": "BI Integration",
+      "specifications": [
+        "docs/05-subsystems/bi-connector-framework.md",
+        "docs/10-infrastructure/technical-validation-plan.md"
+      ],
+      "status": "Technical validation pending",
+      "architecturalStatus": "Accepted direction; implementation choices unverified",
+      "decision": "Select named consumer/version/protocol/mode and identity/cache/export guarantees",
+      "requiredTests": "Live/import/extract/refresh/dataset/schema/metric/downstream-cache tests, destination grants, row/mask preservation and revocation behavior",
+      "availableEvidence": "Existing foundation design plus Phase 0.1 structural contracts; see baseline/current validation outputs. No product runtime evidence.",
+      "missingEvidence": "No Power BI/Tableau/other compatibility verified",
+      "dependencies": "Owning context contracts and reviewed dependency/security adapter choices; retain original gate: Before P1 BI support claims",
+      "readinessGate": "BI phase (not A)",
+      "blocking": "Blocks original gate/effect, not unrelated isolated domain work",
+      "resolutionCriteria": "Required decision explicitly reviewed and original required evidence plus listed tests actually executed/approved; documentation/schema validation alone is insufficient",
+      "remainingActions": "Select named consumer/version/protocol/mode and identity/cache/export guarantees; execute Live/import/extract/refresh/dataset/schema/metric/downstream-cache tests, destination grants, row/mask preservation and revocation behavior",
+      "severity": "High",
+      "phase": "P1 BI phase",
+      "category": "Technical validation required",
+      "relatedContracts": [
+        "schemas/resources/bi-publication.schema.json"
+      ]
+    },
+    {
+      "id": "VAL-009",
+      "title": "Data plane communication security",
+      "originalDescription": "Data plane communication security",
+      "owner": "Security/deployment owner",
+      "originalEvidence": "Workload identity, mTLS/capability replay/audience, expiry and locality design tests",
+      "originalGate": "Before control/data-plane dispatch",
+      "adrs": [
+        "ADR-022",
+        "ADR-023",
+        "ADR-026",
+        "ADR-039"
+      ],
+      "contexts": "Execution/Deployment Management",
+      "specifications": [
+        "docs/08-security/plane-communication.md",
+        "docs/10-infrastructure/technical-validation-plan.md"
+      ],
+      "status": "Technical validation pending",
+      "architecturalStatus": "Accepted direction; implementation choices unverified",
+      "decision": "Select workload mutual authentication, capability integrity/audience/expiry/replay and key lifecycle without premature mesh",
+      "requiredTests": "Authorized local dispatch/result; reject unknown worker, forged tenant, wrong audience, expired/replayed/tampered job, foreign plane/result, rotation/outage and revocation races",
+      "availableEvidence": "Existing foundation design plus Phase 0.1 structural contracts; see baseline/current validation outputs. No product runtime evidence.",
+      "missingEvidence": "Secure plane design only; no authenticated-channel runtime tests",
+      "dependencies": "Owning context contracts and reviewed dependency/security adapter choices; retain original gate: Before control/data-plane dispatch",
+      "readinessGate": "D",
+      "blocking": "Blocks original gate/effect, not unrelated isolated domain work",
+      "resolutionCriteria": "Required decision explicitly reviewed and original required evidence plus listed tests actually executed/approved; documentation/schema validation alone is insufficient",
+      "remainingActions": "Select workload mutual authentication, capability integrity/audience/expiry/replay and key lifecycle without premature mesh; execute Authorized local dispatch/result; reject unknown worker, forged tenant, wrong audience, expired/replayed/tampered job, foreign plane/result, rotation/outage and revocation races",
+      "severity": "Critical",
+      "phase": "4 dispatch",
+      "category": "Security validation required",
+      "relatedContracts": [
+        "schemas/platform/foundation.schema.json#/$defs/TenantContext",
+        "schemas/query/governed-query.schema.json#/$defs/ExecutionContext"
+      ]
+    },
+    {
+      "id": "VAL-010",
+      "title": "Performance and capacity targets",
+      "originalDescription": "Performance and capacity targets",
+      "owner": "Runtime/operator owner",
+      "originalEvidence": "Representative workload, reference hardware and measured admission/latency/resource behavior",
+      "originalGate": "Before sizing guidance/release",
+      "adrs": [
+        "ADR-023",
+        "ADR-026",
+        "ADR-059"
+      ],
+      "contexts": "Execution Management, Observability",
+      "specifications": [
+        "docs/10-infrastructure/capacity-planning.md",
+        "docs/10-infrastructure/technical-validation-plan.md"
+      ],
+      "status": "Technical validation pending",
+      "architecturalStatus": "Accepted direction; implementation choices unverified",
+      "decision": "Approve representative workloads/reference environment and capacity acceptance targets",
+      "requiredTests": "Synthetic metadata/semantic/SQL/DAG/MCP/AI workloads; measure concurrent users/jobs, admission/queue saturation/cancel, CPU/memory/storage/network and percentile latency",
+      "availableEvidence": "Existing foundation design plus Phase 0.1 structural contracts; see baseline/current validation outputs. No product runtime evidence.",
+      "missingEvidence": "No benchmark, hardware sizing or production capacity target approved",
+      "dependencies": "Owning context contracts and reviewed dependency/security adapter choices; retain original gate: Before sizing guidance/release",
+      "readinessGate": "Production / D capacity",
+      "blocking": "Blocks original gate/effect, not unrelated isolated domain work",
+      "resolutionCriteria": "Required decision explicitly reviewed and original required evidence plus listed tests actually executed/approved; documentation/schema validation alone is insufficient",
+      "remainingActions": "Approve representative workloads/reference environment and capacity acceptance targets; execute Synthetic metadata/semantic/SQL/DAG/MCP/AI workloads; measure concurrent users/jobs, admission/queue saturation/cancel, CPU/memory/storage/network and percentile latency",
+      "severity": "High",
+      "phase": "performance PoCs by phase; release",
+      "category": "Technical validation required",
+      "relatedContracts": [
+        "Not a wire contract; workload/measurement approval under VAL-010"
+      ]
+    },
+    {
+      "id": "VAL-011",
+      "title": "Production SLOs",
+      "originalDescription": "Production SLOs",
+      "owner": "Product/operator owner",
+      "originalEvidence": "Approved availability/latency/durability targets, error budgets and alert ownership",
+      "originalGate": "Before production release",
+      "adrs": [
+        "ADR-023",
+        "ADR-048",
+        "ADR-059"
+      ],
+      "contexts": "Observability, Deployment Management",
+      "specifications": [
+        "docs/10-infrastructure/service-level-objectives.md",
+        "docs/10-infrastructure/technical-validation-plan.md"
+      ],
+      "status": "Technical validation pending",
+      "architecturalStatus": "Accepted direction; implementation choices unverified",
+      "decision": "Approve deployment-specific SLI/SLO windows, budgets, alerts and incident ownership",
+      "requiredTests": "Instrument availability/auth/API/admission/query/queue latency, metadata/result/audit durability and error/saturation; distinguish source/LLM from platform overhead",
+      "availableEvidence": "Existing foundation design plus Phase 0.1 structural contracts; see baseline/current validation outputs. No product runtime evidence.",
+      "missingEvidence": "Measurement model only; no numeric production SLO or availability evidence",
+      "dependencies": "Owning context contracts and reviewed dependency/security adapter choices; retain original gate: Before production release",
+      "readinessGate": "Production",
+      "blocking": "Blocks original gate/effect, not unrelated isolated domain work",
+      "resolutionCriteria": "Required decision explicitly reviewed and original required evidence plus listed tests actually executed/approved; documentation/schema validation alone is insufficient",
+      "remainingActions": "Approve deployment-specific SLI/SLO windows, budgets, alerts and incident ownership; execute Instrument availability/auth/API/admission/query/queue latency, metadata/result/audit durability and error/saturation; distinguish source/LLM from platform overhead",
+      "severity": "High",
+      "phase": "9 release",
+      "category": "Product clarification required",
+      "relatedContracts": [
+        "Not a wire contract; SLI/SLO approval under VAL-011"
+      ]
+    },
+    {
+      "id": "VAL-012",
+      "title": "Air-gapped dependency distribution",
+      "originalDescription": "Air-gapped dependency distribution",
+      "owner": "Build/deployment owner",
+      "originalEvidence": "Signed offline artifact bundle, notices, installation/upgrade with blocked egress",
+      "originalGate": "Before claiming air-gap readiness",
+      "adrs": [
+        "ADR-001",
+        "ADR-023",
+        "ADR-027",
+        "ADR-033"
+      ],
+      "contexts": "Build, Deployment Management",
+      "specifications": [
+        "docs/10-infrastructure/air-gapped-deployment.md",
+        "docs/10-infrastructure/technical-validation-plan.md"
+      ],
+      "status": "Technical validation pending",
+      "architecturalStatus": "Accepted direction; implementation choices unverified",
+      "decision": "Approve offline artifact chain, local identity/secrets and no external activation/telemetry requirements",
+      "requiredTests": "Block egress/DNS; install/upgrade/rollback signed wheels/npm/images/drivers/extension bundles with lockfiles/SBOM/notices; test local optional models",
+      "availableEvidence": "Existing foundation design plus Phase 0.1 structural contracts; see baseline/current validation outputs. No product runtime evidence.",
+      "missingEvidence": "No blocked-egress install/upgrade rehearsal",
+      "dependencies": "Owning context contracts and reviewed dependency/security adapter choices; retain original gate: Before claiming air-gap readiness",
+      "readinessGate": "Production air-gap",
+      "blocking": "Blocks original gate/effect, not unrelated isolated domain work",
+      "resolutionCriteria": "Required decision explicitly reviewed and original required evidence plus listed tests actually executed/approved; documentation/schema validation alone is insufficient",
+      "remainingActions": "Approve offline artifact chain, local identity/secrets and no external activation/telemetry requirements; execute Block egress/DNS; install/upgrade/rollback signed wheels/npm/images/drivers/extension bundles with lockfiles/SBOM/notices; test local optional models",
+      "severity": "High",
+      "phase": "air-gap claim; release packaging",
+      "category": "Technical validation required",
+      "relatedContracts": [
+        "schemas/resources/resource-package.schema.json (portable definitions only; distribution bundle separate)"
+      ]
+    },
+    {
+      "id": "VAL-013",
+      "title": "Secret storage implementation",
+      "originalDescription": "Secret storage implementation",
+      "owner": "Security/operator owner",
+      "originalEvidence": "Selected backend, bootstrap/rotation/revocation/recovery and brokered capability PoCs",
+      "originalGate": "Before real credentials",
+      "adrs": [
+        "ADR-020",
+        "ADR-023",
+        "ADR-024",
+        "ADR-039"
+      ],
+      "contexts": "Secret Management",
+      "specifications": [
+        "docs/06-contracts/secret-management.md",
+        "docs/10-infrastructure/technical-validation-plan.md"
+      ],
+      "status": "Technical validation pending",
+      "architecturalStatus": "Accepted direction; implementation choices unverified",
+      "decision": "Select offline-compatible provider, key custody/bootstrap, scoped broker, rotation/revocation/recovery and outage design",
+      "requiredTests": "Compare managed encrypted store/enterprise vault/OS store; test tenant/audience/expiry, canary redaction, audit, synthetic rotation/revoke/recovery/backup and provider outage",
+      "availableEvidence": "Existing foundation design plus Phase 0.1 structural contracts; see baseline/current validation outputs. No product runtime evidence.",
+      "missingEvidence": "Provider-independent schema/design only; no provider/key/access validation",
+      "dependencies": "Owning context contracts and reviewed dependency/security adapter choices; retain original gate: Before real credentials",
+      "readinessGate": "A credentials / protected effects",
+      "blocking": "Blocks original gate/effect, not unrelated isolated domain work",
+      "resolutionCriteria": "Required decision explicitly reviewed and original required evidence plus listed tests actually executed/approved; documentation/schema validation alone is insufficient",
+      "remainingActions": "Select offline-compatible provider, key custody/bootstrap, scoped broker, rotation/revocation/recovery and outage design; execute Compare managed encrypted store/enterprise vault/OS store; test tenant/audience/expiry, canary redaction, audit, synthetic rotation/revoke/recovery/backup and provider outage",
+      "severity": "Critical",
+      "phase": "1 before real credentials",
+      "category": "Security validation required",
+      "relatedContracts": [
+        "schemas/platform/foundation.schema.json#/$defs/SecretReference",
+        "schemas/platform/foundation.schema.json#/$defs/SecretAccessContext"
+      ]
+    },
+    {
+      "id": "VAL-014",
+      "title": "Backup and recovery objectives",
+      "originalDescription": "Backup and recovery objectives",
+      "owner": "Database/operator owner",
+      "originalEvidence": "Approved RPO/RTO, key/material recovery and isolated restore rehearsal",
+      "originalGate": "Before production release",
+      "adrs": [
+        "ADR-023",
+        "ADR-039",
+        "ADR-041",
+        "ADR-048"
+      ],
+      "contexts": "Deployment, Secret, Audit Management",
+      "specifications": [
+        "docs/10-infrastructure/backup-and-recovery.md",
+        "docs/10-infrastructure/technical-validation-plan.md"
+      ],
+      "status": "Technical validation pending",
+      "architecturalStatus": "Accepted direction; implementation choices unverified",
+      "decision": "Approve RPO/RTO, key custody, scope/retention and restore order before production",
+      "requiredTests": "Consistent encrypted PG/config/revision/policy/secret/key/dataset/artifact/audit/extension backup; isolated integrity/version/tenant restore and measured recovery",
+      "availableEvidence": "Existing foundation design plus Phase 0.1 structural contracts; see baseline/current validation outputs. No product runtime evidence.",
+      "missingEvidence": "No RPO/RTO approval or successful restore rehearsal",
+      "dependencies": "Owning context contracts and reviewed dependency/security adapter choices; retain original gate: Before production release",
+      "readinessGate": "Production",
+      "blocking": "Blocks original gate/effect, not unrelated isolated domain work",
+      "resolutionCriteria": "Required decision explicitly reviewed and original required evidence plus listed tests actually executed/approved; documentation/schema validation alone is insufficient",
+      "remainingActions": "Approve RPO/RTO, key custody, scope/retention and restore order before production; execute Consistent encrypted PG/config/revision/policy/secret/key/dataset/artifact/audit/extension backup; isolated integrity/version/tenant restore and measured recovery",
+      "severity": "Critical",
+      "phase": "9 production release",
+      "category": "Technical validation required",
+      "relatedContracts": [
+        "Not a wire contract; backup/restore manifests and key recovery require implementation review"
+      ]
+    },
+    {
+      "id": "VAL-015",
+      "title": "Resource publication/revision/package refinements",
+      "originalDescription": "Resource publication/revision/package refinements",
+      "owner": "Domain architecture owner",
+      "originalEvidence": "Review ADR-036/037/038/041/045, snapshot triggers and import transaction compensation",
+      "originalGate": "Before persistence mechanics",
+      "adrs": [
+        "ADR-036",
+        "ADR-037",
+        "ADR-038",
+        "ADR-041",
+        "ADR-045"
+      ],
+      "contexts": "Resource owners, Configuration Management",
+      "specifications": [
+        "docs/04-domain/resource-versioning.md",
+        "docs/10-infrastructure/technical-validation-plan.md"
+      ],
+      "status": "Design specified",
+      "architecturalStatus": "Accepted direction; implementation choices unverified",
+      "decision": "Review per-resource snapshot triggers, publication concurrency/withdraw/rollback and package import compensation",
+      "requiredTests": "Draft edit/version races, immutable dependency closure, concurrent publish, authorized rollback/withdrawal; P1 preview/conflicts/apply/partial failure compensation",
+      "availableEvidence": "Existing foundation design plus Phase 0.1 structural contracts; see baseline/current validation outputs. No product runtime evidence.",
+      "missingEvidence": "ADR-036 direction now accepted; other mechanics proposed; no publication/import implementation tests",
+      "dependencies": "Owning context contracts and reviewed dependency/security adapter choices; retain original gate: Before persistence mechanics",
+      "readinessGate": "A specific persistence / P1 import",
+      "blocking": "Blocks original gate/effect, not unrelated isolated domain work",
+      "resolutionCriteria": "Required decision explicitly reviewed and original required evidence plus listed tests actually executed/approved; documentation/schema validation alone is insufficient",
+      "remainingActions": "Review per-resource snapshot triggers, publication concurrency/withdraw/rollback and package import compensation; execute Draft edit/version races, immutable dependency closure, concurrent publish, authorized rollback/withdrawal; P1 preview/conflicts/apply/partial failure compensation",
+      "severity": "Medium",
+      "phase": "1 only affected mechanics; P1 packages",
+      "category": "Architecture decision required",
+      "relatedContracts": [
+        "schemas/resources/resource-package.schema.json",
+        "schemas/platform/foundation.schema.json#/$defs/ResourceReference"
+      ]
+    },
+    {
+      "id": "VAL-016",
+      "title": "Local identity and administrator bootstrap",
+      "originalDescription": "Local identity and administrator bootstrap",
+      "owner": "Identity/security owner",
+      "originalEvidence": "Session/password/token design, recovery, rate/replay protection and offline login tests",
+      "originalGate": "Before platform foundation enabled",
+      "adrs": [
+        "ADR-007",
+        "ADR-020",
+        "ADR-023",
+        "ADR-039"
+      ],
+      "contexts": "Identity/Organization Management",
+      "specifications": [
+        "docs/08-security/local-identity-bootstrap.md",
+        "docs/10-infrastructure/technical-validation-plan.md"
+      ],
+      "status": "Technical validation pending",
+      "architecturalStatus": "Accepted direction; implementation choices unverified",
+      "decision": "Review one-time local bootstrap, password/session/token/OIDC/recovery and emergency access design",
+      "requiredTests": "Race/replay/expire bootstrap, last-admin/self-grant, hash/session/key/credential revocation, rate limits/brute force, claim mapping/offline/IdP outage/local recovery",
+      "availableEvidence": "Existing foundation design plus Phase 0.1 structural contracts; see baseline/current validation outputs. No product runtime evidence.",
+      "missingEvidence": "Detailed security design only; no authentication/bootstrap runtime",
+      "dependencies": "Owning context contracts and reviewed dependency/security adapter choices; retain original gate: Before platform foundation enabled",
+      "readinessGate": "A authentication enablement",
+      "blocking": "Blocks original gate/effect, not unrelated isolated domain work",
+      "resolutionCriteria": "Required decision explicitly reviewed and original required evidence plus listed tests actually executed/approved; documentation/schema validation alone is insufficient",
+      "remainingActions": "Review one-time local bootstrap, password/session/token/OIDC/recovery and emergency access design; execute Race/replay/expire bootstrap, last-admin/self-grant, hash/session/key/credential revocation, rate limits/brute force, claim mapping/offline/IdP outage/local recovery",
+      "severity": "Critical",
+      "phase": "1 before platform enablement",
+      "category": "Security validation required",
+      "relatedContracts": [
+        "schemas/platform/foundation.schema.json#/$defs/AuthenticationContext"
+      ]
+    },
+    {
+      "id": "VAL-017",
+      "title": "Audit outage and retention",
+      "originalDescription": "Audit outage and retention",
+      "owner": "Security/operator owner",
+      "originalEvidence": "Mandatory audit-intent behavior, bounded spool decision, integrity/retention/access tests",
+      "originalGate": "Before protected effects",
+      "adrs": [
+        "ADR-020",
+        "ADR-039",
+        "ADR-048"
+      ],
+      "contexts": "Audit Management, every sensitive owner",
+      "specifications": [
+        "docs/06-contracts/audit-event.md",
+        "docs/10-infrastructure/technical-validation-plan.md"
+      ],
+      "status": "Technical validation pending",
+      "architecturalStatus": "Accepted direction; implementation choices unverified",
+      "decision": "Approve durable-intent semantics, integrity/retention/access and bounded spool behavior",
+      "requiredTests": "Atomic intent rollback, transport/storage failure, saturation/overflow, duplicate/reorder/crash recovery, tamper detection and secret redaction",
+      "availableEvidence": "Existing foundation design plus Phase 0.1 structural contracts; see baseline/current validation outputs. No product runtime evidence.",
+      "missingEvidence": "Strict event schema/outage design only; no audit persistence/recovery test",
+      "dependencies": "Owning context contracts and reviewed dependency/security adapter choices; retain original gate: Before protected effects",
+      "readinessGate": "A audit effects",
+      "blocking": "Blocks original gate/effect, not unrelated isolated domain work",
+      "resolutionCriteria": "Required decision explicitly reviewed and original required evidence plus listed tests actually executed/approved; documentation/schema validation alone is insufficient",
+      "remainingActions": "Approve durable-intent semantics, integrity/retention/access and bounded spool behavior; execute Atomic intent rollback, transport/storage failure, saturation/overflow, duplicate/reorder/crash recovery, tamper detection and secret redaction",
+      "severity": "Critical",
+      "phase": "1 before protected effects",
+      "category": "Security validation required",
+      "relatedContracts": [
+        "schemas/platform/foundation.schema.json#/$defs/AuditEvent"
+      ]
+    },
+    {
+      "id": "VAL-018",
+      "title": "Commercial licensing domain",
+      "originalDescription": "Commercial licensing domain",
+      "owner": "Product/legal owner",
+      "originalEvidence": "Decide whether entitlement checks exist and preserve offline independence",
+      "originalGate": "Before any enforcement added",
+      "adrs": [
+        "ADR-001",
+        "ADR-023",
+        "ADR-034"
+      ],
+      "contexts": "Licensing, Product/legal",
+      "specifications": [
+        "docs/01-product/commercial-entitlement-options.md",
+        "docs/10-infrastructure/technical-validation-plan.md"
+      ],
+      "status": "Design specified",
+      "architecturalStatus": "Unapproved commercial options only",
+      "decision": "Explicit product/legal choice whether any deployment/org/feature/capacity/extension/offline entitlement exists",
+      "requiredTests": "If adopted, offline signature/key/expiry/failure tests and no mandatory activation/telemetry call",
+      "availableEvidence": "Existing foundation design plus Phase 0.1 structural contracts; see baseline/current validation outputs. No product runtime evidence.",
+      "missingEvidence": "No commercial licensing requirement approved; no license enforcement implemented",
+      "dependencies": "Owning context contracts and reviewed dependency/security adapter choices; retain original gate: Before any enforcement added",
+      "readinessGate": "Commercial enablement (not A)",
+      "blocking": "Blocks original gate/effect, not unrelated isolated domain work",
+      "resolutionCriteria": "Required decision explicitly reviewed and original required evidence plus listed tests actually executed/approved; documentation/schema validation alone is insufficient",
+      "remainingActions": "Explicit product/legal choice whether any deployment/org/feature/capacity/extension/offline entitlement exists; execute If adopted, offline signature/key/expiry/failure tests and no mandatory activation/telemetry call",
+      "severity": "Medium",
+      "phase": "only if commercial enforcement approved",
+      "category": "Product clarification required",
+      "relatedContracts": [
+        "No entitlement contract approved; no license enforcement"
+      ]
+    },
+    {
+      "id": "VAL-019",
+      "title": "Resource kinds without detailed schemas",
+      "originalDescription": "Resource kinds without detailed schemas",
+      "owner": "Owning context authors",
+      "originalEvidence": "Dataset/BIPublication/Monitor/Dashboard kind schemas and valid/invalid fixtures",
+      "originalGate": "Before kind-specific import/API enabled",
+      "adrs": [
+        "ADR-017",
+        "ADR-035",
+        "ADR-043",
+        "ADR-059"
+      ],
+      "contexts": "Result Management, BI Integration, Monitoring",
+      "specifications": [
+        "docs/06-contracts/resource-schema.md",
+        "docs/10-infrastructure/technical-validation-plan.md"
+      ],
+      "status": "Design specified",
+      "architecturalStatus": "Accepted direction; implementation choices unverified",
+      "decision": "Review owner-specific Dataset/BIPublication/Monitor/Dashboard semantics before enabling API/import",
+      "requiredTests": "Shape examples and malformed cases now; future reference/revision/authorization/positive adapter/node tests per kind",
+      "availableEvidence": "Existing foundation design plus Phase 0.1 structural contracts; see baseline/current validation outputs. No product runtime evidence.",
+      "missingEvidence": "Boundary schemas added; semantic/resource runtime and full feature configurations remain unimplemented",
+      "dependencies": "Owning context contracts and reviewed dependency/security adapter choices; retain original gate: Before kind-specific import/API enabled",
+      "readinessGate": "B / kind-specific enablement (not A)",
+      "blocking": "Blocks original gate/effect, not unrelated isolated domain work",
+      "resolutionCriteria": "Required decision explicitly reviewed and original required evidence plus listed tests actually executed/approved; documentation/schema validation alone is insufficient",
+      "remainingActions": "Review owner-specific Dataset/BIPublication/Monitor/Dashboard semantics before enabling API/import; execute Shape examples and malformed cases now; future reference/revision/authorization/positive adapter/node tests per kind",
+      "severity": "Medium",
+      "phase": "2 dataset; P1/P2 other kinds",
+      "category": "Contract refinement required",
+      "relatedContracts": [
+        "schemas/resources/dataset.schema.json",
+        "schemas/resources/bi-publication.schema.json",
+        "schemas/resources/monitor.schema.json",
+        "schemas/resources/dashboard.schema.json"
+      ]
+    }
+  ]
+}

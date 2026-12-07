@@ -1,0 +1,406 @@
+{
+  "version": "1",
+  "pip_version": "25.0.1",
+  "install": [
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/a3/dc/17031897dae0efacfea57dfd3a82fdd2a2aeb58e0ff71b77b87e44edc772/setuptools-80.9.0-py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922",
+          "hashes": {
+            "sha256": "062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "setuptools",
+        "version": "80.9.0",
+        "dynamic": [
+          "license-file"
+        ],
+        "summary": "Easily download, build, install, upgrade, and uninstall Python packages",
+        "description": ".. |pypi-version| image:: https://img.shields.io/pypi/v/setuptools.svg\n   :target: https://pypi.org/project/setuptools\n\n.. |py-version| image:: https://img.shields.io/pypi/pyversions/setuptools.svg\n\n.. |test-badge| image:: https://github.com/pypa/setuptools/actions/workflows/main.yml/badge.svg\n   :target: https://github.com/pypa/setuptools/actions?query=workflow%3A%22tests%22\n   :alt: tests\n\n.. |ruff-badge| image:: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/charliermarsh/ruff/main/assets/badge/v2.json\n   :target: https://github.com/astral-sh/ruff\n   :alt: Ruff\n\n.. |docs-badge| image:: https://img.shields.io/readthedocs/setuptools/latest.svg\n   :target: https://setuptools.pypa.io\n\n.. |skeleton-badge| image:: https://img.shields.io/badge/skeleton-2025-informational\n   :target: https://blog.jaraco.com/skeleton\n\n.. |codecov-badge| image:: https://img.shields.io/codecov/c/github/pypa/setuptools/master.svg?logo=codecov&logoColor=white\n   :target: https://codecov.io/gh/pypa/setuptools\n\n.. |tidelift-badge| image:: https://tidelift.com/badges/github/pypa/setuptools?style=flat\n   :target: https://tidelift.com/subscription/pkg/pypi-setuptools?utm_source=pypi-setuptools&utm_medium=readme\n\n.. |discord-badge| image:: https://img.shields.io/discord/803025117553754132\n   :target: https://discord.com/channels/803025117553754132/815945031150993468\n   :alt: Discord\n\n|pypi-version| |py-version| |test-badge| |ruff-badge| |docs-badge| |skeleton-badge| |codecov-badge| |discord-badge|\n\nSee the `Quickstart <https://setuptools.pypa.io/en/latest/userguide/quickstart.html>`_\nand the `User's Guide <https://setuptools.pypa.io/en/latest/userguide/>`_ for\ninstructions on how to use Setuptools.\n\nQuestions and comments should be directed to `GitHub Discussions\n<https://github.com/pypa/setuptools/discussions>`_.\nBug reports and especially tested patches may be\nsubmitted directly to the `bug tracker\n<https://github.com/pypa/setuptools/issues>`_.\n\n\nCode of Conduct\n===============\n\nEveryone interacting in the setuptools project's codebases, issue trackers,\nchat rooms, and fora is expected to follow the\n`PSF Code of Conduct <https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md>`_.\n\n\nFor Enterprise\n==============\n\nAvailable as part of the Tidelift Subscription.\n\nSetuptools and the maintainers of thousands of other packages are working with Tidelift to deliver one enterprise subscription that covers all of the open source you use.\n\n`Learn more <https://tidelift.com/subscription/pkg/pypi-setuptools?utm_source=pypi-setuptools&utm_medium=referral&utm_campaign=github>`_.\n",
+        "description_content_type": "text/x-rst",
+        "keywords": [
+          "CPAN",
+          "PyPI",
+          "distutils",
+          "eggs",
+          "package",
+          "management"
+        ],
+        "author_email": "Python Packaging Authority <distutils-sig@python.org>",
+        "license_expression": "MIT",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Intended Audience :: Developers",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3 :: Only",
+          "Topic :: Software Development :: Libraries :: Python Modules",
+          "Topic :: System :: Archiving :: Packaging",
+          "Topic :: System :: Systems Administration",
+          "Topic :: Utilities"
+        ],
+        "requires_dist": [
+          "pytest!=8.1.*,>=6; extra == \"test\"",
+          "virtualenv>=13.0.0; extra == \"test\"",
+          "wheel>=0.44.0; extra == \"test\"",
+          "pip>=19.1; extra == \"test\"",
+          "packaging>=24.2; extra == \"test\"",
+          "jaraco.envs>=2.2; extra == \"test\"",
+          "pytest-xdist>=3; extra == \"test\"",
+          "jaraco.path>=3.7.2; extra == \"test\"",
+          "build[virtualenv]>=1.0.3; extra == \"test\"",
+          "filelock>=3.4.0; extra == \"test\"",
+          "ini2toml[lite]>=0.14; extra == \"test\"",
+          "tomli-w>=1.0.0; extra == \"test\"",
+          "pytest-timeout; extra == \"test\"",
+          "pytest-perf; sys_platform != \"cygwin\" and extra == \"test\"",
+          "jaraco.develop>=7.21; (python_version >= \"3.9\" and sys_platform != \"cygwin\") and extra == \"test\"",
+          "pytest-home>=0.5; extra == \"test\"",
+          "pytest-subprocess; extra == \"test\"",
+          "pyproject-hooks!=1.1; extra == \"test\"",
+          "jaraco.test>=5.5; extra == \"test\"",
+          "sphinx>=3.5; extra == \"doc\"",
+          "jaraco.packaging>=9.3; extra == \"doc\"",
+          "rst.linker>=1.9; extra == \"doc\"",
+          "furo; extra == \"doc\"",
+          "sphinx-lint; extra == \"doc\"",
+          "jaraco.tidelift>=1.4; extra == \"doc\"",
+          "pygments-github-lexers==0.0.5; extra == \"doc\"",
+          "sphinx-favicon; extra == \"doc\"",
+          "sphinx-inline-tabs; extra == \"doc\"",
+          "sphinx-reredirects; extra == \"doc\"",
+          "sphinxcontrib-towncrier; extra == \"doc\"",
+          "sphinx-notfound-page<2,>=1; extra == \"doc\"",
+          "pyproject-hooks!=1.1; extra == \"doc\"",
+          "towncrier<24.7; extra == \"doc\"",
+          "packaging>=24.2; extra == \"core\"",
+          "more_itertools>=8.8; extra == \"core\"",
+          "jaraco.text>=3.7; extra == \"core\"",
+          "importlib_metadata>=6; python_version < \"3.10\" and extra == \"core\"",
+          "tomli>=2.0.1; python_version < \"3.11\" and extra == \"core\"",
+          "wheel>=0.43.0; extra == \"core\"",
+          "platformdirs>=4.2.2; extra == \"core\"",
+          "jaraco.functools>=4; extra == \"core\"",
+          "more_itertools; extra == \"core\"",
+          "pytest-checkdocs>=2.4; extra == \"check\"",
+          "pytest-ruff>=0.2.1; sys_platform != \"cygwin\" and extra == \"check\"",
+          "ruff>=0.8.0; sys_platform != \"cygwin\" and extra == \"check\"",
+          "pytest-cov; extra == \"cover\"",
+          "pytest-enabler>=2.2; extra == \"enabler\"",
+          "pytest-mypy; extra == \"type\"",
+          "mypy==1.14.*; extra == \"type\"",
+          "importlib_metadata>=7.0.2; python_version < \"3.10\" and extra == \"type\"",
+          "jaraco.develop>=7.21; sys_platform != \"cygwin\" and extra == \"type\""
+        ],
+        "requires_python": ">=3.9",
+        "project_url": [
+          "Source, https://github.com/pypa/setuptools",
+          "Documentation, https://setuptools.pypa.io/",
+          "Changelog, https://setuptools.pypa.io/en/stable/history.html"
+        ],
+        "provides_extra": [
+          "test",
+          "doc",
+          "ssl",
+          "certs",
+          "core",
+          "check",
+          "cover",
+          "enabler",
+          "type"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/34/93/8b16034d493ef958a500f17cda3496c63a537ce9d5a6479feec9558f1695/ruff-0.12.0-py3-none-win_amd64.whl",
+        "archive_info": {
+          "hash": "sha256=d00b7a157b8fb6d3827b49d3324da34a1e3f93492c1f97b08e222ad7e9b291e0",
+          "hashes": {
+            "sha256": "d00b7a157b8fb6d3827b49d3324da34a1e3f93492c1f97b08e222ad7e9b291e0"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "ruff",
+        "version": "0.12.0",
+        "summary": "An extremely fast Python linter and code formatter, written in Rust.",
+        "description": "<!-- Begin section: Overview -->\r\n\r\n# Ruff\r\n\r\n[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)\r\n[![image](https://img.shields.io/pypi/v/ruff.svg)](https://pypi.python.org/pypi/ruff)\r\n[![image](https://img.shields.io/pypi/l/ruff.svg)](https://github.com/astral-sh/ruff/blob/main/LICENSE)\r\n[![image](https://img.shields.io/pypi/pyversions/ruff.svg)](https://pypi.python.org/pypi/ruff)\r\n[![Actions status](https://github.com/astral-sh/ruff/workflows/CI/badge.svg)](https://github.com/astral-sh/ruff/actions)\r\n[![Discord](https://img.shields.io/badge/Discord-%235865F2.svg?logo=discord&logoColor=white)](https://discord.com/invite/astral-sh)\r\n\r\n[**Docs**](https://docs.astral.sh/ruff/) | [**Playground**](https://play.ruff.rs/)\r\n\r\nAn extremely fast Python linter and code formatter, written in Rust.\r\n\r\n<p align=\"center\">\r\n  <img alt=\"Shows a bar chart with benchmark results.\" src=\"https://user-images.githubusercontent.com/1309177/232603516-4fb4892d-585c-4b20-b810-3db9161831e4.svg\">\r\n</p>\r\n\r\n<p align=\"center\">\r\n  <i>Linting the CPython codebase from scratch.</i>\r\n</p>\r\n\r\n- ⚡️ 10-100x faster than existing linters (like Flake8) and formatters (like Black)\r\n- 🐍 Installable via `pip`\r\n- 🛠️ `pyproject.toml` support\r\n- 🤝 Python 3.13 compatibility\r\n- ⚖️ Drop-in parity with [Flake8](https://docs.astral.sh/ruff/faq/#how-does-ruffs-linter-compare-to-flake8), isort, and [Black](https://docs.astral.sh/ruff/faq/#how-does-ruffs-formatter-compare-to-black)\r\n- 📦 Built-in caching, to avoid re-analyzing unchanged files\r\n- 🔧 Fix support, for automatic error correction (e.g., automatically remove unused imports)\r\n- 📏 Over [800 built-in rules](https://docs.astral.sh/ruff/rules/), with native re-implementations\r\n    of popular Flake8 plugins, like flake8-bugbear\r\n- ⌨️ First-party [editor integrations](https://docs.astral.sh/ruff/editors) for [VS Code](https://github.com/astral-sh/ruff-vscode) and [more](https://docs.astral.sh/ruff/editors/setup)\r\n- 🌎 Monorepo-friendly, with [hierarchical and cascading configuration](https://docs.astral.sh/ruff/configuration/#config-file-discovery)\r\n\r\nRuff aims to be orders of magnitude faster than alternative tools while integrating more\r\nfunctionality behind a single, common interface.\r\n\r\nRuff can be used to replace [Flake8](https://pypi.org/project/flake8/) (plus dozens of plugins),\r\n[Black](https://github.com/psf/black), [isort](https://pypi.org/project/isort/),\r\n[pydocstyle](https://pypi.org/project/pydocstyle/), [pyupgrade](https://pypi.org/project/pyupgrade/),\r\n[autoflake](https://pypi.org/project/autoflake/), and more, all while executing tens or hundreds of\r\ntimes faster than any individual tool.\r\n\r\nRuff is extremely actively developed and used in major open-source projects like:\r\n\r\n- [Apache Airflow](https://github.com/apache/airflow)\r\n- [Apache Superset](https://github.com/apache/superset)\r\n- [FastAPI](https://github.com/tiangolo/fastapi)\r\n- [Hugging Face](https://github.com/huggingface/transformers)\r\n- [Pandas](https://github.com/pandas-dev/pandas)\r\n- [SciPy](https://github.com/scipy/scipy)\r\n\r\n...and [many more](#whos-using-ruff).\r\n\r\nRuff is backed by [Astral](https://astral.sh). Read the [launch post](https://astral.sh/blog/announcing-astral-the-company-behind-ruff),\r\nor the original [project announcement](https://notes.crmarsh.com/python-tooling-could-be-much-much-faster).\r\n\r\n## Testimonials\r\n\r\n[**Sebastián Ramírez**](https://twitter.com/tiangolo/status/1591912354882764802), creator\r\nof [FastAPI](https://github.com/tiangolo/fastapi):\r\n\r\n> Ruff is so fast that sometimes I add an intentional bug in the code just to confirm it's actually\r\n> running and checking the code.\r\n\r\n[**Nick Schrock**](https://twitter.com/schrockn/status/1612615862904827904), founder of [Elementl](https://www.elementl.com/),\r\nco-creator of [GraphQL](https://graphql.org/):\r\n\r\n> Why is Ruff a gamechanger? Primarily because it is nearly 1000x faster. Literally. Not a typo. On\r\n> our largest module (dagster itself, 250k LOC) pylint takes about 2.5 minutes, parallelized across 4\r\n> cores on my M1. Running ruff against our _entire_ codebase takes .4 seconds.\r\n\r\n[**Bryan Van de Ven**](https://github.com/bokeh/bokeh/pull/12605), co-creator\r\nof [Bokeh](https://github.com/bokeh/bokeh/), original author\r\nof [Conda](https://docs.conda.io/en/latest/):\r\n\r\n> Ruff is ~150-200x faster than flake8 on my machine, scanning the whole repo takes ~0.2s instead of\r\n> ~20s. This is an enormous quality of life improvement for local dev. It's fast enough that I added\r\n> it as an actual commit hook, which is terrific.\r\n\r\n[**Timothy Crosley**](https://twitter.com/timothycrosley/status/1606420868514877440),\r\ncreator of [isort](https://github.com/PyCQA/isort):\r\n\r\n> Just switched my first project to Ruff. Only one downside so far: it's so fast I couldn't believe\r\n> it was working till I intentionally introduced some errors.\r\n\r\n[**Tim Abbott**](https://github.com/astral-sh/ruff/issues/465#issuecomment-1317400028), lead\r\ndeveloper of [Zulip](https://github.com/zulip/zulip):\r\n\r\n> This is just ridiculously fast... `ruff` is amazing.\r\n\r\n<!-- End section: Overview -->\r\n\r\n## Table of Contents\r\n\r\nFor more, see the [documentation](https://docs.astral.sh/ruff/).\r\n\r\n1. [Getting Started](#getting-started)\r\n1. [Configuration](#configuration)\r\n1. [Rules](#rules)\r\n1. [Contributing](#contributing)\r\n1. [Support](#support)\r\n1. [Acknowledgements](#acknowledgements)\r\n1. [Who's Using Ruff?](#whos-using-ruff)\r\n1. [License](#license)\r\n\r\n## Getting Started<a id=\"getting-started\"></a>\r\n\r\nFor more, see the [documentation](https://docs.astral.sh/ruff/).\r\n\r\n### Installation\r\n\r\nRuff is available as [`ruff`](https://pypi.org/project/ruff/) on PyPI.\r\n\r\nInvoke Ruff directly with [`uvx`](https://docs.astral.sh/uv/):\r\n\r\n```shell\r\nuvx ruff check   # Lint all files in the current directory.\r\nuvx ruff format  # Format all files in the current directory.\r\n```\r\n\r\nOr install Ruff with `uv` (recommended), `pip`, or `pipx`:\r\n\r\n```shell\r\n# With uv.\r\nuv tool install ruff@latest  # Install Ruff globally.\r\nuv add --dev ruff            # Or add Ruff to your project.\r\n\r\n# With pip.\r\npip install ruff\r\n\r\n# With pipx.\r\npipx install ruff\r\n```\r\n\r\nStarting with version `0.5.0`, Ruff can be installed with our standalone installers:\r\n\r\n```shell\r\n# On macOS and Linux.\r\ncurl -LsSf https://astral.sh/ruff/install.sh | sh\r\n\r\n# On Windows.\r\npowershell -c \"irm https://astral.sh/ruff/install.ps1 | iex\"\r\n\r\n# For a specific version.\r\ncurl -LsSf https://astral.sh/ruff/0.12.0/install.sh | sh\r\npowershell -c \"irm https://astral.sh/ruff/0.12.0/install.ps1 | iex\"\r\n```\r\n\r\nYou can also install Ruff via [Homebrew](https://formulae.brew.sh/formula/ruff), [Conda](https://anaconda.org/conda-forge/ruff),\r\nand with [a variety of other package managers](https://docs.astral.sh/ruff/installation/).\r\n\r\n### Usage\r\n\r\nTo run Ruff as a linter, try any of the following:\r\n\r\n```shell\r\nruff check                          # Lint all files in the current directory (and any subdirectories).\r\nruff check path/to/code/            # Lint all files in `/path/to/code` (and any subdirectories).\r\nruff check path/to/code/*.py        # Lint all `.py` files in `/path/to/code`.\r\nruff check path/to/code/to/file.py  # Lint `file.py`.\r\nruff check @arguments.txt           # Lint using an input file, treating its contents as newline-delimited command-line arguments.\r\n```\r\n\r\nOr, to run Ruff as a formatter:\r\n\r\n```shell\r\nruff format                          # Format all files in the current directory (and any subdirectories).\r\nruff format path/to/code/            # Format all files in `/path/to/code` (and any subdirectories).\r\nruff format path/to/code/*.py        # Format all `.py` files in `/path/to/code`.\r\nruff format path/to/code/to/file.py  # Format `file.py`.\r\nruff format @arguments.txt           # Format using an input file, treating its contents as newline-delimited command-line arguments.\r\n```\r\n\r\nRuff can also be used as a [pre-commit](https://pre-commit.com/) hook via [`ruff-pre-commit`](https://github.com/astral-sh/ruff-pre-commit):\r\n\r\n```yaml\r\n- repo: https://github.com/astral-sh/ruff-pre-commit\r\n  # Ruff version.\r\n  rev: v0.12.0\r\n  hooks:\r\n    # Run the linter.\r\n    - id: ruff\r\n      args: [ --fix ]\r\n    # Run the formatter.\r\n    - id: ruff-format\r\n```\r\n\r\nRuff can also be used as a [VS Code extension](https://github.com/astral-sh/ruff-vscode) or with [various other editors](https://docs.astral.sh/ruff/editors/setup).\r\n\r\nRuff can also be used as a [GitHub Action](https://github.com/features/actions) via\r\n[`ruff-action`](https://github.com/astral-sh/ruff-action):\r\n\r\n```yaml\r\nname: Ruff\r\non: [ push, pull_request ]\r\njobs:\r\n  ruff:\r\n    runs-on: ubuntu-latest\r\n    steps:\r\n      - uses: actions/checkout@v4\r\n      - uses: astral-sh/ruff-action@v3\r\n```\r\n\r\n### Configuration<a id=\"configuration\"></a>\r\n\r\nRuff can be configured through a `pyproject.toml`, `ruff.toml`, or `.ruff.toml` file (see:\r\n[_Configuration_](https://docs.astral.sh/ruff/configuration/), or [_Settings_](https://docs.astral.sh/ruff/settings/)\r\nfor a complete list of all configuration options).\r\n\r\nIf left unspecified, Ruff's default configuration is equivalent to the following `ruff.toml` file:\r\n\r\n```toml\r\n# Exclude a variety of commonly ignored directories.\r\nexclude = [\r\n    \".bzr\",\r\n    \".direnv\",\r\n    \".eggs\",\r\n    \".git\",\r\n    \".git-rewrite\",\r\n    \".hg\",\r\n    \".ipynb_checkpoints\",\r\n    \".mypy_cache\",\r\n    \".nox\",\r\n    \".pants.d\",\r\n    \".pyenv\",\r\n    \".pytest_cache\",\r\n    \".pytype\",\r\n    \".ruff_cache\",\r\n    \".svn\",\r\n    \".tox\",\r\n    \".venv\",\r\n    \".vscode\",\r\n    \"__pypackages__\",\r\n    \"_build\",\r\n    \"buck-out\",\r\n    \"build\",\r\n    \"dist\",\r\n    \"node_modules\",\r\n    \"site-packages\",\r\n    \"venv\",\r\n]\r\n\r\n# Same as Black.\r\nline-length = 88\r\nindent-width = 4\r\n\r\n# Assume Python 3.9\r\ntarget-version = \"py39\"\r\n\r\n[lint]\r\n# Enable Pyflakes (`F`) and a subset of the pycodestyle (`E`) codes by default.\r\nselect = [\"E4\", \"E7\", \"E9\", \"F\"]\r\nignore = []\r\n\r\n# Allow fix for all enabled rules (when `--fix`) is provided.\r\nfixable = [\"ALL\"]\r\nunfixable = []\r\n\r\n# Allow unused variables when underscore-prefixed.\r\ndummy-variable-rgx = \"^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$\"\r\n\r\n[format]\r\n# Like Black, use double quotes for strings.\r\nquote-style = \"double\"\r\n\r\n# Like Black, indent with spaces, rather than tabs.\r\nindent-style = \"space\"\r\n\r\n# Like Black, respect magic trailing commas.\r\nskip-magic-trailing-comma = false\r\n\r\n# Like Black, automatically detect the appropriate line ending.\r\nline-ending = \"auto\"\r\n```\r\n\r\nNote that, in a `pyproject.toml`, each section header should be prefixed with `tool.ruff`. For\r\nexample, `[lint]` should be replaced with `[tool.ruff.lint]`.\r\n\r\nSome configuration options can be provided via dedicated command-line arguments, such as those\r\nrelated to rule enablement and disablement, file discovery, and logging level:\r\n\r\n```shell\r\nruff check --select F401 --select F403 --quiet\r\n```\r\n\r\nThe remaining configuration options can be provided through a catch-all `--config` argument:\r\n\r\n```shell\r\nruff check --config \"lint.per-file-ignores = {'some_file.py' = ['F841']}\"\r\n```\r\n\r\nTo opt in to the latest lint rules, formatter style changes, interface updates, and more, enable\r\n[preview mode](https://docs.astral.sh/ruff/rules/) by setting `preview = true` in your configuration\r\nfile or passing `--preview` on the command line. Preview mode enables a collection of unstable\r\nfeatures that may change prior to stabilization.\r\n\r\nSee `ruff help` for more on Ruff's top-level commands, or `ruff help check` and `ruff help format`\r\nfor more on the linting and formatting commands, respectively.\r\n\r\n## Rules<a id=\"rules\"></a>\r\n\r\n<!-- Begin section: Rules -->\r\n\r\n**Ruff supports over 800 lint rules**, many of which are inspired by popular tools like Flake8,\r\nisort, pyupgrade, and others. Regardless of the rule's origin, Ruff re-implements every rule in\r\nRust as a first-party feature.\r\n\r\nBy default, Ruff enables Flake8's `F` rules, along with a subset of the `E` rules, omitting any\r\nstylistic rules that overlap with the use of a formatter, like `ruff format` or\r\n[Black](https://github.com/psf/black).\r\n\r\nIf you're just getting started with Ruff, **the default rule set is a great place to start**: it\r\ncatches a wide variety of common errors (like unused imports) with zero configuration.\r\n\r\n<!-- End section: Rules -->\r\n\r\nBeyond the defaults, Ruff re-implements some of the most popular Flake8 plugins and related code\r\nquality tools, including:\r\n\r\n- [autoflake](https://pypi.org/project/autoflake/)\r\n- [eradicate](https://pypi.org/project/eradicate/)\r\n- [flake8-2020](https://pypi.org/project/flake8-2020/)\r\n- [flake8-annotations](https://pypi.org/project/flake8-annotations/)\r\n- [flake8-async](https://pypi.org/project/flake8-async)\r\n- [flake8-bandit](https://pypi.org/project/flake8-bandit/) ([#1646](https://github.com/astral-sh/ruff/issues/1646))\r\n- [flake8-blind-except](https://pypi.org/project/flake8-blind-except/)\r\n- [flake8-boolean-trap](https://pypi.org/project/flake8-boolean-trap/)\r\n- [flake8-bugbear](https://pypi.org/project/flake8-bugbear/)\r\n- [flake8-builtins](https://pypi.org/project/flake8-builtins/)\r\n- [flake8-commas](https://pypi.org/project/flake8-commas/)\r\n- [flake8-comprehensions](https://pypi.org/project/flake8-comprehensions/)\r\n- [flake8-copyright](https://pypi.org/project/flake8-copyright/)\r\n- [flake8-datetimez](https://pypi.org/project/flake8-datetimez/)\r\n- [flake8-debugger](https://pypi.org/project/flake8-debugger/)\r\n- [flake8-django](https://pypi.org/project/flake8-django/)\r\n- [flake8-docstrings](https://pypi.org/project/flake8-docstrings/)\r\n- [flake8-eradicate](https://pypi.org/project/flake8-eradicate/)\r\n- [flake8-errmsg](https://pypi.org/project/flake8-errmsg/)\r\n- [flake8-executable](https://pypi.org/project/flake8-executable/)\r\n- [flake8-future-annotations](https://pypi.org/project/flake8-future-annotations/)\r\n- [flake8-gettext](https://pypi.org/project/flake8-gettext/)\r\n- [flake8-implicit-str-concat](https://pypi.org/project/flake8-implicit-str-concat/)\r\n- [flake8-import-conventions](https://github.com/joaopalmeiro/flake8-import-conventions)\r\n- [flake8-logging](https://pypi.org/project/flake8-logging/)\r\n- [flake8-logging-format](https://pypi.org/project/flake8-logging-format/)\r\n- [flake8-no-pep420](https://pypi.org/project/flake8-no-pep420)\r\n- [flake8-pie](https://pypi.org/project/flake8-pie/)\r\n- [flake8-print](https://pypi.org/project/flake8-print/)\r\n- [flake8-pyi](https://pypi.org/project/flake8-pyi/)\r\n- [flake8-pytest-style](https://pypi.org/project/flake8-pytest-style/)\r\n- [flake8-quotes](https://pypi.org/project/flake8-quotes/)\r\n- [flake8-raise](https://pypi.org/project/flake8-raise/)\r\n- [flake8-return](https://pypi.org/project/flake8-return/)\r\n- [flake8-self](https://pypi.org/project/flake8-self/)\r\n- [flake8-simplify](https://pypi.org/project/flake8-simplify/)\r\n- [flake8-slots](https://pypi.org/project/flake8-slots/)\r\n- [flake8-super](https://pypi.org/project/flake8-super/)\r\n- [flake8-tidy-imports](https://pypi.org/project/flake8-tidy-imports/)\r\n- [flake8-todos](https://pypi.org/project/flake8-todos/)\r\n- [flake8-type-checking](https://pypi.org/project/flake8-type-checking/)\r\n- [flake8-use-pathlib](https://pypi.org/project/flake8-use-pathlib/)\r\n- [flynt](https://pypi.org/project/flynt/) ([#2102](https://github.com/astral-sh/ruff/issues/2102))\r\n- [isort](https://pypi.org/project/isort/)\r\n- [mccabe](https://pypi.org/project/mccabe/)\r\n- [pandas-vet](https://pypi.org/project/pandas-vet/)\r\n- [pep8-naming](https://pypi.org/project/pep8-naming/)\r\n- [pydocstyle](https://pypi.org/project/pydocstyle/)\r\n- [pygrep-hooks](https://github.com/pre-commit/pygrep-hooks)\r\n- [pylint-airflow](https://pypi.org/project/pylint-airflow/)\r\n- [pyupgrade](https://pypi.org/project/pyupgrade/)\r\n- [tryceratops](https://pypi.org/project/tryceratops/)\r\n- [yesqa](https://pypi.org/project/yesqa/)\r\n\r\nFor a complete enumeration of the supported rules, see [_Rules_](https://docs.astral.sh/ruff/rules/).\r\n\r\n## Contributing<a id=\"contributing\"></a>\r\n\r\nContributions are welcome and highly appreciated. To get started, check out the\r\n[**contributing guidelines**](https://docs.astral.sh/ruff/contributing/).\r\n\r\nYou can also join us on [**Discord**](https://discord.com/invite/astral-sh).\r\n\r\n## Support<a id=\"support\"></a>\r\n\r\nHaving trouble? Check out the existing issues on [**GitHub**](https://github.com/astral-sh/ruff/issues),\r\nor feel free to [**open a new one**](https://github.com/astral-sh/ruff/issues/new).\r\n\r\nYou can also ask for help on [**Discord**](https://discord.com/invite/astral-sh).\r\n\r\n## Acknowledgements<a id=\"acknowledgements\"></a>\r\n\r\nRuff's linter draws on both the APIs and implementation details of many other\r\ntools in the Python ecosystem, especially [Flake8](https://github.com/PyCQA/flake8), [Pyflakes](https://github.com/PyCQA/pyflakes),\r\n[pycodestyle](https://github.com/PyCQA/pycodestyle), [pydocstyle](https://github.com/PyCQA/pydocstyle),\r\n[pyupgrade](https://github.com/asottile/pyupgrade), and [isort](https://github.com/PyCQA/isort).\r\n\r\nIn some cases, Ruff includes a \"direct\" Rust port of the corresponding tool.\r\nWe're grateful to the maintainers of these tools for their work, and for all\r\nthe value they've provided to the Python community.\r\n\r\nRuff's formatter is built on a fork of Rome's [`rome_formatter`](https://github.com/rome/tools/tree/main/crates/rome_formatter),\r\nand again draws on both API and implementation details from [Rome](https://github.com/rome/tools),\r\n[Prettier](https://github.com/prettier/prettier), and [Black](https://github.com/psf/black).\r\n\r\nRuff's import resolver is based on the import resolution algorithm from [Pyright](https://github.com/microsoft/pyright).\r\n\r\nRuff is also influenced by a number of tools outside the Python ecosystem, like\r\n[Clippy](https://github.com/rust-lang/rust-clippy) and [ESLint](https://github.com/eslint/eslint).\r\n\r\nRuff is the beneficiary of a large number of [contributors](https://github.com/astral-sh/ruff/graphs/contributors).\r\n\r\nRuff is released under the MIT license.\r\n\r\n## Who's Using Ruff?<a id=\"whos-using-ruff\"></a>\r\n\r\nRuff is used by a number of major open-source projects and companies, including:\r\n\r\n- [Albumentations](https://github.com/albumentations-team/albumentations)\r\n- Amazon ([AWS SAM](https://github.com/aws/serverless-application-model))\r\n- Anthropic ([Python SDK](https://github.com/anthropics/anthropic-sdk-python))\r\n- [Apache Airflow](https://github.com/apache/airflow)\r\n- AstraZeneca ([Magnus](https://github.com/AstraZeneca/magnus-core))\r\n- [Babel](https://github.com/python-babel/babel)\r\n- Benchling ([Refac](https://github.com/benchling/refac))\r\n- [Bokeh](https://github.com/bokeh/bokeh)\r\n- CrowdCent ([NumerBlox](https://github.com/crowdcent/numerblox)) <!-- typos: ignore -->\r\n- [Cryptography (PyCA)](https://github.com/pyca/cryptography)\r\n- CERN ([Indico](https://getindico.io/))\r\n- [DVC](https://github.com/iterative/dvc)\r\n- [Dagger](https://github.com/dagger/dagger)\r\n- [Dagster](https://github.com/dagster-io/dagster)\r\n- Databricks ([MLflow](https://github.com/mlflow/mlflow))\r\n- [Dify](https://github.com/langgenius/dify)\r\n- [FastAPI](https://github.com/tiangolo/fastapi)\r\n- [Godot](https://github.com/godotengine/godot)\r\n- [Gradio](https://github.com/gradio-app/gradio)\r\n- [Great Expectations](https://github.com/great-expectations/great_expectations)\r\n- [HTTPX](https://github.com/encode/httpx)\r\n- [Hatch](https://github.com/pypa/hatch)\r\n- [Home Assistant](https://github.com/home-assistant/core)\r\n- Hugging Face ([Transformers](https://github.com/huggingface/transformers),\r\n    [Datasets](https://github.com/huggingface/datasets),\r\n    [Diffusers](https://github.com/huggingface/diffusers))\r\n- IBM ([Qiskit](https://github.com/Qiskit/qiskit))\r\n- ING Bank ([popmon](https://github.com/ing-bank/popmon), [probatus](https://github.com/ing-bank/probatus))\r\n- [Ibis](https://github.com/ibis-project/ibis)\r\n- [ivy](https://github.com/unifyai/ivy)\r\n- [JAX](https://github.com/jax-ml/jax)\r\n- [Jupyter](https://github.com/jupyter-server/jupyter_server)\r\n- [Kraken Tech](https://kraken.tech/)\r\n- [LangChain](https://github.com/hwchase17/langchain)\r\n- [Litestar](https://litestar.dev/)\r\n- [LlamaIndex](https://github.com/jerryjliu/llama_index)\r\n- Matrix ([Synapse](https://github.com/matrix-org/synapse))\r\n- [MegaLinter](https://github.com/oxsecurity/megalinter)\r\n- Meltano ([Meltano CLI](https://github.com/meltano/meltano), [Singer SDK](https://github.com/meltano/sdk))\r\n- Microsoft ([Semantic Kernel](https://github.com/microsoft/semantic-kernel),\r\n    [ONNX Runtime](https://github.com/microsoft/onnxruntime),\r\n    [LightGBM](https://github.com/microsoft/LightGBM))\r\n- Modern Treasury ([Python SDK](https://github.com/Modern-Treasury/modern-treasury-python))\r\n- Mozilla ([Firefox](https://github.com/mozilla/gecko-dev))\r\n- [Mypy](https://github.com/python/mypy)\r\n- [Nautobot](https://github.com/nautobot/nautobot)\r\n- Netflix ([Dispatch](https://github.com/Netflix/dispatch))\r\n- [Neon](https://github.com/neondatabase/neon)\r\n- [Nokia](https://nokia.com/)\r\n- [NoneBot](https://github.com/nonebot/nonebot2)\r\n- [NumPyro](https://github.com/pyro-ppl/numpyro)\r\n- [ONNX](https://github.com/onnx/onnx)\r\n- [OpenBB](https://github.com/OpenBB-finance/OpenBBTerminal)\r\n- [Open Wine Components](https://github.com/Open-Wine-Components/umu-launcher)\r\n- [PDM](https://github.com/pdm-project/pdm)\r\n- [PaddlePaddle](https://github.com/PaddlePaddle/Paddle)\r\n- [Pandas](https://github.com/pandas-dev/pandas)\r\n- [Pillow](https://github.com/python-pillow/Pillow)\r\n- [Poetry](https://github.com/python-poetry/poetry)\r\n- [Polars](https://github.com/pola-rs/polars)\r\n- [PostHog](https://github.com/PostHog/posthog)\r\n- Prefect ([Python SDK](https://github.com/PrefectHQ/prefect), [Marvin](https://github.com/PrefectHQ/marvin))\r\n- [PyInstaller](https://github.com/pyinstaller/pyinstaller)\r\n- [PyMC](https://github.com/pymc-devs/pymc/)\r\n- [PyMC-Marketing](https://github.com/pymc-labs/pymc-marketing)\r\n- [pytest](https://github.com/pytest-dev/pytest)\r\n- [PyTorch](https://github.com/pytorch/pytorch)\r\n- [Pydantic](https://github.com/pydantic/pydantic)\r\n- [Pylint](https://github.com/PyCQA/pylint)\r\n- [PyVista](https://github.com/pyvista/pyvista)\r\n- [Reflex](https://github.com/reflex-dev/reflex)\r\n- [River](https://github.com/online-ml/river)\r\n- [Rippling](https://rippling.com)\r\n- [Robyn](https://github.com/sansyrox/robyn)\r\n- [Saleor](https://github.com/saleor/saleor)\r\n- Scale AI ([Launch SDK](https://github.com/scaleapi/launch-python-client))\r\n- [SciPy](https://github.com/scipy/scipy)\r\n- Snowflake ([SnowCLI](https://github.com/Snowflake-Labs/snowcli))\r\n- [Sphinx](https://github.com/sphinx-doc/sphinx)\r\n- [Stable Baselines3](https://github.com/DLR-RM/stable-baselines3)\r\n- [Starlette](https://github.com/encode/starlette)\r\n- [Streamlit](https://github.com/streamlit/streamlit)\r\n- [The Algorithms](https://github.com/TheAlgorithms/Python)\r\n- [Vega-Altair](https://github.com/altair-viz/altair)\r\n- WordPress ([Openverse](https://github.com/WordPress/openverse))\r\n- [ZenML](https://github.com/zenml-io/zenml)\r\n- [Zulip](https://github.com/zulip/zulip)\r\n- [build (PyPA)](https://github.com/pypa/build)\r\n- [cibuildwheel (PyPA)](https://github.com/pypa/cibuildwheel)\r\n- [delta-rs](https://github.com/delta-io/delta-rs)\r\n- [featuretools](https://github.com/alteryx/featuretools)\r\n- [meson-python](https://github.com/mesonbuild/meson-python)\r\n- [nox](https://github.com/wntrblm/nox)\r\n- [pip](https://github.com/pypa/pip)\r\n\r\n### Show Your Support\r\n\r\nIf you're using Ruff, consider adding the Ruff badge to your project's `README.md`:\r\n\r\n```md\r\n[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)\r\n```\r\n\r\n...or `README.rst`:\r\n\r\n```rst\r\n.. image:: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json\r\n    :target: https://github.com/astral-sh/ruff\r\n    :alt: Ruff\r\n```\r\n\r\n...or, as HTML:\r\n\r\n```html\r\n<a href=\"https://github.com/astral-sh/ruff\"><img src=\"https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json\" alt=\"Ruff\" style=\"max-width:100%;\"></a>\r\n```\r\n\r\n## License<a id=\"license\"></a>\r\n\r\nThis repository is licensed under the [MIT License](https://github.com/astral-sh/ruff/blob/main/LICENSE)\r\n\r\n<div align=\"center\">\r\n  <a target=\"_blank\" href=\"https://astral.sh\" style=\"background:none\">\r\n    <img src=\"https://raw.githubusercontent.com/astral-sh/ruff/main/assets/svg/Astral.svg\" alt=\"Made by Astral\">\r\n  </a>\r\n</div>\r\n\n",
+        "description_content_type": "text/markdown; charset=UTF-8; variant=GFM",
+        "keywords": [
+          "automation",
+          "flake8",
+          "pycodestyle",
+          "pyflakes",
+          "pylint",
+          "clippy"
+        ],
+        "home_page": "https://docs.astral.sh/ruff",
+        "author": "Charlie Marsh <charlie.r.marsh@gmail.com>",
+        "author_email": "\"Astral Software Inc.\" <hey@astral.sh>",
+        "license": "MIT",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Environment :: Console",
+          "Intended Audience :: Developers",
+          "License :: OSI Approved :: MIT License",
+          "Operating System :: OS Independent",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 3.7",
+          "Programming Language :: Python :: 3.8",
+          "Programming Language :: Python :: 3.9",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3 :: Only",
+          "Programming Language :: Rust",
+          "Topic :: Software Development :: Libraries :: Python Modules",
+          "Topic :: Software Development :: Quality Assurance"
+        ],
+        "requires_python": ">=3.7",
+        "project_url": [
+          "Repository, https://github.com/astral-sh/ruff",
+          "Documentation, https://docs.astral.sh/ruff/",
+          "Changelog, https://github.com/astral-sh/ruff/blob/main/CHANGELOG.md"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/61/81/5572108a7bec2c46b8aff7e9b524f371fe6ab5efb534d38d6b37b5490da8/mypy-1.16.1-cp312-cp312-win_amd64.whl",
+        "archive_info": {
+          "hash": "sha256=1f0435cf920e287ff68af3d10a118a73f212deb2ce087619eb4e648116d1fe9b",
+          "hashes": {
+            "sha256": "1f0435cf920e287ff68af3d10a118a73f212deb2ce087619eb4e648116d1fe9b"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "mypy",
+        "version": "1.16.1",
+        "dynamic": [
+          "license-file"
+        ],
+        "summary": "Optional static typing for Python",
+        "description": "Mypy -- Optional Static Typing for Python\r\n=========================================\r\n\r\nAdd type annotations to your Python programs, and use mypy to type\r\ncheck them.  Mypy is essentially a Python linter on steroids, and it\r\ncan catch many programming errors by analyzing your program, without\r\nactually having to run it.  Mypy has a powerful type system with\r\nfeatures such as type inference, gradual typing, generics and union\r\ntypes.\r\n",
+        "description_content_type": "text/x-rst",
+        "author_email": "Jukka Lehtosalo <jukka.lehtosalo@iki.fi>",
+        "license": "MIT",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Environment :: Console",
+          "Intended Audience :: Developers",
+          "License :: OSI Approved :: MIT License",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3.9",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Topic :: Software Development",
+          "Typing :: Typed"
+        ],
+        "requires_dist": [
+          "typing_extensions>=4.6.0",
+          "mypy_extensions>=1.0.0",
+          "pathspec>=0.9.0",
+          "tomli>=1.1.0; python_version < \"3.11\"",
+          "psutil>=4.0; extra == \"dmypy\"",
+          "setuptools>=50; extra == \"mypyc\"",
+          "lxml; extra == \"reports\"",
+          "pip; extra == \"install-types\"",
+          "orjson; extra == \"faster-cache\""
+        ],
+        "requires_python": ">=3.9",
+        "project_url": [
+          "Homepage, https://www.mypy-lang.org/",
+          "Documentation, https://mypy.readthedocs.io/en/stable/index.html",
+          "Repository, https://github.com/python/mypy",
+          "Changelog, https://github.com/python/mypy/blob/master/CHANGELOG.md",
+          "Issues, https://github.com/python/mypy/issues"
+        ],
+        "provides_extra": [
+          "dmypy",
+          "mypyc",
+          "python2",
+          "reports",
+          "install-types",
+          "faster-cache"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/79/7b/2c79738432f5c924bef5071f933bcc9efd0473bac3b4aa584a6f7c1c8df8/mypy_extensions-1.1.0-py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=1be4cccdb0f2482337c4743e60421de3a356cd97508abadd57d47403e94f5505",
+          "hashes": {
+            "sha256": "1be4cccdb0f2482337c4743e60421de3a356cd97508abadd57d47403e94f5505"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "mypy_extensions",
+        "version": "1.1.0",
+        "summary": "Type system extensions for programs checked with the mypy type checker.",
+        "description": "Mypy Extensions\n===============\n\nThe `mypy_extensions` module defines extensions to the Python standard\nlibrary `typing` module that are supported by the mypy type checker and\nthe mypyc compiler.\n\n",
+        "description_content_type": "text/markdown",
+        "author_email": "The mypy developers <jukka.lehtosalo@iki.fi>",
+        "license_expression": "MIT",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Environment :: Console",
+          "Intended Audience :: Developers",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3.8",
+          "Programming Language :: Python :: 3.9",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Topic :: Software Development"
+        ],
+        "requires_python": ">=3.8",
+        "project_url": [
+          "Homepage, https://github.com/python/mypy_extensions"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/cc/20/ff623b09d963f88bfde16306a54e12ee5ea43e9b597108672ff3a408aad6/pathspec-0.12.1-py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=a0d503e138a4c123b27490a4f7beda6a01c6f288df0e4a8b79c7eb0dc7b4cc08",
+          "hashes": {
+            "sha256": "a0d503e138a4c123b27490a4f7beda6a01c6f288df0e4a8b79c7eb0dc7b4cc08"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.1",
+        "name": "pathspec",
+        "version": "0.12.1",
+        "summary": "Utility library for gitignore style pattern matching of file paths.",
+        "description": "\nPathSpec\n========\n\n*pathspec* is a utility library for pattern matching of file paths. So\nfar this only includes Git's wildmatch pattern matching which itself is\nderived from Rsync's wildmatch. Git uses wildmatch for its `gitignore`_\nfiles.\n\n.. _`gitignore`: http://git-scm.com/docs/gitignore\n\n\nTutorial\n--------\n\nSay you have a \"Projects\" directory and you want to back it up, but only\ncertain files, and ignore others depending on certain conditions::\n\n\t>>> import pathspec\n\t>>> # The gitignore-style patterns for files to select, but we're including\n\t>>> # instead of ignoring.\n\t>>> spec_text = \"\"\"\n\t...\n\t... # This is a comment because the line begins with a hash: \"#\"\n\t...\n\t... # Include several project directories (and all descendants) relative to\n\t... # the current directory. To reference a directory you must end with a\n\t... # slash: \"/\"\n\t... /project-a/\n\t... /project-b/\n\t... /project-c/\n\t...\n\t... # Patterns can be negated by prefixing with exclamation mark: \"!\"\n\t...\n\t... # Ignore temporary files beginning or ending with \"~\" and ending with\n\t... # \".swp\".\n\t... !~*\n\t... !*~\n\t... !*.swp\n\t...\n\t... # These are python projects so ignore compiled python files from\n\t... # testing.\n\t... !*.pyc\n\t...\n\t... # Ignore the build directories but only directly under the project\n\t... # directories.\n\t... !/*/build/\n\t...\n\t... \"\"\"\n\nWe want to use the ``GitWildMatchPattern`` class to compile our patterns. The\n``PathSpec`` class provides an interface around pattern implementations::\n\n\t>>> spec = pathspec.PathSpec.from_lines(pathspec.patterns.GitWildMatchPattern, spec_text.splitlines())\n\nThat may be a mouthful but it allows for additional patterns to be implemented\nin the future without them having to deal with anything but matching the paths\nsent to them. ``GitWildMatchPattern`` is the implementation of the actual\npattern which internally gets converted into a regular expression. ``PathSpec``\nis a simple wrapper around a list of compiled patterns.\n\nTo make things simpler, we can use the registered name for a pattern class\ninstead of always having to provide a reference to the class itself. The\n``GitWildMatchPattern`` class is registered as **gitwildmatch**::\n\n\t>>> spec = pathspec.PathSpec.from_lines('gitwildmatch', spec_text.splitlines())\n\nIf we wanted to manually compile the patterns we can just do the following::\n\n\t>>> patterns = map(pathspec.patterns.GitWildMatchPattern, spec_text.splitlines())\n\t>>> spec = PathSpec(patterns)\n\n``PathSpec.from_lines()`` is simply a class method which does just that.\n\nIf you want to load the patterns from file, you can pass the file instance\ndirectly as well::\n\n\t>>> with open('patterns.list', 'r') as fh:\n\t>>>     spec = pathspec.PathSpec.from_lines('gitwildmatch', fh)\n\nYou can perform matching on a whole directory tree with::\n\n\t>>> matches = spec.match_tree('path/to/directory')\n\nOr you can perform matching on a specific set of file paths with::\n\n\t>>> matches = spec.match_files(file_paths)\n\nOr check to see if an individual file matches::\n\n\t>>> is_matched = spec.match_file(file_path)\n\nThere is a specialized class, ``pathspec.GitIgnoreSpec``, which more closely\nimplements the behavior of **gitignore**. This uses ``GitWildMatchPattern``\npattern by default and handles some edge cases differently from the generic\n``PathSpec`` class. ``GitIgnoreSpec`` can be used without specifying the pattern\nfactory::\n\n\t>>> spec = pathspec.GitIgnoreSpec.from_lines(spec_text.splitlines())\n\n\nLicense\n-------\n\n*pathspec* is licensed under the `Mozilla Public License Version 2.0`_. See\n`LICENSE`_ or the `FAQ`_ for more information.\n\nIn summary, you may use *pathspec* with any closed or open source project\nwithout affecting the license of the larger work so long as you:\n\n- give credit where credit is due,\n\n- and release any custom changes made to *pathspec*.\n\n.. _`Mozilla Public License Version 2.0`: http://www.mozilla.org/MPL/2.0\n.. _`LICENSE`: LICENSE\n.. _`FAQ`: http://www.mozilla.org/MPL/2.0/FAQ.html\n\n\nSource\n------\n\nThe source code for *pathspec* is available from the GitHub repo\n`cpburnz/python-pathspec`_.\n\n.. _`cpburnz/python-pathspec`: https://github.com/cpburnz/python-pathspec\n\n\nInstallation\n------------\n\n*pathspec* is available for install through `PyPI`_::\n\n\tpip install pathspec\n\n*pathspec* can also be built from source. The following packages will be\nrequired:\n\n- `build`_ (>=0.6.0)\n\n*pathspec* can then be built and installed with::\n\n\tpython -m build\n\tpip install dist/pathspec-*-py3-none-any.whl\n\n.. _`PyPI`: http://pypi.python.org/pypi/pathspec\n.. _`build`: https://pypi.org/project/build/\n\n\nDocumentation\n-------------\n\nDocumentation for *pathspec* is available on `Read the Docs`_.\n\n.. _`Read the Docs`: https://python-path-specification.readthedocs.io\n\n\nOther Languages\n---------------\n\nThe related project `pathspec-ruby`_ (by *highb*) provides a similar library as\na `Ruby gem`_.\n\n.. _`pathspec-ruby`: https://github.com/highb/pathspec-ruby\n.. _`Ruby gem`: https://rubygems.org/gems/pathspec\n\n\n\nChange History\n==============\n\n\n0.12.1 (2023-12-10)\n-------------------\n\nBug fixes:\n\n- `Issue #84`_: PathSpec.match_file() returns None since 0.12.0.\n\n\n.. _`Issue #84`: https://github.com/cpburnz/python-pathspec/issues/84\n\n\n0.12.0 (2023-12-09)\n-------------------\n\nMajor changes:\n\n- Dropped support of EOL Python 3.7. See `Pull #82`_.\n\n\nAPI changes:\n\n- Signature of protected method `pathspec.pathspec.PathSpec._match_file()` (with a leading underscore) has been changed from `def _match_file(patterns: Iterable[Pattern], file: str) -> bool` to `def _match_file(patterns: Iterable[Tuple[int, Pattern]], file: str) -> Tuple[Optional[bool], Optional[int]]`.\n\nNew features:\n\n- Added `pathspec.pathspec.PathSpec.check_*()` methods. These methods behave similarly to `.match_*()` but return additional information in the `pathspec.util.CheckResult` objects (e.g., `CheckResult.index` indicates the index of the last pattern that matched the file).\n- Added `pathspec.pattern.RegexPattern.pattern` attribute which stores the original, uncompiled pattern.\n\nBug fixes:\n\n- `Issue #81`_: GitIgnoreSpec behaviors differ from git.\n- `Pull #83`_: Fix ReadTheDocs builds.\n\nImprovements:\n\n- Mark Python 3.12 as supported. See `Pull #82`_.\n- Improve test debugging.\n- Improve type hint on *on_error* parameter on `pathspec.pathspec.PathSpec.match_tree_entries()`.\n- Improve type hint on *on_error* parameter on `pathspec.util.iter_tree_entries()`.\n\n\n.. _`Issue #81`: https://github.com/cpburnz/python-pathspec/issues/81\n.. _`Pull #82`: https://github.com/cpburnz/python-pathspec/pull/82\n.. _`Pull #83`: https://github.com/cpburnz/python-pathspec/pull/83\n\n\n0.11.2 (2023-07-28)\n-------------------\n\nNew features:\n\n- `Issue #80`_: match_files with negated path spec. `pathspec.PathSpec.match_*()` now have a `negate` parameter to make using *.gitignore* logic easier and more efficient.\n\nBug fixes:\n\n- `Pull #76`_: Add edge case: patterns that end with an escaped space\n- `Issue #77`_/`Pull #78`_: Negate with caret symbol as with the exclamation mark.\n\n\n.. _`Pull #76`: https://github.com/cpburnz/python-pathspec/pull/76\n.. _`Issue #77`: https://github.com/cpburnz/python-pathspec/issues/77\n.. _`Pull #78`: https://github.com/cpburnz/python-pathspec/pull/78/\n.. _`Issue #80`: https://github.com/cpburnz/python-pathspec/issues/80\n\n\n0.11.1 (2023-03-14)\n-------------------\n\nBug fixes:\n\n- `Issue #74`_: Include directory should override exclude file.\n\nImprovements:\n\n- `Pull #75`_: Fix partially unknown PathLike type.\n- Convert `os.PathLike` to a string properly using `os.fspath`.\n\n\n.. _`Issue #74`: https://github.com/cpburnz/python-pathspec/issues/74\n.. _`Pull #75`: https://github.com/cpburnz/python-pathspec/pull/75\n\n\n0.11.0 (2023-01-24)\n-------------------\n\nMajor changes:\n\n- Changed build backend to `flit_core.buildapi`_ from `setuptools.build_meta`_. Building with `setuptools` through `setup.py` is still supported for distributions that need it. See `Issue #72`_.\n\nImprovements:\n\n- `Issue #72`_/`Pull #73`_: Please consider switching the build-system to flit_core to ease setuptools bootstrap.\n\n\n.. _`flit_core.buildapi`: https://flit.pypa.io/en/latest/index.html\n.. _`Issue #72`: https://github.com/cpburnz/python-pathspec/issues/72\n.. _`Pull #73`: https://github.com/cpburnz/python-pathspec/pull/73\n\n\n0.10.3 (2022-12-09)\n-------------------\n\nNew features:\n\n- Added utility function `pathspec.util.append_dir_sep()` to aid in distinguishing between directories and files on the file-system. See `Issue #65`_.\n\nBug fixes:\n\n- `Issue #66`_/`Pull #67`_: Package not marked as py.typed.\n- `Issue #68`_: Exports are considered private.\n- `Issue #70`_/`Pull #71`_: 'Self' string literal type is Unknown in pyright.\n\nImprovements:\n\n- `Issue #65`_: Checking directories via match_file() does not work on Path objects.\n\n\n.. _`Issue #65`: https://github.com/cpburnz/python-pathspec/issues/65\n.. _`Issue #66`: https://github.com/cpburnz/python-pathspec/issues/66\n.. _`Pull #67`: https://github.com/cpburnz/python-pathspec/pull/67\n.. _`Issue #68`: https://github.com/cpburnz/python-pathspec/issues/68\n.. _`Issue #70`: https://github.com/cpburnz/python-pathspec/issues/70\n.. _`Pull #71`: https://github.com/cpburnz/python-pathspec/pull/71\n\n\n0.10.2 (2022-11-12)\n-------------------\n\nBug fixes:\n\n- Fix failing tests on Windows.\n- Type hint on *root* parameter on `pathspec.pathspec.PathSpec.match_tree_entries()`.\n- Type hint on *root* parameter on `pathspec.pathspec.PathSpec.match_tree_files()`.\n- Type hint on *root* parameter on `pathspec.util.iter_tree_entries()`.\n- Type hint on *root* parameter on `pathspec.util.iter_tree_files()`.\n- `Issue #64`_: IndexError with my .gitignore file when trying to build a Python package.\n\nImprovements:\n\n- `Pull #58`_: CI: add GitHub Actions test workflow.\n\n\n.. _`Pull #58`: https://github.com/cpburnz/python-pathspec/pull/58\n.. _`Issue #64`: https://github.com/cpburnz/python-pathspec/issues/64\n\n\n0.10.1 (2022-09-02)\n-------------------\n\nBug fixes:\n\n- Fix documentation on `pathspec.pattern.RegexPattern.match_file()`.\n- `Pull #60`_: Remove redundant wheel dep from pyproject.toml.\n- `Issue #61`_: Dist failure for Fedora, CentOS, EPEL.\n- `Issue #62`_: Since version 0.10.0 pure wildcard does not work in some cases.\n\nImprovements:\n\n- Restore support for legacy installations using `setup.py`. See `Issue #61`_.\n\n\n.. _`Pull #60`: https://github.com/cpburnz/python-pathspec/pull/60\n.. _`Issue #61`: https://github.com/cpburnz/python-pathspec/issues/61\n.. _`Issue #62`: https://github.com/cpburnz/python-pathspec/issues/62\n\n\n0.10.0 (2022-08-30)\n-------------------\n\nMajor changes:\n\n- Dropped support of EOL Python 2.7, 3.5, 3.6. See `Issue #47`_.\n- The *gitwildmatch* pattern `dir/*` is now handled the same as `dir/`. This means `dir/*` will now match all descendants rather than only direct children. See `Issue #19`_.\n- Added `pathspec.GitIgnoreSpec` class (see new features).\n- Changed build system to `pyproject.toml`_ and build backend to `setuptools.build_meta`_ which may have unforeseen consequences.\n- Renamed GitHub project from `python-path-specification`_ to `python-pathspec`_. See `Issue #35`_.\n\nAPI changes:\n\n- Deprecated: `pathspec.util.match_files()` is an old function no longer used.\n- Deprecated: `pathspec.match_files()` is an old function no longer used.\n- Deprecated: `pathspec.util.normalize_files()` is no longer used.\n- Deprecated: `pathspec.util.iter_tree()` is an alias for `pathspec.util.iter_tree_files()`.\n- Deprecated: `pathspec.iter_tree()` is an alias for `pathspec.util.iter_tree_files()`.\n-\tDeprecated: `pathspec.pattern.Pattern.match()` is no longer used. Use or implement\n\t`pathspec.pattern.Pattern.match_file()`.\n\nNew features:\n\n- Added class `pathspec.gitignore.GitIgnoreSpec` (with alias `pathspec.GitIgnoreSpec`) to implement *gitignore* behavior not possible with standard `PathSpec` class. The particular *gitignore* behavior implemented is prioritizing patterns matching the file directly over matching an ancestor directory.\n\nBug fixes:\n\n- `Issue #19`_: Files inside an ignored sub-directory are not matched.\n- `Issue #41`_: Incorrectly (?) matches files inside directories that do match.\n- `Pull #51`_: Refactor deprecated unittest aliases for Python 3.11 compatibility.\n- `Issue #53`_: Symlink pathspec_meta.py breaks Windows.\n- `Issue #54`_: test_util.py uses os.symlink which can fail on Windows.\n- `Issue #55`_: Backslashes at start of pattern not handled correctly.\n- `Pull #56`_: pyproject.toml: include subpackages in setuptools config\n- `Issue #57`_: `!` doesn't exclude files in directories if the pattern doesn't have a trailing slash.\n\nImprovements:\n\n- Support Python 3.10, 3.11.\n- Modernize code to Python 3.7.\n- `Issue #52`_: match_files() is not a pure generator function, and it impacts tree_*() gravely.\n\n\n.. _`python-path-specification`: https://github.com/cpburnz/python-path-specification\n.. _`python-pathspec`: https://github.com/cpburnz/python-pathspec\n.. _`pyproject.toml`: https://pip.pypa.io/en/stable/reference/build-system/pyproject-toml/\n.. _`setuptools.build_meta`: https://setuptools.pypa.io/en/latest/build_meta.html\n.. _`Issue #19`: https://github.com/cpburnz/python-pathspec/issues/19\n.. _`Issue #35`: https://github.com/cpburnz/python-pathspec/issues/35\n.. _`Issue #41`: https://github.com/cpburnz/python-pathspec/issues/41\n.. _`Issue #47`: https://github.com/cpburnz/python-pathspec/issues/47\n.. _`Pull #51`: https://github.com/cpburnz/python-pathspec/pull/51\n.. _`Issue #52`: https://github.com/cpburnz/python-pathspec/issues/52\n.. _`Issue #53`: https://github.com/cpburnz/python-pathspec/issues/53\n.. _`Issue #54`: https://github.com/cpburnz/python-pathspec/issues/54\n.. _`Issue #55`: https://github.com/cpburnz/python-pathspec/issues/55\n.. _`Pull #56`: https://github.com/cpburnz/python-pathspec/pull/56\n.. _`Issue #57`: https://github.com/cpburnz/python-pathspec/issues/57\n\n\n0.9.0 (2021-07-17)\n------------------\n\n- `Issue #44`_/`Pull #50`_: Raise `GitWildMatchPatternError` for invalid git patterns.\n- `Pull #45`_: Fix for duplicate leading double-asterisk, and edge cases.\n- `Issue #46`_: Fix matching absolute paths.\n- API change: `util.normalize_files()` now returns a `Dict[str, List[pathlike]]` instead of a `Dict[str, pathlike]`.\n- Added type hinting.\n\n.. _`Issue #44`: https://github.com/cpburnz/python-pathspec/issues/44\n.. _`Pull #45`: https://github.com/cpburnz/python-pathspec/pull/45\n.. _`Issue #46`: https://github.com/cpburnz/python-pathspec/issues/46\n.. _`Pull #50`: https://github.com/cpburnz/python-pathspec/pull/50\n\n\n0.8.1 (2020-11-07)\n------------------\n\n- `Pull #43`_: Add support for addition operator.\n\n.. _`Pull #43`: https://github.com/cpburnz/python-pathspec/pull/43\n\n\n0.8.0 (2020-04-09)\n------------------\n\n- `Issue #30`_: Expose what patterns matched paths. Added `util.detailed_match_files()`.\n- `Issue #31`_: `match_tree()` doesn't return symlinks.\n- `Issue #34`_: Support `pathlib.Path`\\ s.\n- Add `PathSpec.match_tree_entries` and `util.iter_tree_entries()` to support directories and symlinks.\n- API change: `match_tree()` has been renamed to `match_tree_files()`. The old name `match_tree()` is still available as an alias.\n- API change: `match_tree_files()` now returns symlinks. This is a bug fix but it will change the returned results.\n\n.. _`Issue #30`: https://github.com/cpburnz/python-pathspec/issues/30\n.. _`Issue #31`: https://github.com/cpburnz/python-pathspec/issues/31\n.. _`Issue #34`: https://github.com/cpburnz/python-pathspec/issues/34\n\n\n0.7.0 (2019-12-27)\n------------------\n\n- `Pull #28`_: Add support for Python 3.8, and drop Python 3.4.\n- `Pull #29`_: Publish bdist wheel.\n\n.. _`Pull #28`: https://github.com/cpburnz/python-pathspec/pull/28\n.. _`Pull #29`: https://github.com/cpburnz/python-pathspec/pull/29\n\n\n0.6.0 (2019-10-03)\n------------------\n\n- `Pull #24`_: Drop support for Python 2.6, 3.2, and 3.3.\n- `Pull #25`_: Update README.rst.\n- `Pull #26`_: Method to escape gitwildmatch.\n\n.. _`Pull #24`: https://github.com/cpburnz/python-pathspec/pull/24\n.. _`Pull #25`: https://github.com/cpburnz/python-pathspec/pull/25\n.. _`Pull #26`: https://github.com/cpburnz/python-pathspec/pull/26\n\n\n0.5.9 (2018-09-15)\n------------------\n\n- Fixed file system error handling.\n\n\n0.5.8 (2018-09-15)\n------------------\n\n- Improved type checking.\n- Created scripts to test Python 2.6 because Tox removed support for it.\n- Improved byte string handling in Python 3.\n- `Issue #22`_: Handle dangling symlinks.\n\n.. _`Issue #22`: https://github.com/cpburnz/python-pathspec/issues/22\n\n\n0.5.7 (2018-08-14)\n------------------\n\n- `Issue #21`_: Fix collections deprecation warning.\n\n.. _`Issue #21`: https://github.com/cpburnz/python-pathspec/issues/21\n\n\n0.5.6 (2018-04-06)\n------------------\n\n- Improved unit tests.\n- Improved type checking.\n- `Issue #20`_: Support current directory prefix.\n\n.. _`Issue #20`: https://github.com/cpburnz/python-pathspec/issues/20\n\n\n0.5.5 (2017-09-09)\n------------------\n\n- Add documentation link to README.\n\n\n0.5.4 (2017-09-09)\n------------------\n\n- `Pull #17`_: Add link to Ruby implementation of *pathspec*.\n- Add sphinx documentation.\n\n.. _`Pull #17`: https://github.com/cpburnz/python-pathspec/pull/17\n\n\n0.5.3 (2017-07-01)\n------------------\n\n- `Issue #14`_: Fix byte strings for Python 3.\n- `Pull #15`_: Include \"LICENSE\" in source package.\n- `Issue #16`_: Support Python 2.6.\n\n.. _`Issue #14`: https://github.com/cpburnz/python-pathspec/issues/14\n.. _`Pull #15`: https://github.com/cpburnz/python-pathspec/pull/15\n.. _`Issue #16`: https://github.com/cpburnz/python-pathspec/issues/16\n\n\n0.5.2 (2017-04-04)\n------------------\n\n- Fixed change log.\n\n\n0.5.1 (2017-04-04)\n------------------\n\n- `Pull #13`_: Add equality methods to `PathSpec` and `RegexPattern`.\n\n.. _`Pull #13`: https://github.com/cpburnz/python-pathspec/pull/13\n\n\n0.5.0 (2016-08-22)\n------------------\n\n- `Issue #12`_: Add `PathSpec.match_file()`.\n- Renamed `gitignore.GitIgnorePattern` to `patterns.gitwildmatch.GitWildMatchPattern`.\n- Deprecated `gitignore.GitIgnorePattern`.\n\n.. _`Issue #12`: https://github.com/cpburnz/python-pathspec/issues/12\n\n\n0.4.0 (2016-07-15)\n------------------\n\n- `Issue #11`_: Support converting patterns into regular expressions without compiling them.\n- API change: Subclasses of `RegexPattern` should implement `pattern_to_regex()`.\n\n.. _`Issue #11`: https://github.com/cpburnz/python-pathspec/issues/11\n\n\n0.3.4 (2015-08-24)\n------------------\n\n- `Pull #7`_: Fixed non-recursive links.\n- `Pull #8`_: Fixed edge cases in gitignore patterns.\n- `Pull #9`_: Fixed minor usage documentation.\n- Fixed recursion detection.\n- Fixed trivial incompatibility with Python 3.2.\n\n.. _`Pull #7`: https://github.com/cpburnz/python-pathspec/pull/7\n.. _`Pull #8`: https://github.com/cpburnz/python-pathspec/pull/8\n.. _`Pull #9`: https://github.com/cpburnz/python-pathspec/pull/9\n\n\n0.3.3 (2014-11-21)\n------------------\n\n- Improved documentation.\n\n\n0.3.2 (2014-11-08)\n------------------\n\n- `Pull #5`_: Use tox for testing.\n- `Issue #6`_: Fixed matching Windows paths.\n- Improved documentation.\n- API change: `spec.match_tree()` and `spec.match_files()` now return iterators instead of sets.\n\n.. _`Pull #5`: https://github.com/cpburnz/python-pathspec/pull/5\n.. _`Issue #6`: https://github.com/cpburnz/python-pathspec/issues/6\n\n\n0.3.1 (2014-09-17)\n------------------\n\n- Updated README.\n\n\n0.3.0 (2014-09-17)\n------------------\n\n- `Pull #3`_: Fixed trailing slash in gitignore patterns.\n- `Pull #4`_: Fixed test for trailing slash in gitignore patterns.\n- Added registered patterns.\n\n.. _`Pull #3`: https://github.com/cpburnz/python-pathspec/pull/3\n.. _`Pull #4`: https://github.com/cpburnz/python-pathspec/pull/4\n\n\n0.2.2 (2013-12-17)\n------------------\n\n- Fixed setup.py.\n\n\n0.2.1 (2013-12-17)\n------------------\n\n- Added tests.\n- Fixed comment gitignore patterns.\n- Fixed relative path gitignore patterns.\n\n\n0.2.0 (2013-12-07)\n------------------\n\n- Initial release.\n\n",
+        "description_content_type": "text/x-rst",
+        "author_email": "\"Caleb P. Burns\" <cpburnz@gmail.com>",
+        "classifier": [
+          "Development Status :: 4 - Beta",
+          "Intended Audience :: Developers",
+          "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)",
+          "Operating System :: OS Independent",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3.8",
+          "Programming Language :: Python :: 3.9",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: Implementation :: CPython",
+          "Programming Language :: Python :: Implementation :: PyPy",
+          "Topic :: Software Development :: Libraries :: Python Modules",
+          "Topic :: Utilities"
+        ],
+        "requires_python": ">=3.8",
+        "project_url": [
+          "Documentation, https://python-path-specification.readthedocs.io/en/latest/index.html",
+          "Issue Tracker, https://github.com/cpburnz/python-pathspec/issues",
+          "Source Code, https://github.com/cpburnz/python-pathspec"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/5c/23/c7abc0ca0a1526a0774eca151daeb8de62ec457e77262b66b359c3c7679e/tzdata-2025.2-py2.py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=1a403fada01ff9221ca8044d701868fa132215d84beb92242d9acd2147f667a8",
+          "hashes": {
+            "sha256": "1a403fada01ff9221ca8044d701868fa132215d84beb92242d9acd2147f667a8"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "tzdata",
+        "version": "2025.2",
+        "dynamic": [
+          "license-file"
+        ],
+        "summary": "Provider of IANA time zone data",
+        "description": "tzdata: Python package providing IANA time zone data\n====================================================\n\nThis is a Python package containing ``zic``-compiled binaries for the IANA time\nzone database. It is intended to be a fallback for systems that do not have\nsystem time zone data installed (or don't have it installed in a standard\nlocation), as a part of `PEP 615 <https://www.python.org/dev/peps/pep-0615/>`_\n\nThis repository generates a ``pip``-installable package, published on PyPI as\n`tzdata <https://pypi.org/project/tzdata>`_.\n\nFor more information, see `the documentation <https://tzdata.readthedocs.io>`_.\n",
+        "description_content_type": "text/x-rst",
+        "home_page": "https://github.com/python/tzdata",
+        "author": "Python Software Foundation",
+        "author_email": "datetime-sig@python.org",
+        "license": "Apache-2.0",
+        "license_file": [
+          "LICENSE",
+          "licenses/LICENSE_APACHE"
+        ],
+        "classifier": [
+          "Development Status :: 4 - Beta",
+          "Intended Audience :: Developers",
+          "License :: OSI Approved :: Apache Software License",
+          "Programming Language :: Python :: 2",
+          "Programming Language :: Python :: 3"
+        ],
+        "requires_python": ">=2",
+        "project_url": [
+          "Bug Reports, https://github.com/python/tzdata/issues",
+          "Source, https://github.com/python/tzdata",
+          "Documentation, https://tzdata.readthedocs.io"
+        ]
+      }
+    }
+  ],
+  "environment": {
+    "implementation_name": "cpython",
+    "implementation_version": "3.12.10",
+    "os_name": "nt",
+    "platform_machine": "AMD64",
+    "platform_release": "11",
+    "platform_system": "Windows",
+    "platform_version": "10.0.26300",
+    "python_full_version": "3.12.10",
+    "platform_python_implementation": "CPython",
+    "python_version": "3.12",
+    "sys_platform": "win32"
+  }
+}

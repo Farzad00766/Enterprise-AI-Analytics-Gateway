@@ -1,0 +1,23 @@
+{
+  "node": "function_call",
+  "function": "safe_divide",
+  "args": [
+    {
+      "node": "metric_ref",
+      "metricRef": {
+        "resourceId": "profit",
+        "revision": "rev-1"
+      }
+    },
+    {
+      "node": "aggregation",
+      "function": "sum",
+      "operand": {
+        "node": "attribute_ref",
+        "entity": "account",
+        "attribute": "revenue"
+      }
+    }
+  ],
+  "onZero": "null"
+}

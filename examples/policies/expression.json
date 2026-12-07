@@ -1,0 +1,15 @@
+{
+  "op": "eq",
+  "left": {
+    "kind": "attribute",
+    "namespace": "resource",
+    "path": "organizationId",
+    "valueType": "string"
+  },
+  "right": {
+    "kind": "attribute",
+    "namespace": "subject",
+    "path": "organizationId",
+    "valueType": "string"
+  }
+}

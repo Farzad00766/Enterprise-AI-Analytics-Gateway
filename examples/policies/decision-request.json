@@ -1,0 +1,97 @@
+{
+  "requestId": "request-1",
+  "tenantContext": {
+    "principal": {
+      "principalId": "user-manager",
+      "principalType": "human-user"
+    },
+    "organizationId": "org-bank",
+    "workspaceId": "ws-branch",
+    "authenticationContext": {
+      "issuer": "local-synthetic",
+      "subject": "user-manager",
+      "sessionId": "session-1",
+      "authenticatedAt": "2026-01-01T00:00:00Z",
+      "expiresAt": "2026-01-01T01:00:00Z",
+      "methods": [
+        "password"
+      ],
+      "strength": "single-factor"
+    },
+    "requestId": "request-1",
+    "correlationId": "corr-1",
+    "authorizationContextReference": "authz-current-1"
+  },
+  "subject": {
+    "principal": {
+      "principalId": "user-manager",
+      "principalType": "human-user"
+    },
+    "organizationMembership": {
+      "organizationId": "org-bank",
+      "principalId": "user-manager",
+      "status": "active",
+      "version": 1
+    },
+    "workspaceMembership": {
+      "organizationId": "org-bank",
+      "workspaceId": "ws-branch",
+      "principalId": "user-manager",
+      "status": "active",
+      "version": 1
+    },
+    "groupIds": [
+      "group-manager"
+    ],
+    "roleAssignments": [
+      {
+        "assignmentId": "assignment-1",
+        "principal": {
+          "principalId": "user-manager",
+          "principalType": "human-user"
+        },
+        "roleId": "role-manager",
+        "scope": {
+          "type": "workspace",
+          "organizationId": "org-bank",
+          "workspaceId": "ws-branch"
+        },
+        "version": 1,
+        "status": "active"
+      }
+    ],
+    "trustedAttributes": {
+      "branchId": "branch-a"
+    }
+  },
+  "action": "query.execute",
+  "resource": {
+    "ownership": {
+      "resourceId": "model-bank",
+      "resourceKind": "SemanticModel",
+      "organizationId": "org-bank",
+      "workspaceId": "ws-branch",
+      "owner": {
+        "principalId": "user-manager",
+        "principalType": "human-user"
+      },
+      "creator": {
+        "principalId": "user-manager",
+        "principalType": "human-user"
+      },
+      "createdAt": "2026-01-01T00:00:00Z",
+      "updatedAt": "2026-01-01T00:00:00Z",
+      "scope": "workspace",
+      "sharingGrantIds": []
+    },
+    "classification": "internal",
+    "trustedAttributes": {}
+  },
+  "context": {
+    "origin": "rest",
+    "consumerType": "human",
+    "environmentId": "plane-local",
+    "requestedAt": "2026-01-01T00:00:00Z",
+    "trustedAttributes": {}
+  }
+}

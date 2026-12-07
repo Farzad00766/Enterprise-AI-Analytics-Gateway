@@ -1,0 +1,82 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "kind": "Metric",
+  "metadata": {
+    "id": "growth-rate",
+    "name": "metric-revenue",
+    "organizationId": "org-synthetic",
+    "workspaceId": "ws-synthetic",
+    "ownerId": "user-synthetic"
+  },
+  "spec": {
+    "semanticModelRef": {
+      "resourceId": "model-bank",
+      "revision": "rev-1"
+    },
+    "entity": "account",
+    "dimensions": [
+      "branch-id"
+    ],
+    "unit": "ratio",
+    "category": "time-based",
+    "expression": {
+      "node": "function_call",
+      "function": "safe_divide",
+      "args": [
+        {
+          "node": "binary_op",
+          "operator": "subtract",
+          "left": {
+            "node": "metric_ref",
+            "metricRef": {
+              "resourceId": "current-deposits",
+              "revision": "rev-1"
+            }
+          },
+          "right": {
+            "node": "metric_ref",
+            "metricRef": {
+              "resourceId": "previous-deposits",
+              "revision": "rev-1"
+            }
+          }
+        },
+        {
+          "node": "metric_ref",
+          "metricRef": {
+            "resourceId": "previous-deposits",
+            "revision": "rev-1"
+          }
+        }
+      ],
+      "onZero": "null"
+    },
+    "grain": [
+      "branch-id"
+    ],
+    "outputType": {
+      "name": "decimal",
+      "nullable": true,
+      "precision": 28,
+      "scale": 6
+    },
+    "dependencies": [
+      {
+        "resourceId": "current-deposits",
+        "revision": "rev-1"
+      },
+      {
+        "resourceId": "previous-deposits",
+        "revision": "rev-1"
+      }
+    ],
+    "timeBehavior": {
+      "mode": "previous-period",
+      "dimension": "business-date",
+      "timezone": "UTC",
+      "calendar": "calendar-synthetic",
+      "missingPeriod": "null",
+      "incompletePeriod": "warn"
+    }
+  }
+}

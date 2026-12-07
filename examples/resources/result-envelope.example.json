@@ -1,0 +1,68 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "resultId": "result-1",
+  "executionId": "job-synthetic",
+  "status": "succeeded",
+  "data": [
+    {
+      "region": "synthetic-north",
+      "revenue": 42.0
+    }
+  ],
+  "outputSchema": {
+    "fields": [
+      {
+        "name": "region",
+        "type": "string",
+        "nullable": false
+      },
+      {
+        "name": "revenue",
+        "type": "number",
+        "nullable": false
+      }
+    ]
+  },
+  "provenance": {
+    "sources": [
+      "conn-sales"
+    ],
+    "semanticRevisions": [
+      {
+        "resourceId": "model-sales",
+        "revision": "rev-1"
+      }
+    ],
+    "metricRevisions": [
+      {
+        "resourceId": "metric-revenue",
+        "revision": "rev-1"
+      }
+    ],
+    "pipelineRevisions": [
+      {
+        "resourceId": "pipeline-sales",
+        "revision": "rev-1"
+      }
+    ],
+    "algorithmVersions": []
+  },
+  "dataTimestamps": [
+    "2026-01-01T00:00:00Z"
+  ],
+  "executionDurationMs": 1,
+  "quality": {
+    "policy": "strict",
+    "completeness": "complete",
+    "freshness": "current",
+    "evaluations": [
+      "synthetic-fixture-only"
+    ]
+  },
+  "warnings": [],
+  "artifacts": [],
+  "pagination": {
+    "hasMore": false,
+    "nextCursor": null
+  }
+}

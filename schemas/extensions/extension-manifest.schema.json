@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/eaag/v1alpha1/extensions/extension-manifest.schema.json",
+  "title": "extension-manifest",
+  "$comment": "Draft v1alpha1; unimplemented specification. Shape validation is not authorization.",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "const": "analytics.gateway/v1alpha1"
+    },
+    "kind": {
+      "const": "Extension"
+    },
+    "metadata": {
+      "$ref": "../resources/resource.schema.json#/$defs/metadata"
+    },
+    "spec": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "category": {
+          "enum": [
+            "data-connector",
+            "bi-connector",
+            "analytical-algorithm",
+            "pipeline-node",
+            "llm-provider",
+            "visualization",
+            "semantic-pack",
+            "industry-pack",
+            "identity-adapter"
+          ]
+        },
+        "executable": {
+          "type": "boolean"
+        },
+        "compatibility": {
+          "type": "object",
+          "properties": {
+            "platformApi": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "sdkApi": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "required": [
+            "platformApi",
+            "sdkApi"
+          ],
+          "additionalProperties": false
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "source.read",
+              "metadata.read",
+              "artifact.read",
+              "artifact.write",
+              "llm.request",
+              "bi.export"
+            ]
+          },
+          "minItems": 0
+        },
+        "inputSchema": {
+          "type": "object",
+          "minProperties": 1,
+          "description": "A JSON Schema object; recursively checked by application validation. Never execute embedded expressions."
+        },
+        "outputSchema": {
+          "type": "object",
+          "minProperties": 1,
+          "description": "A JSON Schema object; recursively checked by application validation. Never execute embedded expressions."
+        },
+        "requiredPermissions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+          },
+          "minItems": 0
+        },
+        "limits": {
+          "type": "object",
+          "properties": {
+            "timeoutSeconds": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maxRows": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "memoryMiB": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "timeoutSeconds",
+            "maxRows",
+            "memoryMiB"
+          ],
+          "additionalProperties": false
+        },
+        "integrity": {
+          "type": "object",
+          "properties": {
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "signatureRef": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+            }
+          },
+          "required": [
+            "sha256",
+            "signatureRef"
+          ],
+          "additionalProperties": false
+        },
+        "installationState": {
+          "enum": [
+            "available",
+            "verified",
+            "installed",
+            "disabled",
+            "quarantined"
+          ]
+        }
+      },
+      "required": [
+        "version",
+        "category",
+        "executable",
+        "compatibility",
+        "capabilities",
+        "inputSchema",
+        "outputSchema",
+        "requiredPermissions",
+        "limits",
+        "integrity",
+        "installationState"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "additionalProperties": false
+}

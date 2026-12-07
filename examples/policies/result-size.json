@@ -1,0 +1,78 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "kind": "Policy",
+  "metadata": {
+    "id": "policy-result-size",
+    "name": "policy-sales",
+    "organizationId": "org-bank",
+    "workspaceId": "ws-branch",
+    "ownerId": "user-manager"
+  },
+  "spec": {
+    "effect": "permit",
+    "subjects": [
+      "group-analysts"
+    ],
+    "actions": [
+      "resource.read",
+      "query.execute"
+    ],
+    "resources": [
+      "model-bank"
+    ],
+    "conditions": [
+      {
+        "op": "eq",
+        "left": {
+          "kind": "attribute",
+          "namespace": "resource",
+          "path": "organizationId",
+          "valueType": "string"
+        },
+        "right": {
+          "kind": "attribute",
+          "namespace": "subject",
+          "path": "organizationId",
+          "valueType": "string"
+        }
+      }
+    ],
+    "obligations": [
+      {
+        "type": "max-rows",
+        "mandatory": true,
+        "parameters": {
+          "value": 100
+        },
+        "scope": {
+          "type": "workspace",
+          "organizationId": "org-bank",
+          "workspaceId": "ws-branch"
+        },
+        "enforcementPoints": [
+          "query-runtime",
+          "result-manager"
+        ],
+        "failureBehavior": "deny",
+        "auditRequired": true
+      },
+      {
+        "type": "max-bytes",
+        "mandatory": true,
+        "parameters": {
+          "value": 65536
+        },
+        "scope": {
+          "type": "workspace",
+          "organizationId": "org-bank",
+          "workspaceId": "ws-branch"
+        },
+        "enforcementPoints": [
+          "result-manager"
+        ],
+        "failureBehavior": "deny",
+        "auditRequired": true
+      }
+    ]
+  }
+}

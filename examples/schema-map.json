@@ -1,0 +1,364 @@
+{
+  "examples/resources/resource.example.json": {
+    "schema": "schemas/resources/resource.schema.json"
+  },
+  "examples/resources/semantic-model.example.json": {
+    "schema": "schemas/semantic/semantic-model.schema.json"
+  },
+  "examples/resources/metric.example.json": {
+    "schema": "schemas/semantic/metric.schema.json"
+  },
+  "examples/resources/semantic-query.example.json": {
+    "schema": "schemas/query/semantic-query.schema.json"
+  },
+  "examples/resources/pipeline.example.json": {
+    "schema": "schemas/pipeline/pipeline.schema.json"
+  },
+  "examples/resources/analytical-tool.example.json": {
+    "schema": "schemas/tools/analytical-tool.schema.json"
+  },
+  "examples/resources/mcp-endpoint.example.json": {
+    "schema": "schemas/tools/mcp-endpoint.schema.json"
+  },
+  "examples/resources/policy.example.json": {
+    "schema": "schemas/policies/policy.schema.json"
+  },
+  "examples/resources/execution-job.example.json": {
+    "schema": "schemas/query/execution-job.schema.json"
+  },
+  "examples/resources/result-envelope.example.json": {
+    "schema": "schemas/results/result-envelope.schema.json"
+  },
+  "examples/resources/analytical-event.example.json": {
+    "schema": "schemas/events/analytical-event.schema.json"
+  },
+  "examples/resources/extension-manifest.example.json": {
+    "schema": "schemas/extensions/extension-manifest.schema.json"
+  },
+  "examples/resources/connector-configuration.example.json": {
+    "schema": "schemas/resources/connector-configuration.schema.json"
+  },
+  "examples/resources/resource-package.example.json": {
+    "schema": "schemas/resources/resource-package.schema.json"
+  },
+  "examples/resources/assistant.example.json": {
+    "schema": "schemas/resources/assistant.schema.json"
+  },
+  "examples/semantic-models/model-sales.json": {
+    "schema": "schemas/semantic/semantic-model.schema.json"
+  },
+  "examples/metrics/revenue.json": {
+    "schema": "schemas/semantic/metric.schema.json"
+  },
+  "examples/pipelines/sales.json": {
+    "schema": "schemas/pipeline/pipeline.schema.json"
+  },
+  "examples/mcp-tools/revenue.json": {
+    "schema": "schemas/tools/analytical-tool.schema.json"
+  },
+  "examples/policies/sales.json": {
+    "schema": "schemas/policies/policy.schema.json"
+  },
+  "examples/platform/PrincipalType.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/PrincipalType"
+  },
+  "examples/platform/PrincipalReference.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/PrincipalReference"
+  },
+  "examples/platform/ResourceReference.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/ResourceReference"
+  },
+  "examples/platform/ConcurrencyVersion.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/ConcurrencyVersion"
+  },
+  "examples/platform/OrganizationSettings.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/OrganizationSettings"
+  },
+  "examples/platform/Organization.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/Organization"
+  },
+  "examples/platform/OrganizationMembership.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/OrganizationMembership"
+  },
+  "examples/platform/Workspace.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/Workspace"
+  },
+  "examples/platform/WorkspaceMembership.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/WorkspaceMembership"
+  },
+  "examples/platform/GroupMembership.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/GroupMembership"
+  },
+  "examples/platform/Permission.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/Permission"
+  },
+  "examples/platform/Scope.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/Scope"
+  },
+  "examples/platform/Role.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/Role"
+  },
+  "examples/platform/RoleAssignment.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/RoleAssignment"
+  },
+  "examples/platform/Principal.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/Principal"
+  },
+  "examples/platform/ServiceAccount.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/ServiceAccount"
+  },
+  "examples/platform/AuthenticationContext.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/AuthenticationContext"
+  },
+  "examples/platform/AuthenticatedIdentity.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/AuthenticatedIdentity"
+  },
+  "examples/platform/DelegationContext.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/DelegationContext"
+  },
+  "examples/platform/TenantContext.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/TenantContext"
+  },
+  "examples/platform/ResourceOwnership.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/ResourceOwnership"
+  },
+  "examples/platform/PlatformResourceOwnership.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/PlatformResourceOwnership"
+  },
+  "examples/platform/SharingGrant.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/SharingGrant"
+  },
+  "examples/platform/SecretReference.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/SecretReference"
+  },
+  "examples/platform/SecretAccessContext.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/SecretAccessContext"
+  },
+  "examples/platform/SecretRotationPolicy.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/SecretRotationPolicy"
+  },
+  "examples/platform/Error.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/Error"
+  },
+  "examples/platform/Pagination.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/Pagination"
+  },
+  "examples/platform/AuditEvent.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/AuditEvent"
+  },
+  "examples/platform/SecretResolutionResult.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/SecretResolutionResult"
+  },
+  "examples/platform/invalid-Organization.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/Organization",
+    "valid": false,
+    "reason": "Missing required organizationId"
+  },
+  "examples/platform/invalid-WorkspaceMembership.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/WorkspaceMembership",
+    "valid": false,
+    "reason": "Missing required workspaceId"
+  },
+  "examples/platform/invalid-TenantContext.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/TenantContext",
+    "valid": false,
+    "reason": "Missing required organizationId"
+  },
+  "examples/platform/invalid-RoleAssignment.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/RoleAssignment",
+    "valid": false,
+    "reason": "Missing required scope"
+  },
+  "examples/platform/invalid-SecretReference.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/SecretReference",
+    "valid": false,
+    "reason": "Missing required providerId"
+  },
+  "examples/platform/invalid-AuditEvent.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/AuditEvent",
+    "valid": false,
+    "reason": "Missing required correlationId"
+  },
+  "examples/platform/invalid-principal-type.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/Principal",
+    "valid": false,
+    "reason": "Structural contract rejection"
+  },
+  "examples/platform/invalid-plaintext.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/SecretReference",
+    "valid": false,
+    "reason": "Structural contract rejection"
+  },
+  "examples/policies/decision-request.json": {
+    "schema": "schemas/policies/decision.schema.json#/$defs/Request"
+  },
+  "examples/policies/decision-response.json": {
+    "schema": "schemas/policies/decision.schema.json#/$defs/Response"
+  },
+  "examples/policies/obligation.json": {
+    "schema": "schemas/policies/decision.schema.json#/$defs/Obligation"
+  },
+  "examples/policies/invalid-obligation.json": {
+    "schema": "schemas/policies/decision.schema.json#/$defs/Obligation",
+    "valid": false,
+    "reason": "Structural contract rejection"
+  },
+  "examples/policies/invalid-expression.json": {
+    "schema": "schemas/policies/expression.schema.json",
+    "valid": false,
+    "reason": "Structural contract rejection"
+  },
+  "examples/policies/branch-manager.json": {
+    "schema": "schemas/policies/policy.schema.json"
+  },
+  "examples/policies/national-id-mask.json": {
+    "schema": "schemas/policies/policy.schema.json"
+  },
+  "examples/policies/deny-external-llm.json": {
+    "schema": "schemas/policies/policy.schema.json"
+  },
+  "examples/policies/deny-bi-export.json": {
+    "schema": "schemas/policies/policy.schema.json"
+  },
+  "examples/policies/workspace-restriction.json": {
+    "schema": "schemas/policies/policy.schema.json"
+  },
+  "examples/policies/result-size.json": {
+    "schema": "schemas/policies/policy.schema.json"
+  },
+  "examples/policies/organization-override.json": {
+    "schema": "schemas/policies/policy.schema.json"
+  },
+  "examples/policies/service-tool.json": {
+    "schema": "schemas/policies/policy.schema.json"
+  },
+  "examples/policies/mcp-discovery.json": {
+    "schema": "schemas/policies/policy.schema.json"
+  },
+  "examples/policies/cross-tenant-deny.json": {
+    "schema": "schemas/policies/policy.schema.json"
+  },
+  "examples/semantic-models/decimal-type.json": {
+    "schema": "schemas/semantic/logical-type.schema.json"
+  },
+  "examples/metrics/total-deposits.json": {
+    "schema": "schemas/semantic/metric.schema.json"
+  },
+  "examples/metrics/unique-customers.json": {
+    "schema": "schemas/semantic/metric.schema.json"
+  },
+  "examples/metrics/profit.json": {
+    "schema": "schemas/semantic/metric.schema.json"
+  },
+  "examples/metrics/profit-margin.json": {
+    "schema": "schemas/semantic/metric.schema.json"
+  },
+  "examples/metrics/npl-ratio.json": {
+    "schema": "schemas/semantic/metric.schema.json"
+  },
+  "examples/metrics/growth-rate.json": {
+    "schema": "schemas/semantic/metric.schema.json"
+  },
+  "examples/metrics/average-balance.json": {
+    "schema": "schemas/semantic/metric.schema.json"
+  },
+  "examples/metrics/conditional-volume.json": {
+    "schema": "schemas/semantic/metric.schema.json"
+  },
+  "examples/metrics/expression.json": {
+    "schema": "schemas/semantic/metric-expression.schema.json"
+  },
+  "examples/metrics/invalid-function.json": {
+    "schema": "schemas/semantic/metric-expression.schema.json",
+    "valid": false,
+    "reason": "Structural contract rejection"
+  },
+  "examples/metrics/invalid-aggregation.json": {
+    "schema": "schemas/semantic/metric-expression.schema.json",
+    "valid": false,
+    "reason": "Structural contract rejection"
+  },
+  "examples/metrics/invalid-grain.json": {
+    "schema": "schemas/semantic/metric.schema.json",
+    "valid": false,
+    "reason": "Structural contract rejection"
+  },
+  "examples/queries/direct-sql.json": {
+    "schema": "schemas/query/governed-query.schema.json#/$defs/DirectSQLRequest"
+  },
+  "examples/queries/execution-context.json": {
+    "schema": "schemas/query/governed-query.schema.json#/$defs/ExecutionContext"
+  },
+  "examples/queries/validation-result.json": {
+    "schema": "schemas/query/governed-query.schema.json#/$defs/ValidationResult"
+  },
+  "examples/queries/invalid-direct-sql.json": {
+    "schema": "schemas/query/governed-query.schema.json#/$defs/DirectSQLRequest",
+    "valid": false,
+    "reason": "Structural contract rejection"
+  },
+  "examples/resources/dataset.json": {
+    "schema": "schemas/resources/dataset.schema.json"
+  },
+  "examples/resources/invalid-dataset.json": {
+    "schema": "schemas/resources/dataset.schema.json",
+    "valid": false,
+    "reason": "Structural contract rejection"
+  },
+  "examples/resources/bi-publication.json": {
+    "schema": "schemas/resources/bi-publication.schema.json"
+  },
+  "examples/resources/invalid-bi-publication.json": {
+    "schema": "schemas/resources/bi-publication.schema.json",
+    "valid": false,
+    "reason": "Structural contract rejection"
+  },
+  "examples/resources/monitor.json": {
+    "schema": "schemas/resources/monitor.schema.json"
+  },
+  "examples/resources/invalid-monitor.json": {
+    "schema": "schemas/resources/monitor.schema.json",
+    "valid": false,
+    "reason": "Structural contract rejection"
+  },
+  "examples/resources/dashboard.json": {
+    "schema": "schemas/resources/dashboard.schema.json"
+  },
+  "examples/resources/invalid-dashboard.json": {
+    "schema": "schemas/resources/dashboard.schema.json",
+    "valid": false,
+    "reason": "Structural contract rejection"
+  },
+  "examples/queries/invalid-result.json": {
+    "schema": "schemas/results/result-envelope.schema.json",
+    "valid": false,
+    "reason": "Structural contract rejection"
+  },
+  "examples/semantic-models/banking.json": {
+    "schema": "schemas/semantic/semantic-model.schema.json"
+  },
+  "examples/platform/PlatformContext.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/PlatformContext"
+  },
+  "examples/policies/platform-decision-request.json": {
+    "schema": "schemas/policies/decision.schema.json#/$defs/Request"
+  },
+  "examples/platform/AuditEvent-unresolved.json": {
+    "schema": "schemas/platform/foundation.schema.json#/$defs/AuditEvent"
+  },
+  "examples/policies/expression.json": {
+    "schema": "schemas/policies/expression.schema.json"
+  },
+  "examples/queries/result-failed.json": {
+    "schema": "schemas/results/result-envelope.schema.json"
+  },
+  "examples/queries/result-cancelled.json": {
+    "schema": "schemas/results/result-envelope.schema.json"
+  },
+  "examples/queries/result-partial.json": {
+    "schema": "schemas/results/result-envelope.schema.json"
+  },
+  "examples/queries/result-fallback.json": {
+    "schema": "schemas/results/result-envelope.schema.json"
+  }
+}

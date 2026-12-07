@@ -1,0 +1,16 @@
+{
+  "authority": "ADR-059 and current mvp-scope.md; Phase 0.1 preserves existing scope resolutions",
+  "priorities": {
+    "bi-integration": "P1",
+    "configuration-import-export": "P1",
+    "dashboard-builder": "P1",
+    "scheduled-analytics": "P1",
+    "basic-forecasting": "P1",
+    "advanced-analytics": "P2",
+    "managed-materialization": "P1",
+    "intelligent-suggestions": "P1",
+    "lineage-visualization": "P1",
+    "extension-marketplace": "P2",
+    "distributed-data-planes": "P2"
+  }
+}

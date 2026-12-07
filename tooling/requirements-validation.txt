@@ -1,0 +1,20 @@
+# Development-only exact versions; not a production stack approval or artifact hash lock.
+attrs==26.1.0
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+referencing==0.36.2
+rpds-py==2026.9.1
+typing-extensions==4.16.0
+PyYAML==6.0.3
+openapi-spec-validator==0.7.2
+jsonschema-path==0.3.4
+lazy-object-proxy==1.13.0
+openapi-schema-validator==0.6.3
+pathable==0.4.4
+requests==2.34.2
+charset-normalizer==3.5.3
+idna==3.21
+urllib3==2.8.0
+certifi==2026.11.20
+rfc3339-validator==0.1.4
+six==1.17.0

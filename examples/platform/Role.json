@@ -1,0 +1,12 @@
+{
+  "roleId": "role-manager",
+  "name": "Branch Manager",
+  "scope": {
+    "type": "organization",
+    "organizationId": "org-bank"
+  },
+  "permissions": [
+    "resource.read"
+  ],
+  "version": 1
+}

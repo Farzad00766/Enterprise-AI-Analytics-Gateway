@@ -1,0 +1,42 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "kind": "Extension",
+  "metadata": {
+    "id": "extension-synthetic",
+    "name": "extension-synthetic",
+    "organizationId": "org-synthetic",
+    "workspaceId": "ws-synthetic",
+    "ownerId": "user-synthetic"
+  },
+  "spec": {
+    "version": "0.1.0",
+    "category": "pipeline-node",
+    "executable": true,
+    "compatibility": {
+      "platformApi": "v1alpha1",
+      "sdkApi": "v1alpha1"
+    },
+    "capabilities": [
+      "artifact.read"
+    ],
+    "inputSchema": {
+      "type": "object"
+    },
+    "outputSchema": {
+      "type": "object"
+    },
+    "requiredPermissions": [
+      "analytics.execute"
+    ],
+    "limits": {
+      "timeoutSeconds": 5,
+      "maxRows": 100,
+      "memoryMiB": 128
+    },
+    "integrity": {
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "signatureRef": "synthetic-not-a-signature"
+    },
+    "installationState": "available"
+  }
+}

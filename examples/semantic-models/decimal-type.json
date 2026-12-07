@@ -1,0 +1,7 @@
+{
+  "name": "decimal",
+  "nullable": false,
+  "precision": 20,
+  "scale": 2,
+  "currency": "USD"
+}

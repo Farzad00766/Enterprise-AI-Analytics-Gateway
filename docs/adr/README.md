@@ -1,0 +1,3 @@
+# Architecture Decision Records
+
+Read the [complete index](index.md). Preserve identifiers ADR-001 through ADR-059. Change status through explicit review, preserve rationale, and supersede decisions rather than erasing history. No historical meeting or date is asserted. Accepted architectural direction is not proof of implementation. ADR-036 separation is Accepted following Phase 0.1. Lifecycle details in ADR-037/038, automatic revision mechanics in ADR-041 and package mechanics in ADR-045 remain Proposed. See [reconciliation](../13-development/adr-reconciliation.md). Governance never implies mandatory approval for all resources.

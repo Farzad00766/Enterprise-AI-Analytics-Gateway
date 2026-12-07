@@ -1,0 +1,15 @@
+{
+  "name": "Synthetic Bank",
+  "status": "active",
+  "owner": {
+    "principalId": "user-manager",
+    "principalType": "human-user"
+  },
+  "settings": {
+    "businessTimezone": "UTC",
+    "locale": "en"
+  },
+  "version": 1,
+  "createdAt": "2026-01-01T00:00:00Z",
+  "updatedAt": "2026-01-01T00:00:00Z"
+}

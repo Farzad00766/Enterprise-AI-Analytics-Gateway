@@ -1,0 +1,44 @@
+{
+  "apiVersion": "analytics.gateway/v1alpha1",
+  "kind": "Policy",
+  "metadata": {
+    "id": "policy-sales",
+    "name": "policy-sales",
+    "organizationId": "org-synthetic",
+    "workspaceId": "ws-synthetic",
+    "ownerId": "user-synthetic"
+  },
+  "spec": {
+    "effect": "permit",
+    "subjects": [
+      "group-analysts"
+    ],
+    "actions": [
+      "analytics.execute"
+    ],
+    "resources": [
+      "tool-revenue"
+    ],
+    "conditions": [],
+    "obligations": [
+      {
+        "type": "max-rows",
+        "mandatory": true,
+        "parameters": {
+          "value": 100
+        },
+        "scope": {
+          "type": "workspace",
+          "organizationId": "org-synthetic",
+          "workspaceId": "ws-synthetic"
+        },
+        "enforcementPoints": [
+          "query-runtime",
+          "result-manager"
+        ],
+        "failureBehavior": "deny",
+        "auditRequired": true
+      }
+    ]
+  }
+}

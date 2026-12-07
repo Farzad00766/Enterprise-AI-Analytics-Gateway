@@ -1,0 +1,15 @@
+{
+  "assignmentId": "assignment-1",
+  "principal": {
+    "principalId": "user-manager",
+    "principalType": "human-user"
+  },
+  "roleId": "role-manager",
+  "scope": {
+    "type": "workspace",
+    "organizationId": "org-bank",
+    "workspaceId": "ws-branch"
+  },
+  "version": 1,
+  "status": "active"
+}

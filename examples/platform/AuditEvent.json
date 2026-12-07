@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "v1alpha1",
+  "auditEventId": "audit-1",
+  "eventType": "authorization-denied",
+  "occurredAt": "2026-01-01T00:00:00Z",
+  "principal": {
+    "principalId": "user-manager",
+    "principalType": "human-user"
+  },
+  "scope": {
+    "type": "workspace",
+    "organizationId": "org-bank",
+    "workspaceId": "ws-branch"
+  },
+  "action": "query.execute",
+  "outcome": "denied",
+  "reasonCode": "missing-permission",
+  "requestId": "request-1",
+  "correlationId": "corr-1",
+  "classification": "internal",
+  "redactedMetadata": {},
+  "actorResolution": "authenticated"
+}
