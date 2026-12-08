@@ -1,0 +1,9 @@
+# Candidate isolated persistence dependencies, not production approval.
+-r requirements-slice-01.txt
+SQLAlchemy==2.0.41
+alembic==1.16.2
+psycopg==3.2.9
+psycopg-binary==3.2.9
+greenlet==3.2.3
+Mako==1.3.10
+MarkupSafe==3.0.2

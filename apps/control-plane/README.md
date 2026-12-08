@@ -14,6 +14,14 @@ src/eaag_control_plane/{api,modules,adapters}; separate background-worker entryp
 
 ## Implementation status
 
+Slice 04.1 adds explicit `isolated-coordination-test` and `isolated-atomic-bootstrap-test`
+composition. Both reject production before connecting. No endpoints/services are started;
+new database atomicity/grants remain subject to user PostgreSQL execution.
+
+Slice 03 adds only `identity_test.compose_identity_test(mode="isolated-identity-test", ...)`;
+production mode rejects before connecting, security fakes deny by default, imports do not
+start services/migrations. No login/bootstrap HTTP endpoints are provided.
+
 Slice 01 provides only `eaag_control_plane.isolated.compose_isolated`, requiring explicit
 `mode="isolated-test"`. Other modes reject; importing starts no server or service.
 Production hosting and background jobs remain unimplemented.

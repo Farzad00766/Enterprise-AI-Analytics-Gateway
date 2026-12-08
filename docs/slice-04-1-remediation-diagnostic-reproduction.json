@@ -1,0 +1,24 @@
+{
+  "command": "python scripts/run_slice041_tests.py --suite postgresql --postgresql --test test_disable_and_last_administrator_protection --diagnostics --output docs/slice-04-1-remediation-diagnostic-reproduction.json",
+  "testsRun": 1,
+  "testsPassed": 0,
+  "failures": [],
+  "errors": [
+    [
+      "test_disable_and_last_administrator_protection (test_coordinated_postgresql.CoordinationPostgresTests.test_disable_and_last_administrator_protection)",
+      "Traceback (most recent call last):\n  File \"E:\\Enterprise AI Gateway\\tests\\integration\\coordination\\test_coordinated_postgresql.py\", line 246, in test_disable_and_last_administrator_protection\n    self.service.disable(ALICE, BOB, ConcurrencyVersion(1))\n  File \"E:\\Enterprise AI Gateway\\packages\\application\\src\\eaag_application\\coordination\\service.py\", line 119, in disable\n    tx.disable(target, expected)\n  File \"E:\\Enterprise AI Gateway\\packages\\persistence\\src\\eaag_persistence\\coordination.py\", line 153, in disable\n    database_call(\n  File \"E:\\Enterprise AI Gateway\\packages\\persistence\\src\\eaag_persistence\\repositories.py\", line 53, in database_call\n    raise AuthorizationDenied(\"Database operation denied\") from None\neaag_domain.errors.AuthorizationDenied: Database operation denied\n"
+    ]
+  ],
+  "skipped": [],
+  "exitCode": 1,
+  "output": "test_disable_and_last_administrator_protection (test_coordinated_postgresql.CoordinationPostgresTests.test_disable_and_last_administrator_protection) ... ERROR\n\n======================================================================\nERROR: test_disable_and_last_administrator_protection (test_coordinated_postgresql.CoordinationPostgresTests.test_disable_and_last_administrator_protection)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"E:\\Enterprise AI Gateway\\tests\\integration\\coordination\\test_coordinated_postgresql.py\", line 246, in test_disable_and_last_administrator_protection\n    self.service.disable(ALICE, BOB, ConcurrencyVersion(1))\n  File \"E:\\Enterprise AI Gateway\\packages\\application\\src\\eaag_application\\coordination\\service.py\", line 119, in disable\n    tx.disable(target, expected)\n  File \"E:\\Enterprise AI Gateway\\packages\\persistence\\src\\eaag_persistence\\coordination.py\", line 153, in disable\n    database_call(\n  File \"E:\\Enterprise AI Gateway\\packages\\persistence\\src\\eaag_persistence\\repositories.py\", line 53, in database_call\n    raise AuthorizationDenied(\"Database operation denied\") from None\neaag_domain.errors.AuthorizationDenied: Database operation denied\n\n----------------------------------------------------------------------\nRan 1 test in 1.003s\n\nFAILED (errors=1)\n",
+  "scope": "Isolated evidence; not production authorization",
+  "safeDatabaseDiagnostics": [
+    {
+      "sqlstate": "42501",
+      "category": "insufficient-privilege",
+      "stage": "identifier-check-function-execute",
+      "capability": "identity.disable_coordinated"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "scope": "Disposable test DB; no production audit/grant guarantee",
+  "fromRevision": "s04_003",
+  "toRevision": "s04_003",
+  "upgradeExecuted": true
+}

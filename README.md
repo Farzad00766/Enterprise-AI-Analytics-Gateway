@@ -2,9 +2,28 @@
 
 Independent, on-premise-first infrastructure for governed enterprise analytics. Oracle AI, BI platforms and external agents are optional consumers, not core dependencies.
 
-**Status: engineering foundation only.** No backend, UI, connector, authentication service, runtime or deployment is implemented. Schemas and interfaces are draft specifications; this repository cannot yet run the product.
+**Status: engineering foundation plus isolated implementation slices.** Organization/Workspace
+domain code and synthetic application tests exist (Slice 01). Slice 02 adds candidate PostgreSQL
+adapters, migration/RLS definitions and opt-in integration tests; all 31 database tests passed
+in the user-run PostgreSQL 17.7 environment. No protected API, authentication service, UI, connector, analytical runtime or
+production deployment is enabled. This repository cannot yet run the product.
+
+- [Slice 01 report](docs/13-development/phase-01-slice-01-report.md)
+- [Slice 02 report](docs/13-development/phase-01-slice-02-report.md)
+- [Run disposable PostgreSQL tests](infrastructure/database/testing/README.md)
 
 ## Start here
+
+Slice 04.1 coordinated transaction candidate: [report](docs/13-development/phase-01-slice-04-1-report.md)
+and [user execution handoff](docs/13-development/slice-04-1-execution-handoff.md).
+New PostgreSQL migrations/atomicity remain unverified until the handoff is executed.
+
+Slice 04 adds isolated Membership/scoped RBAC candidates, not final authorization.
+See [report and reproduction](docs/13-development/phase-01-slice-04-report.md).
+
+Slice 03 now adds isolated Identity/local-authentication/session/bootstrap/recovery
+validation, not production authentication. See the [Slice 03 report](docs/13-development/phase-01-slice-03-report.md)
+and [test instructions/security limits](docs/08-security/isolated-identity-slice03.md).
 
 - [Documentation index](docs/documentation-index.md)
 - [Architecture](docs/03-architecture/architecture-overview.md) and [ADRs](docs/adr/index.md)

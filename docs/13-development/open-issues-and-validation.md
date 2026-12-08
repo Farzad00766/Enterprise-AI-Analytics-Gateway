@@ -4,7 +4,7 @@ Status: draft engineering specification; no production implementation exists.
 
 ## Central technical validation register
 
-All items are **Open / unvalidated**. Owners are accountable roles, not invented assigned people. Evidence and resolution must be recorded before the corresponding gate; no dates/estimates/results are fabricated.
+All items remain **Open** against their full resolution criteria; isolated technical evidence below is not issue closure. Owners are accountable roles, not invented assigned people. Evidence and resolution must be recorded before the corresponding gate; no dates/estimates/results are fabricated.
 
 | ID | Question | Owner role | Required evidence/decision | Gate |
 |---|---|---|---|---|
@@ -44,6 +44,51 @@ Critical VAL-006/013/016/017 remain blockers at policy effects, real credentials
 
 Issue closure requires actual original evidence and explicit approval. Valid statuses are Open, Design specified, Contract validated, Technical validation pending, Implementation pending, Runtime validation pending and Resolved. A contract test pass can describe a contract's structural state, never close a runtime security issue.
 # Slice 01 supplemental evidence
+
+Slice 04.1 final user evidence confirms the CHECK-helper EXECUTE defect (42501) and
+successful narrow s041_003 correction/repeat provisioning. All5 targeted,20 coordination
+PostgreSQL and283 combined tests pass with zero failures/errors/skips; Foundation is clean.
+Original13/17 and270/274 failed executions and pre-correction diagnostics remain unchanged.
+See [final review](phase-01-slice-04-1-final-validation-report.md). The isolated coordination
+scope is validated; VAL-001/002/006/013/016/017 remain Open against their original gates,
+ADR-060 remains Proposed, and production remains disabled. Lifecycle/retention, group/
+general platform/resource administration, real operator/OIDC/recovery, durable audit and
+production delegation/dependency approval remain outstanding.
+
+Historical Slice 04.1 implementation-stage assessment (superseded by final evidence above):
+proposed local transaction participants and authoritative projection adapters:
+[report](phase-01-slice-04-1-report.md), [ADR-060](../adr/ADR-060-local-security-transaction-participants.md).
+New database grants/migrations/SSI concurrency are **unverified pending user execution**.
+Managed organization suspension/reactivation remains blocked pending coverage-retention rules.
+VAL-006/016/017 remain Open; VAL-001/002/013 production gates are unchanged.
+
+Slice 04 evidence: [report](phase-01-slice-04-report.md) and
+[VAL matrices](../slice-04-validation-matrix.json). VAL-006/016 remain Open: RBAC is a
+candidate input only; cross-context Identity disable/organization lifecycle and actual
+bootstrap RoleAssignment atomic coordination are unavailable. Production use of separate
+Slice03 fixture tools with managed administrators is prohibited pending coordination.
+Candidate grant IDs/action mappings and administrative coverage mechanics are Proposed,
+not approved customer policy. VAL-001/002/013/017 gates remain unchanged.
+
+Slice 03 supplements, never closes, VAL-001/002/006/013/016/017. See the
+[report](phase-01-slice-03-report.md), [VAL-016 evidence matrix](../slice-03-val016-matrix.json)
+and [proposed candidate mechanics](slice-03-security-mechanics.md). New hashing dependency
+metadata/hashes and actual isolated tests do not imply licensing/security approval. Local
+password verifiers are not general Secret Management; synthetic audit/grant records are
+not production audit or entitlements. Real administrator recovery/operator verification,
+OIDC interoperability, key custody/rotation and full denied-event audit handling remain open.
+Slice 03 narrowly applies the absolute-ending identifier correction to Principal.principalId
+and AuthenticationContext.sessionId; existing valid identifier space is preserved.
+
+Slice 02 update: [report](phase-01-slice-02-report.md) adds hash-verified candidate
+dependency/clean Windows install evidence (VAL-001/002), RLS/role/pooling definitions
+and opt-in PostgreSQL tests (VAL-006, not executed). No issue is Resolved. VAL-013/016/017
+remain unchanged blockers. VAL-015 publication/revision/package mechanics are not
+implemented; aggregate edit versions and stored policy reference strings do not approve them.
+The terminal-newline discrepancy is confirmed and narrowly corrected for Slice 01
+Organization/Workspace/principal/resource/settings fields and inline Phase 1 OpenAPI IDs.
+Other pre-existing schema identifier patterns remain a separately reviewed follow-up;
+no wholesale schema rewrite was performed.
 
 See [Slice 01 report](phase-01-slice-01-report.md) for development dependency provenance,
 isolated domain/fake-port tests and partial requirement traceability. VAL-001/002/006/013/016/017

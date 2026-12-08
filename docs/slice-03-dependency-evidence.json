@@ -1,0 +1,657 @@
+{
+  "scope": "Registry declarations/artifact hashes; no legal or security approval",
+  "priorGraph": "tooling/requirements-slice-02.lock",
+  "additions": [
+    {
+      "name": "argon2-cffi",
+      "version": "25.1.0",
+      "source": "https://pypi.org/pypi/argon2-cffi/25.1.0/json",
+      "metadata": {
+        "author": null,
+        "author_email": "Hynek Schlawack <hs@ox.cx>",
+        "bugtrack_url": null,
+        "classifiers": [
+          "Development Status :: 5 - Production/Stable",
+          "Operating System :: MacOS :: MacOS X",
+          "Operating System :: Microsoft :: Windows",
+          "Operating System :: POSIX",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Programming Language :: Python :: 3.8",
+          "Programming Language :: Python :: 3.9",
+          "Programming Language :: Python :: Implementation :: CPython",
+          "Programming Language :: Python :: Implementation :: PyPy",
+          "Topic :: Security :: Cryptography",
+          "Typing :: Typed"
+        ],
+        "description": "# *argon2-cffi*: Argon2 for Python\n\n\n[Argon2](https://github.com/p-h-c/phc-winner-argon2) won the [Password Hashing Competition](https://www.password-hashing.net/) and *argon2-cffi* is the simplest way to use it in Python:\n\n```pycon\n>>> from argon2 import PasswordHasher\n>>> ph = PasswordHasher()\n>>> hash = ph.hash(\"correct horse battery staple\")\n>>> hash  # doctest: +SKIP\n'$argon2id$v=19$m=65536,t=3,p=4$MIIRqgvgQbgj220jfp0MPA$YfwJSVjtjSU0zzV/P3S9nnQ/USre2wvJMjfCIjrTQbg'\n>>> ph.verify(hash, \"correct horse battery staple\")\nTrue\n>>> ph.check_needs_rehash(hash)\nFalse\n>>> ph.verify(hash, \"Tr0ub4dor&3\")\nTraceback (most recent call last):\n  ...\nargon2.exceptions.VerifyMismatchError: The password does not match the supplied hash\n\n```\n<!-- end short -->\n\n## Project Links\n\n- [**PyPI**](https://pypi.org/project/argon2-cffi/)\n- [**GitHub**](https://github.com/hynek/argon2-cffi)\n- [**Documentation**](https://argon2-cffi.readthedocs.io/)\n- [**Changelog**](https://github.com/hynek/argon2-cffi/blob/main/CHANGELOG.md)\n- [**Funding**](https://hynek.me/say-thanks/)\n- The low-level Argon2 CFFI bindings are maintained in the separate [*argon2-cffi-bindings*](https://github.com/hynek/argon2-cffi-bindings) project.\n\n## Release Information\n\n### Added\n\n- Official support for Python 3.13 and 3.14.\n  No code changes were necessary.\n\n\n### Removed\n\n- Python 3.7 is not supported anymore.\n  [#186](https://github.com/hynek/argon2-cffi/pull/186)\n\n\n### Changed\n\n- `argon2.PasswordHasher.check_needs_rehash()` now also accepts bytes like the rest of the API.\n  [#174](https://github.com/hynek/argon2-cffi/pull/174)\n\n- Improved parameter compatibility handling for Pyodide / WebAssembly environments.\n  [#190](https://github.com/hynek/argon2-cffi/pull/190)\n\n\n---\n\n[Full Changelog \u2192](https://github.com/hynek/argon2-cffi/blob/main/CHANGELOG.md)\n\n\n## Credits\n\n*argon2-cffi* is maintained by [Hynek Schlawack](https://hynek.me/).\n\nThe development is kindly supported by my employer [Variomedia AG](https://www.variomedia.de/), *argon2-cffi* [Tidelift subscribers](https://tidelift.com/?utm_source=lifter&utm_medium=referral&utm_campaign=hynek), and my amazing [GitHub Sponsors](https://github.com/sponsors/hynek).\n\n\n## *argon2-cffi* for Enterprise\n\nAvailable as part of the [Tidelift Subscription](https://tidelift.com/?utm_source=lifter&utm_medium=referral&utm_campaign=hynek).\n\nThe maintainers of *argon2-cffi* and thousands of other packages are working with Tidelift to deliver commercial support and maintenance for the open-source packages you use to build your applications.\nSave time, reduce risk, and improve code health, while paying the maintainers of the exact packages you use.\n",
+        "description_content_type": "text/markdown",
+        "docs_url": null,
+        "download_url": null,
+        "downloads": {
+          "last_day": -1,
+          "last_month": -1,
+          "last_week": -1
+        },
+        "dynamic": null,
+        "home_page": null,
+        "keywords": "hash, hashing, password, security",
+        "license": null,
+        "license_expression": "MIT",
+        "license_files": [
+          "LICENSE"
+        ],
+        "maintainer": null,
+        "maintainer_email": null,
+        "name": "argon2-cffi",
+        "package_url": "https://pypi.org/project/argon2-cffi/",
+        "platform": null,
+        "project_url": "https://pypi.org/project/argon2-cffi/",
+        "project_urls": {
+          "Changelog": "https://github.com/hynek/argon2-cffi/blob/main/CHANGELOG.md",
+          "Documentation": "https://argon2-cffi.readthedocs.io/",
+          "Funding": "https://github.com/sponsors/hynek",
+          "GitHub": "https://github.com/hynek/argon2-cffi",
+          "Tidelift": "https://tidelift.com/?utm_source=lifter&utm_medium=referral&utm_campaign=hynek"
+        },
+        "provides_extra": null,
+        "release_url": "https://pypi.org/project/argon2-cffi/25.1.0/",
+        "requires_dist": [
+          "argon2-cffi-bindings"
+        ],
+        "requires_python": ">=3.8",
+        "summary": "Argon2 for Python",
+        "version": "25.1.0",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      "artifacts": [
+        {
+          "filename": "argon2_cffi-25.1.0-py3-none-any.whl",
+          "sha256": "fdc8b074db390fccb6eb4a3604ae7231f219aa669a2652e0f20e16ba513d5741"
+        },
+        {
+          "filename": "argon2_cffi-25.1.0.tar.gz",
+          "sha256": "694ae5cc8a42f4c4e2bf2ca0e64e51e23a040c6a517a85074683d3959e1346c1"
+        }
+      ]
+    },
+    {
+      "name": "argon2-cffi-bindings",
+      "version": "25.1.0",
+      "source": "https://pypi.org/pypi/argon2-cffi-bindings/25.1.0/json",
+      "metadata": {
+        "author": null,
+        "author_email": "Hynek Schlawack <hs@ox.cx>",
+        "bugtrack_url": null,
+        "classifiers": [
+          "Development Status :: 5 - Production/Stable",
+          "Intended Audience :: Developers",
+          "Natural Language :: English",
+          "Operating System :: MacOS :: MacOS X",
+          "Operating System :: Microsoft :: Windows",
+          "Operating System :: POSIX",
+          "Operating System :: Unix",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Programming Language :: Python :: 3.9",
+          "Programming Language :: Python :: Free Threading",
+          "Programming Language :: Python :: Implementation :: CPython",
+          "Programming Language :: Python :: Implementation :: PyPy",
+          "Topic :: Security",
+          "Topic :: Security :: Cryptography",
+          "Topic :: Software Development :: Libraries :: Python Modules"
+        ],
+        "description": "# Low-level Python CFFI Bindings for Argon2\n\n[![License: MIT](https://img.shields.io/badge/license-MIT-C06524)](https://github.com/hynek/argon2-cffi-bindings/blob/main/LICENSE)\n[![PyPI version](https://img.shields.io/pypi/v/argon2-cffi-bindings)](https://pypi.org/project/argon2-cffi-bindings/)\n[![PyPI - Python Version](https://img.shields.io/pypi/pyversions/argon2-cffi-bindings.svg)](https://pypi.org/project/argon2-cffi-bindings)\n\n*argon2-cffi-bindings* provides low-level [CFFI](https://cffi.readthedocs.io/) bindings to the official implementation of the [Argon2] password hashing algorithm.\n\n<!-- [[[cog\n# Extract commit ID; refresh using `tox -e cog-render`\nimport subprocess\nout = subprocess.check_output([\"git\", \"submodule\"], text=True)\nid = out.strip().split(\" \", 1)[0]\nlink = f'[**`{id[:7]}`**](https://github.com/P-H-C/phc-winner-argon2/commit/{id})'\nprint(f\"The currently vendored Argon2 commit ID is {link}.\")\n]]] -->\nThe currently vendored Argon2 commit ID is [**`f57e61e`**](https://github.com/P-H-C/phc-winner-argon2/commit/f57e61e19229e23c4445b85494dbf7c07de721cb).\n<!-- [[[end]]] -->\n\n> [!NOTE]\n> If you want to hash passwords in an application, this package is **not** for you.\n> Have a look at [*argon2-cffi*] with its high-level abstractions!\n\nThese bindings have been extracted from [*argon2-cffi*] and it remains its main consumer.\nHowever, they may be used by other packages that want to use the Argon2 library without dealing with C-related complexities.\n\n\n## Usage\n\n*argon2-cffi-bindings* is available from [PyPI](https://pypi.org/project/argon2-cffi-bindings/).\nThe provided CFFI bindings are compiled in API mode.\n\nBest effort is given to provide binary wheels for as many platforms as possible.\n\n\n### Disabling Vendored Code\n\nA copy of [Argon2] is vendored and used by default, but can be disabled if *argon2-cffi-bindings* is installed using:\n\n```console\n$ env ARGON2_CFFI_USE_SYSTEM=1 \\\n  python -Im pip install --no-binary=argon2-cffi-bindings argon2-cffi-bindings\n```\n\n\n### Overriding Automatic SSE2 Detection\n\nUsually the build process tries to guess whether or not it should use [SSE2](https://en.wikipedia.org/wiki/SSE2)-optimized code (see [`_ffi_build.py`](https://github.com/hynek/argon2-cffi-bindings/blob/main/src/_argon2_cffi_bindings/_ffi_build.py) for details).\nThis can go wrong and is problematic for cross-compiling.\n\nTherefore you can use the `ARGON2_CFFI_USE_SSE2` environment variable to control the process:\n\n- If you set it to ``1``, *argon2-cffi-bindings* will build **with** SSE2 support.\n- If you set it to ``0``, *argon2-cffi-bindings* will build **without** SSE2 support.\n- If you set it to anything else, it will be ignored and *argon2-cffi-bindings* will try to guess.\n\nHowever, if our heuristics fail you, we would welcome a bug report.\n\n\n### Python API\n\nSince this package is intended to be an implementation detail, it uses a private module name to prevent your users from using it by accident.\n\nTherefore you have to import the symbols from `_argon2_cffi_bindings`:\n\n```python\nfrom _argon2_cffi_bindings import ffi, lib\n```\n\nPlease refer to [*cffi* documentation](https://cffi.readthedocs.io/en/latest/using.html) on how to use the `ffi` and `lib` objects.\n\nThe list of symbols that are provided can be found in the [`_ffi_build.py` file](https://github.com/hynek/argon2-cffi-bindings/blob/main/src/_argon2_cffi_bindings/_ffi_build.py).\n\n[Argon2]: https://github.com/p-h-c/phc-winner-argon2\n[*argon2-cffi*]: https://argon2-cffi.readthedocs.io/\n\n\n## Project Information\n\n- [**Changelog**](https://github.com/hynek/argon2-cffi-bindings/blob/main/CHANGELOG.md)\n- [**Documentation**](https://github.com/hynek/argon2-cffi-bindings#readme)\n- [**PyPI**](https://pypi.org/project/argon2-cffi-bindings/)\n- [**Source Code**](https://github.com/hynek/argon2-cffi-bindings)\n\n\n### Credits & License\n\n*argon2-cffi-bindings* is written and maintained by [Hynek Schlawack](https://hynek.me/about/).\nIt is released under the [MIT license](https://github.com/hynek/argon2-cffi/blob/main/LICENSE>).\n\nThe development is kindly supported by [Variomedia AG](https://www.variomedia.de/) and all my amazing [GitHub Sponsors](https://github.com/sponsors/hynek).\n\nThe authors of Argon2 were very helpful to get the library to compile on ancient versions of Visual Studio for ancient versions of Python.\n\nThe documentation quotes frequently in verbatim from the Argon2 [paper](https://www.password-hashing.net/argon2-specs.pdf) to avoid mistakes by rephrasing.\n\n\n#### Vendored Code\n\nThe original Argon2 repo can be found at <https://github.com/P-H-C/phc-winner-argon2/>.\n\nExcept for the components listed below, the Argon2 code in this repository is copyright (c) 2015 Daniel Dinu, Dmitry Khovratovich (main authors), Jean-Philippe Aumasson and Samuel Neves, and under [CC0] license.\n\nThe string encoding routines in `src/encoding.c` are copyright (c) 2015 Thomas Pornin, and under [CC0] license.\n\nThe [BLAKE2](https://www.blake2.net) code in `src/blake2/` is copyright (c) Samuel Neves, 2013-2015, and under [CC0] license.\n\n[CC0]: https://creativecommons.org/publicdomain/zero/1.0/\n\n\n### *argon2-cffi-bindings* for Enterprise\n\nAvailable as part of the [Tidelift Subscription](https://tidelift.com/?utm_source=lifter&utm_medium=referral&utm_campaign=hynek).\n\nThe maintainers of *argon2-cffi-bindings* and thousands of other packages are working with Tidelift to deliver commercial support and maintenance for the open-source packages you use to build your applications.\nSave time, reduce risk, and improve code health, while paying the maintainers of the exact packages you use.\n",
+        "description_content_type": "text/markdown",
+        "docs_url": null,
+        "download_url": null,
+        "downloads": {
+          "last_day": -1,
+          "last_month": -1,
+          "last_week": -1
+        },
+        "dynamic": [
+          "License-File"
+        ],
+        "home_page": null,
+        "keywords": "password, hash, hashing, security, bindings, cffi",
+        "license": null,
+        "license_expression": "MIT",
+        "license_files": [
+          "LICENSE"
+        ],
+        "maintainer": null,
+        "maintainer_email": null,
+        "name": "argon2-cffi-bindings",
+        "package_url": "https://pypi.org/project/argon2-cffi-bindings/",
+        "platform": null,
+        "project_url": "https://pypi.org/project/argon2-cffi-bindings/",
+        "project_urls": {
+          "Changelog": "https://github.com/hynek/argon2-cffi-bindings/blob/main/CHANGELOG.md",
+          "Funding": "https://github.com/sponsors/hynek",
+          "GitHub": "https://github.com/hynek/argon2-cffi-bindings",
+          "Tidelift": "https://tidelift.com/?utm_source=lifter&utm_medium=referral&utm_campaign=hynek"
+        },
+        "provides_extra": null,
+        "release_url": "https://pypi.org/project/argon2-cffi-bindings/25.1.0/",
+        "requires_dist": [
+          "cffi>=1.0.1; python_version < \"3.14\"",
+          "cffi>=2.0.0b1; python_version >= \"3.14\""
+        ],
+        "requires_python": ">=3.9",
+        "summary": "Low-level CFFI bindings for Argon2",
+        "version": "25.1.0",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      "artifacts": [
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-cp314-cp314t-macosx_10_13_universal2.whl",
+          "sha256": "3d3f05610594151994ca9ccb3c771115bdb4daef161976a266f0dd8aa9996b8f"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-cp314-cp314t-macosx_10_13_x86_64.whl",
+          "sha256": "8b8efee945193e667a396cbc7b4fb7d357297d6234d30a489905d96caabde56b"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-cp314-cp314t-macosx_11_0_arm64.whl",
+          "sha256": "3c6702abc36bf3ccba3f802b799505def420a1b7039862014a65db3205967f5a"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-cp314-cp314t-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl",
+          "sha256": "a1c70058c6ab1e352304ac7e3b52554daadacd8d453c1752e547c76e9c99ac44"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-cp314-cp314t-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "e2fd3bfbff3c5d74fef31a722f729bf93500910db650c925c2d6ef879a7e51cb"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-cp314-cp314t-musllinux_1_2_aarch64.whl",
+          "sha256": "c4f9665de60b1b0e99bcd6be4f17d90339698ce954cfd8d9cf4f91c995165a92"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-cp314-cp314t-musllinux_1_2_x86_64.whl",
+          "sha256": "ba92837e4a9aa6a508c8d2d7883ed5a8f6c308c89a4790e1e447a220deb79a85"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-cp314-cp314t-win32.whl",
+          "sha256": "84a461d4d84ae1295871329b346a97f68eade8c53b6ed9a7ca2d7467f3c8ff6f"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-cp314-cp314t-win_amd64.whl",
+          "sha256": "b55aec3565b65f56455eebc9b9f34130440404f27fe21c3b375bf1ea4d8fbae6"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-cp314-cp314t-win_arm64.whl",
+          "sha256": "87c33a52407e4c41f3b70a9c2d3f6056d88b10dad7695be708c5021673f55623"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-cp39-abi3-macosx_10_9_universal2.whl",
+          "sha256": "aecba1723ae35330a008418a91ea6cfcedf6d31e5fbaa056a166462ff066d500"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-cp39-abi3-macosx_10_9_x86_64.whl",
+          "sha256": "2630b6240b495dfab90aebe159ff784d08ea999aa4b0d17efa734055a07d2f44"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-cp39-abi3-macosx_11_0_arm64.whl",
+          "sha256": "7aef0c91e2c0fbca6fc68e7555aa60ef7008a739cbe045541e438373bc54d2b0"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-cp39-abi3-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl",
+          "sha256": "1e021e87faa76ae0d413b619fe2b65ab9a037f24c60a1e6cc43457ae20de6dc6"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-cp39-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "d3e924cfc503018a714f94a49a149fdc0b644eaead5d1f089330399134fa028a"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-cp39-abi3-musllinux_1_2_aarch64.whl",
+          "sha256": "c87b72589133f0346a1cb8d5ecca4b933e3c9b64656c9d175270a000e73b288d"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-cp39-abi3-musllinux_1_2_x86_64.whl",
+          "sha256": "1db89609c06afa1a214a69a462ea741cf735b29a57530478c06eb81dd403de99"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-cp39-abi3-win32.whl",
+          "sha256": "473bcb5f82924b1becbb637b63303ec8d10e84c8d241119419897a26116515d2"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-cp39-abi3-win_amd64.whl",
+          "sha256": "a98cd7d17e9f7ce244c0803cad3c23a7d379c301ba618a5fa76a67d116618b98"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-cp39-abi3-win_arm64.whl",
+          "sha256": "b0fdbcf513833809c882823f98dc2f931cf659d9a1429616ac3adebb49f5db94"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-pp310-pypy310_pp73-macosx_10_15_x86_64.whl",
+          "sha256": "6dca33a9859abf613e22733131fc9194091c1fa7cb3e131c143056b4856aa47e"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-pp310-pypy310_pp73-macosx_11_0_arm64.whl",
+          "sha256": "21378b40e1b8d1655dd5310c84a40fc19a9aa5e6366e835ceb8576bf0fea716d"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-pp310-pypy310_pp73-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl",
+          "sha256": "5d588dec224e2a83edbdc785a5e6f3c6cd736f46bfd4b441bbb5aa1f5085e584"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-pp310-pypy310_pp73-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "5acb4e41090d53f17ca1110c3427f0a130f944b896fc8c83973219c97f57b690"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0-pp310-pypy310_pp73-win_amd64.whl",
+          "sha256": "da0c79c23a63723aa5d782250fbf51b768abca630285262fb5144ba5ae01e520"
+        },
+        {
+          "filename": "argon2_cffi_bindings-25.1.0.tar.gz",
+          "sha256": "b957f3e6ea4d55d820e40ff76f450952807013d361a65d7f28acc0acbf29229d"
+        }
+      ]
+    },
+    {
+      "name": "cffi",
+      "version": "1.17.1",
+      "source": "https://pypi.org/pypi/cffi/1.17.1/json",
+      "metadata": {
+        "author": "Armin Rigo, Maciej Fijalkowski",
+        "author_email": "python-cffi@googlegroups.com",
+        "bugtrack_url": null,
+        "classifiers": [
+          "License :: OSI Approved :: MIT License",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.8",
+          "Programming Language :: Python :: 3.9",
+          "Programming Language :: Python :: Implementation :: CPython",
+          "Programming Language :: Python :: Implementation :: PyPy"
+        ],
+        "description": "\nCFFI\n====\n\nForeign Function Interface for Python calling C code.\nPlease see the `Documentation <http://cffi.readthedocs.org/>`_.\n\nContact\n-------\n\n`Mailing list <https://groups.google.com/forum/#!forum/python-cffi>`_\n",
+        "description_content_type": null,
+        "docs_url": null,
+        "download_url": null,
+        "downloads": {
+          "last_day": -1,
+          "last_month": -1,
+          "last_week": -1
+        },
+        "dynamic": null,
+        "home_page": "http://cffi.readthedocs.org",
+        "keywords": null,
+        "license": "MIT",
+        "license_expression": null,
+        "license_files": null,
+        "maintainer": null,
+        "maintainer_email": null,
+        "name": "cffi",
+        "package_url": "https://pypi.org/project/cffi/",
+        "platform": null,
+        "project_url": "https://pypi.org/project/cffi/",
+        "project_urls": {
+          "Changelog": "https://cffi.readthedocs.io/en/latest/whatsnew.html",
+          "Contact": "https://groups.google.com/forum/#!forum/python-cffi",
+          "Documentation": "http://cffi.readthedocs.org/",
+          "Downloads": "https://github.com/python-cffi/cffi/releases",
+          "Homepage": "http://cffi.readthedocs.org",
+          "Issue Tracker": "https://github.com/python-cffi/cffi/issues",
+          "Source Code": "https://github.com/python-cffi/cffi"
+        },
+        "provides_extra": null,
+        "release_url": "https://pypi.org/project/cffi/1.17.1/",
+        "requires_dist": [
+          "pycparser"
+        ],
+        "requires_python": ">=3.8",
+        "summary": "Foreign Function Interface for Python calling C code.",
+        "version": "1.17.1",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      "artifacts": [
+        {
+          "filename": "cffi-1.17.1-cp310-cp310-macosx_10_9_x86_64.whl",
+          "sha256": "df8b1c11f177bc2313ec4b2d46baec87a5f3e71fc8b45dab2ee7cae86d9aba14"
+        },
+        {
+          "filename": "cffi-1.17.1-cp310-cp310-macosx_11_0_arm64.whl",
+          "sha256": "8f2cdc858323644ab277e9bb925ad72ae0e67f69e804f4898c070998d50b1a67"
+        },
+        {
+          "filename": "cffi-1.17.1-cp310-cp310-manylinux_2_12_i686.manylinux2010_i686.manylinux_2_17_i686.manylinux2014_i686.whl",
+          "sha256": "edae79245293e15384b51f88b00613ba9f7198016a5948b5dddf4917d4d26382"
+        },
+        {
+          "filename": "cffi-1.17.1-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "sha256": "45398b671ac6d70e67da8e4224a065cec6a93541bb7aebe1b198a61b58c7b702"
+        },
+        {
+          "filename": "cffi-1.17.1-cp310-cp310-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl",
+          "sha256": "ad9413ccdeda48c5afdae7e4fa2192157e991ff761e7ab8fdd8926f40b160cc3"
+        },
+        {
+          "filename": "cffi-1.17.1-cp310-cp310-manylinux_2_17_s390x.manylinux2014_s390x.whl",
+          "sha256": "5da5719280082ac6bd9aa7becb3938dc9f9cbd57fac7d2871717b1feb0902ab6"
+        },
+        {
+          "filename": "cffi-1.17.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "2bb1a08b8008b281856e5971307cc386a8e9c5b625ac297e853d36da6efe9c17"
+        },
+        {
+          "filename": "cffi-1.17.1-cp310-cp310-musllinux_1_1_aarch64.whl",
+          "sha256": "045d61c734659cc045141be4bae381a41d89b741f795af1dd018bfb532fd0df8"
+        },
+        {
+          "filename": "cffi-1.17.1-cp310-cp310-musllinux_1_1_i686.whl",
+          "sha256": "6883e737d7d9e4899a8a695e00ec36bd4e5e4f18fabe0aca0efe0a4b44cdb13e"
+        },
+        {
+          "filename": "cffi-1.17.1-cp310-cp310-musllinux_1_1_x86_64.whl",
+          "sha256": "6b8b4a92e1c65048ff98cfe1f735ef8f1ceb72e3d5f0c25fdb12087a23da22be"
+        },
+        {
+          "filename": "cffi-1.17.1-cp310-cp310-win32.whl",
+          "sha256": "c9c3d058ebabb74db66e431095118094d06abf53284d9c81f27300d0e0d8bc7c"
+        },
+        {
+          "filename": "cffi-1.17.1-cp310-cp310-win_amd64.whl",
+          "sha256": "0f048dcf80db46f0098ccac01132761580d28e28bc0f78ae0d58048063317e15"
+        },
+        {
+          "filename": "cffi-1.17.1-cp311-cp311-macosx_10_9_x86_64.whl",
+          "sha256": "a45e3c6913c5b87b3ff120dcdc03f6131fa0065027d0ed7ee6190736a74cd401"
+        },
+        {
+          "filename": "cffi-1.17.1-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "30c5e0cb5ae493c04c8b42916e52ca38079f1b235c2f8ae5f4527b963c401caf"
+        },
+        {
+          "filename": "cffi-1.17.1-cp311-cp311-manylinux_2_12_i686.manylinux2010_i686.manylinux_2_17_i686.manylinux2014_i686.whl",
+          "sha256": "f75c7ab1f9e4aca5414ed4d8e5c0e303a34f4421f8a0d47a4d019ceff0ab6af4"
+        },
+        {
+          "filename": "cffi-1.17.1-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "sha256": "a1ed2dd2972641495a3ec98445e09766f077aee98a1c896dcb4ad0d303628e41"
+        },
+        {
+          "filename": "cffi-1.17.1-cp311-cp311-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl",
+          "sha256": "46bf43160c1a35f7ec506d254e5c890f3c03648a4dbac12d624e4490a7046cd1"
+        },
+        {
+          "filename": "cffi-1.17.1-cp311-cp311-manylinux_2_17_s390x.manylinux2014_s390x.whl",
+          "sha256": "a24ed04c8ffd54b0729c07cee15a81d964e6fee0e3d4d342a27b020d22959dc6"
+        },
+        {
+          "filename": "cffi-1.17.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "610faea79c43e44c71e1ec53a554553fa22321b65fae24889706c0a84d4ad86d"
+        },
+        {
+          "filename": "cffi-1.17.1-cp311-cp311-musllinux_1_1_aarch64.whl",
+          "sha256": "a9b15d491f3ad5d692e11f6b71f7857e7835eb677955c00cc0aefcd0669adaf6"
+        },
+        {
+          "filename": "cffi-1.17.1-cp311-cp311-musllinux_1_1_i686.whl",
+          "sha256": "de2ea4b5833625383e464549fec1bc395c1bdeeb5f25c4a3a82b5a8c756ec22f"
+        },
+        {
+          "filename": "cffi-1.17.1-cp311-cp311-musllinux_1_1_x86_64.whl",
+          "sha256": "fc48c783f9c87e60831201f2cce7f3b2e4846bf4d8728eabe54d60700b318a0b"
+        },
+        {
+          "filename": "cffi-1.17.1-cp311-cp311-win32.whl",
+          "sha256": "85a950a4ac9c359340d5963966e3e0a94a676bd6245a4b55bc43949eee26a655"
+        },
+        {
+          "filename": "cffi-1.17.1-cp311-cp311-win_amd64.whl",
+          "sha256": "caaf0640ef5f5517f49bc275eca1406b0ffa6aa184892812030f04c2abf589a0"
+        },
+        {
+          "filename": "cffi-1.17.1-cp312-cp312-macosx_10_9_x86_64.whl",
+          "sha256": "805b4371bf7197c329fcb3ead37e710d1bca9da5d583f5073b799d5c5bd1eee4"
+        },
+        {
+          "filename": "cffi-1.17.1-cp312-cp312-macosx_11_0_arm64.whl",
+          "sha256": "733e99bc2df47476e3848417c5a4540522f234dfd4ef3ab7fafdf555b082ec0c"
+        },
+        {
+          "filename": "cffi-1.17.1-cp312-cp312-manylinux_2_12_i686.manylinux2010_i686.manylinux_2_17_i686.manylinux2014_i686.whl",
+          "sha256": "1257bdabf294dceb59f5e70c64a3e2f462c30c7ad68092d01bbbfb1c16b1ba36"
+        },
+        {
+          "filename": "cffi-1.17.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "sha256": "da95af8214998d77a98cc14e3a3bd00aa191526343078b530ceb0bd710fb48a5"
+        },
+        {
+          "filename": "cffi-1.17.1-cp312-cp312-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl",
+          "sha256": "d63afe322132c194cf832bfec0dc69a99fb9bb6bbd550f161a49e9e855cc78ff"
+        },
+        {
+          "filename": "cffi-1.17.1-cp312-cp312-manylinux_2_17_s390x.manylinux2014_s390x.whl",
+          "sha256": "f79fc4fc25f1c8698ff97788206bb3c2598949bfe0fef03d299eb1b5356ada99"
+        },
+        {
+          "filename": "cffi-1.17.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "b62ce867176a75d03a665bad002af8e6d54644fad99a3c70905c543130e39d93"
+        },
+        {
+          "filename": "cffi-1.17.1-cp312-cp312-musllinux_1_1_aarch64.whl",
+          "sha256": "386c8bf53c502fff58903061338ce4f4950cbdcb23e2902d86c0f722b786bbe3"
+        },
+        {
+          "filename": "cffi-1.17.1-cp312-cp312-musllinux_1_1_x86_64.whl",
+          "sha256": "4ceb10419a9adf4460ea14cfd6bc43d08701f0835e979bf821052f1805850fe8"
+        },
+        {
+          "filename": "cffi-1.17.1-cp312-cp312-win32.whl",
+          "sha256": "a08d7e755f8ed21095a310a693525137cfe756ce62d066e53f502a83dc550f65"
+        },
+        {
+          "filename": "cffi-1.17.1-cp312-cp312-win_amd64.whl",
+          "sha256": "51392eae71afec0d0c8fb1a53b204dbb3bcabcb3c9b807eedf3e1e6ccf2de903"
+        },
+        {
+          "filename": "cffi-1.17.1-cp313-cp313-macosx_10_13_x86_64.whl",
+          "sha256": "f3a2b4222ce6b60e2e8b337bb9596923045681d71e5a082783484d845390938e"
+        },
+        {
+          "filename": "cffi-1.17.1-cp313-cp313-macosx_11_0_arm64.whl",
+          "sha256": "0984a4925a435b1da406122d4d7968dd861c1385afe3b45ba82b750f229811e2"
+        },
+        {
+          "filename": "cffi-1.17.1-cp313-cp313-manylinux_2_12_i686.manylinux2010_i686.manylinux_2_17_i686.manylinux2014_i686.whl",
+          "sha256": "d01b12eeeb4427d3110de311e1774046ad344f5b1a7403101878976ecd7a10f3"
+        },
+        {
+          "filename": "cffi-1.17.1-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "sha256": "706510fe141c86a69c8ddc029c7910003a17353970cff3b904ff0686a5927683"
+        },
+        {
+          "filename": "cffi-1.17.1-cp313-cp313-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl",
+          "sha256": "de55b766c7aa2e2a3092c51e0483d700341182f08e67c63630d5b6f200bb28e5"
+        },
+        {
+          "filename": "cffi-1.17.1-cp313-cp313-manylinux_2_17_s390x.manylinux2014_s390x.whl",
+          "sha256": "c59d6e989d07460165cc5ad3c61f9fd8f1b4796eacbd81cee78957842b834af4"
+        },
+        {
+          "filename": "cffi-1.17.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "dd398dbc6773384a17fe0d3e7eeb8d1a21c2200473ee6806bb5e6a8e62bb73dd"
+        },
+        {
+          "filename": "cffi-1.17.1-cp313-cp313-musllinux_1_1_aarch64.whl",
+          "sha256": "3edc8d958eb099c634dace3c7e16560ae474aa3803a5df240542b305d14e14ed"
+        },
+        {
+          "filename": "cffi-1.17.1-cp313-cp313-musllinux_1_1_x86_64.whl",
+          "sha256": "72e72408cad3d5419375fc87d289076ee319835bdfa2caad331e377589aebba9"
+        },
+        {
+          "filename": "cffi-1.17.1-cp313-cp313-win32.whl",
+          "sha256": "e03eab0a8677fa80d646b5ddece1cbeaf556c313dcfac435ba11f107ba117b5d"
+        },
+        {
+          "filename": "cffi-1.17.1-cp313-cp313-win_amd64.whl",
+          "sha256": "f6a16c31041f09ead72d69f583767292f750d24913dadacf5756b966aacb3f1a"
+        },
+        {
+          "filename": "cffi-1.17.1-cp38-cp38-macosx_10_9_x86_64.whl",
+          "sha256": "636062ea65bd0195bc012fea9321aca499c0504409f413dc88af450b57ffd03b"
+        },
+        {
+          "filename": "cffi-1.17.1-cp38-cp38-manylinux_2_12_i686.manylinux2010_i686.manylinux_2_17_i686.manylinux2014_i686.whl",
+          "sha256": "c7eac2ef9b63c79431bc4b25f1cd649d7f061a28808cbc6c47b534bd789ef964"
+        },
+        {
+          "filename": "cffi-1.17.1-cp38-cp38-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "sha256": "e221cf152cff04059d011ee126477f0d9588303eb57e88923578ace7baad17f9"
+        },
+        {
+          "filename": "cffi-1.17.1-cp38-cp38-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl",
+          "sha256": "31000ec67d4221a71bd3f67df918b1f88f676f1c3b535a7eb473255fdc0b83fc"
+        },
+        {
+          "filename": "cffi-1.17.1-cp38-cp38-manylinux_2_17_s390x.manylinux2014_s390x.whl",
+          "sha256": "6f17be4345073b0a7b8ea599688f692ac3ef23ce28e5df79c04de519dbc4912c"
+        },
+        {
+          "filename": "cffi-1.17.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "0e2b1fac190ae3ebfe37b979cc1ce69c81f4e4fe5746bb401dca63a9062cdaf1"
+        },
+        {
+          "filename": "cffi-1.17.1-cp38-cp38-win32.whl",
+          "sha256": "7596d6620d3fa590f677e9ee430df2958d2d6d6de2feeae5b20e82c00b76fbf8"
+        },
+        {
+          "filename": "cffi-1.17.1-cp38-cp38-win_amd64.whl",
+          "sha256": "78122be759c3f8a014ce010908ae03364d00a1f81ab5c7f4a7a5120607ea56e1"
+        },
+        {
+          "filename": "cffi-1.17.1-cp39-cp39-macosx_10_9_x86_64.whl",
+          "sha256": "b2ab587605f4ba0bf81dc0cb08a41bd1c0a5906bd59243d56bad7668a6fc6c16"
+        },
+        {
+          "filename": "cffi-1.17.1-cp39-cp39-macosx_11_0_arm64.whl",
+          "sha256": "28b16024becceed8c6dfbc75629e27788d8a3f9030691a1dbf9821a128b22c36"
+        },
+        {
+          "filename": "cffi-1.17.1-cp39-cp39-manylinux_2_12_i686.manylinux2010_i686.manylinux_2_17_i686.manylinux2014_i686.whl",
+          "sha256": "1d599671f396c4723d016dbddb72fe8e0397082b0a77a4fab8028923bec050e8"
+        },
+        {
+          "filename": "cffi-1.17.1-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "sha256": "ca74b8dbe6e8e8263c0ffd60277de77dcee6c837a3d0881d8c1ead7268c9e576"
+        },
+        {
+          "filename": "cffi-1.17.1-cp39-cp39-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl",
+          "sha256": "f7f5baafcc48261359e14bcd6d9bff6d4b28d9103847c9e136694cb0501aef87"
+        },
+        {
+          "filename": "cffi-1.17.1-cp39-cp39-manylinux_2_17_s390x.manylinux2014_s390x.whl",
+          "sha256": "98e3969bcff97cae1b2def8ba499ea3d6f31ddfdb7635374834cf89a1a08ecf0"
+        },
+        {
+          "filename": "cffi-1.17.1-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "cdf5ce3acdfd1661132f2a9c19cac174758dc2352bfe37d98aa7512c6b7178b3"
+        },
+        {
+          "filename": "cffi-1.17.1-cp39-cp39-musllinux_1_1_aarch64.whl",
+          "sha256": "9755e4345d1ec879e3849e62222a18c7174d65a6a92d5b346b1863912168b595"
+        },
+        {
+          "filename": "cffi-1.17.1-cp39-cp39-musllinux_1_1_i686.whl",
+          "sha256": "f1e22e8c4419538cb197e4dd60acc919d7696e5ef98ee4da4e01d3f8cfa4cc5a"
+        },
+        {
+          "filename": "cffi-1.17.1-cp39-cp39-musllinux_1_1_x86_64.whl",
+          "sha256": "c03e868a0b3bc35839ba98e74211ed2b05d2119be4e8a0f224fba9384f1fe02e"
+        },
+        {
+          "filename": "cffi-1.17.1-cp39-cp39-win32.whl",
+          "sha256": "e31ae45bc2e29f6b2abd0de1cc3b9d5205aa847cafaecb8af1476a609a2f6eb7"
+        },
+        {
+          "filename": "cffi-1.17.1-cp39-cp39-win_amd64.whl",
+          "sha256": "d016c76bdd850f3c626af19b0542c9677ba156e4ee4fccfdd7848803533ef662"
+        },
+        {
+          "filename": "cffi-1.17.1.tar.gz",
+          "sha256": "1c39c6016c32bc48dd54561950ebd6836e1670f2ae46128f67cf49e789c52824"
+        }
+      ]
+    },
+    {
+      "name": "pycparser",
+      "version": "2.22",
+      "source": "https://pypi.org/pypi/pycparser/2.22/json",
+      "metadata": {
+        "author": "Eli Bendersky",
+        "author_email": "eliben@gmail.com",
+        "bugtrack_url": null,
+        "classifiers": [
+          "Development Status :: 5 - Production/Stable",
+          "License :: OSI Approved :: BSD License",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.8",
+          "Programming Language :: Python :: 3.9"
+        ],
+        "description": "\n        pycparser is a complete parser of the C language, written in\n        pure Python using the PLY parsing library.\n        It parses C code into an AST and can serve as a front-end for\n        C compilers or analysis tools.\n    \n\n",
+        "description_content_type": null,
+        "docs_url": null,
+        "download_url": null,
+        "downloads": {
+          "last_day": -1,
+          "last_month": -1,
+          "last_week": -1
+        },
+        "dynamic": null,
+        "home_page": "https://github.com/eliben/pycparser",
+        "keywords": null,
+        "license": "BSD-3-Clause",
+        "license_expression": null,
+        "license_files": null,
+        "maintainer": "Eli Bendersky",
+        "maintainer_email": null,
+        "name": "pycparser",
+        "package_url": "https://pypi.org/project/pycparser/",
+        "platform": "Cross Platform",
+        "project_url": "https://pypi.org/project/pycparser/",
+        "project_urls": {
+          "Homepage": "https://github.com/eliben/pycparser"
+        },
+        "provides_extra": null,
+        "release_url": "https://pypi.org/project/pycparser/2.22/",
+        "requires_dist": null,
+        "requires_python": ">=3.8",
+        "summary": "C parser in Python",
+        "version": "2.22",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      "artifacts": [
+        {
+          "filename": "pycparser-2.22-py3-none-any.whl",
+          "sha256": "c3702b6d3dd8c7abc1afa565d7e63d53a1d0bd86cdc24edd75470f4de499cfcc"
+        },
+        {
+          "filename": "pycparser-2.22.tar.gz",
+          "sha256": "491c8be9c040f5390f5bf44a5b07752bd07f56edf992381b05c701439eec10f6"
+        }
+      ]
+    }
+  ]
+}

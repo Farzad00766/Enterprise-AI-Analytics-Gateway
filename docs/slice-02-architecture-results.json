@@ -1,0 +1,22 @@
+{
+  "scope": "Synthetic persistence and existing core; no protected runtime",
+  "command": "python scripts/run_slice02_tests.py --suite architecture --output docs/slice-02-architecture-results.json",
+  "suite": "architecture",
+  "python": "3.12.10",
+  "platform": "win32",
+  "versions": {
+    "SQLAlchemy": "2.0.41",
+    "alembic": "1.16.2",
+    "psycopg": "3.2.9"
+  },
+  "testsRun": 14,
+  "testsPassed": 14,
+  "failedTestMethods": [],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "successful": true,
+  "postgresqlReadiness": "Not evaluated",
+  "exitCode": 0,
+  "output": "test_adapters_forbid_hosts_and_other_context_state (test_persistence_boundaries.PersistenceBoundaries.test_adapters_forbid_hosts_and_other_context_state) ... ok\ntest_core_forbids_all_persistence_frameworks (test_persistence_boundaries.PersistenceBoundaries.test_core_forbids_all_persistence_frameworks) ... ok\ntest_new_composition_import_does_not_connect_or_migrate (test_persistence_boundaries.PersistenceBoundaries.test_new_composition_import_does_not_connect_or_migrate) ... ok\ntest_actual_graph_has_no_forbidden_edges_or_cycles (test_slice_boundaries.ImportBoundaryTests.test_actual_graph_has_no_forbidden_edges_or_cycles) ... ok\ntest_all_implemented_modules_import_without_network_initialization (test_slice_boundaries.ImportBoundaryTests.test_all_implemented_modules_import_without_network_initialization) ... ok\ntest_application_cannot_import_host (test_slice_boundaries.ImportBoundaryTests.test_application_cannot_import_host) ... ok\ntest_cycle_fixture_detected (test_slice_boundaries.ImportBoundaryTests.test_cycle_fixture_detected) ... ok\ntest_dynamic_execution_imports_detected (test_slice_boundaries.ImportBoundaryTests.test_dynamic_execution_imports_detected) ... ok\ntest_fake_import_only_in_explicit_isolated_host (test_slice_boundaries.ImportBoundaryTests.test_fake_import_only_in_explicit_isolated_host) ... ok\ntest_foreign_context_internals_detected (test_slice_boundaries.ImportBoundaryTests.test_foreign_context_internals_detected) ... ok\ntest_from_import_alias_cannot_hide_foreign_internal_module (test_slice_boundaries.ImportBoundaryTests.test_from_import_alias_cannot_hide_foreign_internal_module) ... ok\ntest_production_and_implicit_modes_cannot_wire_fakes (test_slice_boundaries.ImportBoundaryTests.test_production_and_implicit_modes_cannot_wire_fakes) ... ok\ntest_prohibited_domain_imports_detected (test_slice_boundaries.ImportBoundaryTests.test_prohibited_domain_imports_detected) ... ok\ntest_relative_imports_are_resolved (test_slice_boundaries.ImportBoundaryTests.test_relative_imports_are_resolved) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 1.255s\n\nOK\n"
+}

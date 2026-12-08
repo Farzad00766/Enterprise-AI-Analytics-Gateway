@@ -18,7 +18,7 @@
       "properties": {
         "principalId": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+          "pattern": "^[a-z][a-z0-9._-]{0,127}(?![\\s\\S])"
         },
         "principalType": {
           "$ref": "#/$defs/PrincipalType"
@@ -35,11 +35,11 @@
       "properties": {
         "resourceId": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+          "pattern": "^[a-z][a-z0-9._-]{0,127}(?![\\s\\S])"
         },
         "revision": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+          "pattern": "^[a-z][a-z0-9._-]{0,127}(?![\\s\\S])"
         }
       },
       "required": [
@@ -67,11 +67,11 @@
         },
         "retentionPolicyRef": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+          "pattern": "^[a-z][a-z0-9._-]{0,127}(?![\\s\\S])"
         },
         "localityPolicyRef": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+          "pattern": "^[a-z][a-z0-9._-]{0,127}(?![\\s\\S])"
         }
       },
       "required": [
@@ -85,7 +85,7 @@
       "properties": {
         "organizationId": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+          "pattern": "^[a-z][a-z0-9._-]{0,127}(?![\\s\\S])"
         },
         "name": {
           "type": "string",
@@ -134,11 +134,11 @@
       "properties": {
         "organizationId": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+          "pattern": "^[a-z][a-z0-9._-]{0,127}(?![\\s\\S])"
         },
         "principalId": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+          "pattern": "^[a-z][a-z0-9._-]{0,127}(?![\\s\\S])"
         },
         "status": {
           "enum": [
@@ -164,11 +164,11 @@
       "properties": {
         "workspaceId": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+          "pattern": "^[a-z][a-z0-9._-]{0,127}(?![\\s\\S])"
         },
         "organizationId": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+          "pattern": "^[a-z][a-z0-9._-]{0,127}(?![\\s\\S])"
         },
         "name": {
           "type": "string",
@@ -485,7 +485,7 @@
       "properties": {
         "principalId": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+          "pattern": "^[a-z][a-z0-9._-]{0,127}(?![\\s\\S])"
         },
         "principalType": {
           "$ref": "#/$defs/PrincipalType"
@@ -567,7 +567,7 @@
         },
         "sessionId": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+          "pattern": "^[a-z][a-z0-9._-]{0,127}(?![\\s\\S])"
         },
         "authenticatedAt": {
           "type": "string",

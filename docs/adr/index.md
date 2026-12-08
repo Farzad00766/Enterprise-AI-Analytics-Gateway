@@ -63,3 +63,4 @@ Accepted denotes direction explicitly requested by the project brief, not tested
 | [ADR-057](ADR-057-governed-conversation-and-memory.md) | Governed Conversation and Memory | Accepted |
 | [ADR-058](ADR-058-evidence-based-ai-responses.md) | Evidence-Based AI Responses | Accepted |
 | [ADR-059](ADR-059-balanced-mvp-strategy.md) | Balanced MVP Strategy | Accepted |
+| [ADR-060](ADR-060-local-security-transaction-participants.md) | Local Security Transaction Participants | Proposed |

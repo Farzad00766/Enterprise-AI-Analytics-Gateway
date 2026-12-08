@@ -1,0 +1,167 @@
+{
+  "scope": "Fresh Windows candidate installation acquisition hashes compared with fetched PyPI artifact metadata; not security/legal approval",
+  "artifactsCompared": 32,
+  "allMatched": true,
+  "checks": [
+    {
+      "name": "alembic",
+      "version": "1.16.2",
+      "registryHashMatches": true
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "registryHashMatches": true
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "registryHashMatches": true
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "registryHashMatches": true
+    },
+    {
+      "name": "greenlet",
+      "version": "3.2.3",
+      "registryHashMatches": true
+    },
+    {
+      "name": "idna",
+      "version": "3.21",
+      "registryHashMatches": true
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "registryHashMatches": true
+    },
+    {
+      "name": "jsonschema-path",
+      "version": "0.3.4",
+      "registryHashMatches": true
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "registryHashMatches": true
+    },
+    {
+      "name": "lazy-object-proxy",
+      "version": "1.13.0",
+      "registryHashMatches": true
+    },
+    {
+      "name": "Mako",
+      "version": "1.3.10",
+      "registryHashMatches": true
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.2",
+      "registryHashMatches": true
+    },
+    {
+      "name": "mypy",
+      "version": "1.16.1",
+      "registryHashMatches": true
+    },
+    {
+      "name": "mypy_extensions",
+      "version": "1.1.0",
+      "registryHashMatches": true
+    },
+    {
+      "name": "openapi-schema-validator",
+      "version": "0.6.3",
+      "registryHashMatches": true
+    },
+    {
+      "name": "openapi-spec-validator",
+      "version": "0.7.2",
+      "registryHashMatches": true
+    },
+    {
+      "name": "pathable",
+      "version": "0.4.4",
+      "registryHashMatches": true
+    },
+    {
+      "name": "pathspec",
+      "version": "0.12.1",
+      "registryHashMatches": true
+    },
+    {
+      "name": "psycopg",
+      "version": "3.2.9",
+      "registryHashMatches": true
+    },
+    {
+      "name": "psycopg-binary",
+      "version": "3.2.9",
+      "registryHashMatches": true
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.3",
+      "registryHashMatches": true
+    },
+    {
+      "name": "referencing",
+      "version": "0.36.2",
+      "registryHashMatches": true
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "registryHashMatches": true
+    },
+    {
+      "name": "rfc3339-validator",
+      "version": "0.1.4",
+      "registryHashMatches": true
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "registryHashMatches": true
+    },
+    {
+      "name": "ruff",
+      "version": "0.12.0",
+      "registryHashMatches": true
+    },
+    {
+      "name": "setuptools",
+      "version": "80.9.0",
+      "registryHashMatches": true
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "registryHashMatches": true
+    },
+    {
+      "name": "SQLAlchemy",
+      "version": "2.0.41",
+      "registryHashMatches": true
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "registryHashMatches": true
+    },
+    {
+      "name": "tzdata",
+      "version": "2025.2",
+      "registryHashMatches": true
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.0",
+      "registryHashMatches": true
+    }
+  ]
+}

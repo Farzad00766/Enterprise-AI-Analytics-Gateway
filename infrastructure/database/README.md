@@ -14,7 +14,10 @@ reviewed templates, health probes, policy and recovery tests. Introduce executab
 
 ## Implementation status
 
-No infrastructure provisioned; Kubernetes future only. No production implementation exists here.
+Slice 02 includes an opt-in disposable PostgreSQL Compose environment, candidate Alembic
+migration and SQLAlchemy adapters. Database tests are pending user execution; no database
+was provisioned by the agent. Kubernetes/production deployment remain unimplemented.
+See [setup and threat model](testing/README.md).
 
 ## Specification and acceptance
 

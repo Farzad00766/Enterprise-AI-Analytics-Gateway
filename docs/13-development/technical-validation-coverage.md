@@ -6,6 +6,11 @@ Each machine disposition also maps concrete related contract paths or an explici
 
 ## VAL-001 — Technology licensing review
 
+Slice 02 supplementary evidence for VAL-001/002/006/015:
+[implementation report](phase-01-slice-02-report.md). Registry metadata/artifact hashes
+and fresh Windows installation are measured, not legal approval. PostgreSQL tests are
+implemented but pending user execution. Original evidence, status and gates below remain.
+
 **Original description:** Technology licensing review. **Owner:** Authorized legal/engineering reviewer. **Original required evidence:** Exact artifacts, upstream license texts, transitive notices and commercial redistribution assessment. **Original gate:** Before adding/releasing dependencies.
 
 **Classification:** Technical validation required; severity High; phase 1, all releases; readiness A / production; status **Technical validation pending**. Blocks original gate/effect, not unrelated isolated domain work.
@@ -95,6 +100,19 @@ Each machine disposition also maps concrete related contract paths or an explici
 **Remaining actions:** Define allowed cross-source operator/type/locality/transfer surface; reject all unsupported combinations; execute Join/filter/group/sort precision/timezone, transfer rights, temporary storage/materialization, quota/mask/inference and deny behavior.
 
 ## VAL-006 — Policy enforcement design
+
+Slice 04.1 [final evidence review](phase-01-slice-04-1-final-validation-report.md) confirms
+283 passing tests, including106 real PostgreSQL integration cases and20 coordination cases.
+Authoritative eligibility, cross-context administrator races, actual local bootstrap,
+session/audit rollback and named restricted-role denials are now exercised after s041_003.
+The earlier [incremental matrix](../slice-04-1-validation-matrix.json) records the historical
+pre-execution state and is preserved unchanged. Original VAL-001/002/006/013/016/017
+acceptance remains unsatisfied: final PDP/obligations/PEPs, real secrets/operator/OIDC/
+emergency recovery, durable audit and production approvals remain missing. No issue is closed.
+
+Slice 04 adds isolated membership/role/delegation/RLS and enrolled-continuity race evidence,
+not full Policy Engine acceptance: [report](phase-01-slice-04-report.md),
+[incremental matrix](../slice-04-validation-matrix.json). Original criteria/status/gates remain.
 
 **Original description:** Policy enforcement design. **Owner:** Security/Governance owner. **Original required evidence:** Combining/obligation contract, revocation races, row/column enforcement and candidate evaluator review. **Original gate:** Before protected execution.
 
@@ -275,6 +293,10 @@ Each machine disposition also maps concrete related contract paths or an explici
 **Remaining actions:** Review per-resource snapshot triggers, publication concurrency/withdraw/rollback and package import compensation; execute Draft edit/version races, immutable dependency closure, concurrent publish, authorized rollback/withdrawal; P1 preview/conflicts/apply/partial failure compensation.
 
 ## VAL-016 — Local identity and administrator bootstrap
+
+Slice 03 actual isolated evidence is assessed in the [matrix](../slice-03-val016-matrix.json)
+and [implementation report](phase-01-slice-03-report.md). The original criteria, owner and
+effect gate below are unchanged. No Resolution or production authentication approval is inferred.
 
 **Original description:** Local identity and administrator bootstrap. **Owner:** Identity/security owner. **Original required evidence:** Session/password/token design, recovery, rate/replay protection and offline login tests. **Original gate:** Before platform foundation enabled.
 

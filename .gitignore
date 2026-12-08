@@ -10,6 +10,9 @@
 .venv-validation/
 __pycache__/
 *.egg-info/
+.slice02-test/
+.venv-slice02/
+.venv-slice03/
 *.py[cod]
 .pytest_cache/
 .mypy_cache/

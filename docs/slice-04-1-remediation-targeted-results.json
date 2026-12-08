@@ -1,0 +1,19 @@
+{
+  "command": "python scripts/run_slice041_tests.py --suite postgresql --postgresql --test test_identifier_check_dependency_is_granted_only_to_capability_owner --test test_disable_and_last_administrator_protection --test test_audit_failure_rolls_back_identity --test test_ordinary_roles_cannot_invoke_coordinated_disablement --test test_missing_authority_and_stale_version_leave_identity_unchanged --diagnostics --output docs/slice-04-1-remediation-targeted-results.json",
+  "testsRun": 5,
+  "testsPassed": 5,
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "exitCode": 0,
+  "output": "test_audit_failure_rolls_back_identity (test_coordinated_postgresql.CoordinationPostgresTests.test_audit_failure_rolls_back_identity) ... ok\ntest_disable_and_last_administrator_protection (test_coordinated_postgresql.CoordinationPostgresTests.test_disable_and_last_administrator_protection) ... ok\ntest_identifier_check_dependency_is_granted_only_to_capability_owner (test_coordinated_postgresql.CoordinationPostgresTests.test_identifier_check_dependency_is_granted_only_to_capability_owner) ... ok\ntest_missing_authority_and_stale_version_leave_identity_unchanged (test_coordinated_postgresql.CoordinationPostgresTests.test_missing_authority_and_stale_version_leave_identity_unchanged) ... ok\ntest_ordinary_roles_cannot_invoke_coordinated_disablement (test_coordinated_postgresql.CoordinationPostgresTests.test_ordinary_roles_cannot_invoke_coordinated_disablement) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 1.766s\n\nOK\n",
+  "scope": "Isolated evidence; not production authorization",
+  "safeDatabaseDiagnostics": [
+    {
+      "sqlstate": "23514",
+      "category": "business-invariant",
+      "stage": "administrator-continuity",
+      "capability": "identity.disable_coordinated"
+    }
+  ]
+}

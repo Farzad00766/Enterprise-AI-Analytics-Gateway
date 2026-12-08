@@ -36,4 +36,11 @@ Set verified scope transaction-locally after beginning the unit of work; absent/
 
 ## Migration and validation gates
 
+Slice 02 adds an isolated Organization/Workspace physical candidate only; see
+[report](phase-01-slice-02-report.md) and [test setup](../../infrastructure/database/testing/README.md).
+No authoritative identity/membership/policy/audit schema is invented. Protected application
+commit remains disabled; persistence-only synthetic commits are explicit. PostgreSQL role,
+RLS, migration and pooling behavior remain unverified until real integration execution.
+This does not approve proposed publication/revision/lifecycle mechanics under VAL-015.
+
 Context-owned Alembic revision lineage, review ordering, forward-compatible expansion, destructive-change preflight and restore/rollback rehearsal. Physical schema design waits on VAL-006/013/015/016/017 decisions as applicable. POC-02/03/04/05/11 validate RLS, transaction races, SQLAlchemy unit-of-work/pooling, migrations and durable audit. No production migrations are created in Phase 0.1.

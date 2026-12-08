@@ -1,0 +1,11 @@
+{
+  "command": "python scripts/run_slice04_tests.py --suite access --output docs/slice-04-domain-results.json",
+  "scope": "Isolated candidates, not final authorization",
+  "testsRun": 8,
+  "testsPassed": 8,
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "exitCode": 0,
+  "output": "test_assignment_immutable_and_revocation (test_access_domain.DomainTests.test_assignment_immutable_and_revocation) ... ok\ntest_contract_parity_all_models (test_access_domain.DomainTests.test_contract_parity_all_models) ... ok\ntest_invalid_membership_values (test_access_domain.DomainTests.test_invalid_membership_values) ... ok\ntest_membership_revocation_version_and_identity (test_access_domain.DomainTests.test_membership_revocation_version_and_identity) ... ok\ntest_platform_domain_representation_no_inheritance (test_access_domain.DomainTests.test_platform_domain_representation_no_inheritance) ... ok\ntest_role_permissions_duplicate_and_stale (test_access_domain.DomainTests.test_role_permissions_duplicate_and_stale) ... ok\ntest_unknown_permission_and_scope_escalation (test_access_domain.DomainTests.test_unknown_permission_and_scope_escalation) ... ok\ntest_workspace_membership_and_missing_organization (test_access_domain.DomainTests.test_workspace_membership_and_missing_organization) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.007s\n\nOK\n"
+}

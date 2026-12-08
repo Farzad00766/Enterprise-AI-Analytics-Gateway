@@ -1,0 +1,14 @@
+{
+  "scope": "Synthetic identity validation, no production security approval",
+  "command": "python scripts/run_slice03_tests.py --suite identity --output docs/slice-03-identity-results.json",
+  "python": "3.12.10",
+  "platform": "win32",
+  "testsRun": 14,
+  "testsPassed": 14,
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "passed": true,
+  "exitCode": 0,
+  "output": "test_context_and_principal_canonical_mapping (test_identity_domain_passwords.IdentityDomainTests.test_context_and_principal_canonical_mapping) ... ok\ntest_disable_denies_and_has_no_membership (test_identity_domain_passwords.IdentityDomainTests.test_disable_denies_and_has_no_membership) ... ok\ntest_external_mapping_is_issuer_subject_not_email (test_identity_domain_passwords.IdentityDomainTests.test_external_mapping_is_issuer_subject_not_email) ... ok\ntest_invalid_identity_and_type (test_identity_domain_passwords.IdentityDomainTests.test_invalid_identity_and_type) ... ok\ntest_nonhuman_cannot_use_local_human_auth (test_identity_domain_passwords.IdentityDomainTests.test_nonhuman_cannot_use_local_human_auth) ... ok\ntest_valid_principal_immutable_identity (test_identity_domain_passwords.IdentityDomainTests.test_valid_principal_immutable_identity) ... ok\ntest_invalid_verifier_and_parameter_abuse_denied (test_identity_domain_passwords.PasswordTests.test_invalid_verifier_and_parameter_abuse_denied) ... ok\ntest_new_identity_identifier_contracts_reject_terminal_newline (test_identity_domain_passwords.PasswordTests.test_new_identity_identifier_contracts_reject_terminal_newline) ... ok\ntest_no_truncation_maximum_and_unicode (test_identity_domain_passwords.PasswordTests.test_no_truncation_maximum_and_unicode) ... ok\ntest_policy_requires_offline_screening (test_identity_domain_passwords.PasswordTests.test_policy_requires_offline_screening) ... ok\ntest_real_hash_verify_and_wrong_password (test_identity_domain_passwords.PasswordTests.test_real_hash_verify_and_wrong_password) ... ok\ntest_tokens_are_random_digests_not_raw_tokens (test_identity_domain_passwords.PasswordTests.test_tokens_are_random_digests_not_raw_tokens) ... ok\ntest_unique_salts_and_redacted_representations (test_identity_domain_passwords.PasswordTests.test_unique_salts_and_redacted_representations) ... ok\ntest_upgrade_weak_verifier_without_downgrade (test_identity_domain_passwords.PasswordTests.test_upgrade_weak_verifier_without_downgrade) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.361s\n\nOK\n"
+}

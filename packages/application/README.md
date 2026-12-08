@@ -14,6 +14,18 @@ src/eaag_application/ with explicit public ports; shared-ui uses src/components 
 
 ## Implementation status
 
+Slice 04.1 `coordination` provides explicit transaction orchestration and minimal owned
+eligibility projections. No infrastructure handles enter the ports; candidate PostgreSQL
+atomicity/security awaits user-run integration validation. Production stays disabled.
+
+Slice 04 `governance` coordinates explicit Membership/Governance repository ports and
+current eligibility/delegation/audit ports; it returns candidate-only permissions, not final
+policy Allow. Cross-context administrator disablement/bootstrap coordination is blocked.
+
+Slice 03 adds `eaag_application.identity` ports, isolated local-authentication/session/
+bootstrap/recovery orchestration and canonical mappings. Identity success grants no
+tenant membership/permission. All production security integration remains blocked.
+
 Slice 01 implements creation orchestration and minimal ports in `src/eaag_application/organizations/`.
 `testing/` contains explicitly synthetic, deny-by-default adapters and in-memory rollback
 tests only; no production identity, policy, secrets or durable audit implementation.

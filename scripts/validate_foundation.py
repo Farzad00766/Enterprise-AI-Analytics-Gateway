@@ -114,8 +114,8 @@ def validate_documents() -> None:
             error(f"Insufficient substantive documentation: {path}")
     adrs = sorted((ROOT / "docs/adr").glob("ADR-*.md"))
     numbers = [int(p.name[4:7]) for p in adrs]
-    if numbers != list(range(1, 60)):
-        error("ADR coverage must be exactly 001..059")
+    if numbers != list(range(1, 61)):
+        error("ADR coverage must preserve 001..059 plus proposed coordination ADR-060")
     adr_names = {p.name for p in adrs}
     required = ["Context", "Problem statement", "Decision", "Considered alternatives", "Decision rationale", "Positive consequences", "Negative consequences", "Implementation constraints", "Security implications", "MVP impact", "Related ADRs", "Related technical specifications", "Open issues"]
     for file in adrs:
@@ -123,7 +123,7 @@ def validate_documents() -> None:
         for heading in required:
             if "## " + heading not in text:
                 error(f"Missing ADR section {heading}: {file.name}")
-        expected = "Proposed" if int(file.name[4:7]) in {37, 38, 41, 45} else "Accepted"
+        expected = "Proposed" if int(file.name[4:7]) in {37, 38, 41, 45, 60} else "Accepted"
         if f"**Status:** {expected}" not in text:
             error(f"Unexpected ADR status: {file.name}")
     definitions: Counter[str] = Counter()
@@ -148,8 +148,8 @@ def validate_documents() -> None:
     COUNTS.update(markdownFiles=len(md), adrs=len(adrs), requirementAndAcceptanceDefinitions=len(definitions), requiredDocumentationPages=len(manifest["documentationPaths"]))
     index = (ROOT / "docs/adr/index.md").read_text(encoding="utf-8")
     indexed_ids = [int(value) for value in re.findall(r"^\| \[ADR-(\d{3})\]", index, re.M)]
-    if indexed_ids != list(range(1, 60)):
-        error("ADR index must list each original identifier exactly once in order")
+    if indexed_ids != list(range(1, 61)):
+        error("ADR index must preserve original identifiers and proposed ADR-060 exactly once in order")
     for file in adrs:
         text = file.read_text(encoding="utf-8")
         name = re.search(r"\*\*Title:\*\* (.+)", text).group(1)

@@ -1,8 +1,25 @@
 # Phase 1 dependency-ordered backlog
 
-Status: Slice 01 partially implements P1-001/002/004/005 only; all other tasks remain not started. Ordering separates pure domain work, isolated security spikes and protected enablement. No dates, budgets or capacity assumptions. Each task references the [normative contracts](../06-contracts/platform-foundation.md), [OpenAPI](../../packages/contracts/openapi/platform-foundation.yaml), [issue coverage](technical-validation-coverage.md) and [Definition of Done](definition-of-done.md).
+Slice 04.1 closeout: **Successfully validated within its authorized isolated scope**;
+user evidence confirms283 passing tests (177 non-DB +106 PostgreSQL), zero failures/errors/
+skips, corrected head s041_003. See [final assessment](phase-01-slice-04-1-final-validation-report.md).
+P1-002/004/006/007/008 and the authorized P1-013 bootstrap subset remain **Partially complete**;
+the report evaluates their original acceptance individually. Group/lifecycle coordination,
+general platform/resource authorization, production delegation/operator/OIDC/recovery/audit
+and approval work is not completed by these tests. P1-009/010 remain **Not started**:
+isolated dependent work requires a separately reviewed scope and explicit authorization.
+
+Status: Current Slice04.1 dispositions above supersede the historical slice summaries below; no production task is automatically completed. Ordering separates pure domain work, isolated security spikes and protected enablement. No dates, budgets or capacity assumptions. Each task references the [normative contracts](../06-contracts/platform-foundation.md), [OpenAPI](../../packages/contracts/openapi/platform-foundation.yaml), [issue coverage](technical-validation-coverage.md) and [Definition of Done](definition-of-done.md).
 
 ## Slice 01 dispositions
+
+Historical Slice01/02 dispositions follow; use the current closeout assessment above for
+subsequently validated coordination evidence. Original acceptance/dependencies remain unchanged.
+
+Slice 02 update: P1-003 is **Partially complete** (candidate mappings, adapters,
+transaction/RLS/migration definitions and test harness). Actual PostgreSQL execution and
+approval evidence remain pending. P1-001/002/004/005 remain **Partially complete**;
+P1-006 through P1-018 remain **Not started**. See [Slice 02 report](phase-01-slice-02-report.md).
 
 | Task | Status | Delivered subset / remaining acceptance |
 |---|---|---|
@@ -86,6 +103,10 @@ No P1-003 or P1-006 through P1-018 implementation is implied.
 
 ## P1-006 — Identity abstraction
 
+Slice 03 disposition: **Partially complete**. Principal/external binding/provider ports
+and isolated mapping/eligibility/revocation tests implemented; production adapter and
+service-credential security integration/review remain pending. See [report](phase-01-slice-03-report.md).
+
 **Owner:** Identity Management. **Objective:** Map provider identity to local principal without granting rights.
 
 **Inputs:** Principal/authentication contracts. **Dependencies:** P1-002. **Deliverables:** Principal/service account/external binding ports.
@@ -100,6 +121,11 @@ No P1-003 or P1-006 through P1-018 implementation is implied.
 
 ## P1-007 — Membership management
 
+Slice 04: **Partially complete**. Organization/workspace membership persistence, revocation,
+version/race/foreign-scope tests and enrolled local continuity implemented. Groups,
+authoritative cross-context eligibility/disable coordination and reviewed production last-admin
+security remain outstanding. See [report](phase-01-slice-04-report.md).
+
 **Owner:** Organization Management. **Objective:** Enforce organization/workspace/group membership changes.
 
 **Inputs:** Identity and organization/workspace ports. **Dependencies:** P1-004,P1-005,P1-006. **Deliverables:** Versioned membership commands/events.
@@ -113,6 +139,11 @@ No P1-003 or P1-006 through P1-018 implementation is implied.
 **Security:** no effect enablement before applicable VAL-006/013/016/017 evidence; fake ports deny by default. **Definition of Done:** deliverables reviewed, named positive/negative tests actually run, scope/traceability updated, missing evidence recorded; no automatic commit/push.
 
 ## P1-008 — Roles and permissions
+
+Slice 04: **Partially complete**. Closed candidate registry, exact-scope roles/assignments,
+restrictive synthetic delegation and current candidate permission resolution tested.
+Production policy/resource/platform persistence and authoritative coordination remain blocked.
+No P1-009 or later task is completed by this evidence.
 
 **Owner:** Data Governance. **Objective:** Prevent self-escalation and overbroad assignments.
 
@@ -183,6 +214,11 @@ No P1-003 or P1-006 through P1-018 implementation is implied.
 **Security:** no effect enablement before applicable VAL-006/013/016/017 evidence; fake ports deny by default. **Definition of Done:** deliverables reviewed, named positive/negative tests actually run, scope/traceability updated, missing evidence recorded; no automatic commit/push.
 
 ## P1-013 — Local authentication and optional OIDC adapter
+
+Slice 03 disposition: **Partially complete**, explicitly limited to this prompt's isolated
+login/session/throttling/bootstrap/recovery mechanics. The original P1-009/010/011/012
+production prerequisites are NOT satisfied or bypassed. Real OIDC, administrator/operator
+recovery and protected enablement remain blocked. Other future tasks are not started.
 
 **Owner:** Identity Management. **Objective:** Secure bootstrap/login/session/recovery behind disabled effect gate.
 

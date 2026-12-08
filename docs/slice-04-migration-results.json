@@ -1,0 +1,6 @@
+{
+  "fromRevision": "s04_002",
+  "toRevision": "s04_003",
+  "scope": "Disposable synthetic database only",
+  "passed": true
+}

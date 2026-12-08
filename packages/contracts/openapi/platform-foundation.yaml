@@ -25,7 +25,7 @@ paths:
         required: false
         schema: &id001
           type: string
-          pattern: ^[a-z][a-z0-9._-]{0,127}$
+          pattern: ^[a-z][a-z0-9._-]{0,127}(?![\s\S])
         description: Untrusted correlation hint; server validates or replaces it.
       responses:
         '200':
@@ -3548,7 +3548,7 @@ paths:
         required: true
         schema: &id013
           type: string
-          pattern: ^[a-z][a-z0-9._-]{0,127}$
+          pattern: ^[a-z][a-z0-9._-]{0,127}(?![\s\S])
         description: Requested resource selector; server verifies authoritative scope/membership.
       - name: id
         in: path
@@ -5213,7 +5213,7 @@ paths:
         required: true
         schema: &id017
           type: string
-          pattern: ^[a-z][a-z0-9._-]{0,127}$
+          pattern: ^[a-z][a-z0-9._-]{0,127}(?![\s\S])
         description: Requested resource selector; server verifies authoritative scope/membership.
       - name: id
         in: path
@@ -5309,7 +5309,7 @@ paths:
                 properties:
                   publicationId:
                     type: string
-                    pattern: ^[a-z][a-z0-9._-]{0,127}$
+                    pattern: ^[a-z][a-z0-9._-]{0,127}(?![\s\S])
                   policyRevision:
                     $ref: ../../../schemas/platform/foundation.schema.json#/$defs/ResourceReference
                   version:

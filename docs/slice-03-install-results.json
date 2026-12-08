@@ -1,0 +1,246 @@
+{
+  "version": "1",
+  "pip_version": "25.0.1",
+  "install": [
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/4f/d3/a8b22fa575b297cd6e3e3b0155c7e25db170edf1c74783d6a31a2490b8d9/argon2_cffi-25.1.0-py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=fdc8b074db390fccb6eb4a3604ae7231f219aa669a2652e0f20e16ba513d5741",
+          "hashes": {
+            "sha256": "fdc8b074db390fccb6eb4a3604ae7231f219aa669a2652e0f20e16ba513d5741"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "argon2-cffi",
+        "version": "25.1.0",
+        "summary": "Argon2 for Python",
+        "description": "# *argon2-cffi*: Argon2 for Python\n\n\n[Argon2](https://github.com/p-h-c/phc-winner-argon2) won the [Password Hashing Competition](https://www.password-hashing.net/) and *argon2-cffi* is the simplest way to use it in Python:\n\n```pycon\n>>> from argon2 import PasswordHasher\n>>> ph = PasswordHasher()\n>>> hash = ph.hash(\"correct horse battery staple\")\n>>> hash  # doctest: +SKIP\n'$argon2id$v=19$m=65536,t=3,p=4$MIIRqgvgQbgj220jfp0MPA$YfwJSVjtjSU0zzV/P3S9nnQ/USre2wvJMjfCIjrTQbg'\n>>> ph.verify(hash, \"correct horse battery staple\")\nTrue\n>>> ph.check_needs_rehash(hash)\nFalse\n>>> ph.verify(hash, \"Tr0ub4dor&3\")\nTraceback (most recent call last):\n  ...\nargon2.exceptions.VerifyMismatchError: The password does not match the supplied hash\n\n```\n<!-- end short -->\n\n## Project Links\n\n- [**PyPI**](https://pypi.org/project/argon2-cffi/)\n- [**GitHub**](https://github.com/hynek/argon2-cffi)\n- [**Documentation**](https://argon2-cffi.readthedocs.io/)\n- [**Changelog**](https://github.com/hynek/argon2-cffi/blob/main/CHANGELOG.md)\n- [**Funding**](https://hynek.me/say-thanks/)\n- The low-level Argon2 CFFI bindings are maintained in the separate [*argon2-cffi-bindings*](https://github.com/hynek/argon2-cffi-bindings) project.\n\n## Release Information\n\n### Added\n\n- Official support for Python 3.13 and 3.14.\n  No code changes were necessary.\n\n\n### Removed\n\n- Python 3.7 is not supported anymore.\n  [#186](https://github.com/hynek/argon2-cffi/pull/186)\n\n\n### Changed\n\n- `argon2.PasswordHasher.check_needs_rehash()` now also accepts bytes like the rest of the API.\n  [#174](https://github.com/hynek/argon2-cffi/pull/174)\n\n- Improved parameter compatibility handling for Pyodide / WebAssembly environments.\n  [#190](https://github.com/hynek/argon2-cffi/pull/190)\n\n\n---\n\n[Full Changelog →](https://github.com/hynek/argon2-cffi/blob/main/CHANGELOG.md)\n\n\n## Credits\n\n*argon2-cffi* is maintained by [Hynek Schlawack](https://hynek.me/).\n\nThe development is kindly supported by my employer [Variomedia AG](https://www.variomedia.de/), *argon2-cffi* [Tidelift subscribers](https://tidelift.com/?utm_source=lifter&utm_medium=referral&utm_campaign=hynek), and my amazing [GitHub Sponsors](https://github.com/sponsors/hynek).\n\n\n## *argon2-cffi* for Enterprise\n\nAvailable as part of the [Tidelift Subscription](https://tidelift.com/?utm_source=lifter&utm_medium=referral&utm_campaign=hynek).\n\nThe maintainers of *argon2-cffi* and thousands of other packages are working with Tidelift to deliver commercial support and maintenance for the open-source packages you use to build your applications.\nSave time, reduce risk, and improve code health, while paying the maintainers of the exact packages you use.\n",
+        "description_content_type": "text/markdown",
+        "keywords": [
+          "hash",
+          "hashing",
+          "password",
+          "security"
+        ],
+        "author_email": "Hynek Schlawack <hs@ox.cx>",
+        "license_expression": "MIT",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Operating System :: MacOS :: MacOS X",
+          "Operating System :: Microsoft :: Windows",
+          "Operating System :: POSIX",
+          "Programming Language :: Python :: 3.8",
+          "Programming Language :: Python :: 3.9",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Programming Language :: Python :: Implementation :: CPython",
+          "Programming Language :: Python :: Implementation :: PyPy",
+          "Topic :: Security :: Cryptography",
+          "Typing :: Typed"
+        ],
+        "requires_dist": [
+          "argon2-cffi-bindings"
+        ],
+        "requires_python": ">=3.8",
+        "project_url": [
+          "Documentation, https://argon2-cffi.readthedocs.io/",
+          "Changelog, https://github.com/hynek/argon2-cffi/blob/main/CHANGELOG.md",
+          "GitHub, https://github.com/hynek/argon2-cffi",
+          "Funding, https://github.com/sponsors/hynek",
+          "Tidelift, https://tidelift.com/?utm_source=lifter&utm_medium=referral&utm_campaign=hynek"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/e2/c6/a759ece8f1829d1f162261226fbfd2c6832b3ff7657384045286d2afa384/argon2_cffi_bindings-25.1.0-cp39-abi3-win_amd64.whl",
+        "archive_info": {
+          "hash": "sha256=a98cd7d17e9f7ce244c0803cad3c23a7d379c301ba618a5fa76a67d116618b98",
+          "hashes": {
+            "sha256": "a98cd7d17e9f7ce244c0803cad3c23a7d379c301ba618a5fa76a67d116618b98"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "argon2-cffi-bindings",
+        "version": "25.1.0",
+        "dynamic": [
+          "license-file"
+        ],
+        "summary": "Low-level CFFI bindings for Argon2",
+        "description": "# Low-level Python CFFI Bindings for Argon2\r\n\r\n[![License: MIT](https://img.shields.io/badge/license-MIT-C06524)](https://github.com/hynek/argon2-cffi-bindings/blob/main/LICENSE)\r\n[![PyPI version](https://img.shields.io/pypi/v/argon2-cffi-bindings)](https://pypi.org/project/argon2-cffi-bindings/)\r\n[![PyPI - Python Version](https://img.shields.io/pypi/pyversions/argon2-cffi-bindings.svg)](https://pypi.org/project/argon2-cffi-bindings)\r\n\r\n*argon2-cffi-bindings* provides low-level [CFFI](https://cffi.readthedocs.io/) bindings to the official implementation of the [Argon2] password hashing algorithm.\r\n\r\n<!-- [[[cog\r\n# Extract commit ID; refresh using `tox -e cog-render`\r\nimport subprocess\r\nout = subprocess.check_output([\"git\", \"submodule\"], text=True)\r\nid = out.strip().split(\" \", 1)[0]\r\nlink = f'[**`{id[:7]}`**](https://github.com/P-H-C/phc-winner-argon2/commit/{id})'\r\nprint(f\"The currently vendored Argon2 commit ID is {link}.\")\r\n]]] -->\r\nThe currently vendored Argon2 commit ID is [**`f57e61e`**](https://github.com/P-H-C/phc-winner-argon2/commit/f57e61e19229e23c4445b85494dbf7c07de721cb).\r\n<!-- [[[end]]] -->\r\n\r\n> [!NOTE]\r\n> If you want to hash passwords in an application, this package is **not** for you.\r\n> Have a look at [*argon2-cffi*] with its high-level abstractions!\r\n\r\nThese bindings have been extracted from [*argon2-cffi*] and it remains its main consumer.\r\nHowever, they may be used by other packages that want to use the Argon2 library without dealing with C-related complexities.\r\n\r\n\r\n## Usage\r\n\r\n*argon2-cffi-bindings* is available from [PyPI](https://pypi.org/project/argon2-cffi-bindings/).\r\nThe provided CFFI bindings are compiled in API mode.\r\n\r\nBest effort is given to provide binary wheels for as many platforms as possible.\r\n\r\n\r\n### Disabling Vendored Code\r\n\r\nA copy of [Argon2] is vendored and used by default, but can be disabled if *argon2-cffi-bindings* is installed using:\r\n\r\n```console\r\n$ env ARGON2_CFFI_USE_SYSTEM=1 \\\r\n  python -Im pip install --no-binary=argon2-cffi-bindings argon2-cffi-bindings\r\n```\r\n\r\n\r\n### Overriding Automatic SSE2 Detection\r\n\r\nUsually the build process tries to guess whether or not it should use [SSE2](https://en.wikipedia.org/wiki/SSE2)-optimized code (see [`_ffi_build.py`](https://github.com/hynek/argon2-cffi-bindings/blob/main/src/_argon2_cffi_bindings/_ffi_build.py) for details).\r\nThis can go wrong and is problematic for cross-compiling.\r\n\r\nTherefore you can use the `ARGON2_CFFI_USE_SSE2` environment variable to control the process:\r\n\r\n- If you set it to ``1``, *argon2-cffi-bindings* will build **with** SSE2 support.\r\n- If you set it to ``0``, *argon2-cffi-bindings* will build **without** SSE2 support.\r\n- If you set it to anything else, it will be ignored and *argon2-cffi-bindings* will try to guess.\r\n\r\nHowever, if our heuristics fail you, we would welcome a bug report.\r\n\r\n\r\n### Python API\r\n\r\nSince this package is intended to be an implementation detail, it uses a private module name to prevent your users from using it by accident.\r\n\r\nTherefore you have to import the symbols from `_argon2_cffi_bindings`:\r\n\r\n```python\r\nfrom _argon2_cffi_bindings import ffi, lib\r\n```\r\n\r\nPlease refer to [*cffi* documentation](https://cffi.readthedocs.io/en/latest/using.html) on how to use the `ffi` and `lib` objects.\r\n\r\nThe list of symbols that are provided can be found in the [`_ffi_build.py` file](https://github.com/hynek/argon2-cffi-bindings/blob/main/src/_argon2_cffi_bindings/_ffi_build.py).\r\n\r\n[Argon2]: https://github.com/p-h-c/phc-winner-argon2\r\n[*argon2-cffi*]: https://argon2-cffi.readthedocs.io/\r\n\r\n\r\n## Project Information\r\n\r\n- [**Changelog**](https://github.com/hynek/argon2-cffi-bindings/blob/main/CHANGELOG.md)\r\n- [**Documentation**](https://github.com/hynek/argon2-cffi-bindings#readme)\r\n- [**PyPI**](https://pypi.org/project/argon2-cffi-bindings/)\r\n- [**Source Code**](https://github.com/hynek/argon2-cffi-bindings)\r\n\r\n\r\n### Credits & License\r\n\r\n*argon2-cffi-bindings* is written and maintained by [Hynek Schlawack](https://hynek.me/about/).\r\nIt is released under the [MIT license](https://github.com/hynek/argon2-cffi/blob/main/LICENSE>).\r\n\r\nThe development is kindly supported by [Variomedia AG](https://www.variomedia.de/) and all my amazing [GitHub Sponsors](https://github.com/sponsors/hynek).\r\n\r\nThe authors of Argon2 were very helpful to get the library to compile on ancient versions of Visual Studio for ancient versions of Python.\r\n\r\nThe documentation quotes frequently in verbatim from the Argon2 [paper](https://www.password-hashing.net/argon2-specs.pdf) to avoid mistakes by rephrasing.\r\n\r\n\r\n#### Vendored Code\r\n\r\nThe original Argon2 repo can be found at <https://github.com/P-H-C/phc-winner-argon2/>.\r\n\r\nExcept for the components listed below, the Argon2 code in this repository is copyright (c) 2015 Daniel Dinu, Dmitry Khovratovich (main authors), Jean-Philippe Aumasson and Samuel Neves, and under [CC0] license.\r\n\r\nThe string encoding routines in `src/encoding.c` are copyright (c) 2015 Thomas Pornin, and under [CC0] license.\r\n\r\nThe [BLAKE2](https://www.blake2.net) code in `src/blake2/` is copyright (c) Samuel Neves, 2013-2015, and under [CC0] license.\r\n\r\n[CC0]: https://creativecommons.org/publicdomain/zero/1.0/\r\n\r\n\r\n### *argon2-cffi-bindings* for Enterprise\r\n\r\nAvailable as part of the [Tidelift Subscription](https://tidelift.com/?utm_source=lifter&utm_medium=referral&utm_campaign=hynek).\r\n\r\nThe maintainers of *argon2-cffi-bindings* and thousands of other packages are working with Tidelift to deliver commercial support and maintenance for the open-source packages you use to build your applications.\r\nSave time, reduce risk, and improve code health, while paying the maintainers of the exact packages you use.\r\n",
+        "description_content_type": "text/markdown",
+        "keywords": [
+          "password",
+          "hash",
+          "hashing",
+          "security",
+          "bindings",
+          "cffi"
+        ],
+        "author_email": "Hynek Schlawack <hs@ox.cx>",
+        "license_expression": "MIT",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Intended Audience :: Developers",
+          "Natural Language :: English",
+          "Operating System :: MacOS :: MacOS X",
+          "Operating System :: Microsoft :: Windows",
+          "Operating System :: POSIX",
+          "Operating System :: Unix",
+          "Programming Language :: Python :: 3.9",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Programming Language :: Python :: Free Threading",
+          "Programming Language :: Python :: Implementation :: CPython",
+          "Programming Language :: Python :: Implementation :: PyPy",
+          "Topic :: Security :: Cryptography",
+          "Topic :: Security",
+          "Topic :: Software Development :: Libraries :: Python Modules"
+        ],
+        "requires_dist": [
+          "cffi>=1.0.1; python_version < \"3.14\"",
+          "cffi>=2.0.0b1; python_version >= \"3.14\""
+        ],
+        "requires_python": ">=3.9",
+        "project_url": [
+          "Tidelift, https://tidelift.com/?utm_source=lifter&utm_medium=referral&utm_campaign=hynek",
+          "Changelog, https://github.com/hynek/argon2-cffi-bindings/blob/main/CHANGELOG.md",
+          "GitHub, https://github.com/hynek/argon2-cffi-bindings",
+          "Funding, https://github.com/sponsors/hynek"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/50/b9/db34c4755a7bd1cb2d1603ac3863f22bcecbd1ba29e5ee841a4bc510b294/cffi-1.17.1-cp312-cp312-win_amd64.whl",
+        "archive_info": {
+          "hash": "sha256=51392eae71afec0d0c8fb1a53b204dbb3bcabcb3c9b807eedf3e1e6ccf2de903",
+          "hashes": {
+            "sha256": "51392eae71afec0d0c8fb1a53b204dbb3bcabcb3c9b807eedf3e1e6ccf2de903"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.1",
+        "name": "cffi",
+        "version": "1.17.1",
+        "summary": "Foreign Function Interface for Python calling C code.",
+        "description": "\r\nCFFI\r\n====\r\n\r\nForeign Function Interface for Python calling C code.\r\nPlease see the `Documentation <http://cffi.readthedocs.org/>`_.\r\n\r\nContact\r\n-------\r\n\r\n`Mailing list <https://groups.google.com/forum/#!forum/python-cffi>`_\r\n",
+        "home_page": "http://cffi.readthedocs.org",
+        "author": "Armin Rigo, Maciej Fijalkowski",
+        "author_email": "python-cffi@googlegroups.com",
+        "license": "MIT",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3.8",
+          "Programming Language :: Python :: 3.9",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: Implementation :: CPython",
+          "Programming Language :: Python :: Implementation :: PyPy",
+          "License :: OSI Approved :: MIT License"
+        ],
+        "requires_dist": [
+          "pycparser"
+        ],
+        "requires_python": ">=3.8",
+        "project_url": [
+          "Documentation, http://cffi.readthedocs.org/",
+          "Source Code, https://github.com/python-cffi/cffi",
+          "Issue Tracker, https://github.com/python-cffi/cffi/issues",
+          "Changelog, https://cffi.readthedocs.io/en/latest/whatsnew.html",
+          "Downloads, https://github.com/python-cffi/cffi/releases",
+          "Contact, https://groups.google.com/forum/#!forum/python-cffi"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/13/a3/a812df4e2dd5696d1f351d58b8fe16a405b234ad2886a0dab9183fb78109/pycparser-2.22-py3-none-any.whl",
+        "archive_info": {
+          "hash": "sha256=c3702b6d3dd8c7abc1afa565d7e63d53a1d0bd86cdc24edd75470f4de499cfcc",
+          "hashes": {
+            "sha256": "c3702b6d3dd8c7abc1afa565d7e63d53a1d0bd86cdc24edd75470f4de499cfcc"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.1",
+        "name": "pycparser",
+        "version": "2.22",
+        "platform": [
+          "Cross Platform"
+        ],
+        "summary": "C parser in Python",
+        "description": "\n        pycparser is a complete parser of the C language, written in\n        pure Python using the PLY parsing library.\n        It parses C code into an AST and can serve as a front-end for\n        C compilers or analysis tools.\n    \n\n",
+        "home_page": "https://github.com/eliben/pycparser",
+        "author": "Eli Bendersky",
+        "author_email": "eliben@gmail.com",
+        "maintainer": "Eli Bendersky",
+        "license": "BSD-3-Clause",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "License :: OSI Approved :: BSD License",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3.8",
+          "Programming Language :: Python :: 3.9",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12"
+        ],
+        "requires_python": ">=3.8"
+      }
+    }
+  ],
+  "environment": {
+    "implementation_name": "cpython",
+    "implementation_version": "3.12.10",
+    "os_name": "nt",
+    "platform_machine": "AMD64",
+    "platform_release": "11",
+    "platform_system": "Windows",
+    "platform_version": "10.0.26300",
+    "python_full_version": "3.12.10",
+    "platform_python_implementation": "CPython",
+    "python_version": "3.12",
+    "sys_platform": "win32"
+  }
+}

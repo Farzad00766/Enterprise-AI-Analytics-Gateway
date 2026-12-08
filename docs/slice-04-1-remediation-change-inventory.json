@@ -1,0 +1,34 @@
+{
+  "scope": "Pre-remediation SHA256 snapshot of 822 files; environments/caches/ignored credentials excluded",
+  "created": [
+    "docs/13-development/phase-01-slice-04-1-remediation-report.md",
+    "docs/13-development/slice-04-1-remediation-handoff.md",
+    "docs/slice-04-1-remediation-change-inventory.json",
+    "docs/slice-04-1-remediation-check-results.json",
+    "docs/slice-04-1-remediation-final-foundation-recheck.json",
+    "docs/slice-04-1-remediation-final-foundation.json",
+    "docs/slice-04-1-remediation-offline-final-results-password-benchmark.json",
+    "docs/slice-04-1-remediation-offline-final-results.json",
+    "docs/slice-04-1-remediation-offline-results-password-benchmark.json",
+    "docs/slice-04-1-remediation-offline-results.json",
+    "infrastructure/database/migrations/versions/s041_003_identifier_check_privilege.py",
+    "packages/persistence/src/eaag_persistence/diagnostics.py",
+    "scripts/diagnose_slice041.py",
+    "tests/coordination/test_database_diagnostics.py"
+  ],
+  "modified": [
+    "docs/13-development/open-issues-and-validation.md",
+    "packages/persistence/src/eaag_persistence/coordination.py",
+    "packages/persistence/src/eaag_persistence/repositories.py",
+    "pyproject.toml",
+    "scripts/provision_slice041.py",
+    "scripts/run_slice041_tests.py",
+    "tests/integration/coordination/test_coordinated_postgresql.py"
+  ],
+  "missing": [],
+  "protectedFilesCompared": 249,
+  "protectedChangedOrMissing": [],
+  "userFailedEvidencePreserved": true,
+  "appliedMigrationsPreserved": true,
+  "databaseOperationsByAgent": "None during remediation"
+}

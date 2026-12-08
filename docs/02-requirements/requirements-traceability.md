@@ -57,6 +57,30 @@ See the [documentation index](../documentation-index.md) and applicable [ADRs](.
 Phase 0.1 adds FR-FOUNDATION-001..003 / AC-FOUNDATION-001..003 in [platform contracts](../06-contracts/platform-foundation.md); FR-CONTEXT-001 and AC-CONTEXT-001..002 in [TenantContext](../06-contracts/tenant-context.md); FR-PDP-001/AC-PDP-001 in [policy DSL](../06-contracts/policy-dsl.md); FR-SECRET-001/AC-SECRET-001 in [secret contract](../06-contracts/secret-management.md); FR-AUDITINTENT-001/AC-AUDITINTENT-001 in [audit](../06-contracts/audit-event.md); FR-BOOTSTRAP-001/AC-BOOTSTRAP-001..002 in [bootstrap](../08-security/local-identity-bootstrap.md); FR-GRAIN-001/AC-GRAIN-001 and FR-METRICAST-001/AC-METRICAST-001 in the semantic/metric DSLs. AC-PHASEONE-001..006 lives in the [Phase 1 spec](../13-development/phase-01-platform-foundation.md). Map these to P1 task tests and POC-02..11; grain/metric tests belong to Gate C, not Phase 1 runtime. All runtime evidence is pending. ADR-036 now accepts architectural separation only.
 # Slice 01 implementation evidence
 
+Slice 04.1 adds actual isolated PostgreSQL evidence for AC-FOUNDATION-002 and
+FR-FOUNDATION-002/003 (authoritative scoped facts, retained administrative coverage,
+foreign/unauthorized/stale denials), FR-BOOTSTRAP-001 (actual atomic candidate platform
+grant/replay/race/rollback subset), and FR-AUDITINTENT-001 (mandatory synthetic audit and
+session rollback only). See [final report](../13-development/phase-01-slice-04-1-final-validation-report.md)
+and [test-ID review](../slice-04-1-final-evidence-review.json):283 passing tests,106 PostgreSQL.
+Production policy/grant authority, real operator/recovery/OIDC and durable production audit
+acceptance remain incomplete; no full requirement or release-gate satisfaction is inferred.
+
+Slice 04 partial FR-FOUNDATION-001/002/003, AC-FOUNDATION-001/002, SEC-TENANT-001
+and FR-WORK-002 mapping is in [report](../13-development/phase-01-slice-04-report.md).
+Candidate RBAC/current revocation tests do not satisfy production policy, authoritative
+cross-context administrator continuity or durable-audit acceptance.
+
+Slice 03 partial evidence maps FR-IDENT-001/002/003, FR-BOOTSTRAP-001,
+AC-BOOTSTRAP-001/002 and authentication/authorization separation to
+[report](../13-development/phase-01-slice-03-report.md). Full acceptance remains dependent
+on real operator/admin recovery, OIDC/security adapters, membership/policy and durable audit.
+
+Slice 02 adds candidate persistence/mapping and negative database tests for
+FR-FOUNDATION-001/003, FR-WORK-002 and SEC-TENANT-001. See
+[Slice 02 report](../13-development/phase-01-slice-02-report.md). Database tests remain
+unexecuted; no full acceptance, membership revocation or production authorization claim.
+
 Partial domain/fake-port evidence for FR-FOUNDATION-001/003, SEC-TENANT-001 and
 AC-FOUNDATION-001/002/003 is mapped in the
 [Slice 01 report](../13-development/phase-01-slice-01-report.md).

@@ -1,0 +1,18 @@
+{
+  "fromRevision": "s04_003",
+  "toRevision": "s041_002",
+  "existingDataCounts": {
+    "identity.principals": 1,
+    "identity.credentials": 1,
+    "identity.installation": 1,
+    "organization.organizations": 104,
+    "organization.workspaces": 53,
+    "organization.organization_memberships": 1,
+    "organization.workspace_memberships": 1,
+    "governance.roles": 1,
+    "governance.role_permissions": 1,
+    "governance.assignments": 1
+  },
+  "existingDataPreserved": true,
+  "scope": "Disposable isolated database only"
+}

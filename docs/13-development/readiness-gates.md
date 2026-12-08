@@ -13,6 +13,40 @@ Status reflects actual evidence, not document counts. No production runtime exis
 
 ## Separate readiness assessments
 
+Slice 04.1: **Successfully validated within the authorized isolated scope**, based on
+actual corrected user execution:283/283 tests (177 non-DB +106 PostgreSQL), zero failures/
+errors/skips,5 targeted and20 coordination DB tests passed, Foundation clean. Confirmed
+missing CHECK-helper EXECUTE was repaired by s041_003 with preserved fixture data and
+retained restricted-role denials. See [final report](phase-01-slice-04-1-final-validation-report.md).
+This supersedes earlier pending-user-run coordination/bootstrap assessments below, not the
+original production gates. P1-002/004/006/007/008/013 remain partial; VAL-001/002/006/013/016/017
+remain Open; ADR-060 remains Proposed. Protected runtime/production bootstrap remain disabled.
+Independently justified isolated P1-009 then P1-010 work is conditionally ready for review
+and separate explicit authorization only; neither task is started by this closeout.
+
+Historical Slice 04 assessment: isolated Membership/RBAC and scoped PostgreSQL regression evidence in
+[report](phase-01-slice-04-report.md). Local continuity does not establish cross-context
+admin safety; initial real platform-grant integration remains blocked. Candidate permission
+resolution is never final policy Allow. Production/runtime/VAL gates remain unchanged.
+
+Slice 03 provides isolated Identity technical evidence only; see
+[report](phase-01-slice-03-report.md) and [VAL-016 matrix](../slice-03-val016-matrix.json).
+Production dependencies, OIDC interoperability, authenticated operator/admin recovery,
+Central Policy Engine/Secret Management/durable audit and protected runtime remain gated.
+Successful synthetic login/bootstrap does not resolve VAL-016 or authorize deployment.
+
+Latest Slice 02 evidence: the user executed all **31 PostgreSQL integration tests**
+successfully on PostgreSQL 17.7; see [report](phase-01-slice-02-report.md) and
+[retry evidence](../slice-02-postgresql-retry-results.json). The isolated persistence/RLS
+scenarios are validated for that configuration; this supersedes the earlier pending-user-run
+assessment below. Production approval, protected runtime and deployment remain blocked.
+
+Slice 02: isolated core compatibility is retained and candidate dependency installation
+is tested on Windows. PostgreSQL persistence and database tenant isolation are **Not
+evaluated / blocked pending user-run integration evidence**, not ready from schema or
+unit tests. Production dependencies (VAL-001/002), protected runtime and deployment
+remain blocked. See [Slice 02 report](phase-01-slice-02-report.md).
+
 Slice 01 evidence: [implementation report](phase-01-slice-01-report.md).
 Isolated domain, candidate development tooling and isolated composition are ready for
 review within this authorized scope only. Persistence spike is not executed and needs

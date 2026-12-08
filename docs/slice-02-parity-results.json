@@ -1,0 +1,22 @@
+{
+  "scope": "Synthetic persistence and existing core; no protected runtime",
+  "command": "python scripts/run_slice02_tests.py --suite parity --output docs/slice-02-parity-results.json",
+  "suite": "parity",
+  "python": "3.12.10",
+  "platform": "win32",
+  "versions": {
+    "SQLAlchemy": "2.0.41",
+    "alembic": "1.16.2",
+    "psycopg": "3.2.9"
+  },
+  "testsRun": 4,
+  "testsPassed": 4,
+  "failedTestMethods": [],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "successful": true,
+  "postgresqlReadiness": "Not evaluated",
+  "exitCode": 0,
+  "output": "test_all_principal_variants_are_canonical (test_organization_workspace_contracts.CanonicalParityTests.test_all_principal_variants_are_canonical) ... ok\ntest_optional_settings_fields_and_explicit_timezone (test_organization_workspace_contracts.CanonicalParityTests.test_optional_settings_fields_and_explicit_timezone) ... ok\ntest_organization_fixture_round_trip (test_organization_workspace_contracts.CanonicalParityTests.test_organization_fixture_round_trip) ... ok\ntest_workspace_fixture_round_trip (test_organization_workspace_contracts.CanonicalParityTests.test_workspace_fixture_round_trip) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.009s\n\nOK\n"
+}

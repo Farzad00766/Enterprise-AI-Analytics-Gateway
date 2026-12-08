@@ -1,0 +1,6 @@
+{
+  "scope": "Disposable synthetic PostgreSQL only",
+  "revision": "s02_001",
+  "upgradeExecuted": true,
+  "downgrade": "disabled; no destructive migration"
+}

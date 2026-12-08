@@ -10,17 +10,19 @@ requires-python = ">=3.12,<3.13"
 dependencies = []
 
 [tool.setuptools]
-packages = ["eaag_domain", "eaag_domain.organizations", "eaag_application", "eaag_application.organizations", "eaag_application.testing", "eaag_control_plane"]
+packages = ["eaag_domain", "eaag_domain.organizations", "eaag_domain.identity", "eaag_domain.governance", "eaag_application", "eaag_application.organizations", "eaag_application.identity", "eaag_application.governance", "eaag_application.coordination", "eaag_application.testing", "eaag_control_plane", "eaag_persistence", "eaag_identity_adapters"]
 
 [tool.setuptools.package-dir]
 eaag_domain = "packages/domain/src/eaag_domain"
 eaag_application = "packages/application/src/eaag_application"
 eaag_control_plane = "apps/control-plane/src/eaag_control_plane"
+eaag_persistence = "packages/persistence/src/eaag_persistence"
+eaag_identity_adapters = "packages/identity-adapters/src/eaag_identity_adapters"
 
 [tool.ruff]
 target-version = "py312"
 line-length = 100
-include = ["packages/*/src/**/*.py", "apps/control-plane/src/**/*.py", "tests/unit/*.py", "tests/architecture/*.py", "tests/parity/*.py", "scripts/check_import_boundaries.py", "scripts/run_slice_tests.py"]
+include = ["packages/*/src/**/*.py", "apps/control-plane/src/**/*.py", "tests/unit/*.py", "tests/architecture/*.py", "tests/parity/*.py", "tests/persistence/*.py", "tests/identity/*.py", "tests/access/*.py", "tests/coordination/*.py", "tests/integration/coordination/*.py", "tests/integration/access/*.py", "tests/integration/identity/*.py", "tests/integration/persistence/*.py", "tests/repository/*.py", "infrastructure/database/migrations/**/*.py", "scripts/check_import_boundaries.py", "scripts/run_slice_tests.py", "scripts/*slice02*.py", "scripts/*slice03*.py", "scripts/*slice04*.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
@@ -28,6 +30,6 @@ select = ["E", "F", "I", "UP", "B"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["packages/domain/src", "packages/application/src", "apps/control-plane/src", "scripts/check_import_boundaries.py"]
-mypy_path = ["packages/domain/src", "packages/application/src", "apps/control-plane/src"]
+files = ["packages/domain/src", "packages/application/src", "packages/persistence/src", "packages/identity-adapters/src", "apps/control-plane/src", "infrastructure/database/migrations", "scripts/check_import_boundaries.py", "scripts/lock_slice02_dependencies.py", "scripts/run_slice02_tests.py", "scripts/provision_slice02.py", "scripts/validate_slice02.py", "scripts/lock_slice03_dependencies.py", "scripts/provision_slice03.py", "scripts/run_slice03_tests.py", "scripts/validate_slice03.py", "scripts/provision_slice04.py", "scripts/run_slice04_tests.py", "scripts/provision_slice041.py", "scripts/run_slice041_tests.py", "scripts/diagnose_slice041.py"]
+mypy_path = ["packages/domain/src", "packages/application/src", "packages/persistence/src", "packages/identity-adapters/src", "apps/control-plane/src", "scripts"]
 explicit_package_bases = true

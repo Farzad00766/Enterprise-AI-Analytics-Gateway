@@ -1,0 +1,53 @@
+{
+  "scope": "Isolated candidate validation only",
+  "results": [
+    {
+      "command": "python -m pip check",
+      "exitCode": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": ""
+    },
+    {
+      "command": "python scripts/check_import_boundaries.py",
+      "exitCode": 0,
+      "stdout": "{\n  \"modules\": 33,\n  \"violations\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": "python -m ruff check .",
+      "exitCode": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "command": "python -m ruff format --check .",
+      "exitCode": 0,
+      "stdout": "59 files already formatted\n",
+      "stderr": ""
+    },
+    {
+      "command": "python -m mypy",
+      "exitCode": 0,
+      "stdout": "Success: no issues found in 45 source files\n",
+      "stderr": ""
+    },
+    {
+      "command": "python scripts/run_slice03_tests.py --suite identity --output docs/slice-03-identity-results.json",
+      "exitCode": 0,
+      "stdout": "Ran 14; passed 14; failed methods 0; skipped 0\n",
+      "stderr": ""
+    },
+    {
+      "command": "python scripts/run_slice03_tests.py --suite postgresql --output docs/slice-03-postgresql-results.json --postgresql",
+      "exitCode": 0,
+      "stdout": "Ran 34; passed 34; failed methods 0; skipped 0\n",
+      "stderr": ""
+    },
+    {
+      "command": "python scripts/run_slice03_tests.py --suite all --output docs/slice-03-all-results.json --postgresql",
+      "exitCode": 0,
+      "stdout": "Ran 211; passed 211; failed methods 0; skipped 0\n",
+      "stderr": ""
+    }
+  ]
+}

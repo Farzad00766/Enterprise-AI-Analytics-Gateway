@@ -1,6 +1,32 @@
 # Contributing
 
+## Slice 04 Membership/RBAC
+
+Reuse the Slice 03 dependency lock; no additional package is needed. After verified
+disposable Slice 03 setup, run `python scripts/provision_slice04.py --confirm-disposable`
+then `python scripts/run_slice04_tests.py --suite all --postgresql --output docs/slice-04-all-results.json`
+using the isolated interpreter. Access tests reset only new Membership/Governance/test-audit
+tables; never run against useful authorization data. See [report](docs/13-development/phase-01-slice-04-report.md).
+
+## Slice 03 identity validation
+
+Install candidate dependencies with `python -m pip install --require-hashes -r tooling/requirements-slice-03.lock`
+and the editable distribution with `python -m pip install --no-build-isolation --no-deps -e .`
+using the isolated interpreter. See [Identity test setup](docs/08-security/isolated-identity-slice03.md).
+`scripts/validate_slice03.py --postgresql` writes only Slice 03 evidence. Identity integration
+tests explicitly reset the disposable database's identity/test-support tables, never tenant
+records; do not run them against useful identity data. Real OIDC/production bootstrap remain disabled.
+
 ## Isolated Slice 01 development
+
+For Slice 02, install the full candidate graph with
+`python -m pip install --require-hashes -r tooling/requirements-slice-02.lock`, followed
+by `python -m pip install --no-build-isolation --no-deps -e .` using the isolated interpreter.
+Offline checks: `python scripts/validate_slice02.py`. This writes separate Slice 02
+results, never historical reports. Database tests are a separate explicit opt-in:
+[disposable PostgreSQL instructions](infrastructure/database/testing/README.md).
+Fresh Windows 3.12.10 hash-verified install was executed; POSIX and PostgreSQL test
+execution remain unverified. Production dependency approval remains blocked.
 
 Python 3.12 is the candidate development range; 3.12.10 on Windows x64 was tested.
 This is not production runtime approval. Use the existing validation environment or create

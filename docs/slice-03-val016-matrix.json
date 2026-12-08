@@ -1,0 +1,25 @@
+{
+  "issue": "VAL-016",
+  "status": "Technical validation pending; NOT Resolved",
+  "evidence": "docs/slice-03-all-results.json",
+  "assessments": [
+    {"requirement": "Local authentication", "status": "Isolated validation only", "remaining": "Production policy, audit, operator and dependency approval"},
+    {"requirement": "Password hashing", "status": "Implemented and tested", "remaining": "Deployment calibration, advisory/license review; candidate parameters only"},
+    {"requirement": "Password policy", "status": "Isolated validation only", "remaining": "Approved offline compromised-password corpus and deployment thresholds"},
+    {"requirement": "Session lifecycle and revocation", "status": "Isolated validation only", "remaining": "Production transport, cookies/CSRF, distributed load and recovery review"},
+    {"requirement": "Token protection", "status": "Implemented and tested", "remaining": "Bearer theft/replay remains possible; no signing-key system implemented"},
+    {"requirement": "Login throttling", "status": "Isolated validation only", "remaining": "Production quotas, anti-lockout DoS/storage retention/load review"},
+    {"requirement": "Secure administrator bootstrap", "status": "Isolated validation only", "remaining": "Authoritative administrator grant, authenticated installation operator and durable audit"},
+    {"requirement": "One-time bootstrap, expiry, revocation, replay and concurrency", "status": "Implemented and tested", "remaining": "Synthetic test grant/audit only; production effect remains blocked"},
+    {"requirement": "Account recovery", "status": "Isolated validation only", "remaining": "Organization recovery policy/operator authorization and durable audit"},
+    {"requirement": "Administrator and emergency recovery", "status": "Blocked", "remaining": "Operator identity verification, dual control when configured, approved runbook and key/session assessment"},
+    {"requirement": "Offline local operation", "status": "Isolated validation only", "remaining": "Full blocked-egress install/runtime rehearsal and offline distribution"},
+    {"requirement": "OIDC", "status": "Contract defined", "remaining": "Maintained provider adapter and real issuer/signature/audience/state/nonce/PKCE/rotation/outage interoperability"},
+    {"requirement": "Database persistence and privilege separation", "status": "Implemented and tested", "remaining": "Production schema/security/recovery/operational review"},
+    {"requirement": "Negative security tests", "status": "Implemented and tested", "remaining": "No complete timing-side-channel or compromised-runtime security claim"},
+    {"requirement": "Authentication audit", "status": "Blocked", "remaining": "VAL-017 durable protected audit/integrity/retention; test ledger is not production audit"},
+    {"requirement": "Operator authorization", "status": "Contract defined", "remaining": "Synthetic deny-default port only; no production installation/recovery authorization adapter"},
+    {"requirement": "Production secrets and key rotation", "status": "Blocked", "remaining": "VAL-013; opaque sessions avoid but do not implement signing-key custody/rotation"},
+    {"requirement": "Membership and self-grant/last-admin authorization", "status": "Deferred", "remaining": "P1-007/008/009/010; authentication never grants tenant authority"}
+  ]
+}

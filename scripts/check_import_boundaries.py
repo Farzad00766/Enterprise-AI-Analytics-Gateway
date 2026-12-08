@@ -10,6 +10,8 @@ SOURCES = {
     "eaag_domain": ROOT / "packages/domain/src/eaag_domain",
     "eaag_application": ROOT / "packages/application/src/eaag_application",
     "eaag_control_plane": ROOT / "apps/control-plane/src/eaag_control_plane",
+    "eaag_persistence": ROOT / "packages/persistence/src/eaag_persistence",
+    "eaag_identity_adapters": ROOT / "packages/identity-adapters/src/eaag_identity_adapters",
 }
 
 
@@ -53,11 +55,49 @@ def violations(module: str, imports: set[str]) -> list[str]:
     allowed = {
         "eaag_domain": {"eaag_domain"},
         "eaag_application": {"eaag_domain", "eaag_application"},
+        "eaag_persistence": {
+            "eaag_domain",
+            "eaag_application",
+            "eaag_persistence",
+            "sqlalchemy",
+            "psycopg",
+        },
         "eaag_control_plane": set(SOURCES),
+        "eaag_identity_adapters": {
+            "eaag_identity_adapters",
+            "eaag_domain",
+            "eaag_application",
+            "argon2",
+        },
     }[layer]
+    if module == "eaag_control_plane.postgresql_test":
+        allowed = allowed | {"sqlalchemy"}
     failures: list[str] = []
     for target in sorted(imports):
         root = target.split(".")[0]
+        if layer == "eaag_persistence" and target.startswith("eaag_application."):
+            if target not in {
+                "eaag_application.organizations.ports",
+                "eaag_application.identity.ports",
+                "eaag_application.governance.ports",
+                "eaag_application.identity.eligibility",
+                "eaag_application.organizations.eligibility",
+            }:
+                failures.append(f"{module} -> {target}: persistence may use application ports only")
+        if layer == "eaag_control_plane" and root == "eaag_persistence":
+            if module not in {
+                "eaag_control_plane.postgresql_test",
+                "eaag_control_plane.identity_test",
+                "eaag_control_plane.access_test",
+                "eaag_control_plane.coordination_test",
+            }:
+                failures.append(f"{module} -> {target}: persistence outside explicit test host")
+        if (
+            layer == "eaag_control_plane"
+            and root == "eaag_identity_adapters"
+            and module != "eaag_control_plane.identity_test"
+        ):
+            failures.append(f"{module} -> {target}: identity adapters outside explicit test host")
         if root not in allowed and root not in sys.stdlib_module_names:
             failures.append(f"{module} -> {target}: forbidden layer or third-party dependency")
         if root == "importlib" or root == "FORBIDDEN_DYNAMIC_EXECUTION":
@@ -82,9 +122,18 @@ def violations(module: str, imports: set[str]) -> list[str]:
                 and len(dependency) > 2
                 and parts[1] != dependency[1]
                 and dependency[1] not in {"values", "errors"}
-                and parts[1] != "testing"
+                and parts[1] not in {"testing", "coordination"}
             ):
                 failures.append(f"{module} -> {target}: foreign context internals")
+            if (
+                layer == "eaag_application"
+                and parts[1] == "coordination"
+                and root == namespace
+                and len(dependency) > 2
+                and dependency[1] != "coordination"
+                and dependency[-1] not in {"ports", "eligibility"}
+            ):
+                failures.append(f"{module} -> {target}: coordination must use public facades/ports")
         if root == "eaag_domain" and layer != "eaag_domain":
             parts = target.split(".")
             if len(parts) > 2 and parts[-1] not in {"ports"}:
@@ -99,7 +148,7 @@ def violations(module: str, imports: set[str]) -> list[str]:
             }:
                 failures.append(f"{module} -> {target}: foreign bounded-context state")
         if target.startswith("eaag_application.testing") and layer == "eaag_control_plane":
-            if module != "eaag_control_plane.isolated":
+            if module not in {"eaag_control_plane.isolated", "eaag_control_plane.access_test"}:
                 failures.append(f"{module} -> {target}: fake adapters outside isolated composition")
     return failures
 

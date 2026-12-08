@@ -14,6 +14,14 @@ src/eaag_domain/ with explicit public ports; shared-ui uses src/components and t
 
 ## Implementation status
 
+Slice 04 adds independently versioned `organizations.membership` and Governance public
+scope/permission/role/assignment models. No implicit inheritance, invented role lifecycle
+or domain dependency on authentication/persistence frameworks.
+
+Slice 03 adds pure Identity principal/provider references, authentication context,
+internal credential/session values and repository/service-identity boundaries in
+`eaag_domain.identity`; it imports no authentication or persistence library.
+
 Slice 01 implements pure Organization/Workspace values, aggregates, events and repository
 ports under `src/eaag_domain/organizations/`. Standard-library only; no persistence or
 authorization implementation. Trusted external facts do not authenticate themselves.

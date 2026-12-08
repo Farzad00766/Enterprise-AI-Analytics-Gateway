@@ -1,0 +1,8 @@
+{
+  "scope": "Disposable test-only container, synthetic credentials not exported",
+  "imageCandidate": "postgres:17.7-bookworm",
+  "imageIdentity": "sha256:52d5e34fcf5c882a859c1269963b35bdc7dcc2814ef0a0de6b8b408b2eb09db1",
+  "postgresVersion": "postgres (PostgreSQL) 17.7 (Debian 17.7-3.pgdg12+1)",
+  "dockerServer": "28.5.1",
+  "composeVersion": "2.40.3-desktop.1"
+}

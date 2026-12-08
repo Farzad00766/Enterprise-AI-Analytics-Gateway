@@ -119,7 +119,27 @@ class ImportBoundaryTests(unittest.TestCase):
             "guard.stop()"
         )
         result = subprocess.run(
-            [sys.executable, "-I", "-c", code, json.dumps(list(graph))],
+            [
+                sys.executable,
+                "-I",
+                "-c",
+                code,
+                json.dumps(
+                    [
+                        name
+                        for name in graph
+                        if not name.startswith("eaag_persistence")
+                        and name
+                        not in {
+                            "eaag_control_plane.postgresql_test",
+                            "eaag_control_plane.identity_test",
+                            "eaag_control_plane.access_test",
+                            "eaag_control_plane.coordination_test",
+                        }
+                        and not name.startswith("eaag_identity_adapters")
+                    ]
+                ),
+            ],
             capture_output=True,
             text=True,
             timeout=30,

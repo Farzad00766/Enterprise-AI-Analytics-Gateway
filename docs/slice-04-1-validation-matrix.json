@@ -1,0 +1,20 @@
+{
+  "scope": "Isolated implementation candidate; PostgreSQL execution delegated to user",
+  "VAL-006": {
+    "status": "Open",
+    "implementedCandidates": ["Transaction-scoped authoritative eligibility", "Shared commit ownership", "Serializable administrator disablement and membership coordination", "Narrow capability privilege model"],
+    "unverified": ["New migrations", "Actual restricted grants", "SSI phantom/race behavior", "Cross-context PostgreSQL rollback"],
+    "stillMissing": ["Final Policy Engine", "ABAC and combining", "Mandatory analytical obligations", "Execution-time PEPs", "Production delegation authority"]
+  },
+  "VAL-016": {
+    "status": "Open",
+    "implementedCandidates": ["Fixed platform Role/RoleAssignment", "Same-connection actual grant participant", "Existing bootstrap state machine reuse", "Deferred grant/installation integrity"],
+    "unverified": ["New real-grant PostgreSQL atomicity", "Concurrent actual-grant redemption", "New capability grants"],
+    "stillMissing": ["Real operator verification", "Emergency recovery", "Real OIDC interoperability", "Durable production audit", "Production security review"]
+  },
+  "VAL-017": {"status": "Open", "evidenceBoundary": "Transaction-local synthetic audit only; no delivery, retention or integrity guarantee"},
+  "unchangedProductionGates": ["VAL-001", "VAL-002", "VAL-013"],
+  "protectedRuntime": "Disabled",
+  "newDatabaseTests": "Authored, not executed; user handoff",
+  "P1-009_P1-010": "Not started"
+}

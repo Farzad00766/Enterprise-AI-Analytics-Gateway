@@ -1,0 +1,22 @@
+{
+  "scope": "Synthetic persistence and existing core; no protected runtime",
+  "command": "python scripts/run_slice02_tests.py --suite repository --output docs/slice-02-repository-results.json",
+  "suite": "repository",
+  "python": "3.12.10",
+  "platform": "win32",
+  "versions": {
+    "SQLAlchemy": "2.0.41",
+    "alembic": "1.16.2",
+    "psycopg": "3.2.9"
+  },
+  "testsRun": 7,
+  "testsPassed": 7,
+  "failedTestMethods": [],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "successful": true,
+  "postgresqlReadiness": "Not evaluated",
+  "exitCode": 0,
+  "output": "test_duplicate_workspace (test_memory_repository_contract.MemoryRepositoryContract.test_duplicate_workspace) ... ok\ntest_foreign_workspace_insertion (test_memory_repository_contract.MemoryRepositoryContract.test_foreign_workspace_insertion) ... ok\ntest_foreign_workspace_is_concealed (test_memory_repository_contract.MemoryRepositoryContract.test_foreign_workspace_is_concealed) ... ok\ntest_missing_organization (test_memory_repository_contract.MemoryRepositoryContract.test_missing_organization) ... ok\ntest_organization_roundtrip (test_memory_repository_contract.MemoryRepositoryContract.test_organization_roundtrip) ... ok\ntest_organization_update_and_stale_version (test_memory_repository_contract.MemoryRepositoryContract.test_organization_update_and_stale_version) ... ok\ntest_workspace_roundtrip (test_memory_repository_contract.MemoryRepositoryContract.test_workspace_roundtrip) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.002s\n\nOK\n"
+}

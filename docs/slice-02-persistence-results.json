@@ -1,0 +1,22 @@
+{
+  "scope": "Synthetic persistence and existing core; no protected runtime",
+  "command": "python scripts/run_slice02_tests.py --suite persistence --output docs/slice-02-persistence-results.json",
+  "suite": "persistence",
+  "python": "3.12.10",
+  "platform": "win32",
+  "versions": {
+    "SQLAlchemy": "2.0.41",
+    "alembic": "1.16.2",
+    "psycopg": "3.2.9"
+  },
+  "testsRun": 9,
+  "testsPassed": 9,
+  "failedTestMethods": [],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "successful": true,
+  "postgresqlReadiness": "Not evaluated",
+  "exitCode": 0,
+  "output": "test_explicit_target_and_opt_in_required (test_mappings_configuration.ConfigurationTests.test_explicit_target_and_opt_in_required) ... ok\ntest_production_composition_rejects_before_connect (test_mappings_configuration.ConfigurationTests.test_production_composition_rejects_before_connect) ... ok\ntest_protected_uow_effects_stay_disabled (test_mappings_configuration.ConfigurationTests.test_protected_uow_effects_stay_disabled) ... ok\ntest_runtime_repository_cannot_insert_organization (test_mappings_configuration.ConfigurationTests.test_runtime_repository_cannot_insert_organization) ... ok\ntest_scope_establishment_failure_releases_connection (test_mappings_configuration.ConfigurationTests.test_scope_establishment_failure_releases_connection) ... ok\ntest_core_contract_identifier_newline_regression (test_mappings_configuration.MappingTests.test_core_contract_identifier_newline_regression) ... ok\ntest_invalid_stored_state_rejects (test_mappings_configuration.MappingTests.test_invalid_stored_state_rejects) ... ok\ntest_organization_fidelity_and_no_events_in_records (test_mappings_configuration.MappingTests.test_organization_fidelity_and_no_events_in_records) ... ok\ntest_workspace_optional_and_policy_revision_fidelity (test_mappings_configuration.MappingTests.test_workspace_optional_and_policy_revision_fidelity) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.009s\n\nOK\n"
+}

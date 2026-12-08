@@ -1,0 +1,18 @@
+{
+  "scope": "Isolated candidate validation only",
+  "VAL-006": {
+    "status": "Open; not resolved",
+    "evidence": "docs/slice-04-all-results.json",
+    "testedSubset": ["Exact scoped memberships", "Role assignment/delegation negatives", "Current candidate permission revocation", "Enrolled local administrator continuity", "Restricted-role PostgreSQL RLS"],
+    "missing": ["Authoritative eligibility and coordinated Identity mutation", "Production delegation", "Policy combining/ABAC", "Analytical obligations/row/column/destination controls", "Execution-time PEPs", "Durable audit"]
+  },
+  "VAL-016": {
+    "status": "Open; not resolved",
+    "syntheticInitialGrant": "Preserved from Slice03",
+    "actualPlatformRoleRepresentation": "Pure domain tested; tenant persistence denies platform writes",
+    "atomicBootstrapRoleIntegration": "Blocked: IdentityTransaction has no Governance participant contract; sequential commits prohibited",
+    "missing": ["Authoritative initial administrator entitlement", "Real operator verification", "Emergency administrator recovery", "Real OIDC interoperability", "Durable audit", "Production security review"]
+  },
+  "unchangedBlockers": ["VAL-001", "VAL-002", "VAL-013", "VAL-017"],
+  "backlog": {"P1-007": "Partially complete", "P1-008": "Partially complete", "P1-009": "Not started"}
+}

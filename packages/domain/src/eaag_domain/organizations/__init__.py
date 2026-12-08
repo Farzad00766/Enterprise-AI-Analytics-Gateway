@@ -1,5 +1,11 @@
 """Public Organization Management model; no infrastructure adapters."""
 
+from eaag_domain.organizations.membership import (
+    MembershipRepository,
+    MembershipStatus,
+    OrganizationMembership,
+    WorkspaceMembership,
+)
 from eaag_domain.organizations.model import (
     AdministratorFact,
     Organization,
@@ -14,6 +20,10 @@ from eaag_domain.organizations.model import (
 from eaag_domain.organizations.ports import OrganizationRepository, WorkspaceRepository
 
 __all__ = [
+    "MembershipRepository",
+    "MembershipStatus",
+    "OrganizationMembership",
+    "WorkspaceMembership",
     "AdministratorFact",
     "Organization",
     "OrganizationRepository",

@@ -1,0 +1,44 @@
+[
+  {
+    "command": "python -m pip check",
+    "exitCode": 0,
+    "stdout": "No broken requirements found.\n",
+    "stderr": ""
+  },
+  {
+    "command": "python scripts/run_slice03_tests.py --suite all --postgresql --output docs/slice-03-slice04-baseline-tests.json",
+    "exitCode": 0,
+    "stdout": "Ran 211; passed 211; failed methods 0; skipped 0\n",
+    "stderr": ""
+  },
+  {
+    "command": "python scripts/check_import_boundaries.py",
+    "exitCode": 0,
+    "stdout": "{\n  \"modules\": 33,\n  \"violations\": []\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": "python -m ruff check .",
+    "exitCode": 0,
+    "stdout": "All checks passed!\n",
+    "stderr": ""
+  },
+  {
+    "command": "python -m ruff format --check .",
+    "exitCode": 0,
+    "stdout": "59 files already formatted\n",
+    "stderr": ""
+  },
+  {
+    "command": "python -m mypy",
+    "exitCode": 0,
+    "stdout": "Success: no issues found in 45 source files\n",
+    "stderr": ""
+  },
+  {
+    "command": "python scripts/validate_foundation.py --require-jsonschema --require-openapi --output docs/slice-04-baseline-foundation.json",
+    "exitCode": 0,
+    "stdout": "{\n  \"scope\": \"engineering foundation only; no production behavior tested\",\n  \"command\": \"python scripts/validate_foundation.py --require-jsonschema --require-openapi\",\n  \"passed\": true,\n  \"counts\": {\n    \"relativeMarkdownLinks\": 2594,\n    \"markdownFiles\": 385,\n    \"adrs\": 59,\n    \"requirementAndAcceptanceDefinitions\": 295,\n    \"requiredDocumentationPages\": 203,\n    \"schemas\": 25,\n    \"mappedExamples\": 108,\n    \"positiveExamplesValidated\": 89,\n    \"negativeStructuralMutationsRejected\": 585,\n    \"inventoriedContracts\": 59,\n    \"jsonFilesParsed\": 1349,\n    \"yamlFiles\": 2,\n    \"openapiOperations\": 41,\n    \"openapiExamplesValidated\": 353,\n    \"validationIssuesCovered\": 19,\n    \"priorityAssertions\": 11,\n    \"phaseOneBacklogTasksValidated\": 18\n  },\n  \"validationDependencyVersions\": {\n    \"jsonschema\": \"4.26.0\",\n    \"referencing\": \"0.36.2\",\n    \"jsonschema-specifications\": \"2025.9.1\",\n    \"attrs\": \"26.1.0\",\n    \"rpds-py\": \"2026.9.1\",\n    \"typing-extensions\": \"4.16.0\",\n    \"PyYAML\": \"6.0.3\",\n    \"openapi-spec-validator\": \"0.7.2\"\n  },\n  \"validationEnvironment\": {\n    \"python\": \"3.12.10\",\n    \"platform\": \"win32\",\n    \"machine\": \"AMD64\",\n    \"dependencyScope\": \"isolated development-only venv; not production stack\"\n  },\n  \"errors\": [],\n  \"warnings\": [],\n  \"notValidated\": [\n    \"production functionality/security\",\n    \"technology licensing\",\n    \"dependency compatibility\",\n    \"MCP/BI/SQL integration\",\n    \"deployment/air-gap/recovery\",\n    \"performance/SLO\",\n    \"Mermaid rendering\",\n    \"semantic authorization/referential integrity by JSON Schema\"\n  ]\n}\n",
+    "stderr": ""
+  }
+]

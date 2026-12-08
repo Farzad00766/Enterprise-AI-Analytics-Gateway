@@ -1,0 +1,108 @@
+{
+  "scope": "Read-only catalog facts; no SQL parameters/rows/secrets exported",
+  "migrationHead": "s041_002",
+  "functions": {
+    "identity.disable_coordinated(text,text,bigint)": {
+      "owner": "eaag_s041_identity_cap",
+      "security_definer": true,
+      "fixed_search_path": true
+    },
+    "governance.lock_subject_organizations(text)": {
+      "owner": "eaag_s041_governance_cap",
+      "security_definer": true,
+      "fixed_search_path": true
+    },
+    "governance.assert_subject_continuity(text)": {
+      "owner": "eaag_s041_governance_cap",
+      "security_definer": true,
+      "fixed_search_path": true
+    },
+    "identity.principal_eligibility(text)": {
+      "owner": "eaag_s041_identity_cap",
+      "security_definer": true,
+      "fixed_search_path": true
+    },
+    "organization.valid_identifier(text)": {
+      "owner": "eaag_s02_migrator",
+      "security_definer": false,
+      "fixed_search_path": false
+    },
+    "identity.managed_disable_guard()": {
+      "owner": "eaag_s02_migrator",
+      "security_definer": false,
+      "fixed_search_path": true
+    },
+    "governance.initial_subject_guard()": {
+      "owner": "eaag_s041_governance_cap",
+      "security_definer": true,
+      "fixed_search_path": true
+    }
+  },
+  "executePrivileges": {
+    "eaag_s041_coordination -> identity.disable_coordinated(text,text,bigint)": true,
+    "eaag_s041_identity_cap -> organization.valid_identifier(text)": false,
+    "eaag_s041_identity_cap -> governance.lock_subject_organizations(text)": true,
+    "eaag_s041_identity_cap -> governance.assert_subject_continuity(text)": true,
+    "eaag_s041_governance_cap -> identity.principal_eligibility(text)": true,
+    "eaag_s02_runtime -> identity.disable_coordinated(text,text,bigint)": false,
+    "eaag_s04_access -> identity.disable_coordinated(text,text,bigint)": false
+  },
+  "identityOwnerColumnPrivileges": {
+    "identity.principals.principal_id:SELECT": true,
+    "identity.principals.principal_type:SELECT": true,
+    "identity.principals.status:SELECT": true,
+    "identity.principals.version:SELECT": true,
+    "identity.principals.status:UPDATE": true,
+    "identity.principals.version:UPDATE": true,
+    "identity.sessions.principal_id:SELECT": true,
+    "identity.sessions.revoked:UPDATE": true
+  },
+  "identityOwnerSchemaUsage": {
+    "identity": true,
+    "organization": true,
+    "governance": true
+  },
+  "principalCheckDependsOnIdentifierFunction": true,
+  "roles": [
+    {
+      "rolname": "eaag_s041_coordination",
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolcanlogin": true
+    },
+    {
+      "rolname": "eaag_s041_governance_cap",
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolcanlogin": false
+    },
+    {
+      "rolname": "eaag_s041_identity_cap",
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolcanlogin": false
+    }
+  ],
+  "identityRls": [
+    {
+      "schema": "identity",
+      "relation": "principals",
+      "rls": false,
+      "forced": false
+    },
+    {
+      "schema": "identity",
+      "relation": "sessions",
+      "rls": false,
+      "forced": false
+    }
+  ],
+  "sourceDefectPresent": true,
+  "runtimeFailureAttribution": "Requires safe single-test reproduction; catalog evidence alone is not a trace"
+}

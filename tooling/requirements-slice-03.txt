@@ -1,0 +1,6 @@
+-r requirements-slice-02.txt
+# Isolated password adapter candidates only; not production dependency approval.
+argon2-cffi==25.1.0
+argon2-cffi-bindings==25.1.0
+cffi==1.17.1
+pycparser==2.22

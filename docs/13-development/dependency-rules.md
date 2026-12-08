@@ -12,7 +12,17 @@ Domain → FastAPI/SQLAlchemy/Celery/MCP/LLM/DuckDB/Polars/Ibis; package → app
 
 ## Enforcement plan
 
-Add import-boundary/static tests with the first source packages, integration tests for repository scope and architectural review for new edges. No source modules currently exist, so no import-boundary test pass is claimed. Shared deployment does not authorize shared model access.
+Slice 04.1 orchestration may import only public context facades, `ports` and minimal owned
+`eligibility` contracts. Infrastructure wires participants on one physical connection;
+application contracts never expose SQLAlchemy/driver handles. Proposed narrow database
+capabilities: [ADR-060](../adr/ADR-060-local-security-transaction-participants.md).
+
+Actual-source import-boundary tests now cover domain, application, persistence and host.
+The persistence adapter may use SQLAlchemy/Psycopg, domain public interfaces and application
+Organization Management ports only; core layers cannot import it. Only the explicit
+PostgreSQL test host composes it. Migration tooling is separate from ordinary imports.
+Shared deployment does not authorize shared model access. PostgreSQL integration evidence
+remains pending; static checks are not a security sandbox.
 
 ## Documentation navigation
 

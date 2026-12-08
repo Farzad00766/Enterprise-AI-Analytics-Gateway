@@ -1,0 +1,25 @@
+name: eaag-slice02
+services:
+  postgres:
+    image: postgres:17.7-bookworm
+    labels:
+      eaag.test-only: eaag-slice02-disposable-synthetic-only-v1
+    environment:
+      POSTGRES_USER: eaag_s02_admin
+      POSTGRES_DB: eaag_slice02_test
+      POSTGRES_PASSWORD_FILE: /run/secrets/admin_password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    secrets:
+      - admin_password
+    ports:
+      - "127.0.0.1:55432:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eaag_s02_admin -d eaag_slice02_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+secrets:
+  admin_password:
+    file: ../../../.slice02-test/admin-password

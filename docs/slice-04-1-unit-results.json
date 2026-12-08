@@ -1,0 +1,11 @@
+{
+  "command": "python scripts/run_slice041_tests.py --suite unit",
+  "testsRun": 10,
+  "testsPassed": 10,
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "exitCode": 0,
+  "output": "test_actual_grant_rejects_missing_participant_and_operator (test_coordinator.CoordinatorTests.test_actual_grant_rejects_missing_participant_and_operator) ... ok\ntest_audit_exception_propagates_and_cleans_up (test_coordinator.CoordinatorTests.test_audit_exception_propagates_and_cleans_up) ... ok\ntest_borrowed_scope_and_resource_ownership (test_coordinator.CoordinatorTests.test_borrowed_scope_and_resource_ownership) ... ok\ntest_commit_failure_propagates_and_cleans_up (test_coordinator.CoordinatorTests.test_commit_failure_propagates_and_cleans_up) ... ok\ntest_eligibility_does_not_disclose_credentials (test_coordinator.CoordinatorTests.test_eligibility_does_not_disclose_credentials) ... ok\ntest_invalid_operation_scope_denies (test_coordinator.CoordinatorTests.test_invalid_operation_scope_denies) ... ok\ntest_missing_false_malformed_audit_prevents_commit (test_coordinator.CoordinatorTests.test_missing_false_malformed_audit_prevents_commit) ... ok\ntest_operator_and_missing_identity_deny (test_coordinator.CoordinatorTests.test_operator_and_missing_identity_deny) ... ok\ntest_participant_failure_prevents_commit (test_coordinator.CoordinatorTests.test_participant_failure_prevents_commit) ... ok\ntest_valid_participation_finishes_once (test_coordinator.CoordinatorTests.test_valid_participation_finishes_once) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.004s\n\nOK\n",
+  "scope": "Isolated evidence; not production authorization"
+}
