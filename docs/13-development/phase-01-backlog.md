@@ -1,15 +1,27 @@
 # Phase 1 dependency-ordered backlog
 
+Slice05.1 closeout: implemented and validated **within its isolated scope**, based on actual
+user378/378 regression (247 offline +131 PostgreSQL), four workspace and three privilege
+controls,25 context PostgreSQL tests and clean Foundation. All283/342/355 prior IDs remain.
+See the [final review](phase-01-slice-05-1-final-validation-report.md). Recommended for
+architecture-owner isolated acceptance/pre-commit review, not production acceptance.
+P1-009 and prerequisites remain Partial; P1-010 Not started; protected runtime disabled.
+
 Slice 04.1 closeout: **Successfully validated within its authorized isolated scope**;
 user evidence confirms283 passing tests (177 non-DB +106 PostgreSQL), zero failures/errors/
 skips, corrected head s041_003. See [final assessment](phase-01-slice-04-1-final-validation-report.md).
 P1-002/004/006/007/008 and the authorized P1-013 bootstrap subset remain **Partially complete**;
 the report evaluates their original acceptance individually. Group/lifecycle coordination,
 general platform/resource authorization, production delegation/operator/OIDC/recovery/audit
-and approval work is not completed by these tests. P1-009/010 remain **Not started**:
-isolated dependent work requires a separately reviewed scope and explicit authorization.
+and approval work is not completed by these tests. P1-009 is **Partially complete** under
+the separately authorized [Slice05.1 scope](slice-05-1-context-resolution.md): isolated
+resolver and owning-scope continuity now have successful user PostgreSQL evidence at s051_001.
+The original workspace fixture/continuity failures remain preserved as historical evidence;
+the final review supersedes their pending-validation disposition only. P1-009 remains
+Partial overall, not complete or production-approved.
+P1-010 remains **Not started** and requires a separate authorized task.
 
-Status: Current Slice04.1 dispositions above supersede the historical slice summaries below; no production task is automatically completed. Ordering separates pure domain work, isolated security spikes and protected enablement. No dates, budgets or capacity assumptions. Each task references the [normative contracts](../06-contracts/platform-foundation.md), [OpenAPI](../../packages/contracts/openapi/platform-foundation.yaml), [issue coverage](technical-validation-coverage.md) and [Definition of Done](definition-of-done.md).
+Status: Current Slice05.1/04.1 dispositions above supersede the historical slice summaries below; no production task is automatically completed. Ordering separates pure domain work, isolated security spikes and protected enablement. No dates, budgets or capacity assumptions. Each task references the [normative contracts](../06-contracts/platform-foundation.md), [OpenAPI](../../packages/contracts/openapi/platform-foundation.yaml), [issue coverage](technical-validation-coverage.md) and [Definition of Done](definition-of-done.md).
 
 ## Slice 01 dispositions
 
@@ -158,6 +170,12 @@ No P1-009 or later task is completed by this evidence.
 **Security:** no effect enablement before applicable VAL-006/013/016/017 evidence; fake ports deny by default. **Definition of Done:** deliverables reviewed, named positive/negative tests actually run, scope/traceability updated, missing evidence recorded; no automatic commit/push.
 
 ## P1-009 — Tenant context resolver
+
+**Current disposition:** Partially complete. Slice05.1 implements local human organization/
+workspace inputs and owning-scope continuity, now validated by actual user378-test evidence.
+Platform/delegation/OIDC/resource paths deny. See the
+[final validation report](phase-01-slice-05-1-final-validation-report.md). Isolated acceptance
+is recommended for owner review; no production or full P1-009 completion is asserted.
 
 **Owner:** Identity/Governance. **Objective:** Build verified context from selectors and authoritative facts.
 

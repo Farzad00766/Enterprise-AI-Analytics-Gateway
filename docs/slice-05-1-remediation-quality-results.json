@@ -1,0 +1,61 @@
+[
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "ruff",
+      "check"
+    ],
+    "exitCode": 0,
+    "output": "All checks passed!\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "ruff",
+      "format",
+      "--check"
+    ],
+    "exitCode": 0,
+    "output": "123 files already formatted\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "mypy"
+    ],
+    "exitCode": 0,
+    "output": "Success: no issues found in 94 source files\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "mypy",
+      "scripts/diagnose_slice051.py",
+      "scripts/slice051_diagnostics.py"
+    ],
+    "exitCode": 0,
+    "output": "Success: no issues found in 2 source files\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "scripts/check_import_boundaries.py"
+    ],
+    "exitCode": 0,
+    "output": "{\n  \"modules\": 67,\n  \"violations\": []\n}\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exitCode": 0,
+    "output": "No broken requirements found.\n"
+  }
+]

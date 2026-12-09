@@ -1,0 +1,285 @@
+{
+  "scope": "Inputs only, never final Allow",
+  "criteria": [
+    {
+      "invariant": "Trusted authentication boundary",
+      "requirement": "FR-CONTEXT-001; isolated P1-009 subset",
+      "implementation": "eaag_application.context; eaag_domain.context; owning ports",
+      "testIdentifier": "test_context_resolution.ContextTests.test_opaque_unissued_and_serialized_identity_deny",
+      "evidenceType": "Executed offline synthetic/domain/architecture",
+      "result": "Pass",
+      "evidence": "docs/slice-05-1-final-offline-results.json",
+      "limitation": "Not PostgreSQL security or production authorization evidence"
+    },
+    {
+      "invariant": "Principal identity verification",
+      "requirement": "FR-CONTEXT-001; isolated P1-009 subset",
+      "implementation": "eaag_application.context; eaag_domain.context; owning ports",
+      "testIdentifier": "test_context_resolution.ContextTests.test_authentication_subject_mismatch_deny",
+      "evidenceType": "Executed offline synthetic/domain/architecture",
+      "result": "Pass",
+      "evidence": "docs/slice-05-1-final-offline-results.json",
+      "limitation": "Not PostgreSQL security or production authorization evidence"
+    },
+    {
+      "invariant": "Principal disablement",
+      "requirement": "FR-CONTEXT-001; isolated P1-009 subset",
+      "implementation": "eaag_application.context; eaag_domain.context; owning ports",
+      "testIdentifier": "test_context_resolution.ContextTests.test_disabled_principal_and_revoked_session_deny",
+      "evidenceType": "Executed offline synthetic/domain/architecture",
+      "result": "Pass",
+      "evidence": "docs/slice-05-1-final-offline-results.json",
+      "limitation": "Not PostgreSQL security or production authorization evidence"
+    },
+    {
+      "invariant": "Authentication expiration",
+      "requirement": "FR-CONTEXT-001; isolated P1-009 subset",
+      "implementation": "eaag_application.context; eaag_domain.context; owning ports",
+      "testIdentifier": "test_context_resolution.ContextTests.test_idle_and_absolute_authentication_expiry_cap_context",
+      "evidenceType": "Executed offline synthetic/domain/architecture",
+      "result": "Pass",
+      "evidence": "docs/slice-05-1-final-offline-results.json",
+      "limitation": "Not PostgreSQL security or production authorization evidence"
+    },
+    {
+      "invariant": "Session revocation",
+      "requirement": "FR-CONTEXT-001; isolated P1-009 subset",
+      "implementation": "eaag_application.context; eaag_domain.context; owning ports",
+      "testIdentifier": "test_context_resolution.ContextTests.test_principal_session_and_membership_revocation_revalidation",
+      "evidenceType": "Executed offline synthetic/domain/architecture",
+      "result": "Pass",
+      "evidence": "docs/slice-05-1-final-offline-results.json",
+      "limitation": "Not PostgreSQL security or production authorization evidence"
+    },
+    {
+      "invariant": "Explicit scope selection",
+      "requirement": "FR-CONTEXT-001; isolated P1-009 subset",
+      "implementation": "eaag_application.context; eaag_domain.context; owning ports",
+      "testIdentifier": "test_context_resolution.ContextTests.test_missing_platform_and_resource_scope_deny",
+      "evidenceType": "Executed offline synthetic/domain/architecture",
+      "result": "Pass",
+      "evidence": "docs/slice-05-1-final-offline-results.json",
+      "limitation": "Not PostgreSQL security or production authorization evidence"
+    },
+    {
+      "invariant": "Forged selectors",
+      "requirement": "FR-CONTEXT-001; isolated P1-009 subset",
+      "implementation": "eaag_application.context; eaag_domain.context; owning ports",
+      "testIdentifier": "test_context_resolution.ContextTests.test_forged_selector_fields_reject",
+      "evidenceType": "Executed offline synthetic/domain/architecture",
+      "result": "Pass",
+      "evidence": "docs/slice-05-1-final-offline-results.json",
+      "limitation": "Not PostgreSQL security or production authorization evidence"
+    },
+    {
+      "invariant": "Cross-organization workspace selection",
+      "requirement": "FR-CONTEXT-001; isolated P1-009 subset",
+      "implementation": "eaag_application.context; eaag_domain.context; owning ports",
+      "testIdentifier": "test_context_resolution.ContextTests.test_workspace_ownership_mismatch_deny",
+      "evidenceType": "Executed offline synthetic/domain/architecture",
+      "result": "Pass",
+      "evidence": "docs/slice-05-1-final-offline-results.json",
+      "limitation": "Not PostgreSQL security or production authorization evidence"
+    },
+    {
+      "invariant": "Organization eligibility",
+      "requirement": "FR-CONTEXT-001; isolated P1-009 subset",
+      "implementation": "eaag_application.context; eaag_domain.context; owning ports",
+      "testIdentifier": "test_context_resolution.ContextTests.test_suspended_organization_and_archived_workspace_deny",
+      "evidenceType": "Executed offline synthetic/domain/architecture",
+      "result": "Pass",
+      "evidence": "docs/slice-05-1-final-offline-results.json",
+      "limitation": "Not PostgreSQL security or production authorization evidence"
+    },
+    {
+      "invariant": "Workspace eligibility",
+      "requirement": "FR-CONTEXT-001; isolated P1-009 subset",
+      "implementation": "eaag_application.context; eaag_domain.context; owning ports",
+      "testIdentifier": "test_context_resolution.ContextTests.test_suspended_organization_and_archived_workspace_deny",
+      "evidenceType": "Executed offline synthetic/domain/architecture",
+      "result": "Pass",
+      "evidence": "docs/slice-05-1-final-offline-results.json",
+      "limitation": "Not PostgreSQL security or production authorization evidence"
+    },
+    {
+      "invariant": "Membership requirements",
+      "requirement": "FR-CONTEXT-001; isolated P1-009 subset",
+      "implementation": "eaag_application.context; eaag_domain.context; owning ports",
+      "testIdentifier": "test_context_resolution.ContextTests.test_missing_or_revoked_workspace_membership_deny",
+      "evidenceType": "Executed offline synthetic/domain/architecture",
+      "result": "Pass",
+      "evidence": "docs/slice-05-1-final-offline-results.json",
+      "limitation": "Not PostgreSQL security or production authorization evidence"
+    },
+    {
+      "invariant": "Revoked membership",
+      "requirement": "FR-CONTEXT-001; isolated P1-009 subset",
+      "implementation": "eaag_application.context; eaag_domain.context; owning ports",
+      "testIdentifier": "test_context_resolution.ContextTests.test_revoked_organization_blocks_retained_workspace_membership",
+      "evidenceType": "Executed offline synthetic/domain/architecture",
+      "result": "Pass",
+      "evidence": "docs/slice-05-1-final-offline-results.json",
+      "limitation": "Not PostgreSQL security or production authorization evidence"
+    },
+    {
+      "invariant": "Scoped role facts",
+      "requirement": "FR-CONTEXT-001; isolated P1-009 subset",
+      "implementation": "eaag_application.context; eaag_domain.context; owning ports",
+      "testIdentifier": "test_context_resolution.ContextTests.test_workspace_has_only_exact_workspace_candidates",
+      "evidenceType": "Executed offline synthetic/domain/architecture",
+      "result": "Pass",
+      "evidence": "docs/slice-05-1-final-offline-results.json",
+      "limitation": "Not PostgreSQL security or production authorization evidence"
+    },
+    {
+      "invariant": "Permission candidate mapping",
+      "requirement": "FR-CONTEXT-001; isolated P1-009 subset",
+      "implementation": "eaag_application.context; eaag_domain.context; owning ports",
+      "testIdentifier": "test_context_resolution.ContextTests.test_organization_candidates_are_not_policy_allow",
+      "evidenceType": "Executed offline synthetic/domain/architecture",
+      "result": "Pass",
+      "evidence": "docs/slice-05-1-final-offline-results.json",
+      "limitation": "Not PostgreSQL security or production authorization evidence"
+    },
+    {
+      "invariant": "Unknown permissions",
+      "requirement": "FR-CONTEXT-001; isolated P1-009 subset",
+      "implementation": "eaag_application.context; eaag_domain.context; owning ports",
+      "testIdentifier": "test_context_resolution.ContextTests.test_missing_role_and_unknown_permissions_fail_closed",
+      "evidenceType": "Executed offline synthetic/domain/architecture",
+      "result": "Pass",
+      "evidence": "docs/slice-05-1-final-offline-results.json",
+      "limitation": "Not PostgreSQL security or production authorization evidence"
+    },
+    {
+      "invariant": "Context freshness",
+      "requirement": "FR-CONTEXT-001; isolated P1-009 subset",
+      "implementation": "eaag_application.context; eaag_domain.context; owning ports",
+      "testIdentifier": "test_context_resolution.ContextTests.test_exact_context_expiration_boundary",
+      "evidenceType": "Executed offline synthetic/domain/architecture",
+      "result": "Pass",
+      "evidence": "docs/slice-05-1-final-offline-results.json",
+      "limitation": "Not PostgreSQL security or production authorization evidence"
+    },
+    {
+      "invariant": "Stale-context handling",
+      "requirement": "FR-CONTEXT-001; isolated P1-009 subset",
+      "implementation": "eaag_application.context; eaag_domain.context; owning ports",
+      "testIdentifier": "test_context_resolution.ContextTests.test_all_authoritative_version_changes_are_stale",
+      "evidenceType": "Executed offline synthetic/domain/architecture",
+      "result": "Pass",
+      "evidence": "docs/slice-05-1-final-offline-results.json",
+      "limitation": "Not PostgreSQL security or production authorization evidence"
+    },
+    {
+      "invariant": "Revocation-aware revalidation",
+      "requirement": "FR-CONTEXT-001; isolated P1-009 subset",
+      "implementation": "eaag_application.context; eaag_domain.context; owning ports",
+      "testIdentifier": "test_context_resolution.ContextTests.test_role_assignment_and_permission_changes_are_stale",
+      "evidenceType": "Executed offline synthetic/domain/architecture",
+      "result": "Pass",
+      "evidence": "docs/slice-05-1-final-offline-results.json",
+      "limitation": "Not PostgreSQL security or production authorization evidence"
+    },
+    {
+      "invariant": "Delegation denial",
+      "requirement": "FR-CONTEXT-001; isolated P1-009 subset",
+      "implementation": "eaag_application.context; eaag_domain.context; owning ports",
+      "testIdentifier": "test_context_resolution.ContextTests.test_delegation_denies_even_if_adapter_returns",
+      "evidenceType": "Executed offline synthetic/domain/architecture",
+      "result": "Pass",
+      "evidence": "docs/slice-05-1-final-offline-results.json",
+      "limitation": "Not PostgreSQL security or production authorization evidence"
+    },
+    {
+      "invariant": "Provider failure",
+      "requirement": "FR-CONTEXT-001; isolated P1-009 subset",
+      "implementation": "eaag_application.context; eaag_domain.context; owning ports",
+      "testIdentifier": "test_context_resolution.ContextTests.test_provider_failure_never_reuses_old_context",
+      "evidenceType": "Executed offline synthetic/domain/architecture",
+      "result": "Pass",
+      "evidence": "docs/slice-05-1-final-offline-results.json",
+      "limitation": "Not PostgreSQL security or production authorization evidence"
+    },
+    {
+      "invariant": "Protected runtime disabled",
+      "requirement": "FR-CONTEXT-001; isolated P1-009 subset",
+      "implementation": "eaag_application.context; eaag_domain.context; owning ports",
+      "testIdentifier": "test_slice_boundaries.ImportBoundaryTests.test_context_hosts_reject_production_before_accessing_dependencies",
+      "evidenceType": "Executed offline synthetic/domain/architecture",
+      "result": "Pass",
+      "evidence": "docs/slice-05-1-final-offline-results.json",
+      "limitation": "Not PostgreSQL security or production authorization evidence"
+    },
+    {
+      "invariant": "Consistent fact snapshot",
+      "requirement": "FR-CONTEXT-001; limited ADR-060",
+      "implementation": "eaag_persistence.context_read; s051_001_context_reads.sql",
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_snapshot_principal_disablement",
+      "evidenceType": "Authored PostgreSQL; not executed",
+      "result": "Pending",
+      "evidence": null,
+      "limitation": "Named schedules only; actual SQL/grants not validated"
+    },
+    {
+      "invariant": "Membership snapshot",
+      "requirement": "FR-CONTEXT-001; limited ADR-060",
+      "implementation": "eaag_persistence.context_read; s051_001_context_reads.sql",
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_snapshot_membership_revocation",
+      "evidenceType": "Authored PostgreSQL; not executed",
+      "result": "Pending",
+      "evidence": null,
+      "limitation": "Named schedules only; actual SQL/grants not validated"
+    },
+    {
+      "invariant": "Role snapshot",
+      "requirement": "FR-CONTEXT-001; limited ADR-060",
+      "implementation": "eaag_persistence.context_read; s051_001_context_reads.sql",
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_snapshot_role_change",
+      "evidenceType": "Authored PostgreSQL; not executed",
+      "result": "Pending",
+      "evidence": null,
+      "limitation": "Named schedules only; actual SQL/grants not validated"
+    },
+    {
+      "invariant": "Assignment snapshot",
+      "requirement": "FR-CONTEXT-001; limited ADR-060",
+      "implementation": "eaag_persistence.context_read; s051_001_context_reads.sql",
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_snapshot_assignment_revocation",
+      "evidenceType": "Authored PostgreSQL; not executed",
+      "result": "Pending",
+      "evidence": null,
+      "limitation": "Named schedules only; actual SQL/grants not validated"
+    },
+    {
+      "invariant": "Database privilege boundaries",
+      "requirement": "FR-CONTEXT-001; limited ADR-060",
+      "implementation": "eaag_persistence.context_read; s051_001_context_reads.sql",
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_runtime_cannot_read_credentials_or_mutate_or_assume_owner",
+      "evidenceType": "Authored PostgreSQL; not executed",
+      "result": "Pending",
+      "evidence": null,
+      "limitation": "Named schedules only; actual SQL/grants not validated"
+    },
+    {
+      "invariant": "Capability nested privileges",
+      "requirement": "FR-CONTEXT-001; limited ADR-060",
+      "implementation": "eaag_persistence.context_read; s051_001_context_reads.sql",
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_capability_acl_schema_and_nested_dependencies",
+      "evidenceType": "Authored PostgreSQL; not executed",
+      "result": "Pending",
+      "evidence": null,
+      "limitation": "Named schedules only; actual SQL/grants not validated"
+    },
+    {
+      "invariant": "Connection scope reuse",
+      "requirement": "FR-CONTEXT-001; limited ADR-060",
+      "implementation": "eaag_persistence.context_read; s051_001_context_reads.sql",
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_pool_reuse_after_foreign_selector_and_error",
+      "evidenceType": "Authored PostgreSQL; not executed",
+      "result": "Pending",
+      "evidence": null,
+      "limitation": "Named schedules only; actual SQL/grants not validated"
+    }
+  ]
+}

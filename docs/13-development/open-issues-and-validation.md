@@ -1,5 +1,37 @@
 # Open Issues And Validation
 
+Current Slice05.1 closeout: [final user evidence](phase-01-slice-05-1-final-validation-report.md)
+confirms378/378 tests,131 PostgreSQL, exact workspace revocation/revalidation, retained privilege
+controls and Foundation passed. The two original defects are remediated within the tested
+isolated scope; historical failures below and their reports remain preserved. Recommend
+architecture-owner isolated acceptance/pre-commit review only. P1-009/prerequisites Partial;
+P1-010 Not started. VAL-001/002/006/013/016/017 and every other register item remain Open;
+protected runtime is disabled. General workspace coverage, production authority, recovery,
+audit durability, licensing and exhaustive revocation/concurrency guarantees remain unapproved.
+
+## Historical Slice05.1 implementation/remediation assessments (superseded by closeout)
+
+Latest Slice05.1 evidence confirms application continuity scope mismatch, not a demonstrated
+grant failure. The [narrow correction](phase-01-slice-05-1-continuity-remediation-report.md)
+retains organization-only enrollment and explicit mutation authority; independent workspace
+coverage and general product administration authority remain unsupported/unapproved. No
+migration is needed. PostgreSQL correction/race validation is pending the
+[versioned handoff](slice-05-1-continuity-remediation-handoff-v1.md). All VAL issues stay Open.
+
+Current Slice05.1 remediation: user applied/repeated s051_001, passed3 targeted tests,
+then recorded3/19 and4/342 execution errors. A global workspace fixture-ID collision is
+source-confirmed and narrowly corrected; workspace revocation coverage preconditions remain
+under investigation without bypassing continuity. See the
+[remediation report](phase-01-slice-05-1-remediation-report.md) and
+[safe diagnostic handoff](slice-05-1-remediation-handoff.md). No SQL/privilege change is
+justified by current evidence. P1-009 Partial; P1-010 Not started; all VAL gates remain Open.
+
+Slice05.1 unresolved validation: [context design](slice-05-1-context-resolution.md) and
+[report](phase-01-slice-05-1-report.md) contribute isolated offline evidence only. New read
+capabilities and named concurrency schedules remain pending real PostgreSQL execution.
+Platform/non-human/OIDC/delegation/resource paths deny. No production TTL, global revocation,
+grants, operator/recovery or audit approval is claimed. VAL-001/002/006/013/016/017 stay Open.
+
 Status: draft engineering specification; no production implementation exists.
 
 ## Central technical validation register

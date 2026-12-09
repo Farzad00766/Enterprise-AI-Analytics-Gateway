@@ -123,7 +123,7 @@ def validate_documents() -> None:
         for heading in required:
             if "## " + heading not in text:
                 error(f"Missing ADR section {heading}: {file.name}")
-        expected = "Proposed" if int(file.name[4:7]) in {37, 38, 41, 45, 60} else "Accepted"
+        expected = "Proposed" if int(file.name[4:7]) in {37, 38, 41, 45} else "Accepted"
         if f"**Status:** {expected}" not in text:
             error(f"Unexpected ADR status: {file.name}")
     definitions: Counter[str] = Counter()

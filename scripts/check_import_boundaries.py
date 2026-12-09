@@ -82,7 +82,12 @@ def violations(module: str, imports: set[str]) -> list[str]:
                 "eaag_application.governance.ports",
                 "eaag_application.identity.eligibility",
                 "eaag_application.organizations.eligibility",
-            }:
+                "eaag_application.identity.session_ports",
+                "eaag_application.organizations.context_ports",
+            } and not (
+                module == "eaag_persistence.context_governance"
+                and target == "eaag_application.governance"
+            ):
                 failures.append(f"{module} -> {target}: persistence may use application ports only")
         if layer == "eaag_control_plane" and root == "eaag_persistence":
             if module not in {
@@ -90,6 +95,7 @@ def violations(module: str, imports: set[str]) -> list[str]:
                 "eaag_control_plane.identity_test",
                 "eaag_control_plane.access_test",
                 "eaag_control_plane.coordination_test",
+                "eaag_control_plane.context_test",
             }:
                 failures.append(f"{module} -> {target}: persistence outside explicit test host")
         if (
@@ -123,15 +129,21 @@ def violations(module: str, imports: set[str]) -> list[str]:
                 and parts[1] != dependency[1]
                 and dependency[1] not in {"values", "errors"}
                 and parts[1] not in {"testing", "coordination"}
+                and not (namespace == "eaag_application" and parts[1] == "context")
             ):
                 failures.append(f"{module} -> {target}: foreign context internals")
             if (
                 layer == "eaag_application"
-                and parts[1] == "coordination"
+                and parts[1] in {"coordination", "context"}
                 and root == namespace
                 and len(dependency) > 2
-                and dependency[1] != "coordination"
-                and dependency[-1] not in {"ports", "eligibility"}
+                and dependency[1] != parts[1]
+                and dependency[-1]
+                not in (
+                    {"ports", "eligibility", "session_ports", "context_ports"}
+                    if parts[1] == "context"
+                    else {"ports", "eligibility"}
+                )
             ):
                 failures.append(f"{module} -> {target}: coordination must use public facades/ports")
         if root == "eaag_domain" and layer != "eaag_domain":

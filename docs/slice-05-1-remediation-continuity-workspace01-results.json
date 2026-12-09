@@ -1,0 +1,163 @@
+{
+  "command": "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe scripts/run_slice051_tests.py --suite postgresql --postgresql --diagnostics --output docs/slice-05-1-remediation-continuity-workspace01-results.json --test test_workspace_membership_revocation_invalidates_context",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "win32"
+  },
+  "testsRun": 1,
+  "testsPassed": 1,
+  "discoveredTestIds": [
+    "test_context_postgresql.ContextPostgresTests.test_workspace_membership_revocation_invalidates_context"
+  ],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "exitCode": 0,
+  "output": "Raw traceback output withheld: driver diagnostics may contain credential bindings. See test identifiers and sanitized failure categories.",
+  "scope": "Isolated context inputs only; no policy Allow or production authorization",
+  "safeDiagnostics": [
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_workspace_membership_revocation_invalidates_context",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "completed"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "entered"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "completed"
+        },
+        {
+          "stage": "mutation-authority-verification",
+          "outcome": "entered"
+        },
+        {
+          "stage": "mutation-authority-verification",
+          "outcome": "completed"
+        },
+        {
+          "stage": "membership-revocation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "membership-revocation",
+          "outcome": "completed"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "entered"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-revalidation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-revalidation",
+          "outcome": "error",
+          "exceptionClass": "AuthorizationDenied",
+          "productCategory": "eligibility-rejection",
+          "category": "eligibility-rejection",
+          "sqlstates": [],
+          "sourceFrames": [
+            {
+              "module": "tests/integration/context/test_context_postgresql.py",
+              "function": "require_scoped_rejection",
+              "line": 160
+            },
+            {
+              "module": "packages/application/src/eaag_application/context/service.py",
+              "function": "revalidate",
+              "line": 201
+            },
+            {
+              "module": "packages/application/src/eaag_application/context/service.py",
+              "function": "resolve",
+              "line": 62
+            },
+            {
+              "module": "packages/application/src/eaag_application/context/service.py",
+              "function": "_resolve",
+              "line": 116
+            },
+            {
+              "module": "packages/persistence/src/eaag_persistence/context_read.py",
+              "function": "membership",
+              "line": 66
+            },
+            {
+              "module": "packages/persistence/src/eaag_persistence/repositories.py",
+              "function": "database_call",
+              "line": 37
+            },
+            {
+              "module": "packages/persistence/src/eaag_persistence/context_organization.py",
+              "function": "membership_projection",
+              "line": 23
+            }
+          ],
+          "capabilities": [
+            "organization.context_membership"
+          ]
+        },
+        {
+          "boundary": "scoped-context-unavailable",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": true
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "fromRevision": "s041_003",
+  "toRevision": "s051_001",
+  "existingDataPreserved": true,
+  "existingDataCounts": {
+    "identity.principals": 0,
+    "identity.credentials": 0,
+    "identity.installation": 1,
+    "organization.organizations": 404,
+    "organization.workspaces": 159,
+    "organization.organization_memberships": 0,
+    "organization.workspace_memberships": 0,
+    "governance.roles": 0,
+    "governance.role_permissions": 0,
+    "governance.assignments": 0
+  },
+  "scope": "Disposable read-capability candidate; no production enablement"
+}

@@ -17,6 +17,7 @@ ROLES = frozenset(
         "eaag_s03_identity",
         "eaag_s04_access",
         "eaag_s041_coordination",
+        "eaag_s051_context",
     }
 )
 

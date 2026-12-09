@@ -1,0 +1,20 @@
+{
+  "command": "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe scripts/run_slice051_tests.py --suite postgresql --postgresql --test test_authoritative_positive_and_read_only_snapshot --test test_runtime_cannot_read_credentials_or_mutate_or_assume_owner --test test_capability_acl_schema_and_nested_dependencies --output docs/slice-05-1-user-targeted-results.json",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "win32"
+  },
+  "testsRun": 3,
+  "testsPassed": 3,
+  "discoveredTestIds": [
+    "test_context_postgresql.ContextPostgresTests.test_authoritative_positive_and_read_only_snapshot",
+    "test_context_postgresql.ContextPostgresTests.test_capability_acl_schema_and_nested_dependencies",
+    "test_context_postgresql.ContextPostgresTests.test_runtime_cannot_read_credentials_or_mutate_or_assume_owner"
+  ],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "exitCode": 0,
+  "output": "Raw traceback output withheld: driver diagnostics may contain credential bindings. See test identifiers and sanitized failure categories.",
+  "scope": "Isolated context inputs only; no policy Allow or production authorization"
+}

@@ -1,5 +1,11 @@
 # Technical validation coverage — VAL-001 through VAL-019
 
+Slice05.1 [final user evidence review](phase-01-slice-05-1-final-validation-report.md) contributes
+378 passing tests, including131 PostgreSQL and the named privilege/revalidation/continuity
+scenarios. VAL-006 receives trusted-input and isolated continuity evidence, not production
+policy combining/enforcement, a revocation SLO or exhaustive interleaving proof. No issue is closed;
+VAL-001/002/006/013/016/017 and all existing readiness constraints remain open.
+
 Status: no issue is Resolved by documentation or structural validation. Original owner, evidence and gate strings are preserved in the [canonical issue register](open-issues-and-validation.md). [Machine-readable coverage](validation-coverage.json) supplies required fields and is checked automatically.
 
 Each machine disposition also maps concrete related contract paths or an explicit not-applicable explanation for non-wire product/operational decisions. VAL-001/002 now additionally have [29 authoritative candidate metadata records](../10-infrastructure/technology-evidence.json), isolated validator resolver evidence and a successful development `pip check`; none establishes product compatibility or legal approval. Current structural/test results are in [validation](../hardening-validation-results.json) and [test evidence](../hardening-test-results.json). All original resolution criteria and gates remain in force.

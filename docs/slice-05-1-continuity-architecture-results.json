@@ -1,0 +1,43 @@
+{
+  "command": "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe scripts/run_slice051_tests.py --suite architecture --output docs/slice-05-1-continuity-architecture-results.json",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "win32"
+  },
+  "testsRun": 26,
+  "testsPassed": 26,
+  "discoveredTestIds": [
+    "test_access_boundaries.AccessBoundaries.test_domain_and_application_no_infrastructure",
+    "test_access_boundaries.AccessBoundaries.test_import_has_no_network_or_migrations",
+    "test_access_boundaries.AccessBoundaries.test_private_context_dependencies_rejected",
+    "test_coordination_boundaries.CoordinationBoundaries.test_coordinator_private_context_import_denies",
+    "test_coordination_boundaries.CoordinationBoundaries.test_import_starts_no_services_or_migrations",
+    "test_coordination_boundaries.CoordinationBoundaries.test_production_hosts_reject_before_connect",
+    "test_identity_boundaries.IdentityBoundaries.test_cross_context_identity_internals_are_forbidden",
+    "test_identity_boundaries.IdentityBoundaries.test_domain_and_application_reject_identity_adapters",
+    "test_identity_boundaries.IdentityBoundaries.test_identity_imports_start_no_network_or_migration",
+    "test_persistence_boundaries.PersistenceBoundaries.test_adapters_forbid_hosts_and_other_context_state",
+    "test_persistence_boundaries.PersistenceBoundaries.test_core_forbids_all_persistence_frameworks",
+    "test_persistence_boundaries.PersistenceBoundaries.test_new_composition_import_does_not_connect_or_migrate",
+    "test_slice_boundaries.ImportBoundaryTests.test_actual_graph_has_no_forbidden_edges_or_cycles",
+    "test_slice_boundaries.ImportBoundaryTests.test_all_implemented_modules_import_without_network_initialization",
+    "test_slice_boundaries.ImportBoundaryTests.test_application_cannot_import_host",
+    "test_slice_boundaries.ImportBoundaryTests.test_context_hosts_reject_production_before_accessing_dependencies",
+    "test_slice_boundaries.ImportBoundaryTests.test_context_model_has_no_live_transaction_or_decision_fields",
+    "test_slice_boundaries.ImportBoundaryTests.test_context_orchestrator_cannot_import_foreign_repositories",
+    "test_slice_boundaries.ImportBoundaryTests.test_cycle_fixture_detected",
+    "test_slice_boundaries.ImportBoundaryTests.test_dynamic_execution_imports_detected",
+    "test_slice_boundaries.ImportBoundaryTests.test_fake_import_only_in_explicit_isolated_host",
+    "test_slice_boundaries.ImportBoundaryTests.test_foreign_context_internals_detected",
+    "test_slice_boundaries.ImportBoundaryTests.test_from_import_alias_cannot_hide_foreign_internal_module",
+    "test_slice_boundaries.ImportBoundaryTests.test_production_and_implicit_modes_cannot_wire_fakes",
+    "test_slice_boundaries.ImportBoundaryTests.test_prohibited_domain_imports_detected",
+    "test_slice_boundaries.ImportBoundaryTests.test_relative_imports_are_resolved"
+  ],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "exitCode": 0,
+  "output": "Raw traceback output withheld: driver diagnostics may contain credential bindings. See test identifiers and sanitized failure categories.",
+  "scope": "Isolated context inputs only; no policy Allow or production authorization"
+}

@@ -1,0 +1,608 @@
+{
+  "command": "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe scripts/run_slice051_tests.py --suite context --diagnostics --output docs/slice-05-1-continuity-context-attempt01-results.json",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "win32"
+  },
+  "testsRun": 67,
+  "testsPassed": 67,
+  "discoveredTestIds": [
+    "test_context_diagnostics.DiagnosticTests.test_error_stage_records_only_static_category_and_reraises",
+    "test_context_diagnostics.DiagnosticTests.test_nested_exception_messages_parameters_and_driver_details_never_export",
+    "test_context_diagnostics.DiagnosticTests.test_nested_stage_capture_is_restored_and_expected_boundary_is_explicit",
+    "test_context_diagnostics.DiagnosticTests.test_no_sqlstate_is_invented_for_non_database_errors",
+    "test_context_diagnostics.DiagnosticTests.test_preflight_import_does_not_connect_or_read_private_configuration",
+    "test_context_diagnostics.DiagnosticTests.test_result_distinguishes_setup_test_teardown_and_cleanup",
+    "test_context_diagnostics.DiagnosticTests.test_stages_disabled_by_default_and_unknown_labels_are_suppressed",
+    "test_context_diagnostics.DiagnosticTests.test_subtest_parameters_and_arbitrary_frame_names_never_export",
+    "test_context_diagnostics.DiagnosticTests.test_unknown_exception_class_and_sqlstate_are_not_serialized",
+    "test_context_migration.ContextMigrationTests.test_candidate_follows_applied_head_without_new_tables_or_writes",
+    "test_context_migration.ContextMigrationTests.test_static_owner_public_search_path_and_nested_grant_intent",
+    "test_context_resolution.ContextTests.test_all_authoritative_version_changes_are_stale",
+    "test_context_resolution.ContextTests.test_all_unsupported_principal_types_deny",
+    "test_context_resolution.ContextTests.test_authentication_subject_mismatch_deny",
+    "test_context_resolution.ContextTests.test_canonical_contract_mapping_excludes_private_evidence",
+    "test_context_resolution.ContextTests.test_delegation_denies_even_if_adapter_returns",
+    "test_context_resolution.ContextTests.test_disabled_principal_and_revoked_session_deny",
+    "test_context_resolution.ContextTests.test_empty_permissions_valid_but_missing_candidates_not_valid",
+    "test_context_resolution.ContextTests.test_exact_context_expiration_boundary",
+    "test_context_resolution.ContextTests.test_forged_selector_fields_reject",
+    "test_context_resolution.ContextTests.test_future_authentication_and_backwards_clock_deny",
+    "test_context_resolution.ContextTests.test_identifier_input_parity_rejects_normalization",
+    "test_context_resolution.ContextTests.test_idle_and_absolute_authentication_expiry_cap_context",
+    "test_context_resolution.ContextTests.test_immutable_context_collections",
+    "test_context_resolution.ContextTests.test_incomplete_or_stale_candidate_envelope_denies",
+    "test_context_resolution.ContextTests.test_invalid_freshness_order_and_utc_deny",
+    "test_context_resolution.ContextTests.test_lifetime_configuration_is_bounded",
+    "test_context_resolution.ContextTests.test_missing_authentication_and_membership_facts_fail_closed",
+    "test_context_resolution.ContextTests.test_missing_or_revoked_workspace_membership_deny",
+    "test_context_resolution.ContextTests.test_missing_organization_membership_deny",
+    "test_context_resolution.ContextTests.test_missing_platform_and_resource_scope_deny",
+    "test_context_resolution.ContextTests.test_missing_role_and_unknown_permissions_fail_closed",
+    "test_context_resolution.ContextTests.test_oidc_or_forged_assurance_deny",
+    "test_context_resolution.ContextTests.test_opaque_unissued_and_serialized_identity_deny",
+    "test_context_resolution.ContextTests.test_organization_candidates_are_not_policy_allow",
+    "test_context_resolution.ContextTests.test_principal_session_and_membership_revocation_revalidation",
+    "test_context_resolution.ContextTests.test_provider_failure_never_reuses_old_context",
+    "test_context_resolution.ContextTests.test_revalidation_is_fresh_and_has_new_reference",
+    "test_context_resolution.ContextTests.test_revoked_organization_blocks_retained_workspace_membership",
+    "test_context_resolution.ContextTests.test_role_assignment_and_permission_changes_are_stale",
+    "test_context_resolution.ContextTests.test_scope_and_principal_substitution_revalidation_rejects",
+    "test_context_resolution.ContextTests.test_suspended_organization_and_archived_workspace_deny",
+    "test_context_resolution.ContextTests.test_unknown_organization_and_foreign_workspace_deny",
+    "test_context_resolution.ContextTests.test_workspace_has_only_exact_workspace_candidates",
+    "test_context_resolution.ContextTests.test_workspace_ownership_mismatch_deny",
+    "test_context_resolution.ContextTests.test_workspace_versions_and_membership_versions_are_revalidated",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_adapter_organization_read_view_borrows_same_physical_connection",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_audit_failure_rolls_back_valid_workspace_revocation",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_coverage_never_substitutes_for_exact_mutation_authority",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_foreign_assignment_cannot_satisfy_organization_coverage",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_inactive_candidate_cannot_satisfy_coverage",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_missing_coverage_assignment_denies_workspace_mutation",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_organization_coverage_does_not_grant_workspace_membership_or_candidates",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_organization_last_administrator_still_denies_and_rolls_back",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_required_assignment_revocation_still_rolls_back",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_required_role_permission_removal_still_rolls_back",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_revoked_assignment_cannot_satisfy_coverage",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_revoked_organization_membership_cannot_satisfy_coverage",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_unavailable_coverage_view_does_not_commit",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_unknown_required_permission_cannot_satisfy_coverage",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_workspace_assignment_cannot_satisfy_organization_coverage",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_workspace_coverage_enrollment_remains_unsupported",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_workspace_mutation_evaluates_existing_organization_coverage",
+    "test_workspace_fixture_isolation.WorkspaceFixtureTests.test_borrowed_cleanup_errors_are_not_silently_discarded",
+    "test_workspace_fixture_isolation.WorkspaceFixtureTests.test_distinct_methods_runs_and_reverse_order_preserve_global_workspace_identity",
+    "test_workspace_fixture_isolation.WorkspaceFixtureTests.test_reusing_same_run_method_does_not_hide_duplicates_or_delete_retained_rows",
+    "test_workspace_fixture_isolation.WorkspaceFixtureTests.test_workspace_coverage_mismatch_remains_fail_closed"
+  ],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "exitCode": 0,
+  "output": "Raw traceback output withheld: driver diagnostics may contain credential bindings. See test identifiers and sanitized failure categories.",
+  "scope": "Isolated context inputs only; no policy Allow or production authorization",
+  "safeDiagnostics": [
+    {
+      "testIdentifier": "test_context_diagnostics.DiagnosticTests.test_error_stage_records_only_static_category_and_reraises",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_diagnostics.DiagnosticTests.test_nested_exception_messages_parameters_and_driver_details_never_export",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_diagnostics.DiagnosticTests.test_nested_stage_capture_is_restored_and_expected_boundary_is_explicit",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_diagnostics.DiagnosticTests.test_no_sqlstate_is_invented_for_non_database_errors",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_diagnostics.DiagnosticTests.test_preflight_import_does_not_connect_or_read_private_configuration",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_diagnostics.DiagnosticTests.test_result_distinguishes_setup_test_teardown_and_cleanup",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_diagnostics.DiagnosticTests.test_stages_disabled_by_default_and_unknown_labels_are_suppressed",
+      "stages": [
+        {
+          "stage": "unclassified-stage",
+          "outcome": "entered"
+        },
+        {
+          "boundary": "scoped-context-unavailable",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "unclassified-stage",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": true
+    },
+    {
+      "testIdentifier": "test_context_diagnostics.DiagnosticTests.test_subtest_parameters_and_arbitrary_frame_names_never_export",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_diagnostics.DiagnosticTests.test_unknown_exception_class_and_sqlstate_are_not_serialized",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_migration.ContextMigrationTests.test_candidate_follows_applied_head_without_new_tables_or_writes",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_migration.ContextMigrationTests.test_static_owner_public_search_path_and_nested_grant_intent",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_all_authoritative_version_changes_are_stale",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_all_unsupported_principal_types_deny",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_authentication_subject_mismatch_deny",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_canonical_contract_mapping_excludes_private_evidence",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_delegation_denies_even_if_adapter_returns",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_disabled_principal_and_revoked_session_deny",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_empty_permissions_valid_but_missing_candidates_not_valid",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_exact_context_expiration_boundary",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_forged_selector_fields_reject",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_future_authentication_and_backwards_clock_deny",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_identifier_input_parity_rejects_normalization",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_idle_and_absolute_authentication_expiry_cap_context",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_immutable_context_collections",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_incomplete_or_stale_candidate_envelope_denies",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_invalid_freshness_order_and_utc_deny",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_lifetime_configuration_is_bounded",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_missing_authentication_and_membership_facts_fail_closed",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_missing_or_revoked_workspace_membership_deny",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_missing_organization_membership_deny",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_missing_platform_and_resource_scope_deny",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_missing_role_and_unknown_permissions_fail_closed",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_oidc_or_forged_assurance_deny",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_opaque_unissued_and_serialized_identity_deny",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_organization_candidates_are_not_policy_allow",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_principal_session_and_membership_revocation_revalidation",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_provider_failure_never_reuses_old_context",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_revalidation_is_fresh_and_has_new_reference",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_revoked_organization_blocks_retained_workspace_membership",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_role_assignment_and_permission_changes_are_stale",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_scope_and_principal_substitution_revalidation_rejects",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_suspended_organization_and_archived_workspace_deny",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_unknown_organization_and_foreign_workspace_deny",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_workspace_has_only_exact_workspace_candidates",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_workspace_ownership_mismatch_deny",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_resolution.ContextTests.test_workspace_versions_and_membership_versions_are_revalidated",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_scope_aware_continuity.ScopeAwareContinuityTests.test_adapter_organization_read_view_borrows_same_physical_connection",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_scope_aware_continuity.ScopeAwareContinuityTests.test_audit_failure_rolls_back_valid_workspace_revocation",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_scope_aware_continuity.ScopeAwareContinuityTests.test_coverage_never_substitutes_for_exact_mutation_authority",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_scope_aware_continuity.ScopeAwareContinuityTests.test_foreign_assignment_cannot_satisfy_organization_coverage",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_scope_aware_continuity.ScopeAwareContinuityTests.test_inactive_candidate_cannot_satisfy_coverage",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_scope_aware_continuity.ScopeAwareContinuityTests.test_missing_coverage_assignment_denies_workspace_mutation",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_scope_aware_continuity.ScopeAwareContinuityTests.test_organization_coverage_does_not_grant_workspace_membership_or_candidates",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_scope_aware_continuity.ScopeAwareContinuityTests.test_organization_last_administrator_still_denies_and_rolls_back",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_scope_aware_continuity.ScopeAwareContinuityTests.test_required_assignment_revocation_still_rolls_back",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_scope_aware_continuity.ScopeAwareContinuityTests.test_required_role_permission_removal_still_rolls_back",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_scope_aware_continuity.ScopeAwareContinuityTests.test_revoked_assignment_cannot_satisfy_coverage",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_scope_aware_continuity.ScopeAwareContinuityTests.test_revoked_organization_membership_cannot_satisfy_coverage",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_scope_aware_continuity.ScopeAwareContinuityTests.test_unavailable_coverage_view_does_not_commit",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_scope_aware_continuity.ScopeAwareContinuityTests.test_unknown_required_permission_cannot_satisfy_coverage",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_scope_aware_continuity.ScopeAwareContinuityTests.test_workspace_assignment_cannot_satisfy_organization_coverage",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_scope_aware_continuity.ScopeAwareContinuityTests.test_workspace_coverage_enrollment_remains_unsupported",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_scope_aware_continuity.ScopeAwareContinuityTests.test_workspace_mutation_evaluates_existing_organization_coverage",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_workspace_fixture_isolation.WorkspaceFixtureTests.test_borrowed_cleanup_errors_are_not_silently_discarded",
+      "stages": [
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "error",
+          "exceptionClass": "RuntimeError",
+          "productCategory": "unclassified-error",
+          "category": "unclassified-error",
+          "sqlstates": [],
+          "sourceFrames": [
+            {
+              "module": "tests/integration/context/test_context_postgresql.py",
+              "function": "cleanup_fixture",
+              "line": 81
+            }
+          ],
+          "capabilities": []
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_workspace_fixture_isolation.WorkspaceFixtureTests.test_distinct_methods_runs_and_reverse_order_preserve_global_workspace_identity",
+      "stages": [
+        {
+          "stage": "workspace-setup",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_workspace_fixture_isolation.WorkspaceFixtureTests.test_reusing_same_run_method_does_not_hide_duplicates_or_delete_retained_rows",
+      "stages": [
+        {
+          "stage": "workspace-setup",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "error",
+          "exceptionClass": "RuntimeError",
+          "productCategory": "unclassified-error",
+          "category": "unclassified-error",
+          "sqlstates": [],
+          "sourceFrames": [
+            {
+              "module": "tests/integration/context/test_context_postgresql.py",
+              "function": "workspace",
+              "line": 124
+            }
+          ],
+          "capabilities": []
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_workspace_fixture_isolation.WorkspaceFixtureTests.test_workspace_coverage_mismatch_remains_fail_closed",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    }
+  ]
+}

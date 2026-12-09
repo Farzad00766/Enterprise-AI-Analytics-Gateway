@@ -1,0 +1,1553 @@
+{
+  "command": "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe scripts/run_slice051_tests.py --suite postgresql --postgresql --diagnostics --output docs/slice-05-1-remediation-continuity-final01-postgresql-results.json",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "win32"
+  },
+  "testsRun": 25,
+  "testsPassed": 25,
+  "discoveredTestIds": [
+    "test_context_postgresql.ContextPostgresTests.test_authoritative_positive_and_read_only_snapshot",
+    "test_context_postgresql.ContextPostgresTests.test_capability_acl_schema_and_nested_dependencies",
+    "test_context_postgresql.ContextPostgresTests.test_foreign_workspace_ownership_and_unknown_workspace_deny",
+    "test_context_postgresql.ContextPostgresTests.test_pool_reuse_after_foreign_selector_and_error",
+    "test_context_postgresql.ContextPostgresTests.test_revalidation_after_assignment_revocation",
+    "test_context_postgresql.ContextPostgresTests.test_revalidation_after_membership_revocation",
+    "test_context_postgresql.ContextPostgresTests.test_revalidation_after_principal_disablement",
+    "test_context_postgresql.ContextPostgresTests.test_revalidation_after_role_change",
+    "test_context_postgresql.ContextPostgresTests.test_revoked_organization_blocks_retained_workspace",
+    "test_context_postgresql.ContextPostgresTests.test_runtime_and_owners_have_no_superuser_or_bypassrls",
+    "test_context_postgresql.ContextPostgresTests.test_runtime_cannot_read_credentials_or_mutate_or_assume_owner",
+    "test_context_postgresql.ContextPostgresTests.test_session_logout_invalidates_context",
+    "test_context_postgresql.ContextPostgresTests.test_snapshot_assignment_revocation",
+    "test_context_postgresql.ContextPostgresTests.test_snapshot_membership_revocation",
+    "test_context_postgresql.ContextPostgresTests.test_snapshot_principal_disablement",
+    "test_context_postgresql.ContextPostgresTests.test_snapshot_role_change",
+    "test_context_postgresql.ContextPostgresTests.test_unrelated_roles_cannot_invoke_capabilities",
+    "test_context_postgresql.ContextPostgresTests.test_workspace_membership_revocation_invalidates_context",
+    "test_context_postgresql.ContextPostgresTests.test_workspace_requires_explicit_current_membership",
+    "test_context_postgresql.ContextPostgresTests.test_workspace_revocation_audit_failure_rolls_back",
+    "test_context_postgresql.ContextPostgresTests.test_workspace_revocation_races_assignment_revocation",
+    "test_context_postgresql.ContextPostgresTests.test_workspace_revocation_races_organization_revocation",
+    "test_context_postgresql.ContextPostgresTests.test_workspace_revocation_races_principal_disablement",
+    "test_context_postgresql.ContextPostgresTests.test_workspace_revocation_races_role_change",
+    "test_context_postgresql.ContextPostgresTests.test_workspace_revocation_requires_exact_authority"
+  ],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "exitCode": 0,
+  "output": "Raw traceback output withheld: driver diagnostics may contain credential bindings. See test identifiers and sanitized failure categories.",
+  "scope": "Isolated context inputs only; no policy Allow or production authorization",
+  "safeDiagnostics": [
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_authoritative_positive_and_read_only_snapshot",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "completed"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_capability_acl_schema_and_nested_dependencies",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "completed"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_foreign_workspace_ownership_and_unknown_workspace_deny",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "completed"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "entered"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "error",
+          "exceptionClass": "AuthorizationDenied",
+          "productCategory": "eligibility-rejection",
+          "category": "eligibility-rejection",
+          "sqlstates": [],
+          "sourceFrames": [
+            {
+              "module": "tests/integration/context/test_context_postgresql.py",
+              "function": "require_scoped_rejection",
+              "line": 160
+            },
+            {
+              "module": "packages/application/src/eaag_application/context/service.py",
+              "function": "resolve",
+              "line": 62
+            },
+            {
+              "module": "packages/application/src/eaag_application/context/service.py",
+              "function": "_resolve",
+              "line": 116
+            },
+            {
+              "module": "packages/persistence/src/eaag_persistence/context_read.py",
+              "function": "membership",
+              "line": 66
+            },
+            {
+              "module": "packages/persistence/src/eaag_persistence/repositories.py",
+              "function": "database_call",
+              "line": 37
+            },
+            {
+              "module": "packages/persistence/src/eaag_persistence/context_organization.py",
+              "function": "membership_projection",
+              "line": 23
+            }
+          ],
+          "capabilities": [
+            "organization.context_membership"
+          ]
+        },
+        {
+          "boundary": "scoped-context-unavailable",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "error",
+          "exceptionClass": "AuthorizationDenied",
+          "productCategory": "eligibility-rejection",
+          "category": "eligibility-rejection",
+          "sqlstates": [],
+          "sourceFrames": [
+            {
+              "module": "tests/integration/context/test_context_postgresql.py",
+              "function": "require_scoped_rejection",
+              "line": 160
+            },
+            {
+              "module": "packages/application/src/eaag_application/context/service.py",
+              "function": "resolve",
+              "line": 62
+            },
+            {
+              "module": "packages/application/src/eaag_application/context/service.py",
+              "function": "_resolve",
+              "line": 116
+            },
+            {
+              "module": "packages/persistence/src/eaag_persistence/context_read.py",
+              "function": "membership",
+              "line": 66
+            },
+            {
+              "module": "packages/persistence/src/eaag_persistence/repositories.py",
+              "function": "database_call",
+              "line": 37
+            },
+            {
+              "module": "packages/persistence/src/eaag_persistence/context_organization.py",
+              "function": "membership_projection",
+              "line": 23
+            }
+          ],
+          "capabilities": [
+            "organization.context_membership"
+          ]
+        },
+        {
+          "boundary": "scoped-context-unavailable",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": true
+    },
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_pool_reuse_after_foreign_selector_and_error",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "completed"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_revalidation_after_assignment_revocation",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "completed"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_revalidation_after_membership_revocation",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "completed"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_revalidation_after_principal_disablement",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "completed"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_revalidation_after_role_change",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "completed"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_revoked_organization_blocks_retained_workspace",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "completed"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "entered"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "completed"
+        },
+        {
+          "stage": "membership-revocation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "membership-revocation",
+          "outcome": "completed"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "entered"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-revalidation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-revalidation",
+          "outcome": "error",
+          "exceptionClass": "AuthorizationDenied",
+          "productCategory": "eligibility-rejection",
+          "category": "eligibility-rejection",
+          "sqlstates": [],
+          "sourceFrames": [
+            {
+              "module": "tests/integration/context/test_context_postgresql.py",
+              "function": "require_scoped_rejection",
+              "line": 160
+            },
+            {
+              "module": "packages/application/src/eaag_application/context/service.py",
+              "function": "revalidate",
+              "line": 201
+            },
+            {
+              "module": "packages/application/src/eaag_application/context/service.py",
+              "function": "resolve",
+              "line": 62
+            },
+            {
+              "module": "packages/application/src/eaag_application/context/service.py",
+              "function": "_resolve",
+              "line": 116
+            },
+            {
+              "module": "packages/persistence/src/eaag_persistence/context_read.py",
+              "function": "membership",
+              "line": 66
+            },
+            {
+              "module": "packages/persistence/src/eaag_persistence/repositories.py",
+              "function": "database_call",
+              "line": 37
+            },
+            {
+              "module": "packages/persistence/src/eaag_persistence/context_organization.py",
+              "function": "membership_projection",
+              "line": 23
+            }
+          ],
+          "capabilities": [
+            "organization.context_membership"
+          ]
+        },
+        {
+          "boundary": "scoped-context-unavailable",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": true
+    },
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_runtime_and_owners_have_no_superuser_or_bypassrls",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_runtime_cannot_read_credentials_or_mutate_or_assume_owner",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "completed"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_session_logout_invalidates_context",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "completed"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_snapshot_assignment_revocation",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "completed"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_snapshot_membership_revocation",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "completed"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_snapshot_principal_disablement",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "completed"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_snapshot_role_change",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "completed"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_unrelated_roles_cannot_invoke_capabilities",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_workspace_membership_revocation_invalidates_context",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "completed"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "entered"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "completed"
+        },
+        {
+          "stage": "mutation-authority-verification",
+          "outcome": "entered"
+        },
+        {
+          "stage": "mutation-authority-verification",
+          "outcome": "completed"
+        },
+        {
+          "stage": "membership-revocation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "membership-revocation",
+          "outcome": "completed"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "entered"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-revalidation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-revalidation",
+          "outcome": "error",
+          "exceptionClass": "AuthorizationDenied",
+          "productCategory": "eligibility-rejection",
+          "category": "eligibility-rejection",
+          "sqlstates": [],
+          "sourceFrames": [
+            {
+              "module": "tests/integration/context/test_context_postgresql.py",
+              "function": "require_scoped_rejection",
+              "line": 160
+            },
+            {
+              "module": "packages/application/src/eaag_application/context/service.py",
+              "function": "revalidate",
+              "line": 201
+            },
+            {
+              "module": "packages/application/src/eaag_application/context/service.py",
+              "function": "resolve",
+              "line": 62
+            },
+            {
+              "module": "packages/application/src/eaag_application/context/service.py",
+              "function": "_resolve",
+              "line": 116
+            },
+            {
+              "module": "packages/persistence/src/eaag_persistence/context_read.py",
+              "function": "membership",
+              "line": 66
+            },
+            {
+              "module": "packages/persistence/src/eaag_persistence/repositories.py",
+              "function": "database_call",
+              "line": 37
+            },
+            {
+              "module": "packages/persistence/src/eaag_persistence/context_organization.py",
+              "function": "membership_projection",
+              "line": 23
+            }
+          ],
+          "capabilities": [
+            "organization.context_membership"
+          ]
+        },
+        {
+          "boundary": "scoped-context-unavailable",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": true
+    },
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_workspace_requires_explicit_current_membership",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "completed"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "entered"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "completed"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "entered"
+        },
+        {
+          "stage": "context-resolution",
+          "outcome": "completed"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_workspace_revocation_audit_failure_rolls_back",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "completed"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "entered"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "completed"
+        },
+        {
+          "stage": "mutation-authority-verification",
+          "outcome": "entered"
+        },
+        {
+          "stage": "mutation-authority-verification",
+          "outcome": "completed"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "entered"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "completed"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_workspace_revocation_races_assignment_revocation",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "completed"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "entered"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "completed"
+        },
+        {
+          "stage": "mutation-authority-verification",
+          "outcome": "entered"
+        },
+        {
+          "stage": "mutation-authority-verification",
+          "outcome": "completed"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_workspace_revocation_races_organization_revocation",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "completed"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "entered"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "completed"
+        },
+        {
+          "stage": "mutation-authority-verification",
+          "outcome": "entered"
+        },
+        {
+          "stage": "mutation-authority-verification",
+          "outcome": "completed"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_workspace_revocation_races_principal_disablement",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "completed"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "entered"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "completed"
+        },
+        {
+          "stage": "mutation-authority-verification",
+          "outcome": "entered"
+        },
+        {
+          "stage": "mutation-authority-verification",
+          "outcome": "completed"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_workspace_revocation_races_role_change",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "completed"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "entered"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "completed"
+        },
+        {
+          "stage": "mutation-authority-verification",
+          "outcome": "entered"
+        },
+        {
+          "stage": "mutation-authority-verification",
+          "outcome": "completed"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_context_postgresql.ContextPostgresTests.test_workspace_revocation_requires_exact_authority",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-setup",
+          "outcome": "completed"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "workspace-membership-creation",
+          "outcome": "completed"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "entered"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "completed"
+        },
+        {
+          "stage": "mutation-authority-verification",
+          "outcome": "entered"
+        },
+        {
+          "stage": "mutation-authority-verification",
+          "outcome": "completed"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "entered"
+        },
+        {
+          "stage": "membership-state-verification",
+          "outcome": "completed"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    }
+  ]
+}

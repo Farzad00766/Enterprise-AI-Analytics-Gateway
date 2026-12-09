@@ -1,8 +1,5 @@
 """Current-state exact-scope RBAC candidates; security decisions remain independent."""
 
-from dataclasses import dataclass
-from datetime import datetime
-
 from eaag_domain.errors import (
     AuthorizationDenied,
     DependencyUnavailable,
@@ -13,27 +10,18 @@ from eaag_domain.governance import Role, RoleAssignment, Scope, permission
 from eaag_domain.organizations import MembershipStatus, OrganizationMembership, WorkspaceMembership
 from eaag_domain.values import ConcurrencyVersion, PrincipalReference
 
+from eaag_application.governance.candidates import assemble_candidates
 from eaag_application.governance.ports import (
     Audit,
     Authority,
+    CandidatePermissions,
     Clock,
+    CoverageRoles,
     Eligibility,
     MutationDecision,
     Store,
     Transaction,
 )
-
-
-@dataclass(frozen=True)
-class CandidatePermissions:
-    principal: PrincipalReference
-    scope: Scope
-    permissions: frozenset[str]
-    assignments: tuple[tuple[str, int], ...]
-    roles: tuple[tuple[str, int], ...]
-    memberships: tuple[int, ...]
-    evaluated_at: datetime
-    status: str = "candidate-only-not-policy-allow"
 
 
 class AccessService:
@@ -104,35 +92,31 @@ class AccessService:
         return versions
 
     def _resolve(
-        self, tx: Transaction, principal: PrincipalReference, scope: Scope
+        self,
+        tx: Transaction,
+        principal: PrincipalReference,
+        scope: Scope,
+        *,
+        coverage_roles: CoverageRoles | None = None,
     ) -> CandidatePermissions:
         versions = self._member(tx, principal, scope)
-        permissions: set[str] = set()
+        repository = coverage_roles if coverage_roles is not None else tx.roles
         assignments = []
         roles = []
-        for assignment in tx.roles.assignments(principal.principal_id):
+        for assignment in repository.assignments(principal.principal_id):
             if (
                 assignment.scope != scope
                 or assignment.status != "active"
                 or assignment.principal != principal
             ):
                 continue
-            role = tx.roles.role(assignment.role_id)
+            role = repository.role(assignment.role_id)
             if role is None or role.scope != scope:
                 raise AuthorizationDenied("Role reference unavailable")
-            for item in role.permissions:
-                permission(item, scope)
-                permissions.add(item)
-            assignments.append((assignment.assignment_id, assignment.version.value))
-            roles.append((role.role_id, role.version.value))
-        return CandidatePermissions(
-            principal,
-            scope,
-            frozenset(permissions),
-            tuple(assignments),
-            tuple(roles),
-            versions,
-            self.clock.now(),
+            assignments.append(assignment)
+            roles.append(role)
+        return assemble_candidates(
+            principal, scope, versions, tuple(assignments), tuple(roles), self.clock.now()
         )
 
     def resolve(
@@ -146,11 +130,19 @@ class AccessService:
         required = tx.required_coverage()
         if not required:
             return
-        for assignment in tx.roles.assignments():
-            if assignment.status != "active" or assignment.scope != scope:
+        # Enrollment and storage support organization coverage only. The mutation scope
+        # still governs _authorize and writes; this read view never grants workspace access.
+        if scope.organization_id is None:
+            raise InvariantViolation("Organization coverage requires an organization")
+        coverage_scope = Scope("organization", scope.organization_id)
+        repository = tx.organization_coverage_roles
+        for assignment in repository.assignments():
+            if assignment.status != "active" or assignment.scope != coverage_scope:
                 continue
             try:
-                resolved = self._resolve(tx, assignment.principal, scope)
+                resolved = self._resolve(
+                    tx, assignment.principal, coverage_scope, coverage_roles=repository
+                )
             except AuthorizationDenied:
                 continue
             if required <= resolved.permissions:

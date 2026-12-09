@@ -255,6 +255,12 @@ class AccessTransaction:
     def roles(self) -> Roles:
         return Roles(self.active(), self.scope)
 
+    @property
+    def organization_coverage_roles(self) -> Roles:
+        # AccessParticipant inherits this read view; active() returns its owner's very
+        # same connection. No second transaction, scope GUC, grant or lock is introduced.
+        return Roles(self.active(), Scope("organization", self.scope.organization_id))
+
     def required_coverage(self) -> frozenset[str]:
         row = (
             self.active()

@@ -1,0 +1,52 @@
+{
+  "scope": "engineering foundation only; no production behavior tested",
+  "command": "python scripts/validate_foundation.py --require-jsonschema --require-openapi",
+  "passed": true,
+  "counts": {
+    "relativeMarkdownLinks": 2702,
+    "markdownFiles": 402,
+    "adrs": 60,
+    "requirementAndAcceptanceDefinitions": 295,
+    "requiredDocumentationPages": 203,
+    "schemas": 25,
+    "mappedExamples": 108,
+    "positiveExamplesValidated": 89,
+    "negativeStructuralMutationsRejected": 585,
+    "inventoriedContracts": 59,
+    "jsonFilesParsed": 1569,
+    "yamlFiles": 2,
+    "openapiOperations": 41,
+    "openapiExamplesValidated": 353,
+    "validationIssuesCovered": 19,
+    "priorityAssertions": 11,
+    "phaseOneBacklogTasksValidated": 18
+  },
+  "validationDependencyVersions": {
+    "jsonschema": "4.26.0",
+    "referencing": "0.36.2",
+    "jsonschema-specifications": "2025.9.1",
+    "attrs": "26.1.0",
+    "rpds-py": "2026.9.1",
+    "typing-extensions": "4.16.0",
+    "PyYAML": "6.0.3",
+    "openapi-spec-validator": "0.7.2"
+  },
+  "validationEnvironment": {
+    "python": "3.12.10",
+    "platform": "win32",
+    "machine": "AMD64",
+    "dependencyScope": "isolated development-only venv; not production stack"
+  },
+  "errors": [],
+  "warnings": [],
+  "notValidated": [
+    "production functionality/security",
+    "technology licensing",
+    "dependency compatibility",
+    "MCP/BI/SQL integration",
+    "deployment/air-gap/recovery",
+    "performance/SLO",
+    "Mermaid rendering",
+    "semantic authorization/referential integrity by JSON Schema"
+  ]
+}

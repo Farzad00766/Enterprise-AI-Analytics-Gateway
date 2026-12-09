@@ -2,7 +2,21 @@
 
 - **ID:** ADR-060
 - **Title:** Local Security Transaction Participants
-- **Status:** Proposed
+- **Status:** Accepted
+
+## Architecture-owner acceptance scope
+
+Accepted by the explicit Slice05.1 architecture-owner instruction, limited to a local
+shared PostgreSQL database, one physical transaction for coordinated security mutations,
+explicit owning participants/product ports, minimal authoritative projections, narrow static
+capabilities and the scoped isolation/locking mechanisms exercised by Slice04.1 evidence.
+See [validated closeout](../13-development/phase-01-slice-04-1-final-validation-report.md).
+The original proposed decision/alternatives/consequences below are retained as history.
+
+Acceptance does not certify every schedule, distributed/multi-database atomicity, production
+grants/deployment, arbitrary cross-context SQL, general workflows, throughput/latency,
+disaster recovery or production revocation guarantees. Detailed operational policy and
+unresolved lifecycle/audit mechanics remain subject to their own reviews and VAL gates.
 
 ## Context
 
@@ -60,5 +74,7 @@ Only authorized isolated P1-002/004/006/007/008 and P1-013 coordination refineme
 
 ## Open issues
 
-New migrations/privileges/SSI races await user PostgreSQL execution. Production operator
-verification, durable audit, lifecycle retention and emergency recovery remain blocked.
+Historical proposal-stage question: migrations/privileges/SSI races required user execution;
+the named isolated Slice04.1 scenarios now pass. This does not exhaust SQL interleavings.
+Production operator verification, durable audit, lifecycle retention and emergency recovery
+remain blocked and are not accepted as implemented by this directional decision.

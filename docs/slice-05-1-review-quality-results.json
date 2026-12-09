@@ -1,0 +1,59 @@
+[
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "ruff",
+      "check"
+    ],
+    "exitCode": 0,
+    "output": "All checks passed!\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "ruff",
+      "format",
+      "--check"
+    ],
+    "exitCode": 0,
+    "output": "119 files already formatted\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "mypy"
+    ],
+    "exitCode": 0,
+    "output": "Success: no issues found in 94 source files\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "scripts/check_import_boundaries.py"
+    ],
+    "exitCode": 0,
+    "output": "{\n  \"modules\": 67,\n  \"violations\": []\n}\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exitCode": 0,
+    "output": "No broken requirements found.\n"
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exitCode": 0,
+    "output": "warning: in the working copy of 'docs/02-requirements/requirements-traceability.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/13-development/open-issues-and-validation.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/13-development/phase-01-backlog.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/13-development/readiness-gates.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/13-development/technical-validation-coverage.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/adr/ADR-060-local-security-transaction-participants.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/adr/index.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'packages/application/src/eaag_application/governance/__init__.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'packages/application/src/eaag_application/governance/ports.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'packages/application/src/eaag_application/governance/service.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'packages/persistence/src/eaag_persistence/configuration.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'pyproject.toml', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'scripts/check_import_boundaries.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'scripts/validate_foundation.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'tests/architecture/test_slice_boundaries.py', LF will be replaced by CRLF the next time Git touches it\n"
+  }
+]

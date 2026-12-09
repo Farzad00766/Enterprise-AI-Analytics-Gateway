@@ -1,0 +1,21 @@
+{
+  "previousCount": 342,
+  "currentDiscoveredCount": 355,
+  "missing": [],
+  "addedTestIds": [
+    "test_context_diagnostics.DiagnosticTests.test_error_stage_records_only_static_category_and_reraises",
+    "test_context_diagnostics.DiagnosticTests.test_nested_exception_messages_parameters_and_driver_details_never_export",
+    "test_context_diagnostics.DiagnosticTests.test_nested_stage_capture_is_restored_and_expected_boundary_is_explicit",
+    "test_context_diagnostics.DiagnosticTests.test_no_sqlstate_is_invented_for_non_database_errors",
+    "test_context_diagnostics.DiagnosticTests.test_preflight_import_does_not_connect_or_read_private_configuration",
+    "test_context_diagnostics.DiagnosticTests.test_result_distinguishes_setup_test_teardown_and_cleanup",
+    "test_context_diagnostics.DiagnosticTests.test_stages_disabled_by_default_and_unknown_labels_are_suppressed",
+    "test_context_diagnostics.DiagnosticTests.test_subtest_parameters_and_arbitrary_frame_names_never_export",
+    "test_context_diagnostics.DiagnosticTests.test_unknown_exception_class_and_sqlstate_are_not_serialized",
+    "test_workspace_fixture_isolation.WorkspaceFixtureTests.test_borrowed_cleanup_errors_are_not_silently_discarded",
+    "test_workspace_fixture_isolation.WorkspaceFixtureTests.test_distinct_methods_runs_and_reverse_order_preserve_global_workspace_identity",
+    "test_workspace_fixture_isolation.WorkspaceFixtureTests.test_reusing_same_run_method_does_not_hide_duplicates_or_delete_retained_rows",
+    "test_workspace_fixture_isolation.WorkspaceFixtureTests.test_workspace_coverage_mismatch_remains_fail_closed"
+  ],
+  "executedPostgresql": false
+}

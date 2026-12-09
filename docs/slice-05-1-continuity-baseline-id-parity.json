@@ -1,0 +1,31 @@
+{
+  "previousCount": 355,
+  "currentDiscoveredCount": 378,
+  "missing": [],
+  "addedTestIds": [
+    "test_context_postgresql.ContextPostgresTests.test_workspace_revocation_audit_failure_rolls_back",
+    "test_context_postgresql.ContextPostgresTests.test_workspace_revocation_races_assignment_revocation",
+    "test_context_postgresql.ContextPostgresTests.test_workspace_revocation_races_organization_revocation",
+    "test_context_postgresql.ContextPostgresTests.test_workspace_revocation_races_principal_disablement",
+    "test_context_postgresql.ContextPostgresTests.test_workspace_revocation_races_role_change",
+    "test_context_postgresql.ContextPostgresTests.test_workspace_revocation_requires_exact_authority",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_adapter_organization_read_view_borrows_same_physical_connection",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_audit_failure_rolls_back_valid_workspace_revocation",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_coverage_never_substitutes_for_exact_mutation_authority",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_foreign_assignment_cannot_satisfy_organization_coverage",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_inactive_candidate_cannot_satisfy_coverage",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_missing_coverage_assignment_denies_workspace_mutation",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_organization_coverage_does_not_grant_workspace_membership_or_candidates",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_organization_last_administrator_still_denies_and_rolls_back",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_required_assignment_revocation_still_rolls_back",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_required_role_permission_removal_still_rolls_back",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_revoked_assignment_cannot_satisfy_coverage",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_revoked_organization_membership_cannot_satisfy_coverage",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_unavailable_coverage_view_does_not_commit",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_unknown_required_permission_cannot_satisfy_coverage",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_workspace_assignment_cannot_satisfy_organization_coverage",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_workspace_coverage_enrollment_remains_unsupported",
+    "test_scope_aware_continuity.ScopeAwareContinuityTests.test_workspace_mutation_evaluates_existing_organization_coverage"
+  ],
+  "executedPostgresqlByAgent": false
+}

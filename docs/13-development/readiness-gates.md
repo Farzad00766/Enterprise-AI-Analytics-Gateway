@@ -1,5 +1,11 @@
 # Phase-based architecture readiness gates
 
+Slice05.1 [final evidence review](phase-01-slice-05-1-final-validation-report.md) confirms
+user378/378 tests (247 offline +131 PostgreSQL), successful workspace/privilege controls and
+clean Foundation at applied s051_001. Ready for architecture-owner **isolated acceptance
+and pre-commit review**, not gate closure or production approval.
+VAL-001/002/006/013/016/017 remain open; P1-010 is not started; protected runtime stays disabled.
+
 Status reflects actual evidence, not document counts. No production runtime exists.
 
 | Gate | Required evidence | Current assessment | Blockers / non-blockers |
@@ -12,6 +18,15 @@ Status reflects actual evidence, not document counts. No production runtime exis
 | F — Pipeline and AI | Typed DAG/node contracts plus validated execution isolation, provider/context/exposure/conversation/evidence behavior | **Not evaluated** | Runtime/prompt/egress tests missing; advanced extensions gated independently |
 
 ## Separate readiness assessments
+
+Slice05.1 validates the named local human organization/workspace context and continuity
+scenarios only. Original283/342/355 IDs are retained. The final review supersedes earlier
+unexecuted/pending Slice05.1 assessments, not the original gate criteria. Context facts are
+not final Allow; no production PDP/PEP, resource authorization, independent workspace coverage
+or revocation SLO is established. P1-009/prerequisites remain Partial; P1-010 is Not started.
+
+Historical Slice04.1 closeout assessment follows; its ADR-060 Proposed wording records that
+earlier point in time. ADR-060 is now Accepted only within its explicit limited direction.
 
 Slice 04.1: **Successfully validated within the authorized isolated scope**, based on
 actual corrected user execution:283/283 tests (177 non-DB +106 PostgreSQL), zero failures/

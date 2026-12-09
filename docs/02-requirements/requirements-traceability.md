@@ -1,5 +1,13 @@
 # Requirements Traceability
 
+FR-CONTEXT-001 and partial AC-CONTEXT-001/002: [Slice05.1 final review](../13-development/phase-01-slice-05-1-final-validation-report.md)
+maps actual user378/378 evidence to isolated local human organization/workspace resolution,
+exact eligibility/revalidation and owning-organization continuity. All previous283/342/355 IDs
+are retained. Canonical TenantContext is unchanged. No final authorization, job/delivery
+enforcement, resource authorization, production delegation, durable denial audit, production
+acceptance or full P1-009 completion is asserted. AC-FOUNDATION-002 receives additional scoped
+membership-version/audit-rollback/continuity evidence, not closure of its full production gate.
+
 Status: draft engineering specification; no production implementation exists.
 
 ## P0 traceability

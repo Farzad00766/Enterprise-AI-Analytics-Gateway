@@ -19,6 +19,47 @@ SPEC.loader.exec_module(CHECKER)
 
 
 class ImportBoundaryTests(unittest.TestCase):
+    def test_context_orchestrator_cannot_import_foreign_repositories(self):
+        for target in (
+            "eaag_persistence.context_identity",
+            "eaag_application.identity.service",
+            "eaag_application.governance.internal.repository",
+            "eaag_control_plane.context_test",
+        ):
+            with self.subTest(target=target):
+                self.assertTrue(CHECKER.violations("eaag_application.context.service", {target}))
+        self.assertTrue(
+            CHECKER.violations(
+                "eaag_domain.context.model", {"eaag_domain.identity.internal.repository"}
+            )
+        )
+        self.assertTrue(
+            CHECKER.violations(
+                "eaag_application.coordination.service", {"eaag_application.identity.session_ports"}
+            )
+        )
+
+    def test_context_hosts_reject_production_before_accessing_dependencies(self):
+        from eaag_control_plane.context_test import (
+            compose_context_postgresql,
+            compose_context_synthetic,
+        )
+
+        with self.assertRaises(AuthorizationDenied):
+            compose_context_postgresql(
+                mode="production", database=None, inputs=None, clock=None, references=None
+            )
+        with self.assertRaises(AuthorizationDenied):
+            compose_context_synthetic(mode="production", store=None, clock=None, references=None)
+
+    def test_context_model_has_no_live_transaction_or_decision_fields(self):
+        from dataclasses import fields
+
+        from eaag_domain.context import ResolvedTenantContext
+
+        names = {field.name for field in fields(ResolvedTenantContext)}
+        self.assertFalse(names & {"connection", "transaction", "session", "allow", "decision"})
+
     def test_actual_graph_has_no_forbidden_edges_or_cycles(self):
         graph, failures = CHECKER.inspect_graph()
         self.assertGreater(len(graph), 0)
@@ -135,6 +176,7 @@ class ImportBoundaryTests(unittest.TestCase):
                             "eaag_control_plane.identity_test",
                             "eaag_control_plane.access_test",
                             "eaag_control_plane.coordination_test",
+                            "eaag_control_plane.context_test",
                         }
                         and not name.startswith("eaag_identity_adapters")
                     ]

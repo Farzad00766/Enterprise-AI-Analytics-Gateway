@@ -1,0 +1,20 @@
+{
+  "dependenciesAddedOrInstalled": false,
+  "projectDependencies": [],
+  "lockFiles": {
+    "tooling/requirements-slice-01.txt": "0986c32050912f5bd77b431441bf92168bdf0fcb0a01f85fca7f11bc510802ba",
+    "tooling/requirements-slice-02.lock": "8442140081e84a5d418662eb13770a73a5eac9ba6ab481b01503e5239e6f08c5",
+    "tooling/requirements-slice-02.txt": "506642588e5edade0bbe4ab800e2106d3954d61e5472c84b3a3e4d038804bb56",
+    "tooling/requirements-slice-03.lock": "99839d3484108f894aa622514bf4597fa124114907ae8cd4b60b1cdd65e76fa9",
+    "tooling/requirements-slice-03.txt": "5b97c74d75339baad4ed86c7ddcdc6f1ee83d956745a2145b0befa39e2e0b9de",
+    "tooling/requirements-validation.txt": "c7a099a73a6c5248e04faf4e85e5727a7df26ed146b9593501e3fc66e52fe0e9",
+    "docs/02-requirements/data-governance-requirements.md": "d858b3857229d1aab63279d986d681879093691109dcbb0f08ee7dfe52dd60d1",
+    "docs/02-requirements/deployment-requirements.md": "aab8648901f65978e7ee8449ac365624aff06d2536ca13cda7ba96d4bf4cda55",
+    "docs/02-requirements/functional-requirements.md": "9bdc82a5fb75021e500eeef574eb476b407eee54b70f1d3688cc2dca2b2378f5",
+    "docs/02-requirements/non-functional-requirements.md": "fe350446852c9d5b2301f7e274ec325cdd4be789adb6d00b75c307f2076a6c46",
+    "docs/02-requirements/requirements-traceability.md": "564d55a16cc1a35495ab5b2e126c7dc7b06cecb71c51499659f39efb72fa86cd",
+    "docs/02-requirements/security-requirements.md": "6ae415b92f71012c8b450d17eafd4a93c6ac1e17db379a6f4f751d4400faff5e"
+  },
+  "lockFilesComparedToBaseline": true,
+  "scope": "Development environment only; no production dependency/licensing approval"
+}
