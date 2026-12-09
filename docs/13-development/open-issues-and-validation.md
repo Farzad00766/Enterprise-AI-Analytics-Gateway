@@ -1,5 +1,21 @@
 # Open Issues And Validation
 
+Slice05.2/05.2.1 final closeout: [final validation report](phase-01-slice-05-2-final-validation-report.md)
+and [closeout evidence](../slice-05-2-closeout-evidence-review.json) record successful actual user
+validation (2/2 focused,133/133 PostgreSQL,509/509 combined) and preserved historical parity.
+Recommended architecture-owner isolated acceptance with two documented non-blocking limitations
+(diagnostic marker instrumentation and inferred persisted-membership state). P1-010 remains
+Partial; VAL-001/002/006/013/016/017 and every other register item stay Open; production
+selection/epoch/runtime/audit and external-engine conformance remain deferred.
+
+Current Slice05.2 contributes [offline reference-policy evidence](phase-01-slice-05-2-report.md)
+to VAL-006, not closure. P1-010 Partial. The [Proposed decision brief](slice-05-2-policy-decisions.md)
+records unresolved mandatory selection/combining, obligation composition, analytics grant/action
+mapping and production fact/epoch/enforcement semantics. Unsupported paths deny. No migration,
+privilege expansion, production authorization or durable audit is enabled. VAL-001/002/006/013/
+016/017 and every other register item remain Open; historical assessments below retain their
+original scope and execution state, superseded only for current P1-010 progress.
+
 Current Slice05.1 closeout: [final user evidence](phase-01-slice-05-1-final-validation-report.md)
 confirms378/378 tests,131 PostgreSQL, exact workspace revocation/revalidation, retained privilege
 controls and Foundation passed. The two original defects are remediated within the tested

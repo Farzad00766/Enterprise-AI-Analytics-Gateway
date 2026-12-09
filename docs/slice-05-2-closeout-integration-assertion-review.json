@@ -1,0 +1,147 @@
+{
+  "scope": "Assertion-sufficiency review of the two new real-resolver policy integration tests",
+  "revocationTest": "test_policy_postgresql.PolicyPostgresTests.test_real_membership_revocation_blocks_issued_policy_handle",
+  "positiveTest": "test_policy_postgresql.PolicyPostgresTests.test_real_resolver_allows_only_composed_synthetic_result",
+  "revocationAssertionItems": [
+    {
+      "id": 1,
+      "item": "Successful real session authentication",
+      "class": "Established by reviewed helper",
+      "evidence": "ContextPostgresTests.setUp login + SessionInputs.bind; initial ALLOW requires valid resolution"
+    },
+    {
+      "id": 2,
+      "item": "Current authoritative organization membership",
+      "class": "Established by reviewed helper",
+      "evidence": "Initial membership_projection returned an active row"
+    },
+    {
+      "id": 3,
+      "item": "Successful initial tenant context resolution",
+      "class": "Directly asserted",
+      "evidence": "inspect(handle).result.effect == Effect.ALLOW"
+    },
+    {
+      "id": 4,
+      "item": "Applicable policy selection",
+      "class": "Directly asserted",
+      "evidence": "ALLOW requires complete typed selection match and target equality"
+    },
+    {
+      "id": 5,
+      "item": "Valid initial isolated Allow / issued handle",
+      "class": "Directly asserted",
+      "evidence": "assertEqual(ALLOW) after service.evaluate"
+    },
+    {
+      "id": 6,
+      "item": "Actual committed organization membership revocation",
+      "class": "Established by reviewed helper",
+      "evidence": "mutate(\"membership\") via Coordinator.access -> tx.finish() physical commit"
+    },
+    {
+      "id": 7,
+      "item": "Revocation after issuance and before enforcement",
+      "class": "Established by reviewed helper",
+      "evidence": "source ordering evaluate -> mutate -> enforce"
+    },
+    {
+      "id": 8,
+      "item": "Correct persisted membership state",
+      "class": "Inferred but not independently asserted",
+      "evidence": "No explicit REVOKED read-back; committed revocation implied by enforcement denial"
+    },
+    {
+      "id": 9,
+      "item": "Revalidation/enforcement attempted after revocation",
+      "class": "Directly asserted",
+      "evidence": "service.enforce(...) raises within assertRaises"
+    },
+    {
+      "id": 10,
+      "item": "Precise expected security rejection",
+      "class": "Directly asserted",
+      "evidence": "assertEqual(str(rejected.exception), \"Scoped context unavailable\")"
+    },
+    {
+      "id": 11,
+      "item": "Prevention of intended synthetic operation",
+      "class": "Directly asserted",
+      "evidence": "assertEqual(self.operation.invocations, 0)"
+    },
+    {
+      "id": 12,
+      "item": "Absence of unrelated exceptions accepted as denial",
+      "class": "Directly asserted",
+      "evidence": "assertEqual(events, []) within capture_test_failures()"
+    }
+  ],
+  "positiveAssertionItems": [
+    {
+      "item": "Real resolver-backed PIP",
+      "class": "Directly asserted",
+      "evidence": "ResolverInformation over ContextReadStore via actual eaag_s051_context"
+    },
+    {
+      "item": "Current authoritative context",
+      "class": "Directly asserted",
+      "evidence": "ALLOW requires resolve + require_current_time"
+    },
+    {
+      "item": "Explicit policy applicability",
+      "class": "Directly asserted",
+      "evidence": "PolicySelection target matches invocation"
+    },
+    {
+      "item": "Valid grant",
+      "class": "Directly asserted",
+      "evidence": "GrantPolicy revision evaluated to permit"
+    },
+    {
+      "item": "Applicable mandatory constraint",
+      "class": "Directly asserted",
+      "evidence": "ConstraintRevision true requirements satisfied"
+    },
+    {
+      "item": "Effective composed max-rows obligation",
+      "class": "Directly asserted",
+      "evidence": "assertEqual(decision.result.obligations[0].value, 1)"
+    },
+    {
+      "item": "Preserved contributing policy provenance",
+      "class": "Established by reviewed helper",
+      "evidence": "ComposedLimit.contributions validated (covered offline)"
+    },
+    {
+      "item": "Trusted synthetic enforcement capability",
+      "class": "Established by reviewed helper",
+      "evidence": "SyntheticOperation selected in composition, not caller-declared"
+    },
+    {
+      "item": "Actual synthetic max-rows application",
+      "class": "Directly asserted",
+      "evidence": "enforce returns (1,) satisfying len(rows)<=1"
+    },
+    {
+      "item": "Successful intended synthetic result",
+      "class": "Directly asserted",
+      "evidence": "assertEqual(enforce(...), (1,))"
+    },
+    {
+      "item": "Prevention of unintended production effects",
+      "class": "Directly asserted",
+      "evidence": "Only SyntheticOperation invoked; no real resource mutation"
+    }
+  ],
+  "diagnosticMarkerConclusion": {
+    "observedFalse": true,
+    "cause": "Test uses capture_test_failures() and direct assertions; expected_rejection() marker is not invoked",
+    "securityBoundaryVerified": true,
+    "verification": "assertRaises(AuthorizationDenied) + exact \"Scoped context unavailable\" message + empty DB events + zero invocations",
+    "nonBlockingLimitations": [
+      "expectedRejectionReached stays false (instrumentation gap only)",
+      "Persisted REVOKED membership state is inferred from the enforcement denial rather than independently read back"
+    ]
+  },
+  "acceptanceConclusion": "Positive and negative integration assertions sufficiently establish the isolated security boundary; no acceptance blocker"
+}

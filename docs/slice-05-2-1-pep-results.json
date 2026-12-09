@@ -1,0 +1,200 @@
+{
+  "testsRun": 26,
+  "testsPassed": 26,
+  "discoveredTestIds": [
+    "test_policy_selection.SelectionPepTests.test_actual_minimum_applied_before_operation",
+    "test_policy_selection.SelectionPepTests.test_concurrent_local_consumption_at_most_one_operation",
+    "test_policy_selection.SelectionPepTests.test_explicit_host_and_canonical_mapping",
+    "test_policy_selection.SelectionPepTests.test_lost_mandatory_obligation_result_is_rejected_by_re_evaluation",
+    "test_policy_selection.SelectionPepTests.test_manifest_change_incompleteness_or_capability_loss_after_issuance_blocks",
+    "test_policy_selection.SelectionPepTests.test_synthetic_application_failure_and_audit_outage_prevent_operation",
+    "test_policy_service.EnforcementTests.test_actor_subject_substitution_after_issuance_rejects",
+    "test_policy_service.EnforcementTests.test_audit_delay_cannot_extend_decision_expiration",
+    "test_policy_service.EnforcementTests.test_authentication_binding_cannot_be_substituted",
+    "test_policy_service.EnforcementTests.test_binding_changes_and_equal_request_clone_reject",
+    "test_policy_service.EnforcementTests.test_capability_missing_or_lost_blocks",
+    "test_policy_service.EnforcementTests.test_enforcement_audit_failure_blocks_operation",
+    "test_policy_service.EnforcementTests.test_expired_decision_cannot_execute",
+    "test_policy_service.EnforcementTests.test_max_rows_blocks_before_synthetic_invocation",
+    "test_policy_service.EnforcementTests.test_membership_revocation_between_evaluation_and_enforcement",
+    "test_policy_service.EnforcementTests.test_opaque_unissued_and_foreign_handles_reject",
+    "test_policy_service.EnforcementTests.test_outstanding_local_handles_are_bounded",
+    "test_policy_service.EnforcementTests.test_policy_revocation_and_resource_change_reject",
+    "test_policy_service.EnforcementTests.test_principal_substitution_and_version_change_reject",
+    "test_policy_service.EnforcementTests.test_revalidation_does_not_extend_original_decision_expiry",
+    "test_policy_service.EnforcementTests.test_revocation_between_evaluation_and_enforcement",
+    "test_policy_service.EnforcementTests.test_role_assignment_change_between_evaluation_and_enforcement",
+    "test_policy_service.EnforcementTests.test_single_use_handle_cannot_replay",
+    "test_policy_service.EnforcementTests.test_unsupported_enforcement_point_fails_closed",
+    "test_policy_service.EnforcementTests.test_valid_max_rows_preserved_and_enforced",
+    "test_policy_service.EnforcementTests.test_workspace_scope_and_resource_revision_substitution_reject"
+  ],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "safeDiagnostics": [
+    {
+      "testIdentifier": "test_policy_selection.SelectionPepTests.test_actual_minimum_applied_before_operation",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.SelectionPepTests.test_concurrent_local_consumption_at_most_one_operation",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.SelectionPepTests.test_explicit_host_and_canonical_mapping",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.SelectionPepTests.test_lost_mandatory_obligation_result_is_rejected_by_re_evaluation",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.SelectionPepTests.test_manifest_change_incompleteness_or_capability_loss_after_issuance_blocks",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.SelectionPepTests.test_synthetic_application_failure_and_audit_outage_prevent_operation",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_service.EnforcementTests.test_actor_subject_substitution_after_issuance_rejects",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_service.EnforcementTests.test_audit_delay_cannot_extend_decision_expiration",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_service.EnforcementTests.test_authentication_binding_cannot_be_substituted",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_service.EnforcementTests.test_binding_changes_and_equal_request_clone_reject",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_service.EnforcementTests.test_capability_missing_or_lost_blocks",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_service.EnforcementTests.test_enforcement_audit_failure_blocks_operation",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_service.EnforcementTests.test_expired_decision_cannot_execute",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_service.EnforcementTests.test_max_rows_blocks_before_synthetic_invocation",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_service.EnforcementTests.test_membership_revocation_between_evaluation_and_enforcement",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_service.EnforcementTests.test_opaque_unissued_and_foreign_handles_reject",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_service.EnforcementTests.test_outstanding_local_handles_are_bounded",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_service.EnforcementTests.test_policy_revocation_and_resource_change_reject",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_service.EnforcementTests.test_principal_substitution_and_version_change_reject",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_service.EnforcementTests.test_revalidation_does_not_extend_original_decision_expiry",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_service.EnforcementTests.test_revocation_between_evaluation_and_enforcement",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_service.EnforcementTests.test_role_assignment_change_between_evaluation_and_enforcement",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_service.EnforcementTests.test_single_use_handle_cannot_replay",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_service.EnforcementTests.test_unsupported_enforcement_point_fails_closed",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_service.EnforcementTests.test_valid_max_rows_preserved_and_enforced",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_service.EnforcementTests.test_workspace_scope_and_resource_revision_substitution_reject",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    }
+  ],
+  "exitCode": 0,
+  "scope": "Isolated policy foundation; user PostgreSQL opt-in=False",
+  "command": "scripts/run_slice0521_tests.py --suite pep --output docs/slice-05-2-1-pep-results.json",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "win32"
+  }
+}

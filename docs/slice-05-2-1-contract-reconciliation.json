@@ -1,0 +1,126 @@
+{
+  "ownerApproval": "D01-D08 architectural direction approved in Slice05.2.1 task, conditional on reconciliation",
+  "preImplementationRecord": "docs/13-development/slice-05-2-1-policy-semantics.md",
+  "decisions": [
+    {
+      "decision": "D01",
+      "direction": "Multi-level combining",
+      "requirements": "FR-POLICY-002; SEC-POLICY-001",
+      "classification": "Compatible internal refinement",
+      "publicContractChanges": false,
+      "adrs": [
+        "ADR-020",
+        "ADR-021",
+        "ADR-036",
+        "ADR-039"
+      ],
+      "implementedScope": "See bounded mechanics and truth table in preImplementationRecord",
+      "remainingLimitations": "No platform/resource policy grants, real effects, analytics aliases or general obligation algebra"
+    },
+    {
+      "decision": "D02",
+      "direction": "Grant/constraint separation",
+      "requirements": "FR-POLICY-001/002",
+      "classification": "Compatible internal refinement",
+      "publicContractChanges": false,
+      "adrs": [
+        "ADR-020",
+        "ADR-021",
+        "ADR-036",
+        "ADR-039"
+      ],
+      "implementedScope": "See bounded mechanics and truth table in preImplementationRecord",
+      "remainingLimitations": "No platform/resource policy grants, real effects, analytics aliases or general obligation algebra"
+    },
+    {
+      "decision": "D03",
+      "direction": "Restrictive max-rows composition",
+      "requirements": "FR-PDP-001; decision.schema Obligation",
+      "classification": "Explicitly supported by existing contracts",
+      "publicContractChanges": false,
+      "adrs": [
+        "ADR-020",
+        "ADR-021",
+        "ADR-036",
+        "ADR-039"
+      ],
+      "implementedScope": "See bounded mechanics and truth table in preImplementationRecord",
+      "remainingLimitations": "No platform/resource policy grants, real effects, analytics aliases or general obligation algebra"
+    },
+    {
+      "decision": "D04",
+      "direction": "Action declaration boundary",
+      "requirements": "Governance.PERMISSIONS; decision.schema Request.action",
+      "classification": "Compatible internal refinement",
+      "publicContractChanges": false,
+      "adrs": [
+        "ADR-020",
+        "ADR-021",
+        "ADR-036",
+        "ADR-039"
+      ],
+      "implementedScope": "See bounded mechanics and truth table in preImplementationRecord",
+      "remainingLimitations": "No platform/resource policy grants, real effects, analytics aliases or general obligation algebra"
+    },
+    {
+      "decision": "D05",
+      "direction": "Authoritative fact ownership",
+      "requirements": "FR-CONTEXT-001; TenantContext",
+      "classification": "Already implemented",
+      "publicContractChanges": false,
+      "adrs": [
+        "ADR-020",
+        "ADR-021",
+        "ADR-036",
+        "ADR-039"
+      ],
+      "implementedScope": "See bounded mechanics and truth table in preImplementationRecord",
+      "remainingLimitations": "No platform/resource policy grants, real effects, analytics aliases or general obligation algebra"
+    },
+    {
+      "decision": "D06",
+      "direction": "Operation-level enforcement",
+      "requirements": "FR-PDP-001; FR-AUDITINTENT-001 partial",
+      "classification": "Compatible internal refinement",
+      "publicContractChanges": false,
+      "adrs": [
+        "ADR-020",
+        "ADR-021",
+        "ADR-036",
+        "ADR-039"
+      ],
+      "implementedScope": "See bounded mechanics and truth table in preImplementationRecord",
+      "remainingLimitations": "No platform/resource policy grants, real effects, analytics aliases or general obligation algebra"
+    },
+    {
+      "decision": "D07",
+      "direction": "Incremental integration",
+      "requirements": "VAL-006/013/016/017; readiness gates",
+      "classification": "Deferred production integration",
+      "publicContractChanges": false,
+      "adrs": [
+        "ADR-020",
+        "ADR-021",
+        "ADR-036",
+        "ADR-039"
+      ],
+      "implementedScope": "See bounded mechanics and truth table in preImplementationRecord",
+      "remainingLimitations": "No platform/resource policy grants, real effects, analytics aliases or general obligation algebra"
+    },
+    {
+      "decision": "D08",
+      "direction": "Technology independence",
+      "requirements": "ADR-020/029/030",
+      "classification": "Already implemented",
+      "publicContractChanges": false,
+      "adrs": [
+        "ADR-020",
+        "ADR-021",
+        "ADR-036",
+        "ADR-039"
+      ],
+      "implementedScope": "See bounded mechanics and truth table in preImplementationRecord",
+      "remainingLimitations": "No platform/resource policy grants, real effects, analytics aliases or general obligation algebra"
+    }
+  ]
+}

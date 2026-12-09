@@ -1,0 +1,60 @@
+[
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "ruff",
+      "check"
+    ],
+    "exitCode": 1,
+    "output": "tests\\integration\\policy\\test_policy_postgresql.py:3:1: I001 [*] Import block is un-sorted or un-formatted\n   |\n 1 |   \"\"\"User-only real resolver\u2192typed selection\u2192synthetic operation; existing destructive fixtures.\"\"\"\n 2 |\n 3 | / import os\n 4 | | import unittest\n 5 | |\n 6 | | import test_context_postgresql as context_pg\n 7 | | from eaag_application.policy.service import PolicyService\n 8 | | from eaag_domain.errors import AuthorizationDenied\n 9 | | from eaag_domain.policy import (\n10 | |     ConstraintRevision,\n11 | |     Effect,\n12 | |     Expression,\n13 | |     GrantPolicy,\n14 | |     Invocation,\n15 | |     Obligation,\n16 | |     Operand,\n17 | |     PolicyDefinition,\n18 | |     PolicyRevision,\n19 | |     PolicySelection,\n20 | |     PolicyTarget,\n21 | |     ResourceFacts,\n22 | |     Rule,\n23 | | )\n24 | | from eaag_domain.values import ResourceReference\n25 | | from eaag_policy_engine.administration import PlannedPolicies\n26 | | from eaag_policy_engine.information import ResolverInformation, SyntheticResources\n27 | | from eaag_policy_engine.reference import ReferenceEvaluator\n28 | | from eaag_policy_engine.synthetic import SyntheticAudit, SyntheticOperation\n29 | | from eaag_persistence.diagnostics import capture_test_failures\n30 | | from slice_fixtures import ALICE, BOB\n   | |_____________________________________^ I001\n   |\n   = help: Organize imports\n\nFound 1 error.\n[*] 1 fixable with the `--fix` option.\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "ruff",
+      "format",
+      "--check"
+    ],
+    "exitCode": 0,
+    "output": "144 files already formatted\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "mypy"
+    ],
+    "exitCode": 0,
+    "output": "Success: no issues found in 106 source files\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "mypy",
+      "scripts/run_slice0521_tests.py"
+    ],
+    "exitCode": 0,
+    "output": "Success: no issues found in 1 source file\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "scripts/check_import_boundaries.py"
+    ],
+    "exitCode": 0,
+    "output": "{\n  \"modules\": 78,\n  \"violations\": []\n}\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exitCode": 0,
+    "output": "No broken requirements found.\n"
+  }
+]

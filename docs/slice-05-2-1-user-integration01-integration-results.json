@@ -1,0 +1,82 @@
+{
+  "testsRun": 2,
+  "testsPassed": 2,
+  "discoveredTestIds": [
+    "test_policy_postgresql.PolicyPostgresTests.test_real_membership_revocation_blocks_issued_policy_handle",
+    "test_policy_postgresql.PolicyPostgresTests.test_real_resolver_allows_only_composed_synthetic_result"
+  ],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "safeDiagnostics": [
+    {
+      "testIdentifier": "test_policy_postgresql.PolicyPostgresTests.test_real_membership_revocation_blocks_issued_policy_handle",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_postgresql.PolicyPostgresTests.test_real_resolver_allows_only_composed_synthetic_result",
+      "stages": [
+        {
+          "stage": "fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "entered"
+        },
+        {
+          "stage": "session-authentication",
+          "outcome": "completed"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "entered"
+        },
+        {
+          "stage": "fixture-teardown",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    }
+  ],
+  "exitCode": 0,
+  "scope": "Isolated policy foundation; user PostgreSQL opt-in=True",
+  "command": "scripts/run_slice0521_tests.py --suite integration --postgresql --output docs/slice-05-2-1-user-integration01-integration-results.json",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "win32"
+  }
+}

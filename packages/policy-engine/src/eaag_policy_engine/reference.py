@@ -1,0 +1,164 @@
+"""Deterministic bounded evaluator. Multi-revision/obligation composition stays unsupported."""
+
+from eaag_domain.errors import InvalidValue
+from eaag_domain.policy import (
+    ATTRIBUTES,
+    ConstraintRevision,
+    Effect,
+    Evaluation,
+    Facts,
+    GrantPolicy,
+    Invocation,
+    LimitContribution,
+    PolicyInput,
+    PolicySelection,
+    Truth,
+    action_permission,
+    compose_obligations,
+    evaluate_expression,
+)
+from eaag_domain.values import PrincipalReference
+
+
+class ReferenceEvaluator:
+    def evaluate(
+        self,
+        revisions: PolicyInput,
+        invocation: Invocation,
+        principal: PrincipalReference,
+        permissions: frozenset[str],
+        facts: Facts,
+    ) -> Evaluation:
+        invocation.__post_init__()
+        facts.__post_init__()
+        if isinstance(revisions, PolicySelection):
+            return self.evaluate_selection(revisions, invocation, principal, permissions, facts)
+        if type(revisions) is not tuple or len(revisions) > 1:
+            return Evaluation(Effect.DENY, "unsupported-policy-composition")
+        try:
+            required = action_permission(invocation.action, invocation.scope)
+        except InvalidValue:
+            return Evaluation(Effect.DENY, "unsupported-action")
+        if not revisions:
+            return Evaluation(Effect.NOT_APPLICABLE, "no-applicable-policy")
+        revision = revisions[0]
+        revision.__post_init__()
+        if (
+            revision.reference not in invocation.policies
+            or revision.definition.scope != invocation.scope
+        ):
+            return Evaluation(Effect.DENY, "policy-scope-mismatch")
+        for definition in ATTRIBUTES:
+            if not definition.optional and not any(
+                (namespace, path) == (definition.namespace, definition.path) and value is not None
+                for namespace, path, value in facts.values
+            ):
+                return Evaluation(Effect.INDETERMINATE, "missing-required-facts")
+        outcomes = []
+        permits = []
+        for rule in sorted(revision.definition.rules, key=lambda r: r.rule_id):
+            if (
+                principal.principal_id not in rule.subjects
+                or invocation.action not in rule.actions
+                or invocation.resource.resource_id not in rule.resources
+            ):
+                outcome = "not-applicable"
+            else:
+                values = tuple(evaluate_expression(e, facts) for e in rule.conditions)
+                if Truth.UNKNOWN in values:
+                    outcome = "indeterminate"
+                elif Truth.FALSE in values:
+                    outcome = "not-applicable"
+                else:
+                    outcome = rule.effect
+                    if outcome == "permit":
+                        permits.append(rule)
+            outcomes.append((rule.rule_id, outcome))
+        rows = tuple(outcomes)
+        if any(outcome == "deny" for _, outcome in rows):
+            return Evaluation(Effect.DENY, "explicit-deny", rows)
+        if any(outcome == "indeterminate" for _, outcome in rows):
+            return Evaluation(Effect.INDETERMINATE, "missing-required-facts", rows)
+        if required not in permissions:
+            return Evaluation(Effect.DENY, "missing-permission", rows)
+        if not permits:
+            return Evaluation(Effect.NOT_APPLICABLE, "no-scoped-permit", rows)
+        if len(permits) != 1:
+            return Evaluation(Effect.DENY, "unsupported-grant-composition", rows)
+        return Evaluation(Effect.ALLOW, "isolated-scoped-permit", rows, permits[0].obligations)
+
+    def evaluate_selection(
+        self,
+        selection: PolicySelection,
+        invocation: Invocation,
+        principal: PrincipalReference,
+        permissions: frozenset[str],
+        facts: Facts,
+    ) -> Evaluation:
+        selection.__post_init__()
+        if not selection.target.matches(invocation) or selection.references != invocation.policies:
+            return Evaluation(Effect.DENY, "policy-scope-mismatch")
+        if not selection.complete:
+            return Evaluation(Effect.INDETERMINATE, "selection-incomplete")
+        for definition in ATTRIBUTES:
+            if not definition.optional and not any(
+                (ns, path) == (definition.namespace, definition.path) and value is not None
+                for ns, path, value in facts.values
+            ):
+                return Evaluation(Effect.INDETERMINATE, "missing-required-facts")
+        results = []
+        contributions: list[LimitContribution] = []
+        permits = 0
+        for policy in sorted(
+            selection.policies, key=lambda p: (p.reference.resource_id, p.reference.revision)
+        ):
+            if isinstance(policy, GrantPolicy):
+                result = self.evaluate(
+                    (policy.revision,), invocation, principal, permissions, facts
+                )
+                if result.effect is Effect.ALLOW:
+                    permits += 1
+            elif isinstance(policy, ConstraintRevision):
+                values = tuple(evaluate_expression(e, facts) for e in policy.requirements)
+                if Truth.UNKNOWN in values:
+                    result = Evaluation(Effect.INDETERMINATE, "missing-required-facts")
+                elif Truth.FALSE in values:
+                    result = Evaluation(Effect.DENY, "constraint-violated")
+                else:
+                    result = Evaluation(
+                        Effect.ALLOW, "isolated-scoped-permit", obligations=policy.obligations
+                    )
+            else:
+                raise InvalidValue("unknown-policy-category")
+            results.append((policy.reference.resource_id, result))
+            if result.effect is Effect.ALLOW:
+                contributions.extend(
+                    LimitContribution(policy.reference, selection.target, o)
+                    for o in result.obligations
+                )
+        outcomes = tuple(
+            (
+                ref,
+                "permit"
+                if r.effect is Effect.ALLOW
+                else "deny"
+                if r.effect is Effect.DENY
+                else "indeterminate"
+                if r.effect in {Effect.INDETERMINATE, Effect.FAILURE}
+                else "not-applicable",
+            )
+            for ref, r in results
+        )
+        if any(r.effect is Effect.DENY for _, r in results):
+            return Evaluation(Effect.DENY, "selection-denied", outcomes)
+        if any(r.effect in {Effect.INDETERMINATE, Effect.FAILURE} for _, r in results):
+            return Evaluation(Effect.INDETERMINATE, "missing-required-facts", outcomes)
+        if permits == 0:
+            return Evaluation(Effect.NOT_APPLICABLE, "no-scoped-permit", outcomes)
+        try:
+            composition = compose_obligations(selection.target, tuple(contributions))
+        except InvalidValue:
+            return Evaluation(Effect.DENY, "composition-incompatible", outcomes)
+        return Evaluation(
+            Effect.ALLOW, "isolated-scoped-permit", outcomes, composition.obligations, composition
+        )

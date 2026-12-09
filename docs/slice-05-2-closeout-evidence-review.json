@@ -1,0 +1,145 @@
+{
+  "scope": "Final Slice05.2/05.2.1 closeout; read-only review of actual user evidence",
+  "reviewedEvidence": [
+    {
+      "path": "docs/slice-05-2-1-user-preflight01-preflight.json",
+      "sha256": "b8ca344b040d1a50f22c1ad83614e34536e6350f76a499c06b2ad812cd891abd"
+    },
+    {
+      "path": "docs/slice-05-2-1-user-integration01-preflight.json",
+      "sha256": "b8ca344b040d1a50f22c1ad83614e34536e6350f76a499c06b2ad812cd891abd"
+    },
+    {
+      "path": "docs/slice-05-2-1-user-integration01-integration-results.json",
+      "sha256": "175ba29b2b677fc268b4de9843834dc9894756c18246bee4a10ba9c22319d1b8"
+    },
+    {
+      "path": "docs/slice-05-2-1-user-regression01-preflight.json",
+      "sha256": "b8ca344b040d1a50f22c1ad83614e34536e6350f76a499c06b2ad812cd891abd"
+    },
+    {
+      "path": "docs/slice-05-2-1-user-regression01-postgresql-results.json",
+      "sha256": "4682b2cd2a38e420bf509ff6a4ad6afee501325b1435f789f3e1f3a771934706"
+    },
+    {
+      "path": "docs/slice-05-2-1-user-regression01-all-results.json",
+      "sha256": "96ab8c9a2489d9701c7071dcf7094bbc490e3a4778eaa81ed5415531f662c0fa"
+    },
+    {
+      "path": "docs/slice-05-2-1-user-regression01-foundation-results.json",
+      "sha256": "3c8f90538a8b6e77e3aaebde849a62d82761342c4e96ec89e0176e0893b8f98f"
+    }
+  ],
+  "preflights": [
+    {
+      "path": "docs/slice-05-2-1-user-preflight01-preflight.json",
+      "passed": true,
+      "revision": "s051_001",
+      "disposableMarkerAndRolesVerified": true
+    },
+    {
+      "path": "docs/slice-05-2-1-user-integration01-preflight.json",
+      "passed": true,
+      "revision": "s051_001",
+      "disposableMarkerAndRolesVerified": true
+    },
+    {
+      "path": "docs/slice-05-2-1-user-regression01-preflight.json",
+      "passed": true,
+      "revision": "s051_001",
+      "disposableMarkerAndRolesVerified": true
+    }
+  ],
+  "integration": {
+    "testsRun": 2,
+    "testsPassed": 2,
+    "testIds": [
+      "test_policy_postgresql.PolicyPostgresTests.test_real_resolver_allows_only_composed_synthetic_result",
+      "test_policy_postgresql.PolicyPostgresTests.test_real_membership_revocation_blocks_issued_policy_handle"
+    ],
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "exitCode": 0
+  },
+  "postgresqlRegression": {
+    "testsRun": 133,
+    "testsPassed": 133,
+    "uniqueIds": 133,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "exitCode": 0
+  },
+  "combinedRegression": {
+    "testsRun": 509,
+    "testsPassed": 509,
+    "uniqueIds": 509,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "exitCode": 0
+  },
+  "identifierParity": {
+    "published378": {
+      "retained": 378,
+      "missing": []
+    },
+    "prior472": {
+      "retained": 472,
+      "missing": []
+    },
+    "offline376": 376,
+    "postgresql133": 133
+  },
+  "foundation": {
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "counts": {
+      "relativeMarkdownLinks": 2781,
+      "markdownFiles": 409,
+      "adrs": 60,
+      "requirementAndAcceptanceDefinitions": 295,
+      "requiredDocumentationPages": 203,
+      "schemas": 25,
+      "mappedExamples": 108,
+      "positiveExamplesValidated": 89,
+      "negativeStructuralMutationsRejected": 585,
+      "inventoriedContracts": 59,
+      "jsonFilesParsed": 1676,
+      "yamlFiles": 2,
+      "openapiOperations": 41,
+      "openapiExamplesValidated": 353,
+      "validationIssuesCovered": 19,
+      "priorityAssertions": 11,
+      "phaseOneBacklogTasksValidated": 18
+    }
+  },
+  "diagnosticMarkerFinding": {
+    "marker": "expectedRejectionReached",
+    "observed": false,
+    "for": [
+      "test_policy_postgresql.PolicyPostgresTests.test_real_resolver_allows_only_composed_synthetic_result",
+      "test_policy_postgresql.PolicyPostgresTests.test_real_membership_revocation_blocks_issued_policy_handle"
+    ],
+    "explanation": "Policy integration tests use capture_test_failures() (safe DB-event capture) and direct assertions, not the slice051_diagnostics expected_rejection() marker. The revocation denial is a product AuthorizationDenied(\"Scoped context unavailable\") with no SQLSTATE, so databaseEvents==[] and no expected_rejection() boundary event is emitted.",
+    "isSecurityGap": false,
+    "classification": "Diagnostic-only instrumentation limitation",
+    "sourceLocations": [
+      "tests/integration/policy/test_policy_postgresql.py:115-120",
+      "packages/persistence/src/eaag_persistence/context_organization.py:22-23",
+      "packages/application/src/eaag_application/context/service.py:201-216",
+      "packages/application/src/eaag_application/policy/service.py:194"
+    ]
+  },
+  "remainingBlockers": [],
+  "unsupported": [
+    "platform/resource policy levels",
+    "analytics action mappings",
+    "general obligation families",
+    "production policy selection/epoch/persistence/resources/audit/PEPs",
+    "distributed replay/TOCTOU/durable audit guarantees"
+  ],
+  "disposition": "CONDITIONAL ACCEPTANCE \u2014 DOCUMENTED NON-BLOCKING LIMITATION"
+}

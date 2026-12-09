@@ -1,0 +1,144 @@
+{
+  "testsRun": 18,
+  "testsPassed": 18,
+  "discoveredTestIds": [
+    "test_policy_selection.CombiningTests.test_caller_cannot_assert_completeness_or_omit_restriction",
+    "test_policy_selection.CombiningTests.test_complete_empty_set_has_no_grant",
+    "test_policy_selection.CombiningTests.test_constraint_satisfaction_alone_cannot_authorize",
+    "test_policy_selection.CombiningTests.test_exact_permission_candidates_still_required",
+    "test_policy_selection.CombiningTests.test_explicit_deny_overrides_other_revision_permit",
+    "test_policy_selection.CombiningTests.test_explicit_organization_constraint_restricts_workspace_grant",
+    "test_policy_selection.CombiningTests.test_foreign_organization_and_sibling_constraints_reject",
+    "test_policy_selection.CombiningTests.test_grant_without_restrictions_reaches_synthetic_operation",
+    "test_policy_selection.CombiningTests.test_indeterminate_mandatory_constraint_blocks_grant",
+    "test_policy_selection.CombiningTests.test_manifest_target_cannot_change_invocation",
+    "test_policy_selection.CombiningTests.test_missing_revision_is_incomplete_not_empty",
+    "test_policy_selection.CombiningTests.test_multiple_grants_and_constraints_combine_deterministically",
+    "test_policy_selection.CombiningTests.test_organization_or_platform_grant_cannot_inherit",
+    "test_policy_selection.CombiningTests.test_ownership_does_not_imply_applicability",
+    "test_policy_selection.CombiningTests.test_positive_requirement_cannot_be_omitted_or_reclassified",
+    "test_policy_selection.CombiningTests.test_unavailable_source_is_failure_not_no_policy",
+    "test_policy_selection.CombiningTests.test_unknown_category_and_multiple_revisions_of_one_policy_reject",
+    "test_policy_selection.CombiningTests.test_violated_higher_level_constraint_blocks_narrower_grant"
+  ],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "safeDiagnostics": [
+    {
+      "testIdentifier": "test_policy_selection.CombiningTests.test_caller_cannot_assert_completeness_or_omit_restriction",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.CombiningTests.test_complete_empty_set_has_no_grant",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.CombiningTests.test_constraint_satisfaction_alone_cannot_authorize",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.CombiningTests.test_exact_permission_candidates_still_required",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.CombiningTests.test_explicit_deny_overrides_other_revision_permit",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.CombiningTests.test_explicit_organization_constraint_restricts_workspace_grant",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.CombiningTests.test_foreign_organization_and_sibling_constraints_reject",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.CombiningTests.test_grant_without_restrictions_reaches_synthetic_operation",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.CombiningTests.test_indeterminate_mandatory_constraint_blocks_grant",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.CombiningTests.test_manifest_target_cannot_change_invocation",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.CombiningTests.test_missing_revision_is_incomplete_not_empty",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.CombiningTests.test_multiple_grants_and_constraints_combine_deterministically",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.CombiningTests.test_organization_or_platform_grant_cannot_inherit",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.CombiningTests.test_ownership_does_not_imply_applicability",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.CombiningTests.test_positive_requirement_cannot_be_omitted_or_reclassified",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.CombiningTests.test_unavailable_source_is_failure_not_no_policy",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.CombiningTests.test_unknown_category_and_multiple_revisions_of_one_policy_reject",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.CombiningTests.test_violated_higher_level_constraint_blocks_narrower_grant",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    }
+  ],
+  "exitCode": 0,
+  "scope": "Isolated policy foundation; user PostgreSQL opt-in=False",
+  "command": "scripts/run_slice0521_tests.py --suite combining --output docs/slice-05-2-1-combining-results.json",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "win32"
+  }
+}

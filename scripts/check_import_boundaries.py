@@ -12,6 +12,7 @@ SOURCES = {
     "eaag_control_plane": ROOT / "apps/control-plane/src/eaag_control_plane",
     "eaag_persistence": ROOT / "packages/persistence/src/eaag_persistence",
     "eaag_identity_adapters": ROOT / "packages/identity-adapters/src/eaag_identity_adapters",
+    "eaag_policy_engine": ROOT / "packages/policy-engine/src/eaag_policy_engine",
 }
 
 
@@ -69,12 +70,42 @@ def violations(module: str, imports: set[str]) -> list[str]:
             "eaag_application",
             "argon2",
         },
+        "eaag_policy_engine": {"eaag_policy_engine", "eaag_domain", "eaag_application"},
     }[layer]
     if module == "eaag_control_plane.postgresql_test":
         allowed = allowed | {"sqlalchemy"}
     failures: list[str] = []
     for target in sorted(imports):
         root = target.split(".")[0]
+        if layer == "eaag_policy_engine" and root == "eaag_application":
+            if (
+                not (
+                    module == "eaag_policy_engine.information"
+                    and target
+                    in {
+                        "eaag_application.context.service",
+                        "eaag_application.identity.session_ports",
+                    }
+                )
+                and target != "eaag_application.policy.ports"
+            ):
+                failures.append(f"{module} -> {target}: policy adapter may use owned ports only")
+        if (
+            root == "eaag_policy_engine"
+            and layer == "eaag_control_plane"
+            and module != ("eaag_control_plane.policy_test")
+        ):
+            failures.append(f"{module} -> {target}: policy adapters outside explicit test host")
+        if layer == "eaag_policy_engine" and root in {
+            "socket",
+            "subprocess",
+            "urllib",
+            "http",
+            "sqlite3",
+            "pathlib",
+            "os",
+        }:
+            failures.append(f"{module} -> {target}: reference policy side-effect boundary")
         if layer == "eaag_persistence" and target.startswith("eaag_application."):
             if target not in {
                 "eaag_application.organizations.ports",

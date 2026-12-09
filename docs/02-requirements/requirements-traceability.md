@@ -1,5 +1,19 @@
 # Requirements Traceability
 
+Slice05.2/05.2.1 [final validation](../13-development/phase-01-slice-05-2-final-validation-report.md)
+maps the isolated policy subset to successful actual user validation (509 combined tests) and the
+[closeout assertion review](../slice-05-2-closeout-integration-assertion-review.json). This is not
+full AC-PDP-001 job/runtime/delivery/row/column/AI/BI acceptance or production audit; P1-010 and
+FR-PDP-001 production completion remain open. The two real-resolver integration tests verify the
+isolated boundary; one diagnostic-marker limitation is documented, not a security gap.
+
+FR-PDP-001, FR-POLICY-001..003 and partial AC-POLICY-001..003 / SEC-POLICY-001 /
+SEC-TENANT-001: [Slice05.2 report](../13-development/phase-01-slice-05-2-report.md) and
+[semantic acceptance](../slice-05-2-semantic-acceptance.json) map the implemented isolated
+policy subset to actual offline tests. This is not full AC-PDP-001 job/runtime/delivery/row/
+column/AI/BI acceptance, production audit or full P1-010 completion. Unknown/indeterminate/
+unsupported paths prevent the synthetic effect; general policy semantics remain Proposed.
+
 FR-CONTEXT-001 and partial AC-CONTEXT-001/002: [Slice05.1 final review](../13-development/phase-01-slice-05-1-final-validation-report.md)
 maps actual user378/378 evidence to isolated local human organization/workspace resolution,
 exact eligibility/revalidation and owning-organization continuity. All previous283/342/355 IDs

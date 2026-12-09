@@ -1,0 +1,67 @@
+{
+  "testsRun": 7,
+  "testsPassed": 7,
+  "discoveredTestIds": [
+    "test_policy_selection.CompositionTests.test_absence_zero_invalid_values_and_no_unlimited_default",
+    "test_policy_selection.CompositionTests.test_commutativity_associativity_idempotence_and_monotonicity",
+    "test_policy_selection.CompositionTests.test_composed_limit_cannot_lose_or_weaken_bound",
+    "test_policy_selection.CompositionTests.test_conflicting_duplicate_identity_rejects",
+    "test_policy_selection.CompositionTests.test_minimum_and_all_contributing_references_preserved",
+    "test_policy_selection.CompositionTests.test_unsupported_families_empty_sets_and_unknown_parameters_not_implemented",
+    "test_policy_selection.CompositionTests.test_wrong_property_units_scope_action_resource_or_phase_reject"
+  ],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "safeDiagnostics": [
+    {
+      "testIdentifier": "test_policy_selection.CompositionTests.test_absence_zero_invalid_values_and_no_unlimited_default",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.CompositionTests.test_commutativity_associativity_idempotence_and_monotonicity",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.CompositionTests.test_composed_limit_cannot_lose_or_weaken_bound",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.CompositionTests.test_conflicting_duplicate_identity_rejects",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.CompositionTests.test_minimum_and_all_contributing_references_preserved",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.CompositionTests.test_unsupported_families_empty_sets_and_unknown_parameters_not_implemented",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_selection.CompositionTests.test_wrong_property_units_scope_action_resource_or_phase_reject",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    }
+  ],
+  "exitCode": 0,
+  "scope": "Isolated policy foundation; user PostgreSQL opt-in=False",
+  "command": "scripts/run_slice0521_tests.py --suite obligations --output docs/slice-05-2-1-obligations-results.json",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "win32"
+  }
+}

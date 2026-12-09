@@ -1,0 +1,863 @@
+{
+  "scope": "Isolated subset only",
+  "semantics": [
+    {
+      "semanticId": "S0521-001",
+      "approvedDecisions": [
+        "D04",
+        "D08"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.ActionRegistryTests.test_existing_mapping_is_isolated_only_not_enabled",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-002",
+      "approvedDecisions": [
+        "D04",
+        "D08"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.ActionRegistryTests.test_known_analytics_declaration_does_not_register_executable_mapping",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-003",
+      "approvedDecisions": [
+        "D04",
+        "D08"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.ActionRegistryTests.test_registry_cannot_supply_missing_fact_scope_resource_or_capability",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-004",
+      "approvedDecisions": [
+        "D04",
+        "D08"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.ActionRegistryTests.test_unknown_action_mapping_and_activation_injection_rejected",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-005",
+      "approvedDecisions": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CombiningTests.test_caller_cannot_assert_completeness_or_omit_restriction",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-006",
+      "approvedDecisions": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CombiningTests.test_complete_empty_set_has_no_grant",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-007",
+      "approvedDecisions": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CombiningTests.test_constraint_satisfaction_alone_cannot_authorize",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-008",
+      "approvedDecisions": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CombiningTests.test_exact_permission_candidates_still_required",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-009",
+      "approvedDecisions": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CombiningTests.test_explicit_deny_overrides_other_revision_permit",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-010",
+      "approvedDecisions": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CombiningTests.test_explicit_organization_constraint_restricts_workspace_grant",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-011",
+      "approvedDecisions": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CombiningTests.test_foreign_organization_and_sibling_constraints_reject",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-012",
+      "approvedDecisions": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CombiningTests.test_grant_without_restrictions_reaches_synthetic_operation",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-013",
+      "approvedDecisions": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CombiningTests.test_indeterminate_mandatory_constraint_blocks_grant",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-014",
+      "approvedDecisions": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CombiningTests.test_manifest_target_cannot_change_invocation",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-015",
+      "approvedDecisions": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CombiningTests.test_missing_revision_is_incomplete_not_empty",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-016",
+      "approvedDecisions": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CombiningTests.test_multiple_grants_and_constraints_combine_deterministically",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-017",
+      "approvedDecisions": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CombiningTests.test_organization_or_platform_grant_cannot_inherit",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-018",
+      "approvedDecisions": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CombiningTests.test_ownership_does_not_imply_applicability",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-019",
+      "approvedDecisions": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CombiningTests.test_positive_requirement_cannot_be_omitted_or_reclassified",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-020",
+      "approvedDecisions": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CombiningTests.test_unavailable_source_is_failure_not_no_policy",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-021",
+      "approvedDecisions": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CombiningTests.test_unknown_category_and_multiple_revisions_of_one_policy_reject",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-022",
+      "approvedDecisions": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CombiningTests.test_violated_higher_level_constraint_blocks_narrower_grant",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-023",
+      "approvedDecisions": [
+        "D03"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CompositionTests.test_absence_zero_invalid_values_and_no_unlimited_default",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-024",
+      "approvedDecisions": [
+        "D03"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CompositionTests.test_commutativity_associativity_idempotence_and_monotonicity",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-025",
+      "approvedDecisions": [
+        "D03"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CompositionTests.test_composed_limit_cannot_lose_or_weaken_bound",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-026",
+      "approvedDecisions": [
+        "D03"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CompositionTests.test_conflicting_duplicate_identity_rejects",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-027",
+      "approvedDecisions": [
+        "D03"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CompositionTests.test_minimum_and_all_contributing_references_preserved",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-028",
+      "approvedDecisions": [
+        "D03"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CompositionTests.test_unsupported_families_empty_sets_and_unknown_parameters_not_implemented",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-029",
+      "approvedDecisions": [
+        "D03"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.CompositionTests.test_wrong_property_units_scope_action_resource_or_phase_reject",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-030",
+      "approvedDecisions": [
+        "D06",
+        "D07"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.SelectionPepTests.test_actual_minimum_applied_before_operation",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-031",
+      "approvedDecisions": [
+        "D06",
+        "D07"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.SelectionPepTests.test_concurrent_local_consumption_at_most_one_operation",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-032",
+      "approvedDecisions": [
+        "D06",
+        "D07"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.SelectionPepTests.test_explicit_host_and_canonical_mapping",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-033",
+      "approvedDecisions": [
+        "D06",
+        "D07"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.SelectionPepTests.test_lost_mandatory_obligation_result_is_rejected_by_re_evaluation",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-034",
+      "approvedDecisions": [
+        "D06",
+        "D07"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.SelectionPepTests.test_manifest_change_incompleteness_or_capability_loss_after_issuance_blocks",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    },
+    {
+      "semanticId": "S0521-035",
+      "approvedDecisions": [
+        "D06",
+        "D07"
+      ],
+      "canonicalContract": "docs/06-contracts/policy-dsl.md; schemas/policies/decision.schema.json",
+      "requirements": "FR-PDP-001; FR-POLICY-001..003; SEC-TENANT-001; SEC-POLICY-001",
+      "implementation": [
+        "eaag_domain.policy",
+        "eaag_policy_engine.reference",
+        "eaag_application.policy.service"
+      ],
+      "applicablePolicyType": "Typed complete selection: exact grant / positive mandatory constraint",
+      "inputPreconditions": "Trusted resolver input, exact target, complete manifest, immutable revision, bounded facts",
+      "ruleOutcomes": "permit/deny/not-applicable/indeterminate; constraint satisfaction never grants",
+      "combinedEffect": "Explicit deny wins, missing/unknown blocks, scoped grant and current candidate required",
+      "obligationComposition": "Same-target max-rows minimum; preserve contributing policy references; incompatible denies",
+      "enforcementResult": "Only valid origin-bound single-use current Allow may invoke composed synthetic operation",
+      "testIdentifier": "test_policy_selection.SelectionPepTests.test_synthetic_application_failure_and_audit_outage_prevent_operation",
+      "evidenceStatus": "Passed offline",
+      "evidence": "docs/slice-05-2-1-offline-results.json",
+      "limitations": "No production activation or distributed replay/TOCTOU/durable audit guarantee"
+    }
+  ],
+  "unsupported": [
+    "Platform/resource policy levels",
+    "Analytics action mappings",
+    "Other obligation families",
+    "General multi-permit rules inside legacy revision profile",
+    "Production selection/epochs/resources/audit/PEPs"
+  ]
+}

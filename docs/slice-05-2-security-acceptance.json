@@ -1,0 +1,128 @@
+{
+  "scope": "Offline synthetic security corpus only",
+  "controls": [
+    {
+      "semanticId": "S052-006",
+      "behavior": "unknown-safety",
+      "tests": [
+        "test_policy_domain.ExpressionTests.test_missing_and_null_comparisons_are_indeterminate",
+        "test_policy_domain.ExpressionTests.test_negation_or_cannot_hide_missing_facts",
+        "test_policy_service.PolicyServiceTests.test_missing_required_facts_cannot_allow_via_not_exists"
+      ],
+      "result": "Passed offline",
+      "limitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-009",
+      "behavior": "tenant-isolation",
+      "tests": [
+        "test_policy_service.PolicyServiceTests.test_foreign_organization_policy_cannot_allow",
+        "test_policy_service.PolicyServiceTests.test_sibling_workspace_policy_cannot_allow",
+        "test_policy_service.PolicyServiceTests.test_foreign_resource_and_missing_resource_block",
+        "test_policy_service.PolicyServiceTests.test_workspace_positive_requires_independent_membership"
+      ],
+      "result": "Passed offline",
+      "limitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-016",
+      "behavior": "capability-enforcement",
+      "tests": [
+        "test_policy_service.EnforcementTests.test_capability_missing_or_lost_blocks",
+        "test_policy_service.EnforcementTests.test_unsupported_enforcement_point_fails_closed",
+        "test_policy_service.EnforcementTests.test_valid_max_rows_preserved_and_enforced",
+        "test_policy_service.EnforcementTests.test_max_rows_blocks_before_synthetic_invocation"
+      ],
+      "result": "Passed offline",
+      "limitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-017",
+      "behavior": "trusted-context",
+      "tests": [
+        "test_policy_service.PolicyServiceTests.test_unissued_serialized_or_manually_resolved_context_cannot_authenticate",
+        "test_policy_service.PolicyServiceTests.test_client_attribute_injection_has_no_api",
+        "test_policy_service.PolicyServiceTests.test_delegation_has_no_supported_invocation_api"
+      ],
+      "result": "Passed offline",
+      "limitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-018",
+      "behavior": "freshness",
+      "tests": [
+        "test_policy_service.PolicyServiceTests.test_expired_authentication_denies_before_evaluation",
+        "test_policy_service.EnforcementTests.test_expired_decision_cannot_execute",
+        "test_policy_service.EnforcementTests.test_audit_delay_cannot_extend_decision_expiration",
+        "test_policy_service.EnforcementTests.test_revalidation_does_not_extend_original_decision_expiry"
+      ],
+      "result": "Passed offline",
+      "limitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-019",
+      "behavior": "decision-binding",
+      "tests": [
+        "test_policy_service.EnforcementTests.test_opaque_unissued_and_foreign_handles_reject",
+        "test_policy_service.EnforcementTests.test_single_use_handle_cannot_replay",
+        "test_policy_service.EnforcementTests.test_binding_changes_and_equal_request_clone_reject",
+        "test_policy_service.EnforcementTests.test_authentication_binding_cannot_be_substituted",
+        "test_policy_service.EnforcementTests.test_actor_subject_substitution_after_issuance_rejects",
+        "test_policy_service.EnforcementTests.test_workspace_scope_and_resource_revision_substitution_reject"
+      ],
+      "result": "Passed offline",
+      "limitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-020",
+      "behavior": "revalidation",
+      "tests": [
+        "test_policy_service.EnforcementTests.test_revocation_between_evaluation_and_enforcement",
+        "test_policy_service.EnforcementTests.test_membership_revocation_between_evaluation_and_enforcement",
+        "test_policy_service.EnforcementTests.test_role_assignment_change_between_evaluation_and_enforcement",
+        "test_policy_service.EnforcementTests.test_policy_revocation_and_resource_change_reject"
+      ],
+      "result": "Passed offline",
+      "limitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-021",
+      "behavior": "audit-gate",
+      "tests": [
+        "test_policy_service.PolicyServiceTests.test_audit_failure_prevents_decision_issuance",
+        "test_policy_service.EnforcementTests.test_enforcement_audit_failure_blocks_operation"
+      ],
+      "result": "Passed offline",
+      "limitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-022",
+      "behavior": "failure-distinction",
+      "tests": [
+        "test_policy_service.PolicyServiceTests.test_dependency_outage_is_failure_not_ordinary_deny",
+        "test_policy_service.PolicyServiceTests.test_invalid_facts_are_indeterminate",
+        "test_policy_service.PolicyServiceTests.test_unexpected_evaluator_error_is_sanitized_failure",
+        "test_policy_service.PolicyServiceTests.test_unexpected_information_adapter_error_is_not_an_ordinary_denial",
+        "test_policy_service.PolicyServiceTests.test_invalid_evaluator_response_is_failure"
+      ],
+      "result": "Passed offline",
+      "limitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-024",
+      "behavior": "architecture",
+      "tests": [
+        "test_policy_boundaries.PolicyBoundaryTests.test_policy_domain_cannot_import_framework_engine_or_effects",
+        "test_policy_boundaries.PolicyBoundaryTests.test_policy_application_uses_ports_not_concrete_adapters",
+        "test_policy_boundaries.PolicyBoundaryTests.test_reference_adapter_cannot_reach_foreign_repositories_or_network",
+        "test_policy_boundaries.PolicyBoundaryTests.test_production_composition_rejects_before_accessing_dependencies",
+        "test_policy_boundaries.PolicyBoundaryTests.test_new_graph_preserves_all_boundaries"
+      ],
+      "result": "Passed offline",
+      "limitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    }
+  ],
+  "productionEnabled": false,
+  "postgresqlExecuted": false,
+  "validationIssuesClosed": []
+}

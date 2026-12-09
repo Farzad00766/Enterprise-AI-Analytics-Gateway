@@ -14,7 +14,12 @@ src/eaag_policy_engine/ with explicit public ports; shared-ui uses src/component
 
 ## Implementation status
 
-P0 specification only; adapter libraries remain provisional. No production implementation exists here.
+Slice05.2 supplies standard-library reference adapters under src/eaag_policy_engine for
+the existing development distribution, not a standalone service. Pure values live in
+eaag_domain.policy; application ports/orchestration in eaag_application.policy. No external
+engine, production policy administration or protected runtime is activated. See the
+[isolated design](../../docs/13-development/slice-05-2-policy-foundation.md) and
+[implementation report](../../docs/13-development/phase-01-slice-05-2-report.md).
 
 ## Specification and acceptance
 

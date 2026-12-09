@@ -1,10 +1,23 @@
 # Phase-based architecture readiness gates
 
+Current Slice05.2/05.2.1 [final validation closeout](phase-01-slice-05-2-final-validation-report.md):
+isolated Central Policy Engine subset is ready for architecture-owner isolated acceptance and
+pre-commit review after actual user validation (2/2 integration,133/133 PostgreSQL,509/509 combined).
+P1-010 and prerequisites remain Partial; all VAL issues Open; protected runtime disabled. The two
+new real-resolver integration tests passed; one non-blocking diagnostic-marker limitation is
+documented, not a security gap.
+
+Current Slice05.2: [isolated policy evidence](phase-01-slice-05-2-report.md) adds341 passing
+offline tests and retains378 historical identifiers in472 discovery. P1-010 Partial, not
+Complete; P1-009/prerequisites Partial. [Material policy decisions](slice-05-2-policy-decisions.md)
+remain Proposed; multi-level combining, analytics mappings, production obligations/resource
+facts/audit/effect boundaries remain blocked. No VAL issue is closed or protected runtime enabled.
+
 Slice05.1 [final evidence review](phase-01-slice-05-1-final-validation-report.md) confirms
 user378/378 tests (247 offline +131 PostgreSQL), successful workspace/privilege controls and
 clean Foundation at applied s051_001. Ready for architecture-owner **isolated acceptance
 and pre-commit review**, not gate closure or production approval.
-VAL-001/002/006/013/016/017 remain open; P1-010 is not started; protected runtime stays disabled.
+VAL-001/002/006/013/016/017 remain open; P1-010's current Partial state is scoped above.
 
 Status reflects actual evidence, not document counts. No production runtime exists.
 
@@ -23,7 +36,7 @@ Slice05.1 validates the named local human organization/workspace context and con
 scenarios only. Original283/342/355 IDs are retained. The final review supersedes earlier
 unexecuted/pending Slice05.1 assessments, not the original gate criteria. Context facts are
 not final Allow; no production PDP/PEP, resource authorization, independent workspace coverage
-or revocation SLO is established. P1-009/prerequisites remain Partial; P1-010 is Not started.
+or revocation SLO is established. P1-009/prerequisites remain Partial; P1-010 is Partial now.
 
 Historical Slice04.1 closeout assessment follows; its ADR-060 Proposed wording records that
 earlier point in time. ADR-060 is now Accepted only within its explicit limited direction.

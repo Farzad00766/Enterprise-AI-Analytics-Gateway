@@ -1,0 +1,80 @@
+{
+  "owner": "Data Governance",
+  "task": "P1-010 \u2014 Policy abstraction and typed validator",
+  "inputs": [
+    {
+      "path": "schemas/policies/policy.schema.json",
+      "sha256": "3a52f251f663a5c751e4429e8176bb26f1602cba441275fb18bf96ad9b910df8"
+    },
+    {
+      "path": "schemas/policies/expression.schema.json",
+      "sha256": "18deaba8dbebd7a9b1c3e28b0e3eeda3b4bec7d18ea7b2b6bc8152ec2ec30980"
+    },
+    {
+      "path": "schemas/policies/decision.schema.json",
+      "sha256": "bbeb9db54ce97cdd6216beceb93965befdb162b94d087a42a9600357f876d6e4"
+    },
+    {
+      "path": "schemas/platform/foundation.schema.json",
+      "sha256": "c1386c124d732dcd836702f36afdd72fbf1da6db84394b8e0486a315f30a5c6a"
+    },
+    {
+      "path": "packages/contracts/openapi/platform-foundation.yaml",
+      "sha256": "121c65d2ebcdcd7a25cc584155d7f60210e65ea8e4f8ab89e0ba571ec402265a"
+    },
+    {
+      "path": "docs/06-contracts/policy-dsl.md",
+      "sha256": "40fc2e5115b8ada84ab4164b90669d26eaf7457496fdacf48067b1e7785c518d"
+    },
+    {
+      "path": "docs/06-contracts/platform-foundation.md",
+      "sha256": "48c756e061285217cbf06195d00d0458f51bfbb2614da7a46973d520f701b619"
+    },
+    {
+      "path": "docs/06-contracts/tenant-context.md",
+      "sha256": "1dad5de79dcb8789c2fe030a68caf19cb3449f56cc58471b1b315dd1d8b71229"
+    },
+    {
+      "path": "docs/06-contracts/audit-event.md",
+      "sha256": "b662b5277ae05b54c9a55bee16c7cda5cb6dd8946566a7afb2a04bb6a1fbe183"
+    },
+    {
+      "path": "docs/05-subsystems/policy-engine.md",
+      "sha256": "8a8d3662d1479eb29a2782b121b5149ff8ec1f87f36ea4a6b31b7fab562362ea"
+    },
+    {
+      "path": "packages/domain/src/eaag_domain/governance/__init__.py",
+      "sha256": "94dfdcc5ddd651bf0e97eda3378dddd2c49c31ed996890dffa85b502ab545eda"
+    }
+  ],
+  "publicContractsChanged": false,
+  "implementedMappings": [
+    "Policy single-rule subset",
+    "Expression supported operators",
+    "Decision Response five outcomes",
+    "max-rows Obligation",
+    "existing Scope/ResourceReference"
+  ],
+  "notImplemented": [
+    "Decision Request transport/admin-to-analytics action gap",
+    "Policy management/publication endpoints",
+    "Platform/resource facts and source rights",
+    "Multi-revision restrictive combining",
+    "General obligation composition"
+  ],
+  "internalTypes": [
+    "PolicyDefinition",
+    "Rule",
+    "PolicyRevision",
+    "Attribute",
+    "Operand",
+    "Expression",
+    "Facts",
+    "Invocation",
+    "ResourceFacts",
+    "Evaluation",
+    "Decision",
+    "IssuedDecision"
+  ],
+  "missingSemantics": "docs/13-development/slice-05-2-policy-decisions.md"
+}

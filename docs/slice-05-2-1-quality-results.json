@@ -1,0 +1,84 @@
+[
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "ruff",
+      "check"
+    ],
+    "exitCode": 0,
+    "output": "All checks passed!\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "ruff",
+      "check",
+      "tests/integration/policy",
+      "scripts/run_slice0521_tests.py"
+    ],
+    "exitCode": 0,
+    "output": "All checks passed!\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "ruff",
+      "format",
+      "--check"
+    ],
+    "exitCode": 0,
+    "output": "143 files already formatted\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "ruff",
+      "format",
+      "--check",
+      "tests/integration/policy"
+    ],
+    "exitCode": 0,
+    "output": "warning: No Python files found under the given path(s)\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "mypy"
+    ],
+    "exitCode": 0,
+    "output": "Success: no issues found in 106 source files\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "mypy",
+      "scripts/run_slice0521_tests.py"
+    ],
+    "exitCode": 0,
+    "output": "Success: no issues found in 1 source file\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "scripts/check_import_boundaries.py"
+    ],
+    "exitCode": 0,
+    "output": "{\n  \"modules\": 78,\n  \"violations\": []\n}\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exitCode": 0,
+    "output": "No broken requirements found.\n"
+  }
+]

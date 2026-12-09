@@ -17,7 +17,9 @@ def main() -> int:
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     output = (ROOT / args.output).resolve()
-    if output.parent != ROOT / "docs" or not output.name.startswith("slice-05-1-remediation-"):
+    if output.parent != ROOT / "docs" or not output.name.startswith(
+        ("slice-05-1-remediation-", "slice-05-2-1-")
+    ):
         parser.error("Choose a Slice05.1 remediation report in docs")
     if output.exists():
         parser.error("Evidence exists; choose a fresh output")

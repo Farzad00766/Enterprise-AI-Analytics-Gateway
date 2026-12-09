@@ -1,5 +1,16 @@
 # Technical validation coverage — VAL-001 through VAL-019
 
+Slice05.2/05.2.1 final closeout adds [successful actual user validation](phase-01-slice-05-2-final-validation-report.md):
+2/2 focused policy integration,133/133 PostgreSQL,509/509 combined, zero failures/errors/skips.
+VAL-006 gains isolated semantic, obligation and real-resolver integration evidence; production
+PEP/row-column/epoch/outage/revocation guarantees, durable audit and external-engine conformance
+remain unverified. No issue is closed.
+
+Slice05.2 adds [typed/reference policy evidence](phase-01-slice-05-2-report.md):341 offline
+passes,24 traceable semantic rows, isolated synthetic obligation/PEP tests, all378 historical
+IDs preserved in472 discovery; no DB test execution. This is not production policy combining,
+resource/source authority, external-engine conformance, revocation SLO or gate closure.
+
 Slice05.1 [final user evidence review](phase-01-slice-05-1-final-validation-report.md) contributes
 378 passing tests, including131 PostgreSQL and the named privilege/revalidation/continuity
 scenarios. VAL-006 receives trusted-input and isolated continuity evidence, not production
@@ -107,6 +118,14 @@ implemented but pending user execution. Original evidence, status and gates belo
 
 ## VAL-006 — Policy enforcement design
 
+Current isolated implementation: [Slice05.2 report](phase-01-slice-05-2-report.md),
+[semantic matrix](../slice-05-2-semantic-acceptance.json) and
+[Proposed decisions](slice-05-2-policy-decisions.md). Deterministic bounded single-revision
+reference evaluation, typed facts, supported max-rows synthetic capability and one-use local
+enforcement are tested. Full mandatory constraint selection/combining, analytics action
+catalogue, real resource/PEP/audit adapters, policy epochs, external evaluator comparison and
+transaction-bound production revocation remain missing. VAL-006 stays Open.
+
 Slice 04.1 [final evidence review](phase-01-slice-04-1-final-validation-report.md) confirms
 283 passing tests, including106 real PostgreSQL integration cases and20 coordination cases.
 Authoritative eligibility, cross-context administrator races, actual local bootstrap,
@@ -130,7 +149,7 @@ not full Policy Engine acceptance: [report](phase-01-slice-04-report.md),
 
 **Required decision:** Review restrictive composition, trusted attributes, enforceable obligations, lease/revocation and evaluator port. **Required tests:** Compare basic evaluator/OPA; REST/MCP/query/pipeline/AI/BI denials, concurrent policies, stale context, revocation mid-run, cache invalidation, row/column masks/destination/unknown obligation tests.
 
-**Available evidence:** Existing foundation design plus Phase 0.1 structural contracts; see baseline/current validation outputs. No product runtime evidence. **Missing evidence:** Schemas/examples and enforcement matrix only; no runtime evaluator or negative integration evidence.
+**Available evidence:** Foundation design/structural contracts plus the scoped Slice05.2 offline evaluator/security matrix above. **Missing evidence:** Production evaluator/PEPs, complete restrictive combining and obligation enforcement, revocation/epoch integration and external-engine conformance; no production runtime evidence.
 
 **Implementation dependencies:** Owning context contracts and reviewed dependency/security adapter choices; retain original gate: Before protected execution. **Resolution criteria:** Required decision explicitly reviewed and original required evidence plus listed tests actually executed/approved; documentation/schema validation alone is insufficient.
 

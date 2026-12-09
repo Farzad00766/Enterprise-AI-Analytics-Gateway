@@ -1,11 +1,25 @@
 # Phase 1 dependency-ordered backlog
 
+Slice05.2/05.2.1 closeout: actual user validation passed focused2/2, PostgreSQL133/133 and
+combined509/509 with zero failures/errors/skips; all378 published and472 prior IDs retained.
+Ready for architecture-owner isolated acceptance and pre-commit review, subject to two documented
+non-blocking limitations (diagnostic marker and inferred persisted-membership state) in the
+[final validation report](phase-01-slice-05-2-final-validation-report.md). P1-010 and
+prerequisites remain Partial; production gates and protected runtime unchanged.
+
+Slice05.2 current disposition: **P1-010 Partially complete**, isolated policy domain/typed
+validator/reference PDP and synthetic PEP only. Actual341/341 offline tests pass; all378
+historical IDs remain in472 discovered tests (131 PostgreSQL tests not rerun). See the
+[implementation report](phase-01-slice-05-2-report.md) and
+[Proposed semantic decisions](slice-05-2-policy-decisions.md). Production/protected runtime
+disabled; all VAL gates remain Open. The Slice05.1 acceptance scope below is preserved.
+
 Slice05.1 closeout: implemented and validated **within its isolated scope**, based on actual
 user378/378 regression (247 offline +131 PostgreSQL), four workspace and three privilege
 controls,25 context PostgreSQL tests and clean Foundation. All283/342/355 prior IDs remain.
 See the [final review](phase-01-slice-05-1-final-validation-report.md). Recommended for
 architecture-owner isolated acceptance/pre-commit review, not production acceptance.
-P1-009 and prerequisites remain Partial; P1-010 Not started; protected runtime disabled.
+P1-009 and prerequisites remain Partial; P1-010 is now Partial under Slice05.2; runtime disabled.
 
 Slice 04.1 closeout: **Successfully validated within its authorized isolated scope**;
 user evidence confirms283 passing tests (177 non-DB +106 PostgreSQL), zero failures/errors/
@@ -19,7 +33,7 @@ resolver and owning-scope continuity now have successful user PostgreSQL evidenc
 The original workspace fixture/continuity failures remain preserved as historical evidence;
 the final review supersedes their pending-validation disposition only. P1-009 remains
 Partial overall, not complete or production-approved.
-P1-010 remains **Not started** and requires a separate authorized task.
+P1-010 has now started only under the separately authorized isolated Slice05.2 scope.
 
 Status: Current Slice05.1/04.1 dispositions above supersede the historical slice summaries below; no production task is automatically completed. Ordering separates pure domain work, isolated security spikes and protected enablement. No dates, budgets or capacity assumptions. Each task references the [normative contracts](../06-contracts/platform-foundation.md), [OpenAPI](../../packages/contracts/openapi/platform-foundation.yaml), [issue coverage](technical-validation-coverage.md) and [Definition of Done](definition-of-done.md).
 
@@ -190,6 +204,13 @@ is recommended for owner review; no production or full P1-009 completion is asse
 **Security:** no effect enablement before applicable VAL-006/013/016/017 evidence; fake ports deny by default. **Definition of Done:** deliverables reviewed, named positive/negative tests actually run, scope/traceability updated, missing evidence recorded; no automatic commit/push.
 
 ## P1-010 — Policy abstraction and typed validator
+
+**Current disposition:** Partially complete. Typed policy/revision/expression/decision/obligation
+contracts, reference evaluation and resolver-backed isolated enforcement are implemented and
+tested offline. No production governance mutation authority is replaced. Multi-level selection/
+combining, obligation algebra, analytics action mappings, production resource/PIP/PEP/audit,
+candidate external-engine conformance and revocation/effect guarantees remain incomplete.
+See the [report](phase-01-slice-05-2-report.md). No full acceptance/Definition of Done closure.
 
 **Owner:** Data Governance. **Objective:** Specify trusted PAP/PIP/PDP/PEP adapter contracts.
 

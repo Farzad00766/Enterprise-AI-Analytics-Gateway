@@ -152,6 +152,7 @@ class ImportBoundaryTests(unittest.TestCase):
         graph, _ = CHECKER.inspect_graph()
         code = (
             "import importlib,json,socket,sys; from unittest.mock import patch; "
+            "sys.path.insert(0,sys.argv[2]); "
             "guard=patch.object(socket,'socket',"
             "side_effect=AssertionError('No network on import')); "
             "guard.start(); [importlib.import_module(name) for name in json.loads(sys.argv[1])]; "
@@ -181,6 +182,7 @@ class ImportBoundaryTests(unittest.TestCase):
                         and not name.startswith("eaag_identity_adapters")
                     ]
                 ),
+                str(ROOT / "packages/policy-engine/src"),
             ],
             capture_output=True,
             text=True,

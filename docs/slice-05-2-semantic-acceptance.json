@@ -1,0 +1,474 @@
+{
+  "scope": "Isolated implemented semantics, not production acceptance",
+  "semantics": [
+    {
+      "semanticId": "S052-001",
+      "behavior": "typed-policy",
+      "contractReferences": "FR-POLICY-001; policy.schema.json",
+      "inputPreconditions": "Validated identity, ownership, rule targets",
+      "ruleOutcome": "Malformed policy cannot enter evaluation",
+      "finalDecisionBehavior": "Malformed policy cannot enter evaluation",
+      "missingFactBehavior": "Required absence/null or type invalidity cannot allow; optional exists is explicit",
+      "conflictBehavior": "Explicit deny wins in supported single revision; other composition unsupported/non-allow",
+      "obligationBehavior": "One max-rows only; mandatory capabilities checked; no silent drop or speculative merging",
+      "testIdentifiers": [
+        "test_policy_domain.PolicyDomainTests.test_identity_and_owner_validation",
+        "test_policy_domain.PolicyDomainTests.test_duplicate_rules_and_unknown_effect_rejected",
+        "test_policy_domain.PolicyDomainTests.test_rule_target_uniqueness_and_types"
+      ],
+      "evidenceStatus": "Executed offline; passed in 341-test regression",
+      "evidence": "docs/slice-05-2-offline-results.json",
+      "remainingLimitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-002",
+      "behavior": "immutable-revision",
+      "contractReferences": "ADR-036; platform-foundation.md",
+      "inputPreconditions": "Explicit pinned immutable ResourceReference",
+      "ruleOutcome": "No mutable/duplicate revision replacement",
+      "finalDecisionBehavior": "No mutable/duplicate revision replacement",
+      "missingFactBehavior": "Required absence/null or type invalidity cannot allow; optional exists is explicit",
+      "conflictBehavior": "Explicit deny wins in supported single revision; other composition unsupported/non-allow",
+      "obligationBehavior": "One max-rows only; mandatory capabilities checked; no silent drop or speculative merging",
+      "testIdentifiers": [
+        "test_policy_domain.PolicyDomainTests.test_revision_and_definition_are_immutable",
+        "test_policy_service.PolicyServiceTests.test_duplicate_revision_and_invalid_reference_rejected"
+      ],
+      "evidenceStatus": "Executed offline; passed in 341-test regression",
+      "evidence": "docs/slice-05-2-offline-results.json",
+      "remainingLimitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-003",
+      "behavior": "bounded-work",
+      "contractReferences": "policy-dsl.md typed grammar guardrails",
+      "inputPreconditions": "Finite validated expression trees and selections",
+      "ruleOutcome": "Reject depth/node/width/literal/rule/ledger overflow",
+      "finalDecisionBehavior": "Reject depth/node/width/literal/rule/ledger overflow",
+      "missingFactBehavior": "Required absence/null or type invalidity cannot allow; optional exists is explicit",
+      "conflictBehavior": "Explicit deny wins in supported single revision; other composition unsupported/non-allow",
+      "obligationBehavior": "One max-rows only; mandatory capabilities checked; no silent drop or speculative merging",
+      "testIdentifiers": [
+        "test_policy_domain.PolicyDomainTests.test_expression_depth_boundaries",
+        "test_policy_domain.PolicyDomainTests.test_total_nodes_and_boolean_width",
+        "test_policy_domain.PolicyDomainTests.test_literal_boundary_values",
+        "test_policy_domain.PolicyDomainTests.test_total_policy_work_and_rule_limit",
+        "test_policy_service.EnforcementTests.test_outstanding_local_handles_are_bounded"
+      ],
+      "evidenceStatus": "Executed offline; passed in 341-test regression",
+      "evidence": "docs/slice-05-2-offline-results.json",
+      "remainingLimitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-004",
+      "behavior": "typed-comparisons",
+      "contractReferences": "expression.schema.json; policy-dsl.md",
+      "inputPreconditions": "Compatible strict operand types",
+      "ruleOutcome": "eq/ne/in/not_in deterministic; no implicit coercion",
+      "finalDecisionBehavior": "eq/ne/in/not_in deterministic; no implicit coercion",
+      "missingFactBehavior": "Required absence/null or type invalidity cannot allow; optional exists is explicit",
+      "conflictBehavior": "Explicit deny wins in supported single revision; other composition unsupported/non-allow",
+      "obligationBehavior": "One max-rows only; mandatory capabilities checked; no silent drop or speculative merging",
+      "testIdentifiers": [
+        "test_policy_domain.ExpressionTests.test_equality_inequality_membership_positive_negative",
+        "test_policy_domain.PolicyDomainTests.test_operator_operand_type_validation",
+        "test_policy_domain.PolicyDomainTests.test_literal_types_no_coercion"
+      ],
+      "evidenceStatus": "Executed offline; passed in 341-test regression",
+      "evidence": "docs/slice-05-2-offline-results.json",
+      "remainingLimitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-005",
+      "behavior": "boolean-and-presence",
+      "contractReferences": "policy-dsl.md",
+      "inputPreconditions": "Validated boolean nodes and allowlisted optional attributes",
+      "ruleOutcome": "Conjunction/disjunction/negation; explicit nonnull presence",
+      "finalDecisionBehavior": "Conjunction/disjunction/negation; explicit nonnull presence",
+      "missingFactBehavior": "Required absence/null or type invalidity cannot allow; optional exists is explicit",
+      "conflictBehavior": "Explicit deny wins in supported single revision; other composition unsupported/non-allow",
+      "obligationBehavior": "One max-rows only; mandatory capabilities checked; no silent drop or speculative merging",
+      "testIdentifiers": [
+        "test_policy_domain.ExpressionTests.test_boolean_nested_expressions",
+        "test_policy_domain.ExpressionTests.test_presence_is_explicit_nonnull"
+      ],
+      "evidenceStatus": "Executed offline; passed in 341-test regression",
+      "evidence": "docs/slice-05-2-offline-results.json",
+      "remainingLimitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-006",
+      "behavior": "unknown-safety",
+      "contractReferences": "FR-POLICY-002; policy-dsl.md",
+      "inputPreconditions": "All required facts present; optional absence explicit",
+      "ruleOutcome": "Null/missing comparisons indeterminate; unknown not inverted to Allow",
+      "finalDecisionBehavior": "Null/missing comparisons indeterminate; unknown not inverted to Allow",
+      "missingFactBehavior": "Required absence/null or type invalidity cannot allow; optional exists is explicit",
+      "conflictBehavior": "Explicit deny wins in supported single revision; other composition unsupported/non-allow",
+      "obligationBehavior": "One max-rows only; mandatory capabilities checked; no silent drop or speculative merging",
+      "testIdentifiers": [
+        "test_policy_domain.ExpressionTests.test_missing_and_null_comparisons_are_indeterminate",
+        "test_policy_domain.ExpressionTests.test_negation_or_cannot_hide_missing_facts",
+        "test_policy_service.PolicyServiceTests.test_missing_required_facts_cannot_allow_via_not_exists"
+      ],
+      "evidenceStatus": "Executed offline; passed in 341-test regression",
+      "evidence": "docs/slice-05-2-offline-results.json",
+      "remainingLimitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-007",
+      "behavior": "closed-attributes",
+      "contractReferences": "FR-POLICY-002; decision.schema.json",
+      "inputPreconditions": "Registry owner/origin/type/operation validation",
+      "ruleOutcome": "Unknown attributes/types/operators rejected",
+      "finalDecisionBehavior": "Unknown attributes/types/operators rejected",
+      "missingFactBehavior": "Required absence/null or type invalidity cannot allow; optional exists is explicit",
+      "conflictBehavior": "Explicit deny wins in supported single revision; other composition unsupported/non-allow",
+      "obligationBehavior": "One max-rows only; mandatory capabilities checked; no silent drop or speculative merging",
+      "testIdentifiers": [
+        "test_policy_domain.PolicyDomainTests.test_unknown_attribute_namespace_and_type_rejected",
+        "test_policy_domain.PolicyDomainTests.test_operators_and_arity_are_closed",
+        "test_policy_domain.ExpressionTests.test_bad_fact_types_duplicates_and_unknowns_rejected",
+        "test_policy_domain.PolicyDomainTests.test_contract_parser_rejects_unknown_fields_and_code"
+      ],
+      "evidenceStatus": "Executed offline; passed in 341-test regression",
+      "evidence": "docs/slice-05-2-offline-results.json",
+      "remainingLimitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-008",
+      "behavior": "closed-policy-selection",
+      "contractReferences": "FR-POLICY-003; ADR-036",
+      "inputPreconditions": "Complete fixture-owned explicit reference tuple",
+      "ruleOutcome": "No omission/fallback; revoked or missing revisions cannot grant",
+      "finalDecisionBehavior": "No omission/fallback; revoked or missing revisions cannot grant",
+      "missingFactBehavior": "Required absence/null or type invalidity cannot allow; optional exists is explicit",
+      "conflictBehavior": "Explicit deny wins in supported single revision; other composition unsupported/non-allow",
+      "obligationBehavior": "One max-rows only; mandatory capabilities checked; no silent drop or speculative merging",
+      "testIdentifiers": [
+        "test_policy_service.PolicyServiceTests.test_callers_cannot_omit_configured_constraints",
+        "test_policy_service.EnforcementTests.test_policy_revocation_and_resource_change_reject"
+      ],
+      "evidenceStatus": "Executed offline; passed in 341-test regression",
+      "evidence": "docs/slice-05-2-offline-results.json",
+      "remainingLimitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-009",
+      "behavior": "tenant-isolation",
+      "contractReferences": "SEC-TENANT-001; FR-FOUNDATION-001",
+      "inputPreconditions": "Exact context/resource/policy scope",
+      "ruleOutcome": "Foreign organization/sibling workspace/resource cannot allow",
+      "finalDecisionBehavior": "Foreign organization/sibling workspace/resource cannot allow",
+      "missingFactBehavior": "Required absence/null or type invalidity cannot allow; optional exists is explicit",
+      "conflictBehavior": "Explicit deny wins in supported single revision; other composition unsupported/non-allow",
+      "obligationBehavior": "One max-rows only; mandatory capabilities checked; no silent drop or speculative merging",
+      "testIdentifiers": [
+        "test_policy_service.PolicyServiceTests.test_foreign_organization_policy_cannot_allow",
+        "test_policy_service.PolicyServiceTests.test_sibling_workspace_policy_cannot_allow",
+        "test_policy_service.PolicyServiceTests.test_foreign_resource_and_missing_resource_block",
+        "test_policy_service.PolicyServiceTests.test_workspace_positive_requires_independent_membership"
+      ],
+      "evidenceStatus": "Executed offline; passed in 341-test regression",
+      "evidence": "docs/slice-05-2-offline-results.json",
+      "remainingLimitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-010",
+      "behavior": "action-mapping",
+      "contractReferences": "platform-foundation.md; Governance.PERMISSIONS; decision.schema.json",
+      "inputPreconditions": "Existing exact-scope administrative mappings only",
+      "ruleOutcome": "Unknown analytics mappings deny; no aliases/public enum fabrication",
+      "finalDecisionBehavior": "Unknown analytics mappings deny; no aliases/public enum fabrication",
+      "missingFactBehavior": "Required absence/null or type invalidity cannot allow; optional exists is explicit",
+      "conflictBehavior": "Explicit deny wins in supported single revision; other composition unsupported/non-allow",
+      "obligationBehavior": "One max-rows only; mandatory capabilities checked; no silent drop or speculative merging",
+      "testIdentifiers": [
+        "test_policy_domain.PolicyDomainTests.test_existing_action_mapping_only",
+        "test_policy_service.PolicyServiceTests.test_analytics_action_without_catalogue_mapping_denies",
+        "test_policy_contracts.PolicyContractTests.test_internal_administrative_action_has_no_fabricated_public_request_mapping"
+      ],
+      "evidenceStatus": "Executed offline; passed in 341-test regression",
+      "evidence": "docs/slice-05-2-offline-results.json",
+      "remainingLimitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-011",
+      "behavior": "rbac-plus-abac",
+      "contractReferences": "FR-POLICY-001; FR-PDP-001",
+      "inputPreconditions": "Resolver candidates plus explicit scoped policy condition",
+      "ruleOutcome": "Neither candidate nor policy alone grants without required facts",
+      "finalDecisionBehavior": "Neither candidate nor policy alone grants without required facts",
+      "missingFactBehavior": "Required absence/null or type invalidity cannot allow; optional exists is explicit",
+      "conflictBehavior": "Explicit deny wins in supported single revision; other composition unsupported/non-allow",
+      "obligationBehavior": "One max-rows only; mandatory capabilities checked; no silent drop or speculative merging",
+      "testIdentifiers": [
+        "test_policy_service.PolicyServiceTests.test_explicit_known_candidate_condition_reuses_resolver_permissions",
+        "test_policy_service.PolicyServiceTests.test_unknown_or_wrong_scope_permission_literal_is_invalid_policy",
+        "test_policy_service.PolicyServiceTests.test_policy_permit_without_current_permission_denies",
+        "test_policy_service.PolicyServiceTests.test_candidates_alone_do_not_allow",
+        "test_policy_service.PolicyServiceTests.test_organization_candidates_not_inherited_into_workspace"
+      ],
+      "evidenceStatus": "Executed offline; passed in 341-test regression",
+      "evidence": "docs/slice-05-2-offline-results.json",
+      "remainingLimitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-012",
+      "behavior": "default-and-explicit-deny",
+      "contractReferences": "FR-POLICY-002; SEC-POLICY-001",
+      "inputPreconditions": "Supported single revision and target-matching rules",
+      "ruleOutcome": "No grant not-applicable; applicable explicit deny blocks permit",
+      "finalDecisionBehavior": "No grant not-applicable; applicable explicit deny blocks permit",
+      "missingFactBehavior": "Required absence/null or type invalidity cannot allow; optional exists is explicit",
+      "conflictBehavior": "Explicit deny wins in supported single revision; other composition unsupported/non-allow",
+      "obligationBehavior": "One max-rows only; mandatory capabilities checked; no silent drop or speculative merging",
+      "testIdentifiers": [
+        "test_policy_service.PolicyServiceTests.test_empty_policy_set_is_default_nonallow",
+        "test_policy_service.PolicyServiceTests.test_explicit_deny_precedes_single_permit",
+        "test_policy_service.PolicyServiceTests.test_nonmatching_subject_resource_action_is_not_applicable"
+      ],
+      "evidenceStatus": "Executed offline; passed in 341-test regression",
+      "evidence": "docs/slice-05-2-offline-results.json",
+      "remainingLimitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-013",
+      "behavior": "indeterminate",
+      "contractReferences": "FR-PDP-001; decision.schema.json",
+      "inputPreconditions": "Applicable condition requiring unavailable information",
+      "ruleOutcome": "Indeterminate prevents effect even with another permit",
+      "finalDecisionBehavior": "Indeterminate prevents effect even with another permit",
+      "missingFactBehavior": "Required absence/null or type invalidity cannot allow; optional exists is explicit",
+      "conflictBehavior": "Explicit deny wins in supported single revision; other composition unsupported/non-allow",
+      "obligationBehavior": "One max-rows only; mandatory capabilities checked; no silent drop or speculative merging",
+      "testIdentifiers": [
+        "test_policy_service.PolicyServiceTests.test_unknown_applicable_condition_prevents_other_permit",
+        "test_policy_service.PolicyServiceTests.test_missing_attribute_under_negation_blocks_allow"
+      ],
+      "evidenceStatus": "Executed offline; passed in 341-test regression",
+      "evidence": "docs/slice-05-2-offline-results.json",
+      "remainingLimitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-014",
+      "behavior": "unsupported-composition",
+      "contractReferences": "policy-dsl.md Proposed combining",
+      "inputPreconditions": "Only one selected revision and at most one matching permit",
+      "ruleOutcome": "Multiple revisions/permits fail closed pending owner decision",
+      "finalDecisionBehavior": "Multiple revisions/permits fail closed pending owner decision",
+      "missingFactBehavior": "Required absence/null or type invalidity cannot allow; optional exists is explicit",
+      "conflictBehavior": "Explicit deny wins in supported single revision; other composition unsupported/non-allow",
+      "obligationBehavior": "One max-rows only; mandatory capabilities checked; no silent drop or speculative merging",
+      "testIdentifiers": [
+        "test_policy_service.PolicyServiceTests.test_multiple_revisions_fail_closed_without_proposed_combiner",
+        "test_policy_service.PolicyServiceTests.test_multiple_permit_composition_is_not_invented",
+        "test_policy_service.PolicyServiceTests.test_reordered_equivalent_rules_produce_same_semantics"
+      ],
+      "evidenceStatus": "Executed offline; passed in 341-test regression",
+      "evidence": "docs/slice-05-2-offline-results.json",
+      "remainingLimitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-015",
+      "behavior": "mandatory-obligations",
+      "contractReferences": "FR-PDP-001; decision.schema.json Obligation",
+      "inputPreconditions": "One scoped validated max-rows obligation only",
+      "ruleOutcome": "Unknown categories/parameters/scope/composition rejected",
+      "finalDecisionBehavior": "Unknown categories/parameters/scope/composition rejected",
+      "missingFactBehavior": "Required absence/null or type invalidity cannot allow; optional exists is explicit",
+      "conflictBehavior": "Explicit deny wins in supported single revision; other composition unsupported/non-allow",
+      "obligationBehavior": "One max-rows only; mandatory capabilities checked; no silent drop or speculative merging",
+      "testIdentifiers": [
+        "test_policy_domain.PolicyDomainTests.test_obligation_parameters_scope_and_points",
+        "test_policy_domain.PolicyDomainTests.test_obligation_composition_and_foreign_scope_rejected",
+        "test_policy_domain.PolicyDomainTests.test_deny_obligations_unsupported"
+      ],
+      "evidenceStatus": "Executed offline; passed in 341-test regression",
+      "evidence": "docs/slice-05-2-offline-results.json",
+      "remainingLimitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-016",
+      "behavior": "capability-enforcement",
+      "contractReferences": "FR-PDP-001; AC-POLICY-003",
+      "inputPreconditions": "Trusted synthetic result-manager capability selected in composition",
+      "ruleOutcome": "Missing/lost/unsupported capability blocks; obligation retained",
+      "finalDecisionBehavior": "Missing/lost/unsupported capability blocks; obligation retained",
+      "missingFactBehavior": "Required absence/null or type invalidity cannot allow; optional exists is explicit",
+      "conflictBehavior": "Explicit deny wins in supported single revision; other composition unsupported/non-allow",
+      "obligationBehavior": "One max-rows only; mandatory capabilities checked; no silent drop or speculative merging",
+      "testIdentifiers": [
+        "test_policy_service.EnforcementTests.test_capability_missing_or_lost_blocks",
+        "test_policy_service.EnforcementTests.test_unsupported_enforcement_point_fails_closed",
+        "test_policy_service.EnforcementTests.test_valid_max_rows_preserved_and_enforced",
+        "test_policy_service.EnforcementTests.test_max_rows_blocks_before_synthetic_invocation"
+      ],
+      "evidenceStatus": "Executed offline; passed in 341-test regression",
+      "evidence": "docs/slice-05-2-offline-results.json",
+      "remainingLimitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-017",
+      "behavior": "trusted-context",
+      "contractReferences": "FR-CONTEXT-001; tenant-context.md",
+      "inputPreconditions": "Actual resolver invocation from opaque SessionInput",
+      "ruleOutcome": "Unissued/serialized/manually resolved contexts or client attribute/delegation injection cannot grant",
+      "finalDecisionBehavior": "Unissued/serialized/manually resolved contexts or client attribute/delegation injection cannot grant",
+      "missingFactBehavior": "Required absence/null or type invalidity cannot allow; optional exists is explicit",
+      "conflictBehavior": "Explicit deny wins in supported single revision; other composition unsupported/non-allow",
+      "obligationBehavior": "One max-rows only; mandatory capabilities checked; no silent drop or speculative merging",
+      "testIdentifiers": [
+        "test_policy_service.PolicyServiceTests.test_unissued_serialized_or_manually_resolved_context_cannot_authenticate",
+        "test_policy_service.PolicyServiceTests.test_client_attribute_injection_has_no_api",
+        "test_policy_service.PolicyServiceTests.test_delegation_has_no_supported_invocation_api"
+      ],
+      "evidenceStatus": "Executed offline; passed in 341-test regression",
+      "evidence": "docs/slice-05-2-offline-results.json",
+      "remainingLimitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-018",
+      "behavior": "freshness",
+      "contractReferences": "FR-PDP-001; tenant-context.md",
+      "inputPreconditions": "Original context/decision expiry remains binding",
+      "ruleOutcome": "Expired authentication/decision and audit delay block; no TTL extension",
+      "finalDecisionBehavior": "Expired authentication/decision and audit delay block; no TTL extension",
+      "missingFactBehavior": "Required absence/null or type invalidity cannot allow; optional exists is explicit",
+      "conflictBehavior": "Explicit deny wins in supported single revision; other composition unsupported/non-allow",
+      "obligationBehavior": "One max-rows only; mandatory capabilities checked; no silent drop or speculative merging",
+      "testIdentifiers": [
+        "test_policy_service.PolicyServiceTests.test_expired_authentication_denies_before_evaluation",
+        "test_policy_service.EnforcementTests.test_expired_decision_cannot_execute",
+        "test_policy_service.EnforcementTests.test_audit_delay_cannot_extend_decision_expiration",
+        "test_policy_service.EnforcementTests.test_revalidation_does_not_extend_original_decision_expiry"
+      ],
+      "evidenceStatus": "Executed offline; passed in 341-test regression",
+      "evidence": "docs/slice-05-2-offline-results.json",
+      "remainingLimitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-019",
+      "behavior": "decision-binding",
+      "contractReferences": "FR-PDP-001; policy-dsl.md PEP",
+      "inputPreconditions": "Issued local handle and exact authentication/invocation object",
+      "ruleOutcome": "Forgery/replay/action/scope/resource/revision/actor substitution blocks",
+      "finalDecisionBehavior": "Forgery/replay/action/scope/resource/revision/actor substitution blocks",
+      "missingFactBehavior": "Required absence/null or type invalidity cannot allow; optional exists is explicit",
+      "conflictBehavior": "Explicit deny wins in supported single revision; other composition unsupported/non-allow",
+      "obligationBehavior": "One max-rows only; mandatory capabilities checked; no silent drop or speculative merging",
+      "testIdentifiers": [
+        "test_policy_service.EnforcementTests.test_opaque_unissued_and_foreign_handles_reject",
+        "test_policy_service.EnforcementTests.test_single_use_handle_cannot_replay",
+        "test_policy_service.EnforcementTests.test_binding_changes_and_equal_request_clone_reject",
+        "test_policy_service.EnforcementTests.test_authentication_binding_cannot_be_substituted",
+        "test_policy_service.EnforcementTests.test_actor_subject_substitution_after_issuance_rejects",
+        "test_policy_service.EnforcementTests.test_workspace_scope_and_resource_revision_substitution_reject"
+      ],
+      "evidenceStatus": "Executed offline; passed in 341-test regression",
+      "evidence": "docs/slice-05-2-offline-results.json",
+      "remainingLimitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-020",
+      "behavior": "revalidation",
+      "contractReferences": "FR-CONTEXT-001; AC-FOUNDATION-002 partial",
+      "inputPreconditions": "Fresh accepted resolver and pinned source checks at enforcement",
+      "ruleOutcome": "Session/principal/member/candidate/policy/resource change blocks synthetic effect",
+      "finalDecisionBehavior": "Session/principal/member/candidate/policy/resource change blocks synthetic effect",
+      "missingFactBehavior": "Required absence/null or type invalidity cannot allow; optional exists is explicit",
+      "conflictBehavior": "Explicit deny wins in supported single revision; other composition unsupported/non-allow",
+      "obligationBehavior": "One max-rows only; mandatory capabilities checked; no silent drop or speculative merging",
+      "testIdentifiers": [
+        "test_policy_service.EnforcementTests.test_revocation_between_evaluation_and_enforcement",
+        "test_policy_service.EnforcementTests.test_membership_revocation_between_evaluation_and_enforcement",
+        "test_policy_service.EnforcementTests.test_role_assignment_change_between_evaluation_and_enforcement",
+        "test_policy_service.EnforcementTests.test_policy_revocation_and_resource_change_reject"
+      ],
+      "evidenceStatus": "Executed offline; passed in 341-test regression",
+      "evidence": "docs/slice-05-2-offline-results.json",
+      "remainingLimitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-021",
+      "behavior": "audit-gate",
+      "contractReferences": "FR-AUDITINTENT-001 partial; audit-event.md",
+      "inputPreconditions": "Available explicitly synthetic policy intent",
+      "ruleOutcome": "Audit outage prevents issuance/effect; no durability claim",
+      "finalDecisionBehavior": "Audit outage prevents issuance/effect; no durability claim",
+      "missingFactBehavior": "Required absence/null or type invalidity cannot allow; optional exists is explicit",
+      "conflictBehavior": "Explicit deny wins in supported single revision; other composition unsupported/non-allow",
+      "obligationBehavior": "One max-rows only; mandatory capabilities checked; no silent drop or speculative merging",
+      "testIdentifiers": [
+        "test_policy_service.PolicyServiceTests.test_audit_failure_prevents_decision_issuance",
+        "test_policy_service.EnforcementTests.test_enforcement_audit_failure_blocks_operation"
+      ],
+      "evidenceStatus": "Executed offline; passed in 341-test regression",
+      "evidence": "docs/slice-05-2-offline-results.json",
+      "remainingLimitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-022",
+      "behavior": "failure-distinction",
+      "contractReferences": "AC-POLICY-003; error-contract.md",
+      "inputPreconditions": "Trusted port contracts and sanitized result vocabulary",
+      "ruleOutcome": "Dependency/evaluator failure distinct from ordinary denial; unexpected PIP error not swallowed",
+      "finalDecisionBehavior": "Dependency/evaluator failure distinct from ordinary denial; unexpected PIP error not swallowed",
+      "missingFactBehavior": "Required absence/null or type invalidity cannot allow; optional exists is explicit",
+      "conflictBehavior": "Explicit deny wins in supported single revision; other composition unsupported/non-allow",
+      "obligationBehavior": "One max-rows only; mandatory capabilities checked; no silent drop or speculative merging",
+      "testIdentifiers": [
+        "test_policy_service.PolicyServiceTests.test_dependency_outage_is_failure_not_ordinary_deny",
+        "test_policy_service.PolicyServiceTests.test_invalid_facts_are_indeterminate",
+        "test_policy_service.PolicyServiceTests.test_unexpected_evaluator_error_is_sanitized_failure",
+        "test_policy_service.PolicyServiceTests.test_unexpected_information_adapter_error_is_not_an_ordinary_denial",
+        "test_policy_service.PolicyServiceTests.test_invalid_evaluator_response_is_failure"
+      ],
+      "evidenceStatus": "Executed offline; passed in 341-test regression",
+      "evidence": "docs/slice-05-2-offline-results.json",
+      "remainingLimitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-023",
+      "behavior": "canonical-mapping",
+      "contractReferences": "decision.schema.json Response; policy.schema.json; expression.schema.json",
+      "inputPreconditions": "Explicit supported canonical mappings only",
+      "ruleOutcome": "Five effects and mandatory obligations remain schema-compatible; no Request/API extension",
+      "finalDecisionBehavior": "Five effects and mandatory obligations remain schema-compatible; no Request/API extension",
+      "missingFactBehavior": "Required absence/null or type invalidity cannot allow; optional exists is explicit",
+      "conflictBehavior": "Explicit deny wins in supported single revision; other composition unsupported/non-allow",
+      "obligationBehavior": "One max-rows only; mandatory capabilities checked; no silent drop or speculative merging",
+      "testIdentifiers": [
+        "test_policy_contracts.PolicyContractTests.test_normalized_allow_and_all_nonallow_outcomes_match_canonical_response",
+        "test_policy_contracts.PolicyContractTests.test_obligation_and_policy_mapping_are_schema_valid",
+        "test_policy_contracts.PolicyContractTests.test_supported_expression_roundtrip_matches_existing_grammar",
+        "test_policy_contracts.PolicyContractTests.test_historical_request_and_response_examples_unchanged_and_valid"
+      ],
+      "evidenceStatus": "Executed offline; passed in 341-test regression",
+      "evidence": "docs/slice-05-2-offline-results.json",
+      "remainingLimitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    },
+    {
+      "semanticId": "S052-024",
+      "behavior": "architecture",
+      "contractReferences": "ADR-020/021/029/030; dependency-rules.md",
+      "inputPreconditions": "Product-owned ports; explicit isolated host; pure domain",
+      "ruleOutcome": "No ORM/engine dependency or production mode activation",
+      "finalDecisionBehavior": "No ORM/engine dependency or production mode activation",
+      "missingFactBehavior": "Required absence/null or type invalidity cannot allow; optional exists is explicit",
+      "conflictBehavior": "Explicit deny wins in supported single revision; other composition unsupported/non-allow",
+      "obligationBehavior": "One max-rows only; mandatory capabilities checked; no silent drop or speculative merging",
+      "testIdentifiers": [
+        "test_policy_boundaries.PolicyBoundaryTests.test_policy_domain_cannot_import_framework_engine_or_effects",
+        "test_policy_boundaries.PolicyBoundaryTests.test_policy_application_uses_ports_not_concrete_adapters",
+        "test_policy_boundaries.PolicyBoundaryTests.test_reference_adapter_cannot_reach_foreign_repositories_or_network",
+        "test_policy_boundaries.PolicyBoundaryTests.test_production_composition_rejects_before_accessing_dependencies",
+        "test_policy_boundaries.PolicyBoundaryTests.test_new_graph_preserves_all_boundaries"
+      ],
+      "evidenceStatus": "Executed offline; passed in 341-test regression",
+      "evidence": "docs/slice-05-2-offline-results.json",
+      "remainingLimitations": "Synthetic resources/effects/audit; no production/DB integration, general combining or analytics action approval"
+    }
+  ],
+  "ownerDecisionsRequired": "docs/13-development/slice-05-2-policy-decisions.md"
+}
