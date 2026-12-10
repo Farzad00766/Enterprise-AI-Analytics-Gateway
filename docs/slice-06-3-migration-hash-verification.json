@@ -1,0 +1,109 @@
+{
+  "scope": "Byte hashes and static Alembic graph, no database execution",
+  "immutableHistoricalMigrations": [
+    {
+      "path": "infrastructure/database/migrations/alembic.ini",
+      "sha256": "05327b57d3d66fd64af18d68283aa27017447262e26df6ad69ac32cbb714c62d",
+      "unchangedSinceEntry": true
+    },
+    {
+      "path": "infrastructure/database/migrations/env.py",
+      "sha256": "c0c157c93fec6d160d2eaa6addbaf210548941611ea68450aac2f84d6aa09440",
+      "unchangedSinceEntry": true
+    },
+    {
+      "path": "infrastructure/database/migrations/versions/s02_001_organization.py",
+      "sha256": "58fe95de1aa8900df46f2793c685b53bea1f1db891829bb05e4c0cda4d0360a4",
+      "unchangedSinceEntry": true
+    },
+    {
+      "path": "infrastructure/database/migrations/versions/s02_001_organization.sql",
+      "sha256": "36abd286fe6f38416c34d0d035c75b7e8a03551bbaded4ea2e27f87e28c35c74",
+      "unchangedSinceEntry": true
+    },
+    {
+      "path": "infrastructure/database/migrations/versions/s03_001_identity.py",
+      "sha256": "303d38afe4f8ac02e54739030161898692914b986475cb3d9aad0d6fdc3067a3",
+      "unchangedSinceEntry": true
+    },
+    {
+      "path": "infrastructure/database/migrations/versions/s03_001_identity.sql",
+      "sha256": "44a1233ce7ef2b32d8e2ef3263c6920e9a2ec2fc91f34c823bd1b6a8e34bec0e",
+      "unchangedSinceEntry": true
+    },
+    {
+      "path": "infrastructure/database/migrations/versions/s041_001_coordination.py",
+      "sha256": "524c14437d9192996dbceb0f7cff3c6431c00605095f5f61ddfaf27e2ccda97a",
+      "unchangedSinceEntry": true
+    },
+    {
+      "path": "infrastructure/database/migrations/versions/s041_001_coordination.sql",
+      "sha256": "e3b8f65895b07355fd0b4b278b84fe1328815422b9b01bc20371db97c6a02aa8",
+      "unchangedSinceEntry": true
+    },
+    {
+      "path": "infrastructure/database/migrations/versions/s041_002_platform_bootstrap.py",
+      "sha256": "474a35be65776f821bfd12ae9531240c37a33ab08f64ed8ba0deb42161b8c8b6",
+      "unchangedSinceEntry": true
+    },
+    {
+      "path": "infrastructure/database/migrations/versions/s041_002_platform_bootstrap.sql",
+      "sha256": "8a559284d286a0d3dd521f9954867370786f4723a4c3313a22045e57e7471fa0",
+      "unchangedSinceEntry": true
+    },
+    {
+      "path": "infrastructure/database/migrations/versions/s041_003_identifier_check_privilege.py",
+      "sha256": "02fb3abdfeb11e1130a25b95d7513b2b9c4ee3b73c799733ce4bdfca462c5043",
+      "unchangedSinceEntry": true
+    },
+    {
+      "path": "infrastructure/database/migrations/versions/s04_001_membership_rbac.py",
+      "sha256": "6d0828f40797caea1e8e98a2c09f54c362997e8b27f7c65d0a97069cf794b96a",
+      "unchangedSinceEntry": true
+    },
+    {
+      "path": "infrastructure/database/migrations/versions/s04_001_membership_rbac.sql",
+      "sha256": "ca4dd9a419ba7bc6c2a740c815f9180935e5dd2a728e0b920aa0ff45cb63ca92",
+      "unchangedSinceEntry": true
+    },
+    {
+      "path": "infrastructure/database/migrations/versions/s04_002_registry_actions.py",
+      "sha256": "e11427afad1c68107ccd184a1c80fbec9436d587e42cc620edbd4da89961944e",
+      "unchangedSinceEntry": true
+    },
+    {
+      "path": "infrastructure/database/migrations/versions/s04_003_assignment_integrity.py",
+      "sha256": "84ba0be93029a3c2d5d6175f83852ee15653e511c282b7274125373ee2a7c110",
+      "unchangedSinceEntry": true
+    },
+    {
+      "path": "infrastructure/database/migrations/versions/s051_001_context_reads.py",
+      "sha256": "6a7e48ad3581900086c0b89cb68a3070bf8311a10712c62beb0e0c4a8863676e",
+      "unchangedSinceEntry": true
+    },
+    {
+      "path": "infrastructure/database/migrations/versions/s051_001_context_reads.sql",
+      "sha256": "b9727b1107a696083fe2db547597a778df62c47aaa29bdcd9bbcc4f870f94401",
+      "unchangedSinceEntry": true
+    },
+    {
+      "path": "infrastructure/database/migrations/versions/s06_001_audit.py",
+      "sha256": "a7dcf0a4fc088e833fb15f8ce66a458e72a36d80d5a0884addab9338aa2c6e7d",
+      "unchangedSinceEntry": true
+    },
+    {
+      "path": "infrastructure/database/migrations/versions/s06_001_audit.sql",
+      "sha256": "7b4e281bc05643294fbc748a10fc3ee0db5021436a6b97088d5cf79e80bd0d3e",
+      "unchangedSinceEntry": true
+    }
+  ],
+  "appliedUserEvidence": "docs/slice-06-2-user-mig01.json",
+  "predecessor": "s06_001",
+  "candidate": "s063_001",
+  "newMigrationHashes": {
+    "infrastructure/database/migrations/versions/s063_001_audit_lease.py": "f0f7889b5089a0d646f2c4b52d04f1668bd0a97694cc00a166b7771853337efb",
+    "infrastructure/database/migrations/versions/s063_001_audit_lease.sql": "9003d28ed10f3b18d54857d099cfe35634c4a9a3e5d7735d4fb8dca7fb045489"
+  },
+  "databaseApplied": false,
+  "downgrade": "Denied; separately reviewed forward recovery only"
+}

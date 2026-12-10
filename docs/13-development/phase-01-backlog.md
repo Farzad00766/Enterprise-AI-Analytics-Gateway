@@ -1,5 +1,56 @@
 # Phase 1 dependency-ordered backlog
 
+**Current Slice 06.4 status — AUD-ACCEPT-01 (2026-12-10):** Isolated Audit Foundation
+accepted for Slice 06 through 06.4 only. User-operated `s064_001` migration is committed;
+604/604 offline, 199/199 PostgreSQL and 803/803 combined tests passed, with all 803 exact
+identifiers retained. Final Capture/Repeat/Verify and 30/30 historical subset comparisons
+passed; 45 integrity blocks are attributable to fresh synthetic fixture scopes.
+AUD-INTEGRITY-002 is closed only in the tested isolated scope. INT-R03 remains an unresolved
+production trust-boundary requirement despite limited isolated acceptance. P1-011 and P1-010
+remain Partial; VAL-017 and other validation issues remain Open; Gate A Blocked; Production
+Runtime Disabled. P1-012 is Not started; isolated synthetic development may begin after
+controlled publication. No production authorization or publication authorization follows from
+this acceptance. See the [accepted closeout](phase-01-slice-06-4-closeout-report.md) and
+[evidence inventory](../slice-06-4-closeout-evidence.json).
+
+**Earlier stage snapshots (historical, superseded for current status by AUD-ACCEPT-01):**
+
+**Earlier Slice 06.4 Patch 3 status:** INT-D01–INT-D16 approved. Patch 2 user validation
+passed 580 offline tests, 776-ID discovery and Foundation. Patch 3 hardens the unapplied
+`s064_001` candidate: rejected quarantine has no latch side effect, and catalog inspection
+checks complete RLS predicates. The [hardening report](phase-01-slice-06-4-hardening-report.md)
+and [offline/read-only handoff](slice-06-4-hardening-handoff-v3.md) govern the next review.
+Fresh Windows validation and read-only preflight remain required; migration execution and
+live regression orchestration are not authorized. AUD-INTEGRITY-002 and VAL-017 remain Open;
+P1-011 Partial; Gate A Blocked; production disabled.
+
+Slice 06.3 is accepted in isolated validation scope (D01), with the user-verified `s063_001`
+lease correction and recovery evidence preserved. Slice 06.4 has begun under D02: independent
+record reconstruction and pending-only quarantine candidate source, no persisted delivery
+until chain-policy review and no live regression yet. AUD-INTEGRITY-002 remains Open.
+P1-011, P1-010 and prerequisites remain Partial; P1-012 is Not started; VAL-017 Open;
+Gate A Blocked; Production Runtime Disabled. [Partial remediation](phase-01-slice-06-4-report.md)
+
+Slice06 final closeout: [actual user validation/security review](phase-01-slice-06-final-validation-report.md)
+confirms28/28 focused,161/161 PostgreSQL,624/624 combined and non-empty preservation.
+AUD-LEASE-001 is a confirmed isolated lease-fencing defect; **REMEDIATION REQUIRED — SLICE
+06.3**, not acceptance. P1-011/P1-010/prerequisites Partial; P1-012 Not started; gates unchanged.
+
+Slice06.2: [source-level audit remediation](phase-01-slice-06-2-report.md) is eligible for
+reviewed user migration/PostgreSQL validation, not production acceptance. P1-011 remains Partial,
+P1-010/prerequisites Partial and P1-012 Not started. All VAL issues stay Open.
+
+Slice06.1 current status: [partial remediation](phase-01-slice-06-1-report.md), not migration-ready.
+P1-011 remains Partial; incomplete runtime capabilities, SQL payload validation, safe integration
+fixtures and staged provisioning block candidate execution. Source guard prevents upgrade.
+Offline443/443; PostgreSQL140 discovered only. P1-012 remains Not started; gates unchanged.
+
+Slice06 current disposition: **P1-011 Partially complete**, isolated Audit Management durable
+intent + candidate outbox/recovery. Offline428/428 passes; all509 historical IDs retained in568
+discovered tests;140 PostgreSQL discovered (133 historical +7 audit, not executed). Candidate
+s06_001 migration authored, not applied. See the [report](phase-01-slice-06-report.md). P1-012
+Not started; production gates and protected runtime unchanged.
+
 Slice05.2/05.2.1 closeout: actual user validation passed focused2/2, PostgreSQL133/133 and
 combined509/509 with zero failures/errors/skips; all378 published and472 prior IDs retained.
 Ready for architecture-owner isolated acceptance and pre-commit review, subject to two documented
@@ -226,6 +277,13 @@ See the [report](phase-01-slice-05-2-report.md). No full acceptance/Definition o
 
 ## P1-011 — Audit durable intent foundation
 
+**Current disposition:** Partially complete. AUD-ACCEPT-01 accepts isolated durable intent,
+lease fencing and bounded integrity remediation through applied `s064_001`. Actual user
+803/803 combined (604 offline, 199 PostgreSQL) passed. AUD-INTEGRITY-002 is closed in the
+tested isolated scope only. INT-R03, production ordering, trust anchors, retention,
+platform-scope audit and durable external delivery remain unresolved. VAL-017 stays Open.
+[Accepted closeout](phase-01-slice-06-4-closeout-report.md)
+
 **Owner:** Audit Management. **Objective:** Implement transaction-aware audit ports and crash recovery harness.
 
 **Inputs:** Audit contract; VAL-017 review. **Dependencies:** P1-003,P1-009. **Deliverables:** Owned persistence/outbox adapter behind tests.
@@ -239,6 +297,9 @@ See the [report](phase-01-slice-05-2-report.md). No full acceptance/Definition o
 **Security:** no effect enablement before applicable VAL-006/013/016/017 evidence; fake ports deny by default. **Definition of Done:** deliverables reviewed, named positive/negative tests actually run, scope/traceability updated, missing evidence recorded; no automatic commit/push.
 
 ## P1-012 — Secret provider and broker
+
+**Current disposition:** Not started; eligible for isolated synthetic development after controlled
+publication of AUD-ACCEPT-01. No production prerequisite is waived.
 
 **Owner:** Secret Management. **Objective:** Validate scoped reference/handle resolution with synthetic material.
 

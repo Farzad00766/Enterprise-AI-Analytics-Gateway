@@ -1,0 +1,578 @@
+{
+  "testsRun": 80,
+  "testsPassed": 80,
+  "discoveredTestIds": [
+    "test_audit_application.AuditServiceTests.test_append_intent_records_immutable_chained_record",
+    "test_audit_application.AuditServiceTests.test_capacity_exhaustion_fails_closed",
+    "test_audit_application.AuditServiceTests.test_chain_digest_changes_when_content_changes",
+    "test_audit_application.AuditServiceTests.test_duplicate_identity_with_conflicting_content_rejected",
+    "test_audit_application.AuditServiceTests.test_duplicate_identity_with_same_content_is_idempotent",
+    "test_audit_application.AuditServiceTests.test_integrity_verifier_detects_mutation",
+    "test_audit_application.AuditServiceTests.test_mandatory_intent_is_never_dropped",
+    "test_audit_application.AuditServiceTests.test_non_event_input_rejected",
+    "test_audit_capabilities.AuditCapabilityContracts.test_audit_role_configuration_still_rejects_remote_or_owner",
+    "test_audit_capabilities.AuditCapabilityContracts.test_caught_database_failure_cannot_acknowledge_aborted_commit",
+    "test_audit_capabilities.AuditCapabilityContracts.test_explicit_scope_required_before_any_connection",
+    "test_audit_capabilities.AuditCapabilityContracts.test_failed_quarantine_does_not_report_persisted_transition",
+    "test_audit_capabilities.AuditCapabilityContracts.test_foreign_event_rejects_before_sql",
+    "test_audit_capabilities.AuditCapabilityContracts.test_inactive_participant_rejects_before_sql",
+    "test_audit_capabilities.AuditCapabilityContracts.test_parameters_are_closed_and_metadata_json_encoded",
+    "test_audit_capabilities.AuditCapabilityContracts.test_readback_preserves_canonical_event_and_digest",
+    "test_audit_capabilities.AuditCapabilityContracts.test_transaction_scope_is_local_and_bound",
+    "test_audit_capabilities.AuditCapabilityContracts.test_verification_precedes_pool_checkout",
+    "test_audit_capabilities.AuditCapabilityContracts.test_worker_profile_has_bounded_ttl_and_attempts",
+    "test_audit_capabilities.AuditProvisioningContracts.test_capability_owners_have_fixed_paths_and_no_public_execution",
+    "test_audit_capabilities.AuditProvisioningContracts.test_fixture_source_retains_rows_and_requires_explicit_consent",
+    "test_audit_capabilities.AuditProvisioningContracts.test_migration_guard_allows_only_explicit_candidate_workflow",
+    "test_audit_capabilities.AuditProvisioningContracts.test_private_configuration_backup_and_repeat_do_not_overwrite",
+    "test_audit_capabilities.AuditProvisioningContracts.test_provision_requires_explicit_migration_and_fixture_authorization",
+    "test_audit_capabilities.AuditProvisioningContracts.test_read_only_stage_never_calls_provision",
+    "test_audit_capabilities.AuditProvisioningContracts.test_role_inspection_rejects_superuser_before_privilege_changes",
+    "test_audit_capabilities.AuditProvisioningContracts.test_snapshot_exports_only_counts_and_hashes",
+    "test_audit_capabilities.AuditProvisioningContracts.test_sql_script_has_no_accidental_sqlalchemy_bind_parameters",
+    "test_audit_contracts.AuditContractTests.test_historical_audit_examples_remain_valid",
+    "test_audit_contracts.AuditContractTests.test_invalid_audit_example_still_invalid",
+    "test_audit_contracts.AuditContractTests.test_supported_event_maps_to_canonical_schema",
+    "test_audit_contracts.AuditContractTests.test_unknown_event_type_is_not_representable",
+    "test_audit_contracts.AuditContractTests.test_unresolved_authentication_denial_maps",
+    "test_audit_contracts.AuditContractTests.test_workspace_scope_and_optional_fields_map",
+    "test_audit_domain.AuditDomainTests.test_authenticated_requires_principal",
+    "test_audit_domain.AuditDomainTests.test_deterministic_canonical_bytes",
+    "test_audit_domain.AuditDomainTests.test_event_type_and_outcome_are_closed_enumerations",
+    "test_audit_domain.AuditDomainTests.test_foreign_workspace_and_platform_scopes_preserved",
+    "test_audit_domain.AuditDomainTests.test_integrity_digest_and_chain",
+    "test_audit_domain.AuditDomainTests.test_outbox_entry_state_invariants",
+    "test_audit_domain.AuditDomainTests.test_redacted_metadata_is_bounded_and_allowlisted",
+    "test_audit_domain.AuditDomainTests.test_required_fields_and_identifiers_validated",
+    "test_audit_domain.AuditDomainTests.test_secret_shapes_do_not_enter_typed_fields",
+    "test_audit_domain.AuditDomainTests.test_self_referential_chain_rejected",
+    "test_audit_domain.AuditDomainTests.test_sensitive_canary_is_rejected",
+    "test_audit_domain.AuditDomainTests.test_unresolved_cannot_claim_principal",
+    "test_audit_domain.AuditDomainTests.test_unresolved_restricted_to_authentication_denied",
+    "test_audit_domain.AuditDomainTests.test_valid_event_construction_and_immutability",
+    "test_audit_domain.AuditDomainTests.test_workspace_scope_requires_owning_organization",
+    "test_audit_hardening.AuditCandidateStaticTests.test_capacity_and_chain_check_follow_transaction_lock",
+    "test_audit_hardening.AuditCandidateStaticTests.test_claim_shape_is_fenced_and_time_bounded",
+    "test_audit_hardening.AuditCandidateStaticTests.test_no_unscoped_outbox_policy_remains",
+    "test_audit_hardening.AuditCandidateStaticTests.test_null_scope_and_unverified_workspace_fail_closed",
+    "test_audit_hardening.AuditCandidateStaticTests.test_outbox_scope_is_derived_from_fk_linked_event",
+    "test_audit_hardening.AuditCandidateStaticTests.test_unreviewed_migration_rejects_before_acquiring_database",
+    "test_audit_hardening.AuditCandidateStaticTests.test_writer_has_insert_and_select_under_scoped_rls",
+    "test_audit_hardening.AuditHardeningTests.test_acked_event_cannot_be_quarantined_or_reactivated",
+    "test_audit_hardening.AuditHardeningTests.test_claimed_event_still_consumes_capacity",
+    "test_audit_hardening.AuditHardeningTests.test_conflicting_replay_at_capacity_stays_conflict",
+    "test_audit_hardening.AuditHardeningTests.test_identical_replay_at_capacity_is_idempotent",
+    "test_audit_hardening.AuditHardeningTests.test_quarantined_event_still_consumes_capacity",
+    "test_audit_hardening.AuditHardeningTests.test_synthetic_capacity_race_has_one_accepted_intent",
+    "test_audit_hardening.AuditPreflightBoundaryTests.test_failed_preflight_does_not_export_exception_text",
+    "test_audit_hardening.AuditPreflightBoundaryTests.test_invalid_tag_cannot_access_configuration_or_database",
+    "test_audit_outbox.DeliveryBoundsTests.test_batch_limit_respected",
+    "test_audit_outbox.DeliveryBoundsTests.test_invalid_bounds_rejected",
+    "test_audit_outbox.OutboxTests.test_acknowledge_wrong_attempt_rejected",
+    "test_audit_outbox.OutboxTests.test_concurrent_claim_at_most_one_worker_owns",
+    "test_audit_outbox.OutboxTests.test_duplicate_delivery_after_ambiguous_acknowledgment",
+    "test_audit_outbox.OutboxTests.test_integrity_failure_quarantines",
+    "test_audit_outbox.OutboxTests.test_recover_stale_ignores_fresh_claims",
+    "test_audit_outbox.OutboxTests.test_retry_limit_quarantines",
+    "test_audit_outbox.OutboxTests.test_retryable_transport_failure_leaves_claim_to_expire",
+    "test_audit_outbox.OutboxTests.test_stale_claim_recovers_to_pending_then_delivers",
+    "test_audit_outbox.OutboxTests.test_successful_delivery_acknowledges",
+    "test_audit_outbox.OutboxTests.test_transport_raise_is_a_retryable_failure",
+    "test_audit_sensitive.SensitiveDataTests.test_canonical_mapping_contains_no_secret_shapes",
+    "test_audit_sensitive.SensitiveDataTests.test_free_text_fields_reject_canary",
+    "test_audit_sensitive.SensitiveDataTests.test_redacted_metadata_is_strictly_typed",
+    "test_audit_sensitive.SensitiveDataTests.test_unresolved_authentication_denial_has_no_principal_or_secret"
+  ],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "safeDiagnostics": [
+    {
+      "testIdentifier": "test_audit_application.AuditServiceTests.test_append_intent_records_immutable_chained_record",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_application.AuditServiceTests.test_capacity_exhaustion_fails_closed",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_application.AuditServiceTests.test_chain_digest_changes_when_content_changes",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_application.AuditServiceTests.test_duplicate_identity_with_conflicting_content_rejected",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_application.AuditServiceTests.test_duplicate_identity_with_same_content_is_idempotent",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_application.AuditServiceTests.test_integrity_verifier_detects_mutation",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_application.AuditServiceTests.test_mandatory_intent_is_never_dropped",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_application.AuditServiceTests.test_non_event_input_rejected",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_capabilities.AuditCapabilityContracts.test_audit_role_configuration_still_rejects_remote_or_owner",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_capabilities.AuditCapabilityContracts.test_caught_database_failure_cannot_acknowledge_aborted_commit",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_capabilities.AuditCapabilityContracts.test_explicit_scope_required_before_any_connection",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_capabilities.AuditCapabilityContracts.test_failed_quarantine_does_not_report_persisted_transition",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_capabilities.AuditCapabilityContracts.test_foreign_event_rejects_before_sql",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_capabilities.AuditCapabilityContracts.test_inactive_participant_rejects_before_sql",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_capabilities.AuditCapabilityContracts.test_parameters_are_closed_and_metadata_json_encoded",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_capabilities.AuditCapabilityContracts.test_readback_preserves_canonical_event_and_digest",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_capabilities.AuditCapabilityContracts.test_transaction_scope_is_local_and_bound",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_capabilities.AuditCapabilityContracts.test_verification_precedes_pool_checkout",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_capabilities.AuditCapabilityContracts.test_worker_profile_has_bounded_ttl_and_attempts",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_capabilities.AuditProvisioningContracts.test_capability_owners_have_fixed_paths_and_no_public_execution",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_capabilities.AuditProvisioningContracts.test_fixture_source_retains_rows_and_requires_explicit_consent",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_capabilities.AuditProvisioningContracts.test_migration_guard_allows_only_explicit_candidate_workflow",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_capabilities.AuditProvisioningContracts.test_private_configuration_backup_and_repeat_do_not_overwrite",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_capabilities.AuditProvisioningContracts.test_provision_requires_explicit_migration_and_fixture_authorization",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_capabilities.AuditProvisioningContracts.test_read_only_stage_never_calls_provision",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_capabilities.AuditProvisioningContracts.test_role_inspection_rejects_superuser_before_privilege_changes",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_capabilities.AuditProvisioningContracts.test_snapshot_exports_only_counts_and_hashes",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_capabilities.AuditProvisioningContracts.test_sql_script_has_no_accidental_sqlalchemy_bind_parameters",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_contracts.AuditContractTests.test_historical_audit_examples_remain_valid",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_contracts.AuditContractTests.test_invalid_audit_example_still_invalid",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_contracts.AuditContractTests.test_supported_event_maps_to_canonical_schema",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_contracts.AuditContractTests.test_unknown_event_type_is_not_representable",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_contracts.AuditContractTests.test_unresolved_authentication_denial_maps",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_contracts.AuditContractTests.test_workspace_scope_and_optional_fields_map",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_domain.AuditDomainTests.test_authenticated_requires_principal",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_domain.AuditDomainTests.test_deterministic_canonical_bytes",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_domain.AuditDomainTests.test_event_type_and_outcome_are_closed_enumerations",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_domain.AuditDomainTests.test_foreign_workspace_and_platform_scopes_preserved",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_domain.AuditDomainTests.test_integrity_digest_and_chain",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_domain.AuditDomainTests.test_outbox_entry_state_invariants",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_domain.AuditDomainTests.test_redacted_metadata_is_bounded_and_allowlisted",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_domain.AuditDomainTests.test_required_fields_and_identifiers_validated",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_domain.AuditDomainTests.test_secret_shapes_do_not_enter_typed_fields",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_domain.AuditDomainTests.test_self_referential_chain_rejected",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_domain.AuditDomainTests.test_sensitive_canary_is_rejected",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_domain.AuditDomainTests.test_unresolved_cannot_claim_principal",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_domain.AuditDomainTests.test_unresolved_restricted_to_authentication_denied",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_domain.AuditDomainTests.test_valid_event_construction_and_immutability",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_domain.AuditDomainTests.test_workspace_scope_requires_owning_organization",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_hardening.AuditCandidateStaticTests.test_capacity_and_chain_check_follow_transaction_lock",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_hardening.AuditCandidateStaticTests.test_claim_shape_is_fenced_and_time_bounded",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_hardening.AuditCandidateStaticTests.test_no_unscoped_outbox_policy_remains",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_hardening.AuditCandidateStaticTests.test_null_scope_and_unverified_workspace_fail_closed",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_hardening.AuditCandidateStaticTests.test_outbox_scope_is_derived_from_fk_linked_event",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_hardening.AuditCandidateStaticTests.test_unreviewed_migration_rejects_before_acquiring_database",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_hardening.AuditCandidateStaticTests.test_writer_has_insert_and_select_under_scoped_rls",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_hardening.AuditHardeningTests.test_acked_event_cannot_be_quarantined_or_reactivated",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_hardening.AuditHardeningTests.test_claimed_event_still_consumes_capacity",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_hardening.AuditHardeningTests.test_conflicting_replay_at_capacity_stays_conflict",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_hardening.AuditHardeningTests.test_identical_replay_at_capacity_is_idempotent",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_hardening.AuditHardeningTests.test_quarantined_event_still_consumes_capacity",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_hardening.AuditHardeningTests.test_synthetic_capacity_race_has_one_accepted_intent",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_hardening.AuditPreflightBoundaryTests.test_failed_preflight_does_not_export_exception_text",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_hardening.AuditPreflightBoundaryTests.test_invalid_tag_cannot_access_configuration_or_database",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_outbox.DeliveryBoundsTests.test_batch_limit_respected",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_outbox.DeliveryBoundsTests.test_invalid_bounds_rejected",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_outbox.OutboxTests.test_acknowledge_wrong_attempt_rejected",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_outbox.OutboxTests.test_concurrent_claim_at_most_one_worker_owns",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_outbox.OutboxTests.test_duplicate_delivery_after_ambiguous_acknowledgment",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_outbox.OutboxTests.test_integrity_failure_quarantines",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_outbox.OutboxTests.test_recover_stale_ignores_fresh_claims",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_outbox.OutboxTests.test_retry_limit_quarantines",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_outbox.OutboxTests.test_retryable_transport_failure_leaves_claim_to_expire",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_outbox.OutboxTests.test_stale_claim_recovers_to_pending_then_delivers",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_outbox.OutboxTests.test_successful_delivery_acknowledges",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_outbox.OutboxTests.test_transport_raise_is_a_retryable_failure",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_sensitive.SensitiveDataTests.test_canonical_mapping_contains_no_secret_shapes",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_sensitive.SensitiveDataTests.test_free_text_fields_reject_canary",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_sensitive.SensitiveDataTests.test_redacted_metadata_is_strictly_typed",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_sensitive.SensitiveDataTests.test_unresolved_authentication_denial_has_no_principal_or_secret",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    }
+  ],
+  "exitCode": 0,
+  "scope": "Isolated audit foundation; user PostgreSQL opt-in=False",
+  "command": "scripts/run_slice06_tests.py --suite audit --output docs/slice-06-2-closeout-audit-results.json",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "win32"
+  }
+}

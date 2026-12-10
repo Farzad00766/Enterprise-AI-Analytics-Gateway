@@ -1,5 +1,25 @@
 # Technical validation coverage — VAL-001 through VAL-019
 
+Slice 06.3 adds user-executed evidence for AUD-LEASE-001 and AUD-VALIDATION-003. The isolated
+lease, Audit and full PostgreSQL regressions passed 19/19, 47/47 and 180/180, respectively.
+The original 669/669 test process preceded a failed Combined stage. Recovery used that
+historical result alongside fresh 510/510 offline execution and Foundation validation.
+The final three database stages agreed on all 26 captured tables. AUD-INTEGRITY-002 remains
+Open and blocks overall Audit Management acceptance. VAL-017 remains Open.
+[Final closeout](phase-01-slice-06-3-closeout-report.md)
+
+Slice06 [final closeout](phase-01-slice-06-final-validation-report.md) independently reviews
+actual user28/28 audit,161/161 PostgreSQL and624/624 combined evidence, matching source hashes
+and26-table non-empty preservation. VAL-017 gains real isolated storage/atomicity/duplicate/
+capacity/access evidence but remains Open: AUD-LEASE-001 confirms expiry-during-lock-wait
+fencing failure. [Updated matrix](../slice-06-closeout-val017-review.json) separates executed,
+synthetic, incomplete and blocked guarantees. Slice06.3 remediation is required, not implemented.
+
+Slice06 adds [audit foundation evidence](phase-01-slice-06-report.md) to VAL-017 (428 offline
+passes; storage/transport/saturation/duplicate/tamper matrices;7 authored PostgreSQL tests).
+VAL-017 remains Open: durable delivery, integrity trust anchors, retention and crash durability
+are unverified. No issue is closed.
+
 Slice05.2/05.2.1 final closeout adds [successful actual user validation](phase-01-slice-05-2-final-validation-report.md):
 2/2 focused policy integration,133/133 PostgreSQL,509/509 combined, zero failures/errors/skips.
 VAL-006 gains isolated semantic, obligation and real-resolver integration evidence; production

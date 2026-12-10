@@ -1,0 +1,71 @@
+{
+  "scope": "Candidate SQL declarations only; roles not provisioned or inspected live",
+  "roles": [
+    {
+      "role": "eaag_s06_audit_writer",
+      "requiredAttributes": "NOLOGIN NOINHERIT NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE; no runtime members",
+      "grants": [
+        "audit schema USAGE",
+        "audit_sequence USAGE/SELECT",
+        "events INSERT/SELECT",
+        "outbox INSERT/SELECT"
+      ],
+      "rls": "organization-scoped event read/insert; outbox event-derived read/insert",
+      "owns": [
+        "append_event function, not tables"
+      ],
+      "viabilityExecuted": false
+    },
+    {
+      "role": "eaag_s06_audit_reader",
+      "grants": [
+        "audit schema USAGE",
+        "events/outbox SELECT"
+      ],
+      "rls": "organization-scoped event read; event-derived outbox read",
+      "runtimeInvocationPath": "MISSING"
+    },
+    {
+      "role": "eaag_s06_audit_delivery",
+      "grants": [
+        "audit schema USAGE",
+        "events/outbox SELECT",
+        "outbox UPDATE delivery_state,attempts,claim_id,claimed_at,claim_expires_at,last_error_reason"
+      ],
+      "rls": "scoped event read; event-derived outbox read/update",
+      "runtimeInvocationPath": "MISSING; narrow transition functions required, not role membership"
+    },
+    {
+      "role": "eaag_s06_audit",
+      "grants": [
+        "audit schema USAGE",
+        "append_event EXECUTE"
+      ],
+      "missing": [
+        "test-role allowlist",
+        "head read",
+        "event readback",
+        "capacity read",
+        "pending selection",
+        "claim",
+        "acknowledge",
+        "quarantine",
+        "recovery",
+        "trusted scope setup"
+      ],
+      "runtimeOwnerMembershipAuthorized": false
+    },
+    {
+      "role": "eaag_s02_migrator",
+      "boundary": "privileged offline DDL owner; never ordinary runtime",
+      "missing": [
+        "audit role provisioning",
+        "temporary function-transfer privilege grant/revoke",
+        "before/after data and privilege preservation verification"
+      ]
+    }
+  ],
+  "publicExecute": "Explicitly revoked for append_event",
+  "safeSearchPath": "pg_catalog",
+  "untrustedDynamicSql": false
+}

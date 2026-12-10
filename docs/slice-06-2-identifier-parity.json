@@ -1,0 +1,66 @@
+{
+  "uniqueOfflineExecuted": 463,
+  "uniquePostgresqlDiscovered": 161,
+  "uniqueCombinedDiscovered": 624,
+  "postgresqlExecuted": false,
+  "baselines": {
+    "published509": {
+      "population": 509,
+      "missing": []
+    },
+    "slice06568": {
+      "population": 568,
+      "missing": []
+    },
+    "slice061583": {
+      "population": 583,
+      "missing": []
+    }
+  },
+  "addedSinceSlice061": [
+    "test_audit_capabilities.AuditCapabilityContracts.test_audit_role_configuration_still_rejects_remote_or_owner",
+    "test_audit_capabilities.AuditCapabilityContracts.test_caught_database_failure_cannot_acknowledge_aborted_commit",
+    "test_audit_capabilities.AuditCapabilityContracts.test_explicit_scope_required_before_any_connection",
+    "test_audit_capabilities.AuditCapabilityContracts.test_failed_quarantine_does_not_report_persisted_transition",
+    "test_audit_capabilities.AuditCapabilityContracts.test_foreign_event_rejects_before_sql",
+    "test_audit_capabilities.AuditCapabilityContracts.test_inactive_participant_rejects_before_sql",
+    "test_audit_capabilities.AuditCapabilityContracts.test_parameters_are_closed_and_metadata_json_encoded",
+    "test_audit_capabilities.AuditCapabilityContracts.test_readback_preserves_canonical_event_and_digest",
+    "test_audit_capabilities.AuditCapabilityContracts.test_transaction_scope_is_local_and_bound",
+    "test_audit_capabilities.AuditCapabilityContracts.test_verification_precedes_pool_checkout",
+    "test_audit_capabilities.AuditCapabilityContracts.test_worker_profile_has_bounded_ttl_and_attempts",
+    "test_audit_capabilities.AuditProvisioningContracts.test_capability_owners_have_fixed_paths_and_no_public_execution",
+    "test_audit_capabilities.AuditProvisioningContracts.test_fixture_source_retains_rows_and_requires_explicit_consent",
+    "test_audit_capabilities.AuditProvisioningContracts.test_migration_guard_allows_only_explicit_candidate_workflow",
+    "test_audit_capabilities.AuditProvisioningContracts.test_private_configuration_backup_and_repeat_do_not_overwrite",
+    "test_audit_capabilities.AuditProvisioningContracts.test_provision_requires_explicit_migration_and_fixture_authorization",
+    "test_audit_capabilities.AuditProvisioningContracts.test_read_only_stage_never_calls_provision",
+    "test_audit_capabilities.AuditProvisioningContracts.test_role_inspection_rejects_superuser_before_privilege_changes",
+    "test_audit_capabilities.AuditProvisioningContracts.test_snapshot_exports_only_counts_and_hashes",
+    "test_audit_capabilities.AuditProvisioningContracts.test_sql_script_has_no_accidental_sqlalchemy_bind_parameters",
+    "test_audit_postgresql.AuditPostgresTests.test_audit_outbox_storage_failure_rolls_back_full_triplet",
+    "test_audit_postgresql.AuditPostgresTests.test_business_failure_after_intent_rolls_back",
+    "test_audit_postgresql.AuditPostgresTests.test_business_failure_before_intent_rolls_back",
+    "test_audit_postgresql.AuditPostgresTests.test_capacity_boundary_race_and_failed_mutation_preserve_state",
+    "test_audit_postgresql.AuditPostgresTests.test_concurrent_append_forms_single_chain",
+    "test_audit_postgresql.AuditPostgresTests.test_concurrent_claim_has_one_owner",
+    "test_audit_postgresql.AuditPostgresTests.test_concurrent_equivalent_duplicate_has_one_row",
+    "test_audit_postgresql.AuditPostgresTests.test_direct_malformed_payloads_fail_before_acceptance",
+    "test_audit_postgresql.AuditPostgresTests.test_direct_missing_scope_and_workspace_fail_closed",
+    "test_audit_postgresql.AuditPostgresTests.test_direct_stale_head_rejects_without_chain_change",
+    "test_audit_postgresql.AuditPostgresTests.test_equivalent_retry_does_not_consume_capacity_or_advance_chain",
+    "test_audit_postgresql.AuditPostgresTests.test_exact_capability_roles_and_grants",
+    "test_audit_postgresql.AuditPostgresTests.test_foreign_read_and_delivery_do_not_disclose_or_mutate",
+    "test_audit_postgresql.AuditPostgresTests.test_missing_scope_rejects_direct_read_and_delivery",
+    "test_audit_postgresql.AuditPostgresTests.test_reader_and_delivery_cannot_append_or_update_content",
+    "test_audit_postgresql.AuditPostgresTests.test_reconstruction_and_lost_ack_redelivery_keep_identity",
+    "test_audit_postgresql.AuditPostgresTests.test_retry_limit_and_quarantine_preserve_obligation",
+    "test_audit_postgresql.AuditPostgresTests.test_reused_claim_nonce_and_invalid_transition_reject",
+    "test_audit_postgresql.AuditPostgresTests.test_stale_ack_cannot_acknowledge_newer_claim",
+    "test_audit_postgresql.AuditPostgresTests.test_storage_constraint_failure_rolls_back_mutation_and_event",
+    "test_audit_postgresql.AuditPostgresTests.test_validation_failure_rolls_back_mutation"
+  ],
+  "publishedOffline376Retained": true,
+  "slice061Offline443Retained": true,
+  "baseline383Explanation": "376 published plus seven current AuditBoundaryTests; no duplicates/PG misclassification"
+}

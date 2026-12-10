@@ -1,0 +1,355 @@
+{
+  "scope": "Authored only; no PostgreSQL execution",
+  "correctedTests": [
+    {
+      "identifier": "test_audit_lease_postgresql.AuditLeasePostgresTests.test_ack_expiring_while_row_locked_rejects_without_capacity_release",
+      "source": "tests/integration/audit_lease/test_audit_lease_postgresql.py",
+      "lines": [
+        48,
+        49
+      ],
+      "requiredRevision": "s063_001",
+      "executed": false,
+      "fixtureNamespace": "fresh af63-UUID; exact event; no Organization/Workspace rows or cleanup",
+      "fixtureAuthority": "existing eaag_s02_migrator only for exact locking/benign update/deadline boundary fixtures and read-only observation",
+      "transitionIdentity": "eaag_s06_dispatch through scoped capability",
+      "expected": "false; complete claimed row, nonce, attempts, history, immutable digest and capacity unchanged; then recovery and fresh nonce succeed",
+      "schedule": "A locks exact row; B restricted transition; C observes pg_blocking_pids and DB clock; independent persisted state",
+      "retention": "All synthetic rows/history retained; no cleanup grants or deletion",
+      "diagnostics": "Explicit shared safe records, including worker thread completion, exported by new runner"
+    },
+    {
+      "identifier": "test_audit_lease_postgresql.AuditLeasePostgresTests.test_retry_expiring_while_row_locked_rejects_without_state_change",
+      "source": "tests/integration/audit_lease/test_audit_lease_postgresql.py",
+      "lines": [
+        51,
+        52
+      ],
+      "requiredRevision": "s063_001",
+      "executed": false,
+      "fixtureNamespace": "fresh af63-UUID; exact event; no Organization/Workspace rows or cleanup",
+      "fixtureAuthority": "existing eaag_s02_migrator only for exact locking/benign update/deadline boundary fixtures and read-only observation",
+      "transitionIdentity": "eaag_s06_dispatch through scoped capability",
+      "expected": "false; no pending transition, no attempt/capacity/history mutation; then legitimate recovery",
+      "schedule": "A locks exact row; B restricted transition; C observes pg_blocking_pids and DB clock; independent persisted state",
+      "retention": "All synthetic rows/history retained; no cleanup grants or deletion",
+      "diagnostics": "Explicit shared safe records, including worker thread completion, exported by new runner"
+    },
+    {
+      "identifier": "test_audit_lease_postgresql.AuditLeasePostgresTests.test_claimed_quarantine_expiring_while_row_locked_rejects",
+      "source": "tests/integration/audit_lease/test_audit_lease_postgresql.py",
+      "lines": [
+        54,
+        55
+      ],
+      "requiredRevision": "s063_001",
+      "executed": false,
+      "fixtureNamespace": "fresh af63-UUID; exact event; no Organization/Workspace rows or cleanup",
+      "fixtureAuthority": "existing eaag_s02_migrator only for exact locking/benign update/deadline boundary fixtures and read-only observation",
+      "transitionIdentity": "eaag_s06_dispatch through scoped capability",
+      "expected": "false; state/nonce/error reason/attempt/history/capacity unchanged; then recovery",
+      "schedule": "A locks exact row; B restricted transition; C observes pg_blocking_pids and DB clock; independent persisted state",
+      "retention": "All synthetic rows/history retained; no cleanup grants or deletion",
+      "diagnostics": "Explicit shared safe records, including worker thread completion, exported by new runner"
+    },
+    {
+      "identifier": "test_audit_lease_postgresql.AuditLeasePostgresTests.test_benign_concurrent_update_does_not_revive_expired_ack",
+      "source": "tests/integration/audit_lease/test_audit_lease_postgresql.py",
+      "lines": [
+        57,
+        58
+      ],
+      "requiredRevision": "s063_001",
+      "executed": false,
+      "fixtureNamespace": "fresh af63-UUID; exact event; no Organization/Workspace rows or cleanup",
+      "fixtureAuthority": "existing eaag_s02_migrator only for exact locking/benign update/deadline boundary fixtures and read-only observation",
+      "transitionIdentity": "eaag_s06_dispatch through scoped capability",
+      "expected": "false after committed exact-fixture no-op update; current locked version inspected",
+      "schedule": "A locks exact row; B restricted transition; C observes pg_blocking_pids and DB clock; independent persisted state",
+      "retention": "All synthetic rows/history retained; no cleanup grants or deletion",
+      "diagnostics": "Explicit shared safe records, including worker thread completion, exported by new runner"
+    },
+    {
+      "identifier": "test_audit_lease_postgresql.AuditLeasePostgresTests.test_delayed_claim_uses_post_lock_database_time",
+      "source": "tests/integration/audit_lease/test_audit_lease_postgresql.py",
+      "lines": [
+        60,
+        72
+      ],
+      "requiredRevision": "s063_001",
+      "executed": false,
+      "fixtureNamespace": "fresh af63-UUID; exact event; no Organization/Workspace rows or cleanup",
+      "fixtureAuthority": "existing eaag_s02_migrator only for exact locking/benign update/deadline boundary fixtures and read-only observation",
+      "transitionIdentity": "eaag_s06_dispatch through scoped capability",
+      "expected": "true; claimed_at >= database release lower bound; exact TTL interval; one attempt, exact nonce history and one event",
+      "schedule": "A locks exact row; B restricted transition; C observes pg_blocking_pids and DB clock; independent persisted state",
+      "retention": "All synthetic rows/history retained; no cleanup grants or deletion",
+      "diagnostics": "Explicit shared safe records, including worker thread completion, exported by new runner"
+    },
+    {
+      "identifier": "test_audit_lease_postgresql.AuditLeasePostgresTests.test_expired_ack_and_queued_recovery_preserve_obligation",
+      "source": "tests/integration/audit_lease/test_audit_lease_postgresql.py",
+      "lines": [
+        75,
+        84
+      ],
+      "requiredRevision": "s063_001",
+      "executed": false,
+      "fixtureNamespace": "fresh af63-UUID; exact event; no Organization/Workspace rows or cleanup",
+      "fixtureAuthority": "existing eaag_s02_migrator only for exact locking/benign update/deadline boundary fixtures and read-only observation",
+      "transitionIdentity": "eaag_s06_dispatch through scoped capability",
+      "expected": "false ACK and one recovery; final pending state, cleared current nonce, retained event/history/attempt/capacity",
+      "schedule": "A locks exact row; B restricted transition; C observes pg_blocking_pids and DB clock; independent persisted state",
+      "retention": "All synthetic rows/history retained; no cleanup grants or deletion",
+      "diagnostics": "Explicit shared safe records, including worker thread completion, exported by new runner"
+    },
+    {
+      "identifier": "test_audit_lease_postgresql.AuditLeasePostgresTests.test_valid_ack_and_terminal_state",
+      "source": "tests/integration/audit_lease/test_audit_lease_postgresql.py",
+      "lines": [
+        86,
+        98
+      ],
+      "requiredRevision": "s063_001",
+      "executed": false,
+      "fixtureNamespace": "fresh af63-UUID; exact event; no Organization/Workspace rows or cleanup",
+      "fixtureAuthority": "existing eaag_s02_migrator only for exact locking/benign update/deadline boundary fixtures and read-only observation",
+      "transitionIdentity": "eaag_s06_dispatch through scoped capability",
+      "expected": "Exact positive/boundary/scope/terminal assertions in method; malformed input exact typed/SQLSTATE rejection",
+      "schedule": "See exact method; recovery competition uses independent dispatch holder/recovery and migrator observer where applicable",
+      "retention": "All synthetic rows/history retained; no cleanup grants or deletion",
+      "diagnostics": "Explicit shared safe records, including worker thread completion, exported by new runner"
+    },
+    {
+      "identifier": "test_audit_lease_postgresql.AuditLeasePostgresTests.test_valid_retry_retains_attempt_and_nonce_history",
+      "source": "tests/integration/audit_lease/test_audit_lease_postgresql.py",
+      "lines": [
+        100,
+        111
+      ],
+      "requiredRevision": "s063_001",
+      "executed": false,
+      "fixtureNamespace": "fresh af63-UUID; exact event; no Organization/Workspace rows or cleanup",
+      "fixtureAuthority": "existing eaag_s02_migrator only for exact locking/benign update/deadline boundary fixtures and read-only observation",
+      "transitionIdentity": "eaag_s06_dispatch through scoped capability",
+      "expected": "Exact positive/boundary/scope/terminal assertions in method; malformed input exact typed/SQLSTATE rejection",
+      "schedule": "See exact method; recovery competition uses independent dispatch holder/recovery and migrator observer where applicable",
+      "retention": "All synthetic rows/history retained; no cleanup grants or deletion",
+      "diagnostics": "Explicit shared safe records, including worker thread completion, exported by new runner"
+    },
+    {
+      "identifier": "test_audit_lease_postgresql.AuditLeasePostgresTests.test_valid_claimed_quarantine_retains_capacity",
+      "source": "tests/integration/audit_lease/test_audit_lease_postgresql.py",
+      "lines": [
+        113,
+        125
+      ],
+      "requiredRevision": "s063_001",
+      "executed": false,
+      "fixtureNamespace": "fresh af63-UUID; exact event; no Organization/Workspace rows or cleanup",
+      "fixtureAuthority": "existing eaag_s02_migrator only for exact locking/benign update/deadline boundary fixtures and read-only observation",
+      "transitionIdentity": "eaag_s06_dispatch through scoped capability",
+      "expected": "Exact positive/boundary/scope/terminal assertions in method; malformed input exact typed/SQLSTATE rejection",
+      "schedule": "See exact method; recovery competition uses independent dispatch holder/recovery and migrator observer where applicable",
+      "retention": "All synthetic rows/history retained; no cleanup grants or deletion",
+      "diagnostics": "Explicit shared safe records, including worker thread completion, exported by new runner"
+    },
+    {
+      "identifier": "test_audit_lease_postgresql.AuditLeasePostgresTests.test_pending_quarantine_is_distinct_from_claimed_path",
+      "source": "tests/integration/audit_lease/test_audit_lease_postgresql.py",
+      "lines": [
+        127,
+        135
+      ],
+      "requiredRevision": "s063_001",
+      "executed": false,
+      "fixtureNamespace": "fresh af63-UUID; exact event; no Organization/Workspace rows or cleanup",
+      "fixtureAuthority": "existing eaag_s02_migrator only for exact locking/benign update/deadline boundary fixtures and read-only observation",
+      "transitionIdentity": "eaag_s06_dispatch through scoped capability",
+      "expected": "Exact positive/boundary/scope/terminal assertions in method; malformed input exact typed/SQLSTATE rejection",
+      "schedule": "See exact method; recovery competition uses independent dispatch holder/recovery and migrator observer where applicable",
+      "retention": "All synthetic rows/history retained; no cleanup grants or deletion",
+      "diagnostics": "Explicit shared safe records, including worker thread completion, exported by new runner"
+    },
+    {
+      "identifier": "test_audit_lease_postgresql.AuditLeasePostgresTests.test_already_expired_and_exact_database_deadline_reject",
+      "source": "tests/integration/audit_lease/test_audit_lease_postgresql.py",
+      "lines": [
+        137,
+        157
+      ],
+      "requiredRevision": "s063_001",
+      "executed": false,
+      "fixtureNamespace": "fresh af63-UUID; exact event; no Organization/Workspace rows or cleanup",
+      "fixtureAuthority": "existing eaag_s02_migrator only for exact locking/benign update/deadline boundary fixtures and read-only observation",
+      "transitionIdentity": "eaag_s06_dispatch through scoped capability",
+      "expected": "Exact positive/boundary/scope/terminal assertions in method; malformed input exact typed/SQLSTATE rejection",
+      "schedule": "See exact method; recovery competition uses independent dispatch holder/recovery and migrator observer where applicable",
+      "retention": "All synthetic rows/history retained; no cleanup grants or deletion",
+      "diagnostics": "Explicit shared safe records, including worker thread completion, exported by new runner"
+    },
+    {
+      "identifier": "test_audit_lease_postgresql.AuditLeasePostgresTests.test_ttl_bounds_and_maximum_attempts",
+      "source": "tests/integration/audit_lease/test_audit_lease_postgresql.py",
+      "lines": [
+        159,
+        186
+      ],
+      "requiredRevision": "s063_001",
+      "executed": false,
+      "fixtureNamespace": "fresh af63-UUID; exact event; no Organization/Workspace rows or cleanup",
+      "fixtureAuthority": "existing eaag_s02_migrator only for exact locking/benign update/deadline boundary fixtures and read-only observation",
+      "transitionIdentity": "eaag_s06_dispatch through scoped capability",
+      "expected": "Exact positive/boundary/scope/terminal assertions in method; malformed input exact typed/SQLSTATE rejection",
+      "schedule": "See exact method; recovery competition uses independent dispatch holder/recovery and migrator observer where applicable",
+      "retention": "All synthetic rows/history retained; no cleanup grants or deletion",
+      "diagnostics": "Explicit shared safe records, including worker thread completion, exported by new runner"
+    },
+    {
+      "identifier": "test_audit_lease_postgresql.AuditLeasePostgresTests.test_foreign_and_missing_event_lock_path_does_not_disclose",
+      "source": "tests/integration/audit_lease/test_audit_lease_postgresql.py",
+      "lines": [
+        188,
+        200
+      ],
+      "requiredRevision": "s063_001",
+      "executed": false,
+      "fixtureNamespace": "fresh af63-UUID; exact event; no Organization/Workspace rows or cleanup",
+      "fixtureAuthority": "existing eaag_s02_migrator only for exact locking/benign update/deadline boundary fixtures and read-only observation",
+      "transitionIdentity": "eaag_s06_dispatch through scoped capability",
+      "expected": "Exact positive/boundary/scope/terminal assertions in method; malformed input exact typed/SQLSTATE rejection",
+      "schedule": "See exact method; recovery competition uses independent dispatch holder/recovery and migrator observer where applicable",
+      "retention": "All synthetic rows/history retained; no cleanup grants or deletion",
+      "diagnostics": "Explicit shared safe records, including worker thread completion, exported by new runner"
+    },
+    {
+      "identifier": "test_audit_lease_postgresql.AuditLeasePostgresTests.test_missing_scope_direct_transition_is_denied",
+      "source": "tests/integration/audit_lease/test_audit_lease_postgresql.py",
+      "lines": [
+        202,
+        215
+      ],
+      "requiredRevision": "s063_001",
+      "executed": false,
+      "fixtureNamespace": "fresh af63-UUID; exact event; no Organization/Workspace rows or cleanup",
+      "fixtureAuthority": "existing eaag_s02_migrator only for exact locking/benign update/deadline boundary fixtures and read-only observation",
+      "transitionIdentity": "eaag_s06_dispatch through scoped capability",
+      "expected": "Exact positive/boundary/scope/terminal assertions in method; malformed input exact typed/SQLSTATE rejection",
+      "schedule": "See exact method; recovery competition uses independent dispatch holder/recovery and migrator observer where applicable",
+      "retention": "All synthetic rows/history retained; no cleanup grants or deletion",
+      "diagnostics": "Explicit shared safe records, including worker thread completion, exported by new runner"
+    },
+    {
+      "identifier": "test_audit_lease_postgresql.AuditLeasePostgresTests.test_recovery_rechecks_after_valid_ack",
+      "source": "tests/integration/audit_lease/test_audit_lease_postgresql.py",
+      "lines": [
+        217,
+        218
+      ],
+      "requiredRevision": "s063_001",
+      "executed": false,
+      "fixtureNamespace": "fresh af63-UUID; exact event; no Organization/Workspace rows or cleanup",
+      "fixtureAuthority": "existing eaag_s02_migrator only for exact locking/benign update/deadline boundary fixtures and read-only observation",
+      "transitionIdentity": "eaag_s06_dispatch through scoped capability",
+      "expected": "zero recovery; terminal acked and released capacity",
+      "schedule": "See exact method; recovery competition uses independent dispatch holder/recovery and migrator observer where applicable",
+      "retention": "All synthetic rows/history retained; no cleanup grants or deletion",
+      "diagnostics": "Explicit shared safe records, including worker thread completion, exported by new runner"
+    },
+    {
+      "identifier": "test_audit_lease_postgresql.AuditLeasePostgresTests.test_recovery_rechecks_after_valid_retry",
+      "source": "tests/integration/audit_lease/test_audit_lease_postgresql.py",
+      "lines": [
+        220,
+        221
+      ],
+      "requiredRevision": "s063_001",
+      "executed": false,
+      "fixtureNamespace": "fresh af63-UUID; exact event; no Organization/Workspace rows or cleanup",
+      "fixtureAuthority": "existing eaag_s02_migrator only for exact locking/benign update/deadline boundary fixtures and read-only observation",
+      "transitionIdentity": "eaag_s06_dispatch through scoped capability",
+      "expected": "zero recovery; pending, retained obligation",
+      "schedule": "See exact method; recovery competition uses independent dispatch holder/recovery and migrator observer where applicable",
+      "retention": "All synthetic rows/history retained; no cleanup grants or deletion",
+      "diagnostics": "Explicit shared safe records, including worker thread completion, exported by new runner"
+    },
+    {
+      "identifier": "test_audit_lease_postgresql.AuditLeasePostgresTests.test_recovery_rechecks_after_claimed_quarantine",
+      "source": "tests/integration/audit_lease/test_audit_lease_postgresql.py",
+      "lines": [
+        223,
+        224
+      ],
+      "requiredRevision": "s063_001",
+      "executed": false,
+      "fixtureNamespace": "fresh af63-UUID; exact event; no Organization/Workspace rows or cleanup",
+      "fixtureAuthority": "existing eaag_s02_migrator only for exact locking/benign update/deadline boundary fixtures and read-only observation",
+      "transitionIdentity": "eaag_s06_dispatch through scoped capability",
+      "expected": "zero recovery; quarantined, retained obligation",
+      "schedule": "See exact method; recovery competition uses independent dispatch holder/recovery and migrator observer where applicable",
+      "retention": "All synthetic rows/history retained; no cleanup grants or deletion",
+      "diagnostics": "Explicit shared safe records, including worker thread completion, exported by new runner"
+    },
+    {
+      "identifier": "test_audit_lease_postgresql.AuditLeasePostgresTests.test_recovery_does_not_clear_new_claim",
+      "source": "tests/integration/audit_lease/test_audit_lease_postgresql.py",
+      "lines": [
+        226,
+        227
+      ],
+      "requiredRevision": "s063_001",
+      "executed": false,
+      "fixtureNamespace": "fresh af63-UUID; exact event; no Organization/Workspace rows or cleanup",
+      "fixtureAuthority": "existing eaag_s02_migrator only for exact locking/benign update/deadline boundary fixtures and read-only observation",
+      "transitionIdentity": "eaag_s06_dispatch through scoped capability",
+      "expected": "zero recovery; new nonce and fresh long lease retained",
+      "schedule": "See exact method; recovery competition uses independent dispatch holder/recovery and migrator observer where applicable",
+      "retention": "All synthetic rows/history retained; no cleanup grants or deletion",
+      "diagnostics": "Explicit shared safe records, including worker thread completion, exported by new runner"
+    },
+    {
+      "identifier": "test_audit_lease_postgresql.AuditLeasePostgresTests.test_other_recovery_does_not_process_row_twice",
+      "source": "tests/integration/audit_lease/test_audit_lease_postgresql.py",
+      "lines": [
+        229,
+        230
+      ],
+      "requiredRevision": "s063_001",
+      "executed": false,
+      "fixtureNamespace": "fresh af63-UUID; exact event; no Organization/Workspace rows or cleanup",
+      "fixtureAuthority": "existing eaag_s02_migrator only for exact locking/benign update/deadline boundary fixtures and read-only observation",
+      "transitionIdentity": "eaag_s06_dispatch through scoped capability",
+      "expected": "zero second recovery; pending, unchanged attempts/history/event",
+      "schedule": "See exact method; recovery competition uses independent dispatch holder/recovery and migrator observer where applicable",
+      "retention": "All synthetic rows/history retained; no cleanup grants or deletion",
+      "diagnostics": "Explicit shared safe records, including worker thread completion, exported by new runner"
+    }
+  ],
+  "correctedMethodCount": 19,
+  "historicalAuditMethodCount": 28,
+  "diagnosticReproduction": {
+    "commandStage": "Reproduce",
+    "requiredRevision": "s06_001",
+    "ordinaryAcceptanceSuite": false,
+    "operation": "ack",
+    "executed": false,
+    "outcomes": [
+      "defective-transition-accepted",
+      "defective-transition-not-reproduced",
+      "harness-failed",
+      "unexpected-database-error"
+    ],
+    "requiredEvidence": [
+      "exact fixture retained",
+      "distinct physical connections",
+      "pg_blocking_pids confirms wait before expiry",
+      "DB clock crosses persisted deadline while blocked",
+      "blocker released",
+      "boolean result",
+      "persisted state inspected"
+    ],
+    "advancement": "Only reproduced unsafe acceptance with preserved immutable event/history authorizes separate reviewed pre-migration capture"
+  },
+  "exactEqualityLimitation": "PostgreSQL test sets persisted deadline to sampled DB time and asserts subsequent rejection. Literal equality is source/static <= coverage, not controllable physical-clock equality.",
+  "noActualExecutionClaim": true
+}

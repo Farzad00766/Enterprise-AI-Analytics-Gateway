@@ -1,0 +1,151 @@
+{
+  "disposition": "PARTIALLY REMEDIATED \u2014 SPECIFIC SECURITY OR PERSISTENCE GAP REMAINS",
+  "migrationExecutionBlockedInSource": true,
+  "postgresqlExecuted": false,
+  "findings": [
+    {
+      "id": "F01",
+      "classification": "Confirmed source defect",
+      "disposition": "Source corrected; database evidence pending",
+      "source": "infrastructure/database/migrations/versions/s06_001_audit.sql",
+      "contract": "docs/06-contracts/audit-event.md",
+      "investigation": "Outbox policies derive organization from FK-linked immutable event; no duplicated tenant column."
+    },
+    {
+      "id": "F02",
+      "classification": "Confirmed source defect",
+      "disposition": "Partially corrected; provisioning/transfer path remains blocked",
+      "source": "infrastructure/database/migrations/versions/s06_001_audit.sql",
+      "contract": "docs/06-contracts/audit-event.md",
+      "investigation": "Writer INSERT/SELECT grants and scoped read/insert RLS added for events/outbox. Actual restricted-owner execution not established."
+    },
+    {
+      "id": "F03",
+      "classification": "Confirmed source defect",
+      "disposition": "Source corrected; database evidence pending",
+      "source": "infrastructure/database/migrations/versions/s06_001_audit.sql",
+      "contract": "docs/06-contracts/audit-event.md",
+      "investigation": "Scoped outbox SELECT/UPDATE policies replace USING(true)/non-null conditions. Mutable GUC is not authentication."
+    },
+    {
+      "id": "F04",
+      "classification": "Confirmed source defect",
+      "disposition": "Fail-closed subset; authoritative workspace projection remains blocked",
+      "source": "infrastructure/database/migrations/versions/s06_001_audit.sql",
+      "contract": "docs/06-contracts/audit-event.md",
+      "investigation": "Reject missing/empty/null organization; enforce scope shape. Reject all workspace writes until owned authoritative projection exists; platform/unknown scopes reject."
+    },
+    {
+      "id": "F05",
+      "classification": "Confirmed source defect",
+      "disposition": "Unresolved implementation blocker",
+      "source": "packages/persistence/src/eaag_persistence/audit.py",
+      "contract": "docs/06-contracts/audit-event.md",
+      "investigation": "Runtime has append EXECUTE only; lacks head/read/capacity/delivery capabilities. TestDatabase ROLES excludes audit login; nested verification can exhaust one-connection pool; scope is unbound on reads/delivery."
+    },
+    {
+      "id": "F06",
+      "classification": "Confirmed source defect",
+      "disposition": "Candidate SQL correction; PostgreSQL race tests still missing",
+      "source": "infrastructure/database/migrations/versions/s06_001_audit.sql",
+      "contract": "docs/06-contracts/audit-event.md",
+      "investigation": "Append serializes per organization with transaction advisory lock, counts all non-acked states, checks capacity after same-content duplicate recognition. 1024 is a candidate backlog bound, not disk sizing."
+    },
+    {
+      "id": "F07",
+      "classification": "Confirmed source defect",
+      "disposition": "Candidate SQL correction; chain acceptance tests still missing",
+      "source": "infrastructure/database/migrations/versions/s06_001_audit.sql",
+      "contract": "docs/06-contracts/audit-event.md",
+      "investigation": "Append validates previous digest against serialized organization head, rejects stale head 40001; READ COMMITTED profile only. Adapter uses actual returned sequence/previous digest. No global total order/authenticity claim."
+    },
+    {
+      "id": "F08",
+      "classification": "Confirmed source defect",
+      "disposition": "Candidate SQL correction; durable acceptance tests still missing",
+      "source": "infrastructure/database/migrations/versions/s06_001_audit.sql",
+      "contract": "docs/06-contracts/audit-event.md",
+      "investigation": "Equivalent content returns original sequence/previous digest before capacity and insert; conflicting content rejects 23505. No new row/outbox/sequence on same-scope replay. Cross-tenant global ID reuse rejects unique constraint without revealing content."
+    },
+    {
+      "id": "F09",
+      "classification": "Confirmed test or evidence gap",
+      "disposition": "Incomplete; migration/provisioning not authorized",
+      "source": "docs/13-development/slice-06-postgresql-handoff-v1.md",
+      "contract": "docs/06-contracts/audit-event.md",
+      "investigation": "Older provision_slice051 uses Docker and does not provision audit roles; do not reuse it. New read-only preflight exists, but no complete safe staged provisioning mechanism is delivered."
+    },
+    {
+      "id": "F10",
+      "classification": "Confirmed test or evidence gap",
+      "disposition": "Reconciled",
+      "source": "scripts/run_slice06_tests.py",
+      "contract": "docs/06-contracts/audit-event.md",
+      "investigation": "383 includes seven AuditBoundaryTests in current architecture discovery; all published 376 offline IDs retained. Exact IDs in population-and-parity artifact."
+    },
+    {
+      "id": "DB-TRUST",
+      "classification": "Already correctly addressed by existing source",
+      "disposition": "Prior Slice02 limitation applies",
+      "source": "infrastructure/database/testing/README.md",
+      "contract": "docs/06-contracts/audit-event.md",
+      "investigation": "Arbitrary SQL under runtime can change GUC; tenant binding prevents accidental filter omissions, not compromised-runtime cross-tenant access."
+    },
+    {
+      "id": "SD-OWNER",
+      "classification": "Confirmed test or evidence gap",
+      "disposition": "Unresolved provisioning blocker",
+      "source": "infrastructure/database/migrations/versions/s06_001_audit.sql",
+      "contract": "docs/06-contracts/audit-event.md",
+      "investigation": "Function has fixed search_path, qualified relations, no dynamic SQL and PUBLIC revoke; restricted owner attributes, no memberships, temporary CREATE/transfer privileges still require executable provisioning and acceptance."
+    },
+    {
+      "id": "STATE-CONSTRAINTS",
+      "classification": "Confirmed source defect",
+      "disposition": "Partially corrected; input validation incomplete",
+      "source": "infrastructure/database/migrations/versions/s06_001_audit.sql",
+      "contract": "docs/06-contracts/audit-event.md",
+      "investigation": "Scope/digest/claim shape checks strengthened. Event categories, schema, actor/principal/resource combinations, metadata element types and bounded field allowlist remain unenforced at direct SQL capability boundary."
+    },
+    {
+      "id": "SENSITIVE",
+      "classification": "Confirmed source defect",
+      "disposition": "Unresolved security blocker",
+      "source": "infrastructure/database/migrations/versions/s06_001_audit.sql",
+      "contract": "docs/06-contracts/audit-event.md",
+      "investigation": "JSONB changed_field_names and string inputs bypass application metadata validation. Canary is not universal secret detection; safe driver diagnostics do not validate payload content."
+    },
+    {
+      "id": "DELIVERY",
+      "classification": "Confirmed source defect",
+      "disposition": "Partially corrected; narrow transitions still missing",
+      "source": "packages/persistence/src/eaag_persistence/audit.py",
+      "contract": "docs/06-contracts/audit-event.md",
+      "investigation": "Persist claim_id, predicate ack on identity/expiry, quarantine pending only. Owner-role broad UPDATE can bypass state machine; no narrow runtime transition functions. Synthetic expired-claim ack without recovery remains a gap."
+    },
+    {
+      "id": "ATOMICITY",
+      "classification": "Confirmed test or evidence gap",
+      "disposition": "Unresolved harness blocker",
+      "source": "tests/integration/audit/test_audit_postgresql.py",
+      "contract": "docs/06-contracts/audit-event.md",
+      "investigation": "Rollback test appends audit only and performs no business mutation. Success/failure persisted-state triplet not established. Reset deletes all audit rows as restricted runtime; unsafe and unauthorized cleanup design."
+    },
+    {
+      "id": "PG-ACCEPTANCE",
+      "classification": "Confirmed test or evidence gap",
+      "disposition": "Incomplete",
+      "source": "tests/integration/audit/test_audit_postgresql.py",
+      "contract": "docs/06-contracts/audit-event.md",
+      "investigation": "Seven original IDs/assertions retained byte-for-byte; no new DB tests authored this pass. Missing concurrency, exact capabilities, least privileges, workspace ownership, markers and independent rollback state evidence remain required."
+    },
+    {
+      "id": "PRODUCTION-SEMANTICS",
+      "classification": "Requires architecture decision",
+      "disposition": "Deferred; not a reason to waive source defects",
+      "source": "docs/06-contracts/audit-event.md",
+      "contract": "docs/06-contracts/audit-event.md",
+      "investigation": "Platform-wide worker, production chain granularity/capacity/retry schedule, quarantine release, privileged trust anchors, retention and mandatory denial audit boundary require separate decisions."
+    }
+  ]
+}

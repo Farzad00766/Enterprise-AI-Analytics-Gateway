@@ -1,0 +1,247 @@
+{
+  "stage": "repeat",
+  "passed": true,
+  "postgresqlTestsExecuted": false,
+  "sources": {
+    "infrastructure/database/migrations/versions/s06_001_audit.py": "a7dcf0a4fc088e833fb15f8ce66a458e72a36d80d5a0884addab9338aa2c6e7d",
+    "infrastructure/database/migrations/versions/s06_001_audit.sql": "7b4e281bc05643294fbc748a10fc3ee0db5021436a6b97088d5cf79e80bd0d3e",
+    "scripts/audit_validation.py": "38d0ee9ad04f1d09aee6f252c172eced5470871791925d272dc5c45477924927",
+    "packages/persistence/src/eaag_persistence/audit.py": "b7069d41a2a0320a89047554a37a19d50a9dfa860fe34e4c5fbfafd75d6d8946",
+    "packages/persistence/src/eaag_persistence/configuration.py": "9a71671c0c005836b77c45ef00ccb9412a5797477e238ef233758a5f9548d1ff",
+    "packages/application/src/eaag_application/audit/service.py": "136056358550cbaeb65d5e6560e49619dc533c2dcc149d8afcaab81dc01d3438",
+    "tests/integration/audit/test_audit_postgresql.py": "de7fd108892a4a4e98e822d4a3cbc5b838d69992b63c722d18a0a760d0a90166",
+    "scripts/run_slice06_tests.py": "e52f779f082a5d34b36990b293a859178f560b85e0d1bd93e74afdee37945bb2",
+    "scripts/run_audit_validation.ps1": "d7850cbc95be061d875d32b30c27e931e09b031a496e9c74748c13108c4f0720"
+  },
+  "fromRevision": "s06_001",
+  "toRevision": "s06_001",
+  "existingDataPreserved": true,
+  "existingSecurityPreserved": true,
+  "beforeSnapshot": {
+    "audit.claim_ids": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "audit.events": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "audit.outbox": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "governance.administrative_coverage": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "governance.assignments": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "governance.initial_platform_assignments": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "governance.permissions": {
+      "count": 5,
+      "sha256": "54c1c8a5bccf34e3afa13723634aab011c9aa2bf67623f7a0f20ffd528fd21fa"
+    },
+    "governance.platform_roles": {
+      "count": 1,
+      "sha256": "5359088718635cb1fd82d030c36a81139b707c6c726d00025b529dc9ccb1ef73"
+    },
+    "governance.role_permissions": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "governance.roles": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "identity.capabilities": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "identity.credentials": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "identity.external_bindings": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "identity.installation": {
+      "count": 1,
+      "sha256": "adc0735ec0d1b8c2a4cf16c719f87946d045aabee8b5019fbc0cc6b3bf57f3e6"
+    },
+    "identity.principals": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "identity.sessions": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "identity.throttles": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "organization.organization_memberships": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "organization.organizations": {
+      "count": 1227,
+      "sha256": "a10f986fe932f8338ee2959e324ccab7bd86783939a1161d107490674839dc2d"
+    },
+    "organization.workspace_memberships": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "organization.workspaces": {
+      "count": 488,
+      "sha256": "cd1d2f94a03532df1ed0842d817f1276fba27e273e2fa19eb5ad21bd3fea4a6f"
+    },
+    "s03_test.authentication_evidence": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "s03_test.initial_grant_evidence": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "s041_test.audit_intents": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "s04_test.audit_intents": {
+      "count": 5,
+      "sha256": "7177889b55cef024ef65bae19a1f91805403610ae6313c68e067a2a3ead4040a"
+    },
+    "s06_test.mutations": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "afterSnapshot": {
+    "audit.claim_ids": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "audit.events": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "audit.outbox": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "governance.administrative_coverage": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "governance.assignments": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "governance.initial_platform_assignments": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "governance.permissions": {
+      "count": 5,
+      "sha256": "54c1c8a5bccf34e3afa13723634aab011c9aa2bf67623f7a0f20ffd528fd21fa"
+    },
+    "governance.platform_roles": {
+      "count": 1,
+      "sha256": "5359088718635cb1fd82d030c36a81139b707c6c726d00025b529dc9ccb1ef73"
+    },
+    "governance.role_permissions": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "governance.roles": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "identity.capabilities": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "identity.credentials": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "identity.external_bindings": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "identity.installation": {
+      "count": 1,
+      "sha256": "adc0735ec0d1b8c2a4cf16c719f87946d045aabee8b5019fbc0cc6b3bf57f3e6"
+    },
+    "identity.principals": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "identity.sessions": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "identity.throttles": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "organization.organization_memberships": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "organization.organizations": {
+      "count": 1227,
+      "sha256": "a10f986fe932f8338ee2959e324ccab7bd86783939a1161d107490674839dc2d"
+    },
+    "organization.workspace_memberships": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "organization.workspaces": {
+      "count": 488,
+      "sha256": "cd1d2f94a03532df1ed0842d817f1276fba27e273e2fa19eb5ad21bd3fea4a6f"
+    },
+    "s03_test.authentication_evidence": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "s03_test.initial_grant_evidence": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "s041_test.audit_intents": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "s04_test.audit_intents": {
+      "count": 5,
+      "sha256": "7177889b55cef024ef65bae19a1f91805403610ae6313c68e067a2a3ead4040a"
+    },
+    "s06_test.mutations": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "privileges": {
+    "capabilities": [
+      "append_event",
+      "append_head",
+      "counts",
+      "delivery_row",
+      "pending_events",
+      "read_event",
+      "recover",
+      "transition"
+    ],
+    "directRuntimeTableAccess": false,
+    "ownerMemberships": false,
+    "publicExecute": false
+  }
+}

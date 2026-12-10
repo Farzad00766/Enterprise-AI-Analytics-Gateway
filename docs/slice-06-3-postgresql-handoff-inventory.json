@@ -1,0 +1,162 @@
+{
+  "executed": false,
+  "handoff": "docs/13-development/slice-06-3-postgresql-handoff-v1.md",
+  "reviewRequiredBeforeEveryStage": true,
+  "stages": [
+    {
+      "stage": "Preflight",
+      "tag": "pre01",
+      "reviewed": null,
+      "command": ".\\scripts\\run_audit_lease_validation.ps1 -Stage Preflight -Tag pre01",
+      "evidence": "docs/slice-06-3-user-pre01.json",
+      "rawTestResults": null,
+      "foundation": null,
+      "fixtureConsent": false,
+      "migrationConsent": false
+    },
+    {
+      "stage": "Reproduce",
+      "tag": "repro01",
+      "reviewed": "pre01",
+      "command": ".\\scripts\\run_audit_lease_validation.ps1 -Stage Reproduce -Tag repro01 -Reviewed pre01 -AuthorizeFixtures",
+      "evidence": "docs/slice-06-3-user-repro01.json",
+      "rawTestResults": null,
+      "foundation": null,
+      "fixtureConsent": true,
+      "migrationConsent": false
+    },
+    {
+      "stage": "Capture-Before",
+      "tag": "capbefore01",
+      "reviewed": "repro01",
+      "command": ".\\scripts\\run_audit_lease_validation.ps1 -Stage Capture-Before -Tag capbefore01 -Reviewed repro01",
+      "evidence": "docs/slice-06-3-user-capbefore01.json",
+      "rawTestResults": null,
+      "foundation": null,
+      "fixtureConsent": false,
+      "migrationConsent": false
+    },
+    {
+      "stage": "Migrate",
+      "tag": "mig01",
+      "reviewed": "capbefore01",
+      "command": ".\\scripts\\run_audit_lease_validation.ps1 -Stage Migrate -Tag mig01 -Reviewed capbefore01 -AuthorizeMigration",
+      "evidence": "docs/slice-06-3-user-mig01.json",
+      "rawTestResults": null,
+      "foundation": null,
+      "fixtureConsent": false,
+      "migrationConsent": true
+    },
+    {
+      "stage": "Verify",
+      "tag": "ver01",
+      "reviewed": "mig01",
+      "command": ".\\scripts\\run_audit_lease_validation.ps1 -Stage Verify -Tag ver01 -Reviewed mig01",
+      "evidence": "docs/slice-06-3-user-ver01.json",
+      "rawTestResults": null,
+      "foundation": null,
+      "fixtureConsent": false,
+      "migrationConsent": false
+    },
+    {
+      "stage": "Repeat",
+      "tag": "rep01",
+      "reviewed": "ver01",
+      "command": ".\\scripts\\run_audit_lease_validation.ps1 -Stage Repeat -Tag rep01 -Reviewed ver01 -AuthorizeMigration",
+      "evidence": "docs/slice-06-3-user-rep01.json",
+      "rawTestResults": null,
+      "foundation": null,
+      "fixtureConsent": false,
+      "migrationConsent": true
+    },
+    {
+      "stage": "Verify",
+      "tag": "ver02",
+      "reviewed": "rep01",
+      "command": ".\\scripts\\run_audit_lease_validation.ps1 -Stage Verify -Tag ver02 -Reviewed rep01",
+      "evidence": "docs/slice-06-3-user-ver02.json",
+      "rawTestResults": null,
+      "foundation": null,
+      "fixtureConsent": false,
+      "migrationConsent": false
+    },
+    {
+      "stage": "Lease",
+      "tag": "lease01",
+      "reviewed": "ver02",
+      "command": ".\\scripts\\run_audit_lease_validation.ps1 -Stage Lease -Tag lease01 -Reviewed ver02 -AuthorizeFixtures",
+      "evidence": "docs/slice-06-3-user-lease01.json",
+      "rawTestResults": "docs/slice-06-3-user-lease01-tests.json",
+      "foundation": null,
+      "fixtureConsent": true,
+      "migrationConsent": false
+    },
+    {
+      "stage": "Audit",
+      "tag": "audit01",
+      "reviewed": "lease01",
+      "command": ".\\scripts\\run_audit_lease_validation.ps1 -Stage Audit -Tag audit01 -Reviewed lease01 -AuthorizeFixtures",
+      "evidence": "docs/slice-06-3-user-audit01.json",
+      "rawTestResults": "docs/slice-06-3-user-audit01-tests.json",
+      "foundation": null,
+      "fixtureConsent": true,
+      "migrationConsent": false
+    },
+    {
+      "stage": "Postgresql",
+      "tag": "pg01",
+      "reviewed": "audit01",
+      "command": ".\\scripts\\run_audit_lease_validation.ps1 -Stage Postgresql -Tag pg01 -Reviewed audit01 -AuthorizeFixtures",
+      "evidence": "docs/slice-06-3-user-pg01.json",
+      "rawTestResults": "docs/slice-06-3-user-pg01-tests.json",
+      "foundation": null,
+      "fixtureConsent": true,
+      "migrationConsent": false
+    },
+    {
+      "stage": "Combined",
+      "tag": "all01",
+      "reviewed": "pg01",
+      "command": ".\\scripts\\run_audit_lease_validation.ps1 -Stage Combined -Tag all01 -Reviewed pg01 -AuthorizeFixtures",
+      "evidence": "docs/slice-06-3-user-all01.json",
+      "rawTestResults": "docs/slice-06-3-user-all01-tests.json",
+      "foundation": "docs/slice-06-3-user-all01-foundation.json",
+      "fixtureConsent": true,
+      "migrationConsent": false
+    },
+    {
+      "stage": "Capture-After",
+      "tag": "capafter01",
+      "reviewed": "all01",
+      "command": ".\\scripts\\run_audit_lease_validation.ps1 -Stage Capture-After -Tag capafter01 -Reviewed all01",
+      "evidence": "docs/slice-06-3-user-capafter01.json",
+      "rawTestResults": null,
+      "foundation": null,
+      "fixtureConsent": false,
+      "migrationConsent": false
+    },
+    {
+      "stage": "Repeat",
+      "tag": "rep02",
+      "reviewed": "capafter01",
+      "command": ".\\scripts\\run_audit_lease_validation.ps1 -Stage Repeat -Tag rep02 -Reviewed capafter01 -AuthorizeMigration",
+      "evidence": "docs/slice-06-3-user-rep02.json",
+      "rawTestResults": null,
+      "foundation": null,
+      "fixtureConsent": false,
+      "migrationConsent": true
+    },
+    {
+      "stage": "Verify",
+      "tag": "ver03",
+      "reviewed": "rep02",
+      "command": ".\\scripts\\run_audit_lease_validation.ps1 -Stage Verify -Tag ver03 -Reviewed rep02",
+      "evidence": "docs/slice-06-3-user-ver03.json",
+      "rawTestResults": null,
+      "foundation": null,
+      "fixtureConsent": false,
+      "migrationConsent": false
+    }
+  ],
+  "failurePolicy": "Stop nonzero; preserve evidence and private pending/backup state; no reset, rotation, broad grants, silent retry or unsafe downgrade"
+}

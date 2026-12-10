@@ -273,6 +273,7 @@ Start with [product boundaries](01-product/product-boundaries.md), [architecture
 - [Architecture Hardening Audit](13-development/architecture-hardening-audit.md)
 - [Architecture Hardening Report](13-development/architecture-hardening-report.md)
 - [Phase 01 Backlog](13-development/phase-01-backlog.md)
+- [Slice 06.4 Accepted Audit Closeout](13-development/phase-01-slice-06-4-closeout-report.md)
 - [Phase 01 Persistence](13-development/phase-01-persistence.md)
 - [Phase 01 Platform Foundation](13-development/phase-01-platform-foundation.md)
 - [Readiness Gates](13-development/readiness-gates.md)

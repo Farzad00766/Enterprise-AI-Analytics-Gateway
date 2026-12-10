@@ -1,0 +1,52 @@
+{
+  "offlineDiscovered": 593,
+  "totalDiscovered": 792,
+  "postgresqlDiscovered": 199,
+  "newOfflineIds": [
+    "test_audit_integrity_hardening.AuditIntegrityHardeningTests.test_exact_policies_accepted",
+    "test_audit_integrity_hardening.AuditIntegrityHardeningTests.test_insert_cross_scope_or_sequence_mutation_rejected",
+    "test_audit_integrity_hardening.AuditIntegrityHardeningTests.test_missing_extra_or_role_changed_policy_rejected",
+    "test_audit_integrity_hardening.AuditIntegrityHardeningTests.test_modified_historical_artifact_rejected",
+    "test_audit_integrity_hardening.AuditIntegrityHardeningTests.test_original_patch2_bytes_and_population",
+    "test_audit_integrity_hardening.AuditIntegrityHardeningTests.test_preflight_changed_readback_rejected",
+    "test_audit_integrity_hardening.AuditIntegrityHardeningTests.test_preflight_rechecks_prior_evidence_after_database_reads",
+    "test_audit_integrity_hardening.AuditIntegrityHardeningTests.test_preflight_returns_matching_read_only_snapshots_and_bound_evidence",
+    "test_audit_integrity_hardening.AuditIntegrityHardeningTests.test_preflight_validates_evidence_before_opening_database",
+    "test_audit_integrity_hardening.AuditIntegrityHardeningTests.test_prior_execution_cannot_authorize_new_source",
+    "test_audit_integrity_hardening.AuditIntegrityHardeningTests.test_read_policy_true_rejected",
+    "test_audit_integrity_hardening.AuditIntegrityHardeningTests.test_rejected_quarantine_precedes_latch_in_candidate_sql",
+    "test_audit_integrity_hardening.AuditIntegrityHardeningTests.test_reviewed_hardening_binds_exact_fresh_population_and_companion"
+  ],
+  "newPostgresqlIds": [
+    "test_audit_integrity_postgresql.AuditIntegrityPostgresTests.test_barrier_expired_and_wrong_nonce_quarantine_have_no_latch",
+    "test_audit_integrity_postgresql.AuditIntegrityPostgresTests.test_barrier_rejected_pending_quarantine_has_no_latch",
+    "test_audit_integrity_postgresql.AuditIntegrityPostgresTests.test_barrier_terminal_rejection_cannot_latch_healthy_scope"
+  ],
+  "historicalIdsPreserved": 776,
+  "testsRun": 593,
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "postgresqlTestsExecuted": false,
+  "scope": "independent local discovery and offline execution; not staged Windows validation",
+  "python": "3.13.5",
+  "initialLocalImportFailure": [
+    "test_slice_boundaries.ImportBoundaryTests.test_all_implemented_modules_import_without_network_initialization"
+  ],
+  "historicalEvidencePreserved": 190,
+  "historicalMigrationsPreserved": 19,
+  "architectureModules": 91,
+  "architectureViolations": [],
+  "patch2ActualSourceHashesMatched": 207,
+  "patch2ActualArtifactsMatched": 4,
+  "liveDatabaseOperationsExecuted": false,
+  "localFoundation": {
+    "passed": false,
+    "exitCode": 1,
+    "errors": [
+      "Missing required artifact: .env.example"
+    ],
+    "warnings": [],
+    "artifact": "docs/slice-06-4-hardening-local-foundation-results.json"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "head": "a2340195c4a8b20f52a059a18c9f2f0fbac6c510",
+  "scope": "Exact-byte comparison to fresh Slice06.2 inventory; no live database operations",
+  "baselineFiles": 1065,
+  "unchangedBaselineFiles": 1053,
+  "intendedChanges": {
+    "docs/13-development/open-issues-and-validation.md": {
+      "beforeSha256": "8eee8207bbe7e3480dc83d87251d4d5cb0cad9e9b26b72900242b7c8317caa4e",
+      "afterSha256": "eed0b8e5246955f98ea02b785d20916dc9f540e5e488357c3808eb8918ea537b"
+    },
+    "docs/13-development/phase-01-backlog.md": {
+      "beforeSha256": "07bd294090a7c3c31bf7ab459e6baf59e38d39a26b1d4c9099b299951e4426d3",
+      "afterSha256": "679dc878261f6c88a3b4936f3bb347f78182d2e79206952784f5bde1c21dd154"
+    },
+    "docs/13-development/readiness-gates.md": {
+      "beforeSha256": "4e0a2d853a9315149bae64200ef23e5955bdf98857de216f2776f26880183b40",
+      "afterSha256": "9f3fa1714cd98708b40440ba395dbfae3bd2431fdd54869180d03c037b6778d8"
+    },
+    "infrastructure/database/migrations/versions/s06_001_audit.py": {
+      "beforeSha256": "298a28c310e8a413c9444a2aa25b926e768786497638e321826a67d6b50d22b8",
+      "afterSha256": "a7dcf0a4fc088e833fb15f8ce66a458e72a36d80d5a0884addab9338aa2c6e7d"
+    },
+    "infrastructure/database/migrations/versions/s06_001_audit.sql": {
+      "beforeSha256": "b7021ef9573c2e8cfef41ec645044095b601ccb58d30993649a6cf4d1cc50520",
+      "afterSha256": "7b4e281bc05643294fbc748a10fc3ee0db5021436a6b97088d5cf79e80bd0d3e"
+    },
+    "packages/application/src/eaag_application/audit/service.py": {
+      "beforeSha256": "8997e2da6a3a9d01b20f8312e4bf1bb4410eaf2ed29e41b4b693e76d3ba7b0df",
+      "afterSha256": "136056358550cbaeb65d5e6560e49619dc533c2dcc149d8afcaab81dc01d3438"
+    },
+    "packages/persistence/src/eaag_persistence/audit.py": {
+      "beforeSha256": "a9a68da3767d29762ca4ffc2de0ba6670af905f431815646afe2d7e83db2904f",
+      "afterSha256": "b7069d41a2a0320a89047554a37a19d50a9dfa860fe34e4c5fbfafd75d6d8946"
+    },
+    "packages/persistence/src/eaag_persistence/configuration.py": {
+      "beforeSha256": "d6040b4a7142d5e9e68f85e98df2c4651d95f09d25537bf2c4f24be076eaead0",
+      "afterSha256": "9a71671c0c005836b77c45ef00ccb9412a5797477e238ef233758a5f9548d1ff"
+    },
+    "packages/persistence/src/eaag_persistence/diagnostics.py": {
+      "beforeSha256": "79485a994ef209925e79f87659ec50c8952cb74fa557913b787b4ddae67be5c3",
+      "afterSha256": "fad08d9f068033ca7f3c7fe9c595fafe173ffcf1702059cd3c8cf1b482153bf5"
+    },
+    "scripts/run_slice06_tests.py": {
+      "beforeSha256": "0542ad1e39022a7c70989201ffe89219e9ac712bdf3f90f26027ac2fbf8029b3",
+      "afterSha256": "e52f779f082a5d34b36990b293a859178f560b85e0d1bd93e74afdee37945bb2"
+    },
+    "scripts/slice051_diagnostics.py": {
+      "beforeSha256": "94eaae940ccff5180c586f86f03e15556da02a62787af314857d1f9c6d0a22bd",
+      "afterSha256": "b0fb43b2207e192ffc73352d67e25fee9e07e6c8a75dc324069ef90b2fe95441"
+    },
+    "tests/integration/audit/test_audit_postgresql.py": {
+      "beforeSha256": "af786cfcf16380e1397b76a4e6dfaadf48c0e92c675916970c7c179c45af0b65",
+      "afterSha256": "de7fd108892a4a4e98e822d4a3cbc5b838d69992b63c722d18a0a760d0a90166"
+    }
+  },
+  "addedFiles": {
+    "docs/13-development/phase-01-slice-06-2-report.md": "cc63ca8af5c5c95276b0de0055a53bf147c81f0669be5380fd7f2106b1527de2",
+    "docs/13-development/slice-06-2-postgresql-handoff-v1.md": "f016c5f84838b8e1f5369f57d9e653e736dd2ffdc16cb4af8661f81f08d5c338",
+    "docs/slice-06-2-architecture-results.json": "fe9fcd52b9ef749be902899c2083d3d7daaebf5bdc10f0bd9d60c9395add5fb2",
+    "docs/slice-06-2-audit-results.json": "a00485a7a6b7773b4478c13ba3b8fd190177b61373f5536d79aaff5f6e22d432",
+    "docs/slice-06-2-baseline-offline-results-password-benchmark.json": "56b840b1afdca013da96b3ee7833392c0123e9f8acc413dbafe0e368ba30e83a",
+    "docs/slice-06-2-baseline-offline-results.json": "52c537530184f731dfc3975f2e84d30c08a88aad58c4b9b6a38f8736a8b50ecc",
+    "docs/slice-06-2-blocker-matrix.json": "9b9ef3cdccfcb7d81321cfe904d1707403e0b199c1993fcfd09a36b611e182fe",
+    "docs/slice-06-2-closeout-architecture-results.json": "ddc6b57c6ad07aad4e58319063e9b42c29609e1418b06b65b14ffd51b45834dc",
+    "docs/slice-06-2-closeout-audit-results.json": "a57592ef47742c5b726ccf63f8fa7be7afec0b4e3bc00f60d60b90bfa576b6c6",
+    "docs/slice-06-2-closeout-discovery.json": "fd6a5e9e7125949723fbd74bd9773b1de6da5f9f3a9e9694bd62c39dbfab3953",
+    "docs/slice-06-2-closeout-offline-results-password-benchmark.json": "257ab5dfb028590a8a92e7c2af621ff47946fc3a489fcb06c42862780a2f1e37",
+    "docs/slice-06-2-closeout-offline-results.json": "ffcd9ced27b9fee6ba0316341f364fef0e46696f276c81f0b57f508610178f52",
+    "docs/slice-06-2-closeout-parity-results.json": "7e087172b3af4613bb8873021233ceb43fba0ea0b2397552073029b3eaddc44e",
+    "docs/slice-06-2-closeout-quality-results.json": "a83694defaaac59ad9e6136445bb95cfeecc5caca091f67c3da42d2e8970fd45",
+    "docs/slice-06-2-discovery.json": "3404680aa7a57473c251840fd698d43e3ee1e808ce297131f4db454fdab99c7c",
+    "docs/slice-06-2-final-architecture-results.json": "e21448ec1b4ea2ecbd6f9fa0e51f8c1a1d61d3ce8c687531085335d8deab9202",
+    "docs/slice-06-2-final-audit-results.json": "bf8bd6a44efdd5d331430235beb69a67870336248fb0624ba43511a77e0dc26b",
+    "docs/slice-06-2-final-discovery.json": "a4677e02acff698f0376f2701f72e3f17cda68fcdf0a1621fbf2fd75adee4e11",
+    "docs/slice-06-2-final-offline-results-password-benchmark.json": "21fb78e4f694046324918d0b4d7255cccc55e710ea90c5e3618373d87264b8c8",
+    "docs/slice-06-2-final-offline-results.json": "1d1346654f07fcf0491a7ebcd90aa0b1b9736cb7be1abad154ec412015451952",
+    "docs/slice-06-2-final-parity-results.json": "7619dfa5f5f8782eaca7ceb926a4cf0b1524b9fb3050b0e03d085b5e80d134b2",
+    "docs/slice-06-2-final-quality-results.json": "01998768fefe2bbee3d4adf0ce9687f895661420c4ccd8073b56d230ec5d5b9d",
+    "docs/slice-06-2-foundation-results.json": "c604f8fc1920a4e356506f6d1e9a967fbc8c88a57fbd2d843ece97824f74e59d",
+    "docs/slice-06-2-identifier-parity.json": "8de45176d326eed10eeb03e6d732d84e14fd5b92681bf119e69791b2f84a5be3",
+    "docs/slice-06-2-migration-hashes.json": "90ead66e9fbea70afbd43a2bfa93ff9a03270b1b29ff847bb97c0ec081d7955b",
+    "docs/slice-06-2-offline-attempt01-results-password-benchmark.json": "715240d47fda6d560e2c98d12ede0d0b858fad812ebc5583a711da9cd764f4f8",
+    "docs/slice-06-2-offline-attempt01-results.json": "f5c645b709f00632ca1d23bccd1a45a02bb7551649168bb951a01304675eaf25",
+    "docs/slice-06-2-offline-attempt02-results-password-benchmark.json": "9d569f417ff6768b1b6659f62fa3d454bebc8b3299910247b15ecac08e0fe9fd",
+    "docs/slice-06-2-offline-attempt02-results.json": "d07fb59703726cbdb30dfc45512ec30e7662f3f9b1a0d0fc5e0937567e2926d1",
+    "docs/slice-06-2-offline-results-password-benchmark.json": "f2c4de1a9645e00529bbb3c5bfe55394a0db2520eb49fdb3656722130cf86675",
+    "docs/slice-06-2-offline-results.json": "19a2c840ef8fed02e237b4ad1e3b03f3d67bfa17eed87d0d265f7a863c46dc0e",
+    "docs/slice-06-2-parity-results.json": "03b9777c70e5117e4eb592b3f7267575ec6ceb9228f75cb3248de22356aaa38b",
+    "docs/slice-06-2-payload-matrix.json": "6aa5c29a5a4c43f1996af39dab8ebd4ca2128d32d06206a77b8ee50f39924c5b",
+    "docs/slice-06-2-postgresql-test-inventory.json": "217fa811addf0881c99bc5f4a2ce93944307cd7c54c701f6114133317f52f8de",
+    "docs/slice-06-2-prechange-inventory.json": "993c6957b4a49bdd68380cbc2d147ff276147c4afb8e4c74e1b5c0a8cda3756b",
+    "docs/slice-06-2-quality-results.json": "3ac0998f4094affbfabe1acfec73f8435e00be8e21399bcfe36811320f417915",
+    "docs/slice-06-2-runtime-capabilities.json": "f25ed89b8fcf29d20b454e69021ba31fd3e3ebbc17c8e4e246439c1a09028373",
+    "docs/slice-06-2-val017-matrix.json": "037f983107e0d68510088bc8adb3e7180937c8ea3a3131fac43fb6c224e42ff4",
+    "docs/slice-06-2-verified-architecture-results.json": "0441670494c90e2d43c07d1103869ceaa6108c49117acd39d867d267e2f79817",
+    "docs/slice-06-2-verified-audit-results.json": "ef77f7bca6898e3ffa8e61c5340a69a1203b875647e4d3a93658b9656f8456c6",
+    "docs/slice-06-2-verified-discovery.json": "8d4cfed71a91650ad366e26632787e10d45b6e348e9402884bbd529d8d18e8c9",
+    "docs/slice-06-2-verified-offline-results-password-benchmark.json": "5963432bed95c7bd0e4eeebfd58f15a3ae3e68b914201b7e278aca872148ddb3",
+    "docs/slice-06-2-verified-offline-results.json": "96192a412f91192c250a881d7c60a03439d314902c028594ffc69dd4be5a7dbd",
+    "docs/slice-06-2-verified-parity-results.json": "c79ba004a8db75f64983696d587664a6f18e3b00fb7d0e95aa731d52f11210d0",
+    "docs/slice-06-2-verified-quality-results.json": "2c65bca03221c1949bfff2a37b6a2fca44ef69222e8c5303688ee253de4aa770",
+    "scripts/audit_validation.py": "38d0ee9ad04f1d09aee6f252c172eced5470871791925d272dc5c45477924927",
+    "scripts/run_audit_validation.ps1": "d7850cbc95be061d875d32b30c27e931e09b031a496e9c74748c13108c4f0720",
+    "tests/audit/test_audit_capabilities.py": "4d5ecf8505e8a468f926474b1e7f8e193532f48a01ae762de520e2f00dc96cde"
+  },
+  "removedFiles": [],
+  "stagedFiles": [],
+  "historicalEvidenceAppliedMigrationsAdrsLocksResourcesPreserved": true,
+  "protectedFileCount": 397,
+  "protectedDifferences": [],
+  "priorUserRemovalComposeOverrideRestored": false,
+  "privateIgnoredConfiguration": "Excluded; not read or modified by agent",
+  "boundedCredentialPatternScan": {
+    "files": 60,
+    "findings": [],
+    "limitation": "Bounded patterns, not universal secret detection"
+  },
+  "diffCheckExitCode": 0,
+  "lineEndingWarningLines": 10,
+  "foundation": {
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "counts": {
+      "relativeMarkdownLinks": 2838,
+      "markdownFiles": 417,
+      "adrs": 60,
+      "requirementAndAcceptanceDefinitions": 295,
+      "requiredDocumentationPages": 203,
+      "schemas": 25,
+      "mappedExamples": 108,
+      "positiveExamplesValidated": 89,
+      "negativeStructuralMutationsRejected": 585,
+      "inventoriedContracts": 59,
+      "jsonFilesParsed": 1802,
+      "yamlFiles": 2,
+      "openapiOperations": 41,
+      "openapiExamplesValidated": 353,
+      "validationIssuesCovered": 19,
+      "priorityAssertions": 11,
+      "phaseOneBacklogTasksValidated": 18
+    }
+  },
+  "finalQualityAllExitZero": true,
+  "earlierAndVerifiedIdentifierSetsEqual": true,
+  "postgresqlExecuted": false,
+  "preflightExecuted": false,
+  "migrationAppliedByAgent": false,
+  "disposition": "READY FOR USER-OPERATED READ-ONLY PREFLIGHT AND STAGED MIGRATION VALIDATION"
+}

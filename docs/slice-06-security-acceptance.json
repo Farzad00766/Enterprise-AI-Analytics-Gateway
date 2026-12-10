@@ -1,0 +1,52 @@
+{
+  "controls": [
+    {
+      "threat": "Audit omission",
+      "prevention": "require_capacity + append_intent fail closed",
+      "test": "test_audit_application.test_capacity_exhaustion_fails_closed"
+    },
+    {
+      "threat": "Untrusted actor/scope",
+      "prevention": "typed PrincipalReference + Scope; tenant GUC in SQL",
+      "test": "test_audit_domain.test_workspace_scope_requires_owning_organization"
+    },
+    {
+      "threat": "Sensitive-data leakage",
+      "prevention": "typed allowlist + canary + identifier grammar",
+      "test": "test_audit_sensitive.*"
+    },
+    {
+      "threat": "Event substitution/mutation",
+      "prevention": "frozen values + digest + append-only grants",
+      "test": "test_audit_application.test_integrity_verifier_detects_mutation"
+    },
+    {
+      "threat": "Duplicate identity / delivery",
+      "prevention": "stable identity + idempotent replay + at-least-once",
+      "test": "test_audit_outbox.test_duplicate_delivery_after_ambiguous_acknowledgment"
+    },
+    {
+      "threat": "Storage/transport failure",
+      "prevention": "fail closed, no silent drop",
+      "test": "test_audit_outbox.test_retryable_transport_failure_leaves_claim_to_expire"
+    },
+    {
+      "threat": "Capacity exhaustion",
+      "prevention": "bounded pending capacity",
+      "test": "test_audit_application.test_capacity_exhaustion_fails_closed"
+    },
+    {
+      "threat": "Unauthorized read/delete",
+      "prevention": "scope-restricted roles + RLS (candidate)",
+      "test": "test_audit_postgresql.test_runtime_cannot_directly_mutate_immutable_events (authored)"
+    },
+    {
+      "threat": "Crash/restart recovery",
+      "prevention": "durable outbox + recover_stale",
+      "test": "test_audit_outbox.test_stale_claim_recovers_to_pending_then_delivers"
+    }
+  ],
+  "productionEnabled": false,
+  "postgresqlExecuted": false,
+  "validationIssuesClosed": []
+}

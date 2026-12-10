@@ -1,5 +1,58 @@
 # Phase-based architecture readiness gates
 
+**Current Slice 06.4 status — AUD-ACCEPT-01 (2026-12-10):** Isolated Audit Foundation
+accepted for Slice 06 through 06.4 only. User-operated `s064_001` migration is committed;
+604/604 offline, 199/199 PostgreSQL and 803/803 combined tests passed, with all 803 exact
+identifiers retained. Final Capture/Repeat/Verify and 30/30 historical subset comparisons
+passed; 45 integrity blocks are attributable to fresh synthetic fixture scopes.
+AUD-INTEGRITY-002 is closed only in the tested isolated scope. INT-R03 remains an unresolved
+production trust-boundary requirement despite limited isolated acceptance. P1-011 and P1-010
+remain Partial; VAL-017 and other validation issues remain Open; Gate A Blocked; Production
+Runtime Disabled. P1-012 is Not started; isolated synthetic development may begin after
+controlled publication. No production authorization or publication authorization follows from
+this acceptance. See the [accepted closeout](phase-01-slice-06-4-closeout-report.md) and
+[evidence inventory](../slice-06-4-closeout-evidence.json).
+
+**Earlier stage snapshots (historical, superseded for current status by AUD-ACCEPT-01):**
+
+**Earlier Slice 06.4 Patch 3 status:** INT-D01–INT-D16 approved. Patch 2 user validation
+passed 580 offline tests, 776-ID discovery and Foundation. Patch 3 hardens the unapplied
+`s064_001` candidate: rejected quarantine has no latch side effect, and catalog inspection
+checks complete RLS predicates. The [hardening report](phase-01-slice-06-4-hardening-report.md)
+and [offline/read-only handoff](slice-06-4-hardening-handoff-v3.md) govern the next review.
+Fresh Windows validation and read-only preflight remain required; migration execution and
+live regression orchestration are not authorized. AUD-INTEGRITY-002 and VAL-017 remain Open;
+P1-011 Partial; Gate A Blocked; production disabled.
+
+Slice 06.3 is accepted in isolated validation scope by the architecture owner (D01).
+The user-verified database revision remains `s063_001`. Slice 06.4 has begun under D02;
+AUD-INTEGRITY-002 remains Open, with isolated pending-record triage in source and
+chain-dependent delivery policy and live validation pending. Gate A remains Blocked,
+VAL-017 Open, P1-011 and P1-010 Partial, and Production Runtime Disabled.
+P1-012 has not started. [Partial remediation](phase-01-slice-06-4-report.md)
+
+Slice06 final closeout: [user evidence and security review](phase-01-slice-06-final-validation-report.md)
+records624/624 actual user passes and preserved non-empty data, but isolated acceptance is
+blocked by AUD-LEASE-001 (lease expiry during row-lock wait). **REMEDIATION REQUIRED — SLICE
+06.3** using a new incremental migration after applied s06_001. P1-011 Partial; Gate A
+Blocked; all VAL issues Open; production authorization/audit/protected runtime disabled.
+
+Slice06.2: [candidate validation report](phase-01-slice-06-2-report.md) supersedes Slice06.1
+source blockers for the isolated organization-only validation profile. The migration remains
+blocked by default; only the explicit reviewed user validation workflow permits the candidate.
+Actual database acceptance is pending. P1-011 Partial; Gate A blocked; production disabled.
+
+Slice06.1: [partial hardening report](phase-01-slice-06-1-report.md) supersedes Slice06 migration
+readiness. Candidate audit upgrade is guarded; incomplete capabilities, validation and fixtures
+block provisioning/migration/integration. Offline443/443 does not waive these blockers. P1-011
+Partial; P1-012 Not started; Gate A blocked and production/protected runtime disabled.
+
+Current Slice06: [isolated audit evidence](phase-01-slice-06-report.md) implements P1-011 durable
+intent/candidate outbox and recovery offline (428/428). P1-011 Partial, not Complete; P1-009/010
+and prerequisites Partial; P1-012 Not started. Candidate s06_001 migration and7 authored audit
+PostgreSQL tests await user execution. All VAL issues Open; protected runtime disabled; Gate A
+remains blocked for full protected enablement.
+
 Current Slice05.2/05.2.1 [final validation closeout](phase-01-slice-05-2-final-validation-report.md):
 isolated Central Policy Engine subset is ready for architecture-owner isolated acceptance and
 pre-commit review after actual user validation (2/2 integration,133/133 PostgreSQL,509/509 combined).

@@ -25,6 +25,15 @@ STAGES = frozenset(
         "context-revalidation",
         "membership-state-verification",
         "mutation-authority-verification",
+        "audit-fixture-initialization",
+        "audit-initial-state",
+        "audit-valid-context",
+        "audit-mutation",
+        "audit-intent-write",
+        "audit-failure-injection",
+        "audit-commit",
+        "audit-persisted-state",
+        "audit-fixture-retained",
     }
 )
 _active: ContextVar[list[dict[str, object]] | None] = ContextVar("s051_test_stages", default=None)
@@ -197,10 +206,15 @@ def stage(name: str) -> Iterator[None]:
         events.append({"stage": label, "outcome": "completed"})
 
 
-def expected_rejection() -> None:
+def expected_rejection(boundary: str = "scoped-context-unavailable") -> None:
     events = _active.get()
     if events is not None:
-        events.append({"boundary": "scoped-context-unavailable", "expectedRejectionReached": True})
+        label = (
+            boundary
+            if boundary in {"scoped-context-unavailable", "audit-rejected"}
+            else "unclassified"
+        )
+        events.append({"boundary": label, "expectedRejectionReached": True})
 
 
 @contextmanager

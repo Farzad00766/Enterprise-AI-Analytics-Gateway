@@ -1,0 +1,88 @@
+{
+  "scope": "Closeout of user-operated isolated evidence, not production certification",
+  "issue": "VAL-017",
+  "status": "Open",
+  "overallDisposition": "REMEDIATION REQUIRED — SLICE 06.3",
+  "userEvidence": [
+    "docs/slice-06-2-user-int01.json",
+    "docs/slice-06-2-user-pg01.json",
+    "docs/slice-06-2-user-all01.json",
+    "docs/slice-06-2-user-cap01.json",
+    "docs/slice-06-2-user-rep02.json",
+    "docs/slice-06-2-user-ver03.json"
+  ],
+  "dimensions": [
+    {
+      "criterion": "Storage and local atomicity",
+      "classification": ["Source implemented", "Isolated database validated"],
+      "evidence": "Actual synthetic mutation/event/outbox commit and rollback tests; direct payload failure; actual outbox CHECK failure; independent persisted-state assertions",
+      "limitation": "Synthetic business table only; no production-context integration or ambiguous-commit/power-loss certification. Caught INERROR guard has mocked offline evidence, not a targeted live caught-error-commit case."
+    },
+    {
+      "criterion": "Transport",
+      "classification": ["Synthetic behavior validated", "Partially validated"],
+      "evidence": "Historical offline worker outage/exception/redelivery tests plus database persisted claim/recovery/ack tests",
+      "limitation": "No external transport, real lost network acknowledgment, destination durability or distributed exactly-once proof. Database lost-ack test sends no transport event."
+    },
+    {
+      "criterion": "Saturation",
+      "classification": ["Source implemented", "Isolated database validated", "Blocked by an identified defect"],
+      "evidence": "1023 prefilled plus two-connection append race yields one accepted obligation and one exact53000; duplicate retry at1024 adds no event",
+      "limitation": "Claimed/quarantined states counted by source predicate; full mixed-state capacity boundary lacks a dedicated database test. Late acknowledgment defect can release capacity contrary to lease-fencing semantics."
+    },
+    {
+      "criterion": "Duplicate tolerance and chain",
+      "classification": ["Source implemented", "Isolated database validated", "Partially validated"],
+      "evidence": "Equivalent/conflicting/concurrent duplicate tests, locked append chain and stale predecessor rejection, preserved non-empty data",
+      "limitation": "Cross-tenant global-ID collision relies on UNIQUE source constraint, not a dedicated test. No global total order or full privileged chain verification."
+    },
+    {
+      "criterion": "Tamper and payload/access boundary",
+      "classification": ["Source implemented", "Isolated database validated", "Partially validated"],
+      "evidence": "Restricted runtime grants/owners/functions inspected by executed verifier; denied runtime modifications and direct malformed payload tests; Python digest validation",
+      "limitation": "SQL validates hash format/predecessor, not independent content authenticity. Privileged whole-chain rewrite and cryptographic trust anchors remain deferred."
+    },
+    {
+      "criterion": "Lease fencing and concurrent recovery",
+      "classification": ["Blocked by an identified defect"],
+      "evidence": "Sequential stale nonce/already-expired claim tests passed, but applied audit.transition stores pre-lock timestamp",
+      "limitation": "AUD-LEASE-001: ack/retry/claimed quarantine and lease creation can use stale time after row-lock wait. Targeted regression and new incremental migration required."
+    },
+    {
+      "criterion": "Tenant isolation",
+      "classification": ["Source implemented", "Isolated database validated", "Partially validated"],
+      "evidence": "Organization-scoped functions/RLS, foreign read empty and claim false, missing binding rejection, restricted roles",
+      "limitation": "Transaction-local GUC is not authentication against compromised arbitrary SQL. Workspace/platform/resource scopes unsupported and fail closed."
+    },
+    {
+      "criterion": "Recovery durability",
+      "classification": ["Partially validated", "Blocked by an identified defect"],
+      "evidence": "Adapter reconstruction from durable rows, fixture-expired claim recovery and persisted acknowledgment",
+      "limitation": "Not process crash/power loss. Lease-expiry lock-wait races are untested and source-confirmed defective."
+    },
+    {
+      "criterion": "Retention, production sizing and privileged trust anchors",
+      "classification": ["Not validated", "Deferred pending an approved production design"],
+      "evidence": "No new production policy approved",
+      "limitation": "No retention/legal-hold administration, production disk/SLO guarantee, platform-wide worker, quarantine administration or external anchoring."
+    }
+  ],
+  "backlog": {
+    "P1-011": "Partial",
+    "P1-010AndPrerequisites": "Partial",
+    "P1-012": "Not started",
+    "GateA": "Blocked",
+    "VAL-001": "Open",
+    "VAL-002": "Open",
+    "VAL-006": "Open",
+    "VAL-013": "Open",
+    "VAL-016": "Open",
+    "VAL-017": "Open",
+    "otherOpenIssues": "Unchanged",
+    "productionAudit": "Disabled",
+    "productionAuthorization": "Disabled",
+    "protectedRuntime": "Disabled"
+  },
+  "agentExecutedDatabaseOperations": false,
+  "agentExecutedTests": false
+}

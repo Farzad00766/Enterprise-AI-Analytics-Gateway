@@ -1,5 +1,24 @@
 # Requirements Traceability
 
+FR-AUDITINTENT-001 / SEC-AUDIT-001 / SEC-TENANT-001: [Slice06.3 report](../13-development/phase-01-slice-06-3-report.md)
+and [decision reconciliation](../slice-06-3-lease-decision-reconciliation.json) map the
+post-lock lease correction and scoped negative cases. New incremental s063_001 preserves
+applied bytes; 19 lease PostgreSQL methods are authored, not executed. AUD-INTEGRITY-002
+is a separate persisted-corruption recovery blocker. P1-011 Partial, VAL-017 Open,
+production authorization/audit/protected runtime disabled.
+
+FR-AUDITINTENT-001 / SEC-AUDIT-001: [Slice06 final evidence/security closeout](../13-development/phase-01-slice-06-final-validation-report.md)
+maps actual user624/624 combined tests to the supported isolated audit subset. The
+[assertion review](../slice-06-closeout-assertion-review.json) distinguishes direct database
+assertions from synthetic/untested claims. AUD-LEASE-001 blocks unconditional isolated
+acceptance; [lease analysis](../slice-06-closeout-lease-fencing-review.json) requires Slice06.3
+and a new migration after applied s06_001. P1-011 Partial, VAL-017 Open, production disabled.
+
+FR-AUDITINTENT-001 and partial AC-AUDITINTENT-001: [Slice06 report](../13-development/phase-01-slice-06-report.md)
+and [VAL-017 matrix](../slice-06-val017-matrix.json) map the isolated durable-intent/outbox/tamper
+subset to offline tests and authored (unexecuted) PostgreSQL tests. This does not complete durable
+delivery, crash durability or retention acceptance; P1-011 remains Partial.
+
 Slice05.2/05.2.1 [final validation](../13-development/phase-01-slice-05-2-final-validation-report.md)
 maps the isolated policy subset to successful actual user validation (509 combined tests) and the
 [closeout assertion review](../slice-05-2-closeout-integration-assertion-review.json). This is not

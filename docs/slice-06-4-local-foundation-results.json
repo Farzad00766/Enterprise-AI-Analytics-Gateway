@@ -1,0 +1,48 @@
+{
+  "scope": "engineering foundation only; no production behavior tested",
+  "command": "python scripts/validate_foundation.py --require-jsonschema --require-openapi",
+  "passed": false,
+  "counts": {
+    "relativeMarkdownLinks": 2995,
+    "markdownFiles": 424,
+    "adrs": 60,
+    "requirementAndAcceptanceDefinitions": 295,
+    "requiredDocumentationPages": 203,
+    "schemas": 25,
+    "mappedExamples": 108,
+    "positiveExamplesValidated": 89,
+    "negativeStructuralMutationsRejected": 585,
+    "inventoriedContracts": 59
+  },
+  "validationDependencyVersions": {
+    "jsonschema": "4.26.0",
+    "referencing": "0.37.0",
+    "jsonschema-specifications": "2025.9.1",
+    "attrs": "26.1.0",
+    "rpds-py": "2026.5.1",
+    "typing-extensions": "4.16.0",
+    "PyYAML": "6.0.3",
+    "openapi-spec-validator": "not installed"
+  },
+  "validationEnvironment": {
+    "python": "3.13.5",
+    "platform": "linux",
+    "machine": "x86_64",
+    "dependencyScope": "isolated development-only venv; not production stack"
+  },
+  "errors": [
+    "Missing required artifact: .env.example",
+    "PyYAML/openapi-spec-validator missing; OpenAPI/YAML validation unavailable"
+  ],
+  "warnings": [],
+  "notValidated": [
+    "production functionality/security",
+    "technology licensing",
+    "dependency compatibility",
+    "MCP/BI/SQL integration",
+    "deployment/air-gap/recovery",
+    "performance/SLO",
+    "Mermaid rendering",
+    "semantic authorization/referential integrity by JSON Schema"
+  ]
+}

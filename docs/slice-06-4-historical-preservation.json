@@ -1,0 +1,468 @@
+{
+  "scope": "isolated synthetic fixture endpoint preservation; not production or transient-history proof",
+  "passed": true,
+  "migrationExecuted": false,
+  "fixturesCreated": false,
+  "postgresqlTestsExecuted": false,
+  "databaseWritesAuthorized": false,
+  "toolSha256": "fc67ae3cb9cfdaf71eaa7e1e0a46189614db2b35892a1aa21c31da17491ed396",
+  "phase": "completed",
+  "finalEvidenceSha256": "ce37dd5cd1efedb873d0b15bd3f31066dd36028c259d0fc205f503e18c84cc10",
+  "migrationEvidenceSha256": "ebfd7b483deb3ba9dd68390a8610bfdb1a96834af5a2104138e80a5ed6b02557",
+  "sourcesVerified": 212,
+  "historicalBindingHashesVerified": 14,
+  "historicalEvidenceVerified": 190,
+  "previousMigrationArtifactsVerified": 19,
+  "finalState": {
+    "revision": "s064_001",
+    "sequence": [
+      9681,
+      true
+    ],
+    "securityBoundarySha256": "7e23ab6d7029bd1baba9e6d33c5d83863cc697d8bd687268e8432b75eee17639"
+  },
+  "beforeMatchesFinal": true,
+  "historicalSubsets": {
+    "audit.events": {
+      "unlinkedRows": 0,
+      "stages": {
+        "mig01": {
+          "expected": {
+            "count": 6335,
+            "sha256": "57e6eb9ead69a43b97c939b5b4b1349cf1f33fbd791671cd84195d03832fd433"
+          },
+          "actual": {
+            "count": 6335,
+            "sha256": "57e6eb9ead69a43b97c939b5b4b1349cf1f33fbd791671cd84195d03832fd433"
+          },
+          "matches": true
+        },
+        "int01": {
+          "expected": {
+            "count": 6366,
+            "sha256": "73da6aea33ee9cfb04be527e0c716a13e92b4c2c8b2eb1a12564c98aa115ef27"
+          },
+          "actual": {
+            "count": 6366,
+            "sha256": "73da6aea33ee9cfb04be527e0c716a13e92b4c2c8b2eb1a12564c98aa115ef27"
+          },
+          "matches": true
+        },
+        "audit01": {
+          "expected": {
+            "count": 7459,
+            "sha256": "941a037b0a3a87ea6eea15cd5b7b36f7044b7a957aa12bf467229c4aef55badb"
+          },
+          "actual": {
+            "count": 7459,
+            "sha256": "941a037b0a3a87ea6eea15cd5b7b36f7044b7a957aa12bf467229c4aef55badb"
+          },
+          "matches": true
+        },
+        "pg01": {
+          "expected": {
+            "count": 8552,
+            "sha256": "117791319c8680dea36fc35fd37d0deb78636d830513c98e4b944e1403445d0f"
+          },
+          "actual": {
+            "count": 8552,
+            "sha256": "117791319c8680dea36fc35fd37d0deb78636d830513c98e4b944e1403445d0f"
+          },
+          "matches": true
+        },
+        "all01": {
+          "expected": {
+            "count": 9645,
+            "sha256": "518fe12e6966eb4714ffedea6400277b3d3e901579af769945eab6db7d661abb"
+          },
+          "actual": {
+            "count": 9645,
+            "sha256": "518fe12e6966eb4714ffedea6400277b3d3e901579af769945eab6db7d661abb"
+          },
+          "matches": true
+        }
+      }
+    },
+    "audit.outbox": {
+      "unlinkedRows": 0,
+      "stages": {
+        "mig01": {
+          "expected": {
+            "count": 6335,
+            "sha256": "0872a356f65809dcff77a5549691c2f94c4f4b31d4d4f50c94609ce9852e7cff"
+          },
+          "actual": {
+            "count": 6335,
+            "sha256": "0872a356f65809dcff77a5549691c2f94c4f4b31d4d4f50c94609ce9852e7cff"
+          },
+          "matches": true
+        },
+        "int01": {
+          "expected": {
+            "count": 6366,
+            "sha256": "d324f4157e1cefbb65e1bbfe44565d948972f2579c2c97995bf13a8d7d2eef40"
+          },
+          "actual": {
+            "count": 6366,
+            "sha256": "d324f4157e1cefbb65e1bbfe44565d948972f2579c2c97995bf13a8d7d2eef40"
+          },
+          "matches": true
+        },
+        "audit01": {
+          "expected": {
+            "count": 7459,
+            "sha256": "1bc8e9662313222636171b74949c8baa24860dd11c57786e2de6a43e4b51f728"
+          },
+          "actual": {
+            "count": 7459,
+            "sha256": "1bc8e9662313222636171b74949c8baa24860dd11c57786e2de6a43e4b51f728"
+          },
+          "matches": true
+        },
+        "pg01": {
+          "expected": {
+            "count": 8552,
+            "sha256": "8b5d5f77de0a5be10a49b845355980d309d267716200e370e0fcdeeae677e37c"
+          },
+          "actual": {
+            "count": 8552,
+            "sha256": "8b5d5f77de0a5be10a49b845355980d309d267716200e370e0fcdeeae677e37c"
+          },
+          "matches": true
+        },
+        "all01": {
+          "expected": {
+            "count": 9645,
+            "sha256": "31a86109fd3d758b73e369a3797c48144b00a3af04ecdf0993fae0fcd64d0c25"
+          },
+          "actual": {
+            "count": 9645,
+            "sha256": "31a86109fd3d758b73e369a3797c48144b00a3af04ecdf0993fae0fcd64d0c25"
+          },
+          "matches": true
+        }
+      }
+    },
+    "audit.claim_ids": {
+      "unlinkedRows": 0,
+      "stages": {
+        "mig01": {
+          "expected": {
+            "count": 179,
+            "sha256": "ee77a9fbe11ca20b20f25c6806d8b98c1278e955c476629330a19ce1f7650ef5"
+          },
+          "actual": {
+            "count": 179,
+            "sha256": "ee77a9fbe11ca20b20f25c6806d8b98c1278e955c476629330a19ce1f7650ef5"
+          },
+          "matches": true
+        },
+        "int01": {
+          "expected": {
+            "count": 191,
+            "sha256": "2a1d0ff119ff48c22131ce748345e061767dd1e743be4d7cc5f6fd042ea9c725"
+          },
+          "actual": {
+            "count": 191,
+            "sha256": "2a1d0ff119ff48c22131ce748345e061767dd1e743be4d7cc5f6fd042ea9c725"
+          },
+          "matches": true
+        },
+        "audit01": {
+          "expected": {
+            "count": 241,
+            "sha256": "751ea80e8675f14d3fd18c46df5b79ed51b996d10f47ae70a66b098575078e13"
+          },
+          "actual": {
+            "count": 241,
+            "sha256": "751ea80e8675f14d3fd18c46df5b79ed51b996d10f47ae70a66b098575078e13"
+          },
+          "matches": true
+        },
+        "pg01": {
+          "expected": {
+            "count": 291,
+            "sha256": "c5e1f209b279f48b7bf74cf389de90b571c4d0abda59265f711f7c6928eddf8b"
+          },
+          "actual": {
+            "count": 291,
+            "sha256": "c5e1f209b279f48b7bf74cf389de90b571c4d0abda59265f711f7c6928eddf8b"
+          },
+          "matches": true
+        },
+        "all01": {
+          "expected": {
+            "count": 340,
+            "sha256": "5d4df89b440abc5b77b9e37a8b1097660a07bedf9c51b64bdeeda7290d1e6978"
+          },
+          "actual": {
+            "count": 340,
+            "sha256": "5d4df89b440abc5b77b9e37a8b1097660a07bedf9c51b64bdeeda7290d1e6978"
+          },
+          "matches": true
+        }
+      }
+    },
+    "s06_test.mutations": {
+      "unlinkedRows": 0,
+      "stages": {
+        "mig01": {
+          "expected": {
+            "count": 12,
+            "sha256": "dd8532cbf23ce15c573ab21e8f3cdf02fce14743a8ee2bce97cf9fa4937da838"
+          },
+          "actual": {
+            "count": 12,
+            "sha256": "dd8532cbf23ce15c573ab21e8f3cdf02fce14743a8ee2bce97cf9fa4937da838"
+          },
+          "matches": true
+        },
+        "int01": {
+          "expected": {
+            "count": 12,
+            "sha256": "dd8532cbf23ce15c573ab21e8f3cdf02fce14743a8ee2bce97cf9fa4937da838"
+          },
+          "actual": {
+            "count": 12,
+            "sha256": "dd8532cbf23ce15c573ab21e8f3cdf02fce14743a8ee2bce97cf9fa4937da838"
+          },
+          "matches": true
+        },
+        "audit01": {
+          "expected": {
+            "count": 14,
+            "sha256": "b78bfca814321ed112740cd24fe9662656efa6df8100a80152cd9f467a8a1b99"
+          },
+          "actual": {
+            "count": 14,
+            "sha256": "b78bfca814321ed112740cd24fe9662656efa6df8100a80152cd9f467a8a1b99"
+          },
+          "matches": true
+        },
+        "pg01": {
+          "expected": {
+            "count": 16,
+            "sha256": "1afa910bcd35f28b9389db33a3bb7912869b4263c9d790805c7fbe31c13ab736"
+          },
+          "actual": {
+            "count": 16,
+            "sha256": "1afa910bcd35f28b9389db33a3bb7912869b4263c9d790805c7fbe31c13ab736"
+          },
+          "matches": true
+        },
+        "all01": {
+          "expected": {
+            "count": 18,
+            "sha256": "f279de7536ade74ae9a954cd9d1bfc71fdb76eda4b00e9cfb309045f4f88bef0"
+          },
+          "actual": {
+            "count": 18,
+            "sha256": "f279de7536ade74ae9a954cd9d1bfc71fdb76eda4b00e9cfb309045f4f88bef0"
+          },
+          "matches": true
+        }
+      }
+    },
+    "organization.organizations": {
+      "selector": "reviewed fixture grammar and local run-counter candidate; exact prior digest required",
+      "stages": {
+        "mig01": {
+          "expected": {
+            "count": 1843,
+            "sha256": "99e4700ea05c6809b32e6f2fb9923de930691e8fb3b49f90e0190d906e0cc220"
+          },
+          "actual": {
+            "count": 1843,
+            "sha256": "99e4700ea05c6809b32e6f2fb9923de930691e8fb3b49f90e0190d906e0cc220"
+          },
+          "matches": true
+        },
+        "int01": {
+          "expected": {
+            "count": 1843,
+            "sha256": "99e4700ea05c6809b32e6f2fb9923de930691e8fb3b49f90e0190d906e0cc220"
+          },
+          "actual": {
+            "count": 1843,
+            "sha256": "99e4700ea05c6809b32e6f2fb9923de930691e8fb3b49f90e0190d906e0cc220"
+          },
+          "matches": true
+        },
+        "audit01": {
+          "expected": {
+            "count": 1843,
+            "sha256": "99e4700ea05c6809b32e6f2fb9923de930691e8fb3b49f90e0190d906e0cc220"
+          },
+          "actual": {
+            "count": 1843,
+            "sha256": "99e4700ea05c6809b32e6f2fb9923de930691e8fb3b49f90e0190d906e0cc220"
+          },
+          "matches": true
+        },
+        "pg01": {
+          "expected": {
+            "count": 1997,
+            "sha256": "2951dae9dab2564845941234bb4bd6ee7d8e77cf716b6c029f6e63f743655582"
+          },
+          "actual": {
+            "count": 1997,
+            "sha256": "2951dae9dab2564845941234bb4bd6ee7d8e77cf716b6c029f6e63f743655582"
+          },
+          "matches": true
+        },
+        "all01": {
+          "expected": {
+            "count": 2151,
+            "sha256": "c3e0ceae94a935c5ef39aa41331f3c3ef799a4d122bf6c5ebda3c924958bd77b"
+          },
+          "actual": {
+            "count": 2151,
+            "sha256": "c3e0ceae94a935c5ef39aa41331f3c3ef799a4d122bf6c5ebda3c924958bd77b"
+          },
+          "matches": true
+        }
+      }
+    },
+    "organization.workspaces": {
+      "selector": "reviewed fixture grammar and local run-counter candidate; exact prior digest required",
+      "stages": {
+        "mig01": {
+          "expected": {
+            "count": 740,
+            "sha256": "043a5b7413b48e417920be59b9c0dbe5def1322bbe2d475d22ce3e55e6943b3a"
+          },
+          "actual": {
+            "count": 740,
+            "sha256": "043a5b7413b48e417920be59b9c0dbe5def1322bbe2d475d22ce3e55e6943b3a"
+          },
+          "matches": true
+        },
+        "int01": {
+          "expected": {
+            "count": 740,
+            "sha256": "043a5b7413b48e417920be59b9c0dbe5def1322bbe2d475d22ce3e55e6943b3a"
+          },
+          "actual": {
+            "count": 740,
+            "sha256": "043a5b7413b48e417920be59b9c0dbe5def1322bbe2d475d22ce3e55e6943b3a"
+          },
+          "matches": true
+        },
+        "audit01": {
+          "expected": {
+            "count": 740,
+            "sha256": "043a5b7413b48e417920be59b9c0dbe5def1322bbe2d475d22ce3e55e6943b3a"
+          },
+          "actual": {
+            "count": 740,
+            "sha256": "043a5b7413b48e417920be59b9c0dbe5def1322bbe2d475d22ce3e55e6943b3a"
+          },
+          "matches": true
+        },
+        "pg01": {
+          "expected": {
+            "count": 803,
+            "sha256": "cf11794b8ffcf036a6af020291b1388b943442a18185269238ce1e602ff11a38"
+          },
+          "actual": {
+            "count": 803,
+            "sha256": "cf11794b8ffcf036a6af020291b1388b943442a18185269238ce1e602ff11a38"
+          },
+          "matches": true
+        },
+        "all01": {
+          "expected": {
+            "count": 866,
+            "sha256": "86b5535c931dced69073ee3e74eaf9bba8d86b471c828055c4edde4443000603"
+          },
+          "actual": {
+            "count": 866,
+            "sha256": "86b5535c931dced69073ee3e74eaf9bba8d86b471c828055c4edde4443000603"
+          },
+          "matches": true
+        }
+      }
+    }
+  },
+  "integrityBlocksBySequenceWindow": {
+    "mig01": {
+      "count": 0,
+      "newBlocks": 0,
+      "freshFixtureScopeAndLinkedEventCount": 0,
+      "snapshotMatches": true,
+      "projectionMatches": true,
+      "allNewBlocksInFreshFixtureScopes": true
+    },
+    "int01": {
+      "count": 11,
+      "newBlocks": 11,
+      "freshFixtureScopeAndLinkedEventCount": 11,
+      "snapshotMatches": true,
+      "projectionMatches": true,
+      "allNewBlocksInFreshFixtureScopes": true
+    },
+    "audit01": {
+      "count": 22,
+      "newBlocks": 11,
+      "freshFixtureScopeAndLinkedEventCount": 11,
+      "snapshotMatches": true,
+      "projectionMatches": true,
+      "allNewBlocksInFreshFixtureScopes": true
+    },
+    "pg01": {
+      "count": 33,
+      "newBlocks": 11,
+      "freshFixtureScopeAndLinkedEventCount": 11,
+      "snapshotMatches": true,
+      "projectionMatches": true,
+      "allNewBlocksInFreshFixtureScopes": true
+    },
+    "all01": {
+      "count": 45,
+      "newBlocks": 12,
+      "freshFixtureScopeAndLinkedEventCount": 12,
+      "snapshotMatches": true,
+      "projectionMatches": true,
+      "allNewBlocksInFreshFixtureScopes": true
+    }
+  },
+  "unchangedTableEndpoints": [
+    "governance.administrative_coverage",
+    "governance.assignments",
+    "governance.initial_platform_assignments",
+    "governance.permissions",
+    "governance.platform_roles",
+    "governance.role_permissions",
+    "governance.roles",
+    "identity.capabilities",
+    "identity.credentials",
+    "identity.external_bindings",
+    "identity.installation",
+    "identity.principals",
+    "identity.sessions",
+    "identity.throttles",
+    "organization.organization_memberships",
+    "organization.workspace_memberships",
+    "s03_test.authentication_evidence",
+    "s03_test.initial_grant_evidence",
+    "s041_test.audit_intents"
+  ],
+  "resetFixtureTable": {
+    "table": "s04_test.audit_intents",
+    "before": {
+      "count": 5,
+      "sha256": "4947ce08a75ec290b3aac2348cd3d85e4816797c18d9142604f42e700d1f048e"
+    },
+    "after": {
+      "count": 5,
+      "sha256": "db2638a2b0b9a01602ae3dc57cd68a266e9feebef1a12d4e2174bac087fb5cc5"
+    },
+    "source": "tests/integration/access/test_access_postgresql.py:setUp",
+    "preservationClaim": false,
+    "reason": "explicit synthetic fixture TRUNCATE/repopulation"
+  },
+  "withinTransactionStatePreserved": true,
+  "independentAfterMatchesFinal": true,
+  "allHistoricalSubsetHashesMatched": true,
+  "allBlockChecksMatched": true
+}

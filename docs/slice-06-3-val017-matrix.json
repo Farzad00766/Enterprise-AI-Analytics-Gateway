@@ -1,0 +1,42 @@
+{
+  "issue": "VAL-017",
+  "status": "Open",
+  "databaseCorrectionValidated": false,
+  "dimensions": [
+    {
+      "criterion": "Lease fencing",
+      "state": "Source correction and 19 authored PostgreSQL methods; user execution pending"
+    },
+    {
+      "criterion": "Recovery and capacity release",
+      "state": "Dependent on user lease/migration validation; existing historical assertions preserved"
+    },
+    {
+      "criterion": "Storage, local atomicity and duplicates",
+      "state": "Historical isolated validation retained; not re-executed on new revision"
+    },
+    {
+      "criterion": "Persisted corruption quarantine",
+      "state": "Blocked by source/offline-confirmed AUD-INTEGRITY-002; separate remediation required"
+    },
+    {
+      "criterion": "Transport",
+      "state": "Synthetic only; real send/ack loss and durable destination not validated"
+    },
+    {
+      "criterion": "Retention, malicious operator, crash and sizing",
+      "state": "Deferred; production design/validation required"
+    }
+  ],
+  "backlog": {
+    "P1-011": "Partial",
+    "P1-010AndPrerequisites": "Partial",
+    "P1-012": "Not started",
+    "GateA": "Blocked",
+    "productionAuthorization": "Disabled",
+    "productionAudit": "Disabled",
+    "protectedRuntime": "Disabled",
+    "allOtherOpenIssues": "Open unchanged"
+  },
+  "disposition": "B. PARTIALLY REMEDIATED \u2014 IMPLEMENTATION OR HANDOFF BLOCKERS REMAIN."
+}

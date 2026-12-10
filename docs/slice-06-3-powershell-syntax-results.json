@@ -1,0 +1,7 @@
+{
+  "errorCount": 0,
+  "scope": "Syntax parsing only; no workflow stage or database execution",
+  "priorEvidenceWriteAttempt": "Set-Content does not support NoClobber; no file was created; repeated with exclusive CreateNew",
+  "passed": true,
+  "file": "scripts/run_audit_lease_validation.ps1"
+}

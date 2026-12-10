@@ -1,0 +1,50 @@
+{
+  "publishedOffline": 376,
+  "publishedPostgresql": 133,
+  "publishedCombined": 509,
+  "slice06BaselineExecution": 383,
+  "exactBaselineAdditions": [
+    "test_audit_boundaries.AuditBoundaryTests.test_audit_application_uses_ports_not_persistence",
+    "test_audit_boundaries.AuditBoundaryTests.test_audit_domain_has_no_side_effect_or_framework_imports",
+    "test_audit_boundaries.AuditBoundaryTests.test_audit_tree_has_no_dynamic_execution",
+    "test_audit_boundaries.AuditBoundaryTests.test_new_graph_preserves_all_boundaries",
+    "test_audit_boundaries.AuditBoundaryTests.test_persistence_may_use_only_audit_ports",
+    "test_audit_boundaries.AuditBoundaryTests.test_production_composition_rejects_before_activating",
+    "test_audit_boundaries.AuditBoundaryTests.test_synthetic_transport_required_in_test_composition"
+  ],
+  "cause": "Current architecture directory includes seven new AuditBoundaryTests; baseline is not frozen",
+  "duplicates": false,
+  "postgresqlMisclassifiedAsOffline": false,
+  "currentOfflineExecutedPassed": 443,
+  "currentPostgresqlDiscovered": 140,
+  "currentUniqueCombinedDiscovered": 583,
+  "missingPublished": [],
+  "missingSlice06": [],
+  "addedSinceSlice06": [
+    "test_audit_hardening.AuditCandidateStaticTests.test_capacity_and_chain_check_follow_transaction_lock",
+    "test_audit_hardening.AuditCandidateStaticTests.test_claim_shape_is_fenced_and_time_bounded",
+    "test_audit_hardening.AuditCandidateStaticTests.test_no_unscoped_outbox_policy_remains",
+    "test_audit_hardening.AuditCandidateStaticTests.test_null_scope_and_unverified_workspace_fail_closed",
+    "test_audit_hardening.AuditCandidateStaticTests.test_outbox_scope_is_derived_from_fk_linked_event",
+    "test_audit_hardening.AuditCandidateStaticTests.test_unreviewed_migration_rejects_before_acquiring_database",
+    "test_audit_hardening.AuditCandidateStaticTests.test_writer_has_insert_and_select_under_scoped_rls",
+    "test_audit_hardening.AuditHardeningTests.test_acked_event_cannot_be_quarantined_or_reactivated",
+    "test_audit_hardening.AuditHardeningTests.test_claimed_event_still_consumes_capacity",
+    "test_audit_hardening.AuditHardeningTests.test_conflicting_replay_at_capacity_stays_conflict",
+    "test_audit_hardening.AuditHardeningTests.test_identical_replay_at_capacity_is_idempotent",
+    "test_audit_hardening.AuditHardeningTests.test_quarantined_event_still_consumes_capacity",
+    "test_audit_hardening.AuditHardeningTests.test_synthetic_capacity_race_has_one_accepted_intent",
+    "test_audit_hardening.AuditPreflightBoundaryTests.test_failed_preflight_does_not_export_exception_text",
+    "test_audit_hardening.AuditPreflightBoundaryTests.test_invalid_tag_cannot_access_configuration_or_database"
+  ],
+  "authoredAuditPostgresqlIdsPreserved": [
+    "test_audit_postgresql.AuditPostgresTests.test_conflicting_duplicate_identity_rejected",
+    "test_audit_postgresql.AuditPostgresTests.test_cross_tenant_scope_append_rejected",
+    "test_audit_postgresql.AuditPostgresTests.test_delivery_state_transitions",
+    "test_audit_postgresql.AuditPostgresTests.test_intent_rolls_back_with_synthetic_mutation",
+    "test_audit_postgresql.AuditPostgresTests.test_runtime_cannot_directly_mutate_immutable_events",
+    "test_audit_postgresql.AuditPostgresTests.test_stale_claim_recovers",
+    "test_audit_postgresql.AuditPostgresTests.test_successful_intent_commit_and_read_back"
+  ],
+  "postgresqlExecuted": false
+}

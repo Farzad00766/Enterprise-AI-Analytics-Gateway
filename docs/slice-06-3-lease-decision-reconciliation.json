@@ -1,0 +1,85 @@
+{
+  "requirements": [
+    "FR-AUDITINTENT-001",
+    "SEC-AUDIT-001",
+    "SEC-TENANT-001"
+  ],
+  "owner": "Audit Management",
+  "aggregate": "AuditPartition / AuditRecord plus outbox delivery state",
+  "contractHashes": {
+    "docs/06-contracts/audit-event.md": "b662b5277ae05b54c9a55bee16c7cda5cb6dd8946566a7afb2a04bb6a1fbe183",
+    "docs/06-contracts/platform-foundation.md": "48c756e061285217cbf06195d00d0458f51bfbb2614da7a46973d520f701b619",
+    "docs/08-security/audit-security.md": "8e81081d2b0308f038b9a906edc99460debe1277a7eb9ffd70d3dcad09ac010e",
+    "docs/13-development/phase-01-slice-06-2-report.md": "cc63ca8af5c5c95276b0de0055a53bf147c81f0669be5380fd7f2106b1527de2",
+    "docs/adr/ADR-020-central-policy-engine.md": "eb5c1c115f8a5b034b96e6c53d801aec6baeb959ad72e4018505128d97c8257e",
+    "docs/adr/ADR-048-analytical-trust-framework.md": "e89acbf9bdb4ace4e70e6c2e7b70ed0b6b878c1308a8cacf09e5a0c289c45e23",
+    "docs/adr/ADR-060-local-security-transaction-participants.md": "e096b5c93f293a415e361d11b322d156119a97ff9c65924264a1902c42d76998",
+    "schemas/platform/foundation.schema.json": "c1386c124d732dcd836702f36afdd72fbf1da6db84394b8e0486a315f30a5c6a"
+  },
+  "decisions": [
+    {
+      "id": "LEASE-D01",
+      "direction": "Post-lock database time",
+      "reconciliation": "Internal correction consistent with scoped current-lease fencing",
+      "status": "Compatible isolated implementation refinement; user database validation pending"
+    },
+    {
+      "id": "LEASE-D02",
+      "direction": "Expired ACK cannot release capacity",
+      "reconciliation": "Required fail-closed obligation retention",
+      "status": "Compatible isolated implementation refinement; user database validation pending"
+    },
+    {
+      "id": "LEASE-D03",
+      "direction": "Expired retry cannot change state",
+      "reconciliation": "Recovery remains a distinct capability",
+      "status": "Compatible isolated implementation refinement; user database validation pending"
+    },
+    {
+      "id": "LEASE-D04",
+      "direction": "Claimed quarantine requires current valid lease",
+      "reconciliation": "Pending quarantine remains separately supported",
+      "status": "Compatible isolated implementation refinement; user database validation pending"
+    },
+    {
+      "id": "LEASE-D05",
+      "direction": "New claim origin after row lock",
+      "reconciliation": "TTL remains 1 through 300 inclusive",
+      "status": "Compatible isolated implementation refinement; user database validation pending"
+    },
+    {
+      "id": "LEASE-D06",
+      "direction": "Persistent/current nonce fencing",
+      "reconciliation": "History PK and current row nonce preserved",
+      "status": "Compatible isolated implementation refinement; user database validation pending"
+    },
+    {
+      "id": "LEASE-D07",
+      "direction": "Post-lock decision, not physical commit",
+      "reconciliation": "No stronger commit-time lease contract found; no canonical changes",
+      "status": "Compatible isolated implementation refinement; user database validation pending"
+    },
+    {
+      "id": "LEASE-D08",
+      "direction": "Incremental migration",
+      "reconciliation": "s063_001 follows applied immutable s06_001",
+      "status": "Compatible isolated implementation refinement; user database validation pending"
+    },
+    {
+      "id": "LEASE-D09",
+      "direction": "Deterministic independent-connection schedules",
+      "reconciliation": "Authored only; never inferred from static SQL",
+      "status": "Compatible isolated implementation refinement; user database validation pending"
+    },
+    {
+      "id": "LEASE-D10",
+      "direction": "Preserve capabilities and isolation",
+      "reconciliation": "No permanent grants, RLS or interfaces changed",
+      "status": "Compatible isolated implementation refinement; user database validation pending"
+    }
+  ],
+  "materialContractConflictFound": false,
+  "canonicalContractsModified": false,
+  "commitTimeSemantics": "Not promised; require new architecture decision if stronger semantics are requested",
+  "adrDisposition": "Bug correction within accepted ownership/capability direction; no new architecture or ADR status change"
+}

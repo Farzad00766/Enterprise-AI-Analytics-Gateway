@@ -1,0 +1,597 @@
+{
+  "auditTestCount": 28,
+  "newSinceSlice061": 21,
+  "totalPostgresqlDiscovered": 161,
+  "tests": [
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_successful_intent_commit_and_read_back",
+      "source": "tests/integration/audit/test_audit_postgresql.py:152",
+      "scenario": "successful intent commit and read back",
+      "finding": [
+        "B01",
+        "B04"
+      ],
+      "scenarioClass": "positive or concurrency/recovery",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "sequential isolated test",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_intent_rolls_back_with_synthetic_mutation",
+      "source": "tests/integration/audit/test_audit_postgresql.py:173",
+      "scenario": "intent rolls back with synthetic mutation",
+      "finding": [
+        "B03",
+        "B04"
+      ],
+      "scenarioClass": "positive or concurrency/recovery",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "sequential isolated test",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_conflicting_duplicate_identity_rejected",
+      "source": "tests/integration/audit/test_audit_postgresql.py:180",
+      "scenario": "conflicting duplicate identity rejected",
+      "finding": [
+        "B01",
+        "B04"
+      ],
+      "scenarioClass": "negative or mixed",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "sequential isolated test",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_cross_tenant_scope_append_rejected",
+      "source": "tests/integration/audit/test_audit_postgresql.py:190",
+      "scenario": "cross tenant scope append rejected",
+      "finding": [
+        "B01",
+        "B04"
+      ],
+      "scenarioClass": "negative or mixed",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "sequential isolated test",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_runtime_cannot_directly_mutate_immutable_events",
+      "source": "tests/integration/audit/test_audit_postgresql.py:200",
+      "scenario": "runtime cannot directly mutate immutable events",
+      "finding": [
+        "B01",
+        "B02"
+      ],
+      "scenarioClass": "negative or mixed",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "sequential isolated test",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_delivery_state_transitions",
+      "source": "tests/integration/audit/test_audit_postgresql.py:219",
+      "scenario": "delivery state transitions",
+      "finding": [
+        "B01",
+        "B04"
+      ],
+      "scenarioClass": "positive or concurrency/recovery",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "sequential isolated test",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_stale_claim_recovers",
+      "source": "tests/integration/audit/test_audit_postgresql.py:251",
+      "scenario": "stale claim recovers",
+      "finding": [
+        "B01",
+        "B04"
+      ],
+      "scenarioClass": "negative or mixed",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "sequential isolated test",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_direct_malformed_payloads_fail_before_acceptance",
+      "source": "tests/integration/audit/test_audit_postgresql.py:265",
+      "scenario": "direct malformed payloads fail before acceptance",
+      "finding": [
+        "B01",
+        "B02"
+      ],
+      "scenarioClass": "negative or mixed",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "sequential isolated test",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_direct_missing_scope_and_workspace_fail_closed",
+      "source": "tests/integration/audit/test_audit_postgresql.py:297",
+      "scenario": "direct missing scope and workspace fail closed",
+      "finding": [
+        "B01",
+        "B02"
+      ],
+      "scenarioClass": "negative or mixed",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "sequential isolated test",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_equivalent_retry_does_not_consume_capacity_or_advance_chain",
+      "source": "tests/integration/audit/test_audit_postgresql.py:317",
+      "scenario": "equivalent retry does not consume capacity or advance chain",
+      "finding": [
+        "B03",
+        "B04"
+      ],
+      "scenarioClass": "positive or concurrency/recovery",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "sequential isolated test",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_foreign_read_and_delivery_do_not_disclose_or_mutate",
+      "source": "tests/integration/audit/test_audit_postgresql.py:325",
+      "scenario": "foreign read and delivery do not disclose or mutate",
+      "finding": [
+        "B01",
+        "B04"
+      ],
+      "scenarioClass": "positive or concurrency/recovery",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "sequential isolated test",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_stale_ack_cannot_acknowledge_newer_claim",
+      "source": "tests/integration/audit/test_audit_postgresql.py:335",
+      "scenario": "stale ack cannot acknowledge newer claim",
+      "finding": [
+        "B01",
+        "B04"
+      ],
+      "scenarioClass": "negative or mixed",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "sequential isolated test",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_retry_limit_and_quarantine_preserve_obligation",
+      "source": "tests/integration/audit/test_audit_postgresql.py:346",
+      "scenario": "retry limit and quarantine preserve obligation",
+      "finding": [
+        "B01",
+        "B04"
+      ],
+      "scenarioClass": "positive or concurrency/recovery",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "sequential isolated test",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_reused_claim_nonce_and_invalid_transition_reject",
+      "source": "tests/integration/audit/test_audit_postgresql.py:361",
+      "scenario": "reused claim nonce and invalid transition reject",
+      "finding": [
+        "B01",
+        "B04"
+      ],
+      "scenarioClass": "negative or mixed",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "sequential isolated test",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_business_failure_before_intent_rolls_back",
+      "source": "tests/integration/audit/test_audit_postgresql.py:372",
+      "scenario": "business failure before intent rolls back",
+      "finding": [
+        "B03",
+        "B04"
+      ],
+      "scenarioClass": "negative or mixed",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "sequential isolated test",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_business_failure_after_intent_rolls_back",
+      "source": "tests/integration/audit/test_audit_postgresql.py:380",
+      "scenario": "business failure after intent rolls back",
+      "finding": [
+        "B03",
+        "B04"
+      ],
+      "scenarioClass": "negative or mixed",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "sequential isolated test",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_validation_failure_rolls_back_mutation",
+      "source": "tests/integration/audit/test_audit_postgresql.py:391",
+      "scenario": "validation failure rolls back mutation",
+      "finding": [
+        "B03",
+        "B04"
+      ],
+      "scenarioClass": "negative or mixed",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "sequential isolated test",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_storage_constraint_failure_rolls_back_mutation_and_event",
+      "source": "tests/integration/audit/test_audit_postgresql.py:399",
+      "scenario": "storage constraint failure rolls back mutation and event",
+      "finding": [
+        "B03",
+        "B04"
+      ],
+      "scenarioClass": "negative or mixed",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "sequential isolated test",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_concurrent_append_forms_single_chain",
+      "source": "tests/integration/audit/test_audit_postgresql.py:424",
+      "scenario": "concurrent append forms single chain",
+      "finding": [
+        "B01",
+        "B04"
+      ],
+      "scenarioClass": "positive or concurrency/recovery",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "bounded barrier and ThreadPoolExecutor with independent transaction connections",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_concurrent_equivalent_duplicate_has_one_row",
+      "source": "tests/integration/audit/test_audit_postgresql.py:445",
+      "scenario": "concurrent equivalent duplicate has one row",
+      "finding": [
+        "B01",
+        "B04"
+      ],
+      "scenarioClass": "positive or concurrency/recovery",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "bounded barrier and ThreadPoolExecutor with independent transaction connections",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_concurrent_claim_has_one_owner",
+      "source": "tests/integration/audit/test_audit_postgresql.py:462",
+      "scenario": "concurrent claim has one owner",
+      "finding": [
+        "B01",
+        "B04"
+      ],
+      "scenarioClass": "positive or concurrency/recovery",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "bounded barrier and ThreadPoolExecutor with independent transaction connections",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_capacity_boundary_race_and_failed_mutation_preserve_state",
+      "source": "tests/integration/audit/test_audit_postgresql.py:475",
+      "scenario": "capacity boundary race and failed mutation preserve state",
+      "finding": [
+        "B03",
+        "B04"
+      ],
+      "scenarioClass": "negative or mixed",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "bounded barrier and ThreadPoolExecutor with independent transaction connections",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_direct_stale_head_rejects_without_chain_change",
+      "source": "tests/integration/audit/test_audit_postgresql.py:510",
+      "scenario": "direct stale head rejects without chain change",
+      "finding": [
+        "B01",
+        "B02"
+      ],
+      "scenarioClass": "negative or mixed",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "sequential isolated test",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_reconstruction_and_lost_ack_redelivery_keep_identity",
+      "source": "tests/integration/audit/test_audit_postgresql.py:519",
+      "scenario": "reconstruction and lost ack redelivery keep identity",
+      "finding": [
+        "B01",
+        "B04"
+      ],
+      "scenarioClass": "positive or concurrency/recovery",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "sequential isolated test",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_exact_capability_roles_and_grants",
+      "source": "tests/integration/audit/test_audit_postgresql.py:537",
+      "scenario": "exact capability roles and grants",
+      "finding": [
+        "B01",
+        "B02"
+      ],
+      "scenarioClass": "positive or concurrency/recovery",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "sequential isolated test",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_audit_outbox_storage_failure_rolls_back_full_triplet",
+      "source": "tests/integration/audit/test_audit_postgresql.py:546",
+      "scenario": "audit outbox storage failure rolls back full triplet",
+      "finding": [
+        "B03",
+        "B04"
+      ],
+      "scenarioClass": "negative or mixed",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "sequential isolated test",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_missing_scope_rejects_direct_read_and_delivery",
+      "source": "tests/integration/audit/test_audit_postgresql.py:574",
+      "scenario": "missing scope rejects direct read and delivery",
+      "finding": [
+        "B01",
+        "B02"
+      ],
+      "scenarioClass": "negative or mixed",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "sequential isolated test",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_reader_and_delivery_cannot_append_or_update_content",
+      "source": "tests/integration/audit/test_audit_postgresql.py:590",
+      "scenario": "reader and delivery cannot append or update content",
+      "finding": [
+        "B01",
+        "B04"
+      ],
+      "scenarioClass": "negative or mixed",
+      "requiredIdentities": [
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch"
+      ],
+      "fixture": "fresh af-uuid organization and unique event/operation IDs; initial counts zero; rows retained",
+      "expectedBoundary": "exact product exception/SQLSTATE asserted in source; invalid transitions false or 23514; no arbitrary-error acceptance",
+      "persistedStateAssertions": "independent adapter transactions assert exact record/count/outbox/mutation state as named in test",
+      "concurrency": "sequential isolated test",
+      "privilegedFixtureAuthority": "migrator only for exact-ID expiry or scoped temporary storage-fault CHECK where present",
+      "executionStatus": "authored/discovered only; not executed"
+    }
+  ],
+  "executed": false,
+  "limitation": "Tests author sampled schedules/adapter reconstruction, not process/power-loss durability or exhaustive races"
+}

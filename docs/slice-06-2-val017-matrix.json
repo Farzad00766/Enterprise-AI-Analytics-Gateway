@@ -1,0 +1,39 @@
+{
+  "issue": "VAL-017",
+  "status": "Open",
+  "productionAuditEnabled": false,
+  "executedPostgresql": [],
+  "categories": [
+    {
+      "category": "storage",
+      "executedEvidence": "closeout offline/audit results (synthetic/static only)",
+      "authoredDatabaseEvidence": "slice-06-2-postgresql-test-inventory.json",
+      "limitation": "Actual migration/atomicity/failure triplets await user execution"
+    },
+    {
+      "category": "transport",
+      "executedEvidence": "closeout offline/audit results (synthetic/static only)",
+      "authoredDatabaseEvidence": "slice-06-2-postgresql-test-inventory.json",
+      "limitation": "Synthetic delivery only; no external transport/destination durability"
+    },
+    {
+      "category": "saturation",
+      "executedEvidence": "closeout offline/audit results (synthetic/static only)",
+      "authoredDatabaseEvidence": "slice-06-2-postgresql-test-inventory.json",
+      "limitation": "Non-acked capacity race authored, no live database evidence"
+    },
+    {
+      "category": "duplicate",
+      "executedEvidence": "closeout offline/audit results (synthetic/static only)",
+      "authoredDatabaseEvidence": "slice-06-2-postgresql-test-inventory.json",
+      "limitation": "Equivalent/conflicting/concurrent replay authored, no executed database evidence"
+    },
+    {
+      "category": "tamper",
+      "executedEvidence": "closeout offline/audit results (synthetic/static only)",
+      "authoredDatabaseEvidence": "slice-06-2-postgresql-test-inventory.json",
+      "limitation": "Restricted role and structural rejection tests authored; privileged whole-chain rewrite/key anchors deferred"
+    }
+  ],
+  "readiness": "isolated migration validation only; production/retention/disaster-recovery/denial-durability gates remain blocked"
+}

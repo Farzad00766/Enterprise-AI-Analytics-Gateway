@@ -1,0 +1,58 @@
+{
+  "issue": "VAL-017",
+  "status": "Open",
+  "summary": "Isolated storage/transport/saturation/duplicate/tamper evidence; no production closure",
+  "items": [
+    {
+      "criterion": "Storage: durable intent persisted in owned schema",
+      "implementation": "infrastructure/database/migrations/versions/s06_001_audit.sql",
+      "threatModel": "mandatory audit omission / storage failure",
+      "test": "test_audit_postgresql.test_successful_intent_commit_and_read_back",
+      "offlineEvidence": "test_audit_application.test_mandatory_intent_is_never_dropped",
+      "authoredPostgresql": true,
+      "executedPostgresql": false,
+      "limitation": "candidate migration, not applied/executed"
+    },
+    {
+      "criterion": "Transport: bounded synthetic send + retry + quarantine",
+      "implementation": "eaag_application.audit.service.DeliveryWorker",
+      "threatModel": "transport outage / lost acknowledgment",
+      "test": "test_audit_outbox.OutboxTests.test_retryable_transport_failure_leaves_claim_to_expire",
+      "offlineEvidence": "executed",
+      "authoredPostgresql": false,
+      "executedPostgresql": false,
+      "limitation": "synthetic transport; no real broker/SIEM"
+    },
+    {
+      "criterion": "Saturation: bounded capacity fails closed",
+      "implementation": "eaag_application.audit.service.MAX_PENDING",
+      "threatModel": "capacity exhaustion / unbounded backlog",
+      "test": "test_audit_application.test_capacity_exhaustion_fails_closed",
+      "offlineEvidence": "executed",
+      "authoredPostgresql": false,
+      "executedPostgresql": false,
+      "limitation": "candidate guardrail, not production sizing"
+    },
+    {
+      "criterion": "Duplicate: stable identity + conflicting content rejected",
+      "implementation": "eaag_domain.audit.AuditRecord / MemoryAuditStore",
+      "threatModel": "duplicate ingestion / conflicting identity",
+      "test": "test_audit_application.test_duplicate_identity_with_conflicting_content_rejected",
+      "offlineEvidence": "executed",
+      "authoredPostgresql": true,
+      "executedPostgresql": false,
+      "limitation": "DB unique constraint authored, not executed"
+    },
+    {
+      "criterion": "Tamper: ordinary-runtime mutation detected / prevented",
+      "implementation": "eaag_domain.audit.compute_digest + IntegrityVerifier + append-only grants",
+      "threatModel": "event substitution/mutation",
+      "test": "test_audit_application.test_integrity_verifier_detects_mutation",
+      "offlineEvidence": "executed",
+      "authoredPostgresql": true,
+      "executedPostgresql": false,
+      "limitation": "plain SHA-256 digest is not tamper-proof against a privileged operator"
+    }
+  ],
+  "productionReadiness": "Not satisfied; durable delivery, integrity trust anchors, retention and crash durability remain open"
+}

@@ -115,6 +115,7 @@ def violations(module: str, imports: set[str]) -> list[str]:
                 "eaag_application.organizations.eligibility",
                 "eaag_application.identity.session_ports",
                 "eaag_application.organizations.context_ports",
+                "eaag_application.audit.ports",
             } and not (
                 module == "eaag_persistence.context_governance"
                 and target == "eaag_application.governance"

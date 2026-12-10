@@ -39,7 +39,7 @@ def record_test_failure(error: BaseException, capability: str) -> None:
     state = getattr(original, "sqlstate", None)
     state = (
         state
-        if state in {"42501", "23514", "23505", "23503", "40001", "40P01", "55P03"}
+        if state in {"42501", "23514", "23505", "23503", "40001", "40P01", "55P03", "53000"}
         else "other"
     )
     diagnostic = getattr(original, "diag", None)
@@ -54,6 +54,7 @@ def record_test_failure(error: BaseException, capability: str) -> None:
             "40P01": "deadlock",
             "55P03": "lock-unavailable",
             "23514": "constraint-invariant",
+            "53000": "audit-capacity",
         }.get(state, category)
     events.append(
         {

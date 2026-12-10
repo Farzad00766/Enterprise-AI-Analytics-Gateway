@@ -1,0 +1,44 @@
+{
+  "issue": "VAL-017",
+  "status": "Open",
+  "productionEnabled": false,
+  "categories": [
+    {
+      "criterion": "storage",
+      "evidence": "Migration guard + static SQL tests",
+      "remaining": "Complete capabilities, provisioning, real atomic mutation/event/outbox readback"
+    },
+    {
+      "criterion": "transport",
+      "evidence": "Existing synthetic worker tests retained",
+      "remaining": "Narrow durable delivery transitions and current-claim fencing acceptance"
+    },
+    {
+      "criterion": "saturation",
+      "evidence": "Synthetic pending/claimed/quarantined capacity tests; SQL lock/count source checks",
+      "remaining": "Independent-connection PostgreSQL capacity race tests and execution"
+    },
+    {
+      "criterion": "duplicate",
+      "evidence": "Full-capacity replay/conflict offline tests + SQL source checks",
+      "remaining": "Persistent equivalent/conflicting/concurrent replay acceptance"
+    },
+    {
+      "criterion": "tamper",
+      "evidence": "Existing immutable content/digest tests retained",
+      "remaining": "Actual role enforcement, database payload validation, full chain verification; privileged trust anchors deferred"
+    }
+  ],
+  "executedPostgresql": [],
+  "authoredAuditPostgresqlIdsPreserved": [
+    "test_audit_postgresql.AuditPostgresTests.test_conflicting_duplicate_identity_rejected",
+    "test_audit_postgresql.AuditPostgresTests.test_cross_tenant_scope_append_rejected",
+    "test_audit_postgresql.AuditPostgresTests.test_delivery_state_transitions",
+    "test_audit_postgresql.AuditPostgresTests.test_intent_rolls_back_with_synthetic_mutation",
+    "test_audit_postgresql.AuditPostgresTests.test_runtime_cannot_directly_mutate_immutable_events",
+    "test_audit_postgresql.AuditPostgresTests.test_stale_claim_recovers",
+    "test_audit_postgresql.AuditPostgresTests.test_successful_intent_commit_and_read_back"
+  ],
+  "newPostgresqlTestsAuthoredThisPass": [],
+  "migrationAllowed": false
+}

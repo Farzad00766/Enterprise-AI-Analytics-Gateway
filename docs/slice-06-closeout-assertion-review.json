@@ -1,0 +1,1015 @@
+{
+  "scope": "Review of exact source assertions mapped to historical user execution, not new execution",
+  "methods": [
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_audit_outbox_storage_failure_rolls_back_full_triplet",
+      "sourceLines": [
+        546,
+        572
+      ],
+      "actualAssertionScope": "Temporary exact-event outbox CHECK makes actual append fail23514; mutation/event/outbox absent; named constraint teardown finally.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_business_failure_after_intent_rolls_back",
+      "sourceLines": [
+        380,
+        389
+      ],
+      "actualAssertionScope": "Actual mutation and audit append then synthetic InvariantViolation; absence triplet; next accepted record has no predecessor.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_business_failure_before_intent_rolls_back",
+      "sourceLines": [
+        372,
+        378
+      ],
+      "actualAssertionScope": "Actual mutation then exact synthetic InvariantViolation; absence triplet/counts.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_capacity_boundary_race_and_failed_mutation_preserve_state",
+      "sourceLines": [
+        475,
+        508
+      ],
+      "actualAssertionScope": "Preload1023; two open transaction barrier, real mutation and append; exactly one success/one captured53000; independent triplets by outcome, count1024; replay no extra row.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_concurrent_append_forms_single_chain",
+      "sourceLines": [
+        424,
+        443
+      ],
+      "actualAssertionScope": "Two transaction checkouts rendezvous before append; accepted records ordered by allocated sequence; one predecessor chain, count2. No row-lock expiry schedule.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_concurrent_claim_has_one_owner",
+      "sourceLines": [
+        462,
+        473
+      ],
+      "actualAssertionScope": "Thread start barrier, outcomes True/False and attempts1; does not instrument physical lock wait or overlap at UPDATE.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_concurrent_equivalent_duplicate_has_one_row",
+      "sourceLines": [
+        445,
+        460
+      ],
+      "actualAssertionScope": "Two open transactions rendezvous, equivalent records, one event/outbox/count1.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_conflicting_duplicate_identity_rejected",
+      "sourceLines": [
+        180,
+        188
+      ],
+      "actualAssertionScope": "Different reason_code; ConcurrencyConflict plus locally captured 23505; original record and counts unchanged.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_cross_tenant_scope_append_rejected",
+      "sourceLines": [
+        190,
+        198
+      ],
+      "actualAssertionScope": "Direct SQL with mismatched GUC; AuthorizationDenied plus local 42501; independent absence triplet.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_delivery_state_transitions",
+      "sourceLines": [
+        219,
+        236
+      ],
+      "actualAssertionScope": "Pending payload, valid claim and ack; zero pending/undelivered, same immutable record, persisted acked.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_direct_malformed_payloads_fail_before_acceptance",
+      "sourceLines": [
+        265,
+        295
+      ],
+      "actualAssertionScope": "21 malformed flattened SQL payload cases; exact InvariantViolation, independent absence after each; outer diagnostics capture 21 23514.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514"
+          ],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514"
+          ],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514",
+            "23514"
+          ],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_direct_missing_scope_and_workspace_fail_closed",
+      "sourceLines": [
+        297,
+        315
+      ],
+      "actualAssertionScope": "Six malformed scope/binding cases including workspace/platform; AuthorizationDenied and independent absence; six outer 42501. None binding is normalized to empty by test helper.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [
+            "42501",
+            "42501",
+            "42501",
+            "42501",
+            "42501",
+            "42501"
+          ],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [
+            "42501",
+            "42501",
+            "42501",
+            "42501",
+            "42501",
+            "42501"
+          ],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [
+            "42501",
+            "42501",
+            "42501",
+            "42501",
+            "42501",
+            "42501"
+          ],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_direct_stale_head_rejects_without_chain_change",
+      "sourceLines": [
+        510,
+        517
+      ],
+      "actualAssertionScope": "Previous None after accepted first event rejects ConcurrencyConflict; new event absent/count remains1.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [
+            "40001"
+          ],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [
+            "40001"
+          ],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [
+            "40001"
+          ],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_equivalent_retry_does_not_consume_capacity_or_advance_chain",
+      "sourceLines": [
+        317,
+        323
+      ],
+      "actualAssertionScope": "Same record replay, one event/outbox count then different-ID append links to first digest.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_exact_capability_roles_and_grants",
+      "sourceLines": [
+        537,
+        544
+      ],
+      "actualAssertionScope": "Calls verify_privileges using migrator and asserts direct runtime table access/memberships/publicExecute false; source verifier defines exact checked attributes.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_foreign_read_and_delivery_do_not_disclose_or_mutate",
+      "sourceLines": [
+        325,
+        333
+      ],
+      "actualAssertionScope": "Different organization reads empty, pending empty, claim false; original record and attempts=0 retained.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_intent_rolls_back_with_synthetic_mutation",
+      "sourceLines": [
+        173,
+        178
+      ],
+      "actualAssertionScope": "Explicit rollback then helper independently asserts no mutation/event/outbox and zero counts.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_missing_scope_rejects_direct_read_and_delivery",
+      "sourceLines": [
+        574,
+        588
+      ],
+      "actualAssertionScope": "Raw read/claim functions with empty binding each DBAPIError42501; attempts remains0.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_reader_and_delivery_cannot_append_or_update_content",
+      "sourceLines": [
+        590,
+        597
+      ],
+      "actualAssertionScope": "Read/delivery identities cannot call append_head (42501); no event/mutation/outbox. Test name broader than its actual append_head-only invocation.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_reconstruction_and_lost_ack_redelivery_keep_identity",
+      "sourceLines": [
+        519,
+        535
+      ],
+      "actualAssertionScope": "New adapter reads same record, claimed pending count0, synthetic fixture expiry/recover/reclaim/ack and persisted acked. No actual transport send, lost response, process termination or power failure.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_retry_limit_and_quarantine_preserve_obligation",
+      "sourceLines": [
+        346,
+        359
+      ],
+      "actualAssertionScope": "Five valid claim/retry cycles, sixth false, quarantine retained and seventh false; undelivered=1 and original payload.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_reused_claim_nonce_and_invalid_transition_reject",
+      "sourceLines": [
+        361,
+        370
+      ],
+      "actualAssertionScope": "Nonce reuse ConcurrencyConflict, invalid operation InvariantViolation; attempts remains 1. Main expected marker only after nonce rejection.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [
+            "23505",
+            "23514"
+          ],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [
+            "23505",
+            "23514"
+          ],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [
+            "23505",
+            "23514"
+          ],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_runtime_cannot_directly_mutate_immutable_events",
+      "sourceLines": [
+        200,
+        217
+      ],
+      "actualAssertionScope": "Append runtime UPDATE/DELETE/INSERT/outbox UPDATE/TRUNCATE/SET ROLE/DDL attempts each 42501; original record unchanged.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_stale_ack_cannot_acknowledge_newer_claim",
+      "sourceLines": [
+        335,
+        344
+      ],
+      "actualAssertionScope": "Already-expired fixture token ack false; recover/reclaim; stale nonce false and new nonce true; attempts=2. No lock waiter.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_stale_claim_recovers",
+      "sourceLines": [
+        251,
+        263
+      ],
+      "actualAssertionScope": "Privileged exact-ID timestamps altered to past before recovery; new adapter recovers one, pending payload retained. No actual lease wait.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_storage_constraint_failure_rolls_back_mutation_and_event",
+      "sourceLines": [
+        399,
+        411
+      ],
+      "actualAssertionScope": "After mutation/event append, actual business-table CHECK failure; absence triplet. Not itself audit-storage failure.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [
+            "23514"
+          ],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [
+            "23514"
+          ],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [
+            "23514"
+          ],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_successful_intent_commit_and_read_back",
+      "sourceLines": [
+        152,
+        171
+      ],
+      "actualAssertionScope": "Actual mutation, same Connection append; independent postcommit transactions assert exact payload/digest/sequence/mutation/outbox identity/state/counts/first predecessor.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": false,
+          "databaseSqlstates": [],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    },
+    {
+      "identifier": "test_audit_postgresql.AuditPostgresTests.test_validation_failure_rolls_back_mutation",
+      "sourceLines": [
+        391,
+        397
+      ],
+      "actualAssertionScope": "Actual mutation then direct metadata object rejected; exact InvariantViolation; absence triplet.",
+      "executedByUserIn": [
+        "int01",
+        "pg01",
+        "all01"
+      ],
+      "diagnostics": {
+        "int01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [
+            "23514"
+          ],
+          "stageErrors": []
+        },
+        "pg01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [
+            "23514"
+          ],
+          "stageErrors": []
+        },
+        "all01": {
+          "expectedRejectionReached": true,
+          "databaseSqlstates": [
+            "23514"
+          ],
+          "stageErrors": []
+        }
+      },
+      "expiryDuringRowLockWaitCovered": false
+    }
+  ],
+  "diagnosticTotals": {
+    "int01": {
+      "records": 28,
+      "expectedMarkerTrue": 14,
+      "expectedMarkerFalse": 14
+    },
+    "pg01": {
+      "records": 161,
+      "expectedMarkerTrue": 17,
+      "expectedMarkerFalse": 144
+    },
+    "all01": {
+      "records": 624,
+      "expectedMarkerTrue": 18,
+      "expectedMarkerFalse": 606
+    }
+  },
+  "diagnosticLimitations": [
+    "ContextVar diagnostics/markers do not automatically propagate to ThreadPoolExecutor workers; capacity-denial marker false despite exact local53000 assertion and persisted-state checks.",
+    "Nested capture_test_failures masks outer diagnostic DB event list in conflicting duplicate, cross-scope and outbox-failure tests; local SQLSTATE assertions still execute.",
+    "Raw DBAPI denial assertions do not pass through database_call, so outer databaseEvents can be empty.",
+    "False/empty result negative tests need not call expected_rejection; marker false is not failure.",
+    "Lost-ack database test simulates missing persisted ack; it sends no actual transport payload.",
+    "Independent readback uses separate transactions/adapter acquisitions, not necessarily different pooled physical sessions."
+  ],
+  "abortedTransactionEvidence": "Actual adapter inspects driver INERROR; test_audit_capabilities.AuditCapabilityContracts.test_caught_database_failure_cannot_acknowledge_aborted_commit is a mocked offline test, not a live PostgreSQL caught-error commit test.",
+  "globalIdCollisionEvidence": "Unique audit_event_id source constraint; no explicit cross-organization collision test in28.",
+  "historicAssertionBodyComparisonLimit": "Hashes prove identity/mismatch, not historical assertion contents; published tracked test files independently compared to HEAD."
+}

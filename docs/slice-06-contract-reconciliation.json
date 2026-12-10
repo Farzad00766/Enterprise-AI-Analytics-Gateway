@@ -1,0 +1,142 @@
+{
+  "scope": "AUD-D01..AUD-D10 reconciliation against existing contracts",
+  "decisions": [
+    {
+      "decision": "AUD-D01",
+      "direction": "Audit Management owns persistence and domain semantics",
+      "contracts": "audit-event.md; bounded-contexts.md; FR-AUDITINTENT-001",
+      "classification": "Compatible internal refinement",
+      "implementation": "eaag_domain.audit, eaag_application.audit, eaag_persistence.audit",
+      "publicContractChanges": false,
+      "adrs": [
+        "ADR-020",
+        "ADR-048",
+        "ADR-060"
+      ]
+    },
+    {
+      "decision": "AUD-D02",
+      "direction": "Mandatory intent shares the mutation transaction",
+      "contracts": "audit-event.md atomicity; ADR-060",
+      "classification": "Compatible internal refinement",
+      "implementation": "PostgresAuditStore.append_intent_on participant on caller connection",
+      "publicContractChanges": false,
+      "adrs": [
+        "ADR-020",
+        "ADR-048",
+        "ADR-060"
+      ]
+    },
+    {
+      "decision": "AUD-D03",
+      "direction": "Durable outbox delivery is separately recoverable",
+      "contracts": "audit-event.md outbox; ADR-048",
+      "classification": "Compatible internal refinement",
+      "implementation": "eaag_application.audit DeliveryWorker + AuditOutboxStore",
+      "publicContractChanges": false,
+      "adrs": [
+        "ADR-020",
+        "ADR-048",
+        "ADR-060"
+      ]
+    },
+    {
+      "decision": "AUD-D04",
+      "direction": "Stable event identity supports idempotent ingestion",
+      "contracts": "audit-event.md deduplicate",
+      "classification": "Explicitly supported",
+      "implementation": "AuditRecord.audit_event_id + duplicate identity detection",
+      "publicContractChanges": false,
+      "adrs": [
+        "ADR-020",
+        "ADR-048",
+        "ADR-060"
+      ]
+    },
+    {
+      "decision": "AUD-D05",
+      "direction": "Accepted events immutable within ordinary runtime privilege model",
+      "contracts": "audit-event.md append-only",
+      "classification": "Compatible internal refinement",
+      "implementation": "AuditEvent frozen + append-only DB grants (no UPDATE/DELETE)",
+      "publicContractChanges": false,
+      "adrs": [
+        "ADR-020",
+        "ADR-048",
+        "ADR-060"
+      ]
+    },
+    {
+      "decision": "AUD-D06",
+      "direction": "Audit access is scope-restricted",
+      "contracts": "audit-event.md tenant filters",
+      "classification": "Compatible internal refinement",
+      "implementation": "RLS policies + eaag.organization_id binding",
+      "publicContractChanges": false,
+      "adrs": [
+        "ADR-020",
+        "ADR-048",
+        "ADR-060"
+      ]
+    },
+    {
+      "decision": "AUD-D07",
+      "direction": "Sensitive-data exclusion via bounded structured contracts",
+      "contracts": "audit-event.md never persist secrets",
+      "classification": "Compatible internal refinement",
+      "implementation": "typed RedactedMetadata + canary + identifier grammar",
+      "publicContractChanges": false,
+      "adrs": [
+        "ADR-020",
+        "ADR-048",
+        "ADR-060"
+      ]
+    },
+    {
+      "decision": "AUD-D08",
+      "direction": "Required intent failure prevents the protected effect",
+      "contracts": "FR-AUDITINTENT-001; audit-event.md",
+      "classification": "Explicitly supported",
+      "implementation": "require_capacity + append_intent fail closed",
+      "publicContractChanges": false,
+      "adrs": [
+        "ADR-020",
+        "ADR-048",
+        "ADR-060"
+      ]
+    },
+    {
+      "decision": "AUD-D09",
+      "direction": "Transport/storage interfaces technology-independent",
+      "contracts": "dependency-rules.md; ADR-020",
+      "classification": "Already implemented (pattern)",
+      "implementation": "eaag_application.audit.ports protocols",
+      "publicContractChanges": false,
+      "adrs": [
+        "ADR-020",
+        "ADR-048",
+        "ADR-060"
+      ]
+    },
+    {
+      "decision": "AUD-D10",
+      "direction": "Recovery, integrity, retry and capacity explicit and bounded",
+      "contracts": "audit-event.md bounded spool/backlog",
+      "classification": "Compatible internal refinement",
+      "implementation": "MAX_PENDING, MAX_RETRY_ATTEMPTS, claim TTL, recover_stale",
+      "publicContractChanges": false,
+      "adrs": [
+        "ADR-020",
+        "ADR-048",
+        "ADR-060"
+      ]
+    }
+  ],
+  "requiresAdditionalApproval": [
+    "Production event ordering / global total order",
+    "Cryptographic integrity trust anchors and key custody",
+    "Retention/legal-hold administration",
+    "Platform-scope audit write/read (deferred, fail closed)",
+    "Distributed delivery / external transport acknowledgment semantics"
+  ]
+}

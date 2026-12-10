@@ -1,0 +1,308 @@
+{
+  "scope": "User snapshot counts/content-hashes, independently compared; no live database read",
+  "migration": {
+    "stage": "provision",
+    "passed": true,
+    "fromRevision": "s051_001",
+    "toRevision": "s06_001",
+    "beforeTables": 22,
+    "afterTables": 26,
+    "existingRowsMatch": true,
+    "newTables": [
+      "audit.claim_ids",
+      "audit.events",
+      "audit.outbox",
+      "s06_test.mutations"
+    ],
+    "reportedDataPreserved": true,
+    "reportedSecurityPreserved": true,
+    "privileges": {
+      "capabilities": [
+        "append_event",
+        "append_head",
+        "counts",
+        "delivery_row",
+        "pending_events",
+        "read_event",
+        "recover",
+        "transition"
+      ],
+      "directRuntimeTableAccess": false,
+      "ownerMemberships": false,
+      "publicExecute": false
+    }
+  },
+  "preflightsEqual": {
+    "leftTables": 22,
+    "rightTables": 22,
+    "onlyLeft": [],
+    "onlyRight": [],
+    "mismatches": []
+  },
+  "migrationOriginal22Preserved": true,
+  "initialEmptyRepeat": {
+    "leftTables": 26,
+    "rightTables": 26,
+    "onlyLeft": [],
+    "onlyRight": [],
+    "mismatches": []
+  },
+  "initialEmptyRepeatVerify": {
+    "leftTables": 26,
+    "rightTables": 26,
+    "onlyLeft": [],
+    "onlyRight": [],
+    "mismatches": []
+  },
+  "nonEmpty": {
+    "capBeforeAfter": {
+      "leftTables": 26,
+      "rightTables": 26,
+      "onlyLeft": [],
+      "onlyRight": [],
+      "mismatches": []
+    },
+    "capToRepeatBefore": {
+      "leftTables": 26,
+      "rightTables": 26,
+      "onlyLeft": [],
+      "onlyRight": [],
+      "mismatches": []
+    },
+    "repeatBeforeAfter": {
+      "leftTables": 26,
+      "rightTables": 26,
+      "onlyLeft": [],
+      "onlyRight": [],
+      "mismatches": []
+    },
+    "repeatToFinalBefore": {
+      "leftTables": 26,
+      "rightTables": 26,
+      "onlyLeft": [],
+      "onlyRight": [],
+      "mismatches": []
+    },
+    "capToRepeatAfter": {
+      "leftTables": 26,
+      "rightTables": 26,
+      "onlyLeft": [],
+      "onlyRight": [],
+      "mismatches": []
+    },
+    "capToFinalAfter": {
+      "leftTables": 26,
+      "rightTables": 26,
+      "onlyLeft": [],
+      "onlyRight": [],
+      "mismatches": []
+    },
+    "finalBeforeAfter": {
+      "leftTables": 26,
+      "rightTables": 26,
+      "onlyLeft": [],
+      "onlyRight": [],
+      "mismatches": []
+    },
+    "all26TableSnapshots": {
+      "audit.claim_ids": {
+        "count": 39,
+        "sha256": "f6835e2589dddff14d49062b9d78960f33bfa185ebd3b6edf62a0426302c2227"
+      },
+      "audit.events": {
+        "count": 3129,
+        "sha256": "35f21d3e8b58d0dc62d840953eee040b7d7462f9acf7fe15a53175308e8251db"
+      },
+      "audit.outbox": {
+        "count": 3129,
+        "sha256": "f9724372be061ca916d49927f92c1f39a11084d62f2a62e2f8fdbcd105a3dcd9"
+      },
+      "governance.administrative_coverage": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "governance.assignments": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "governance.initial_platform_assignments": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "governance.permissions": {
+        "count": 5,
+        "sha256": "54c1c8a5bccf34e3afa13723634aab011c9aa2bf67623f7a0f20ffd528fd21fa"
+      },
+      "governance.platform_roles": {
+        "count": 1,
+        "sha256": "5359088718635cb1fd82d030c36a81139b707c6c726d00025b529dc9ccb1ef73"
+      },
+      "governance.role_permissions": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "governance.roles": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "identity.capabilities": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "identity.credentials": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "identity.external_bindings": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "identity.installation": {
+        "count": 1,
+        "sha256": "adc0735ec0d1b8c2a4cf16c719f87946d045aabee8b5019fbc0cc6b3bf57f3e6"
+      },
+      "identity.principals": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "identity.sessions": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "identity.throttles": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "organization.organization_memberships": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "organization.organizations": {
+        "count": 1535,
+        "sha256": "109c9870b1bb0035bc500d4a19a706291dfdc59fc2a4cf70e7ba134a34f33335"
+      },
+      "organization.workspace_memberships": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "organization.workspaces": {
+        "count": 614,
+        "sha256": "c4b40c1fefd19eba17f7f21a4f84693f91715d16ceb41d0fe1224ffb01360a4d"
+      },
+      "s03_test.authentication_evidence": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "s03_test.initial_grant_evidence": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "s041_test.audit_intents": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "s04_test.audit_intents": {
+        "count": 5,
+        "sha256": "17336e7f794b6763a5391deb26cc64de4048e9ab76872a2c06b4ee940fd1de14"
+      },
+      "s06_test.mutations": {
+        "count": 6,
+        "sha256": "cbf5969ed5638ac5a5c8d15c8588cb38d367c6d46267024c336eda8c42551554"
+      }
+    }
+  },
+  "capabilityDifferences": [],
+  "historicalFixtureIntervalChanges": {
+    "leftTables": 26,
+    "rightTables": 26,
+    "onlyLeft": [],
+    "onlyRight": [],
+    "mismatches": [
+      {
+        "table": "audit.claim_ids",
+        "left": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "right": {
+          "count": 39,
+          "sha256": "f6835e2589dddff14d49062b9d78960f33bfa185ebd3b6edf62a0426302c2227"
+        }
+      },
+      {
+        "table": "audit.events",
+        "left": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "right": {
+          "count": 3129,
+          "sha256": "35f21d3e8b58d0dc62d840953eee040b7d7462f9acf7fe15a53175308e8251db"
+        }
+      },
+      {
+        "table": "audit.outbox",
+        "left": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "right": {
+          "count": 3129,
+          "sha256": "f9724372be061ca916d49927f92c1f39a11084d62f2a62e2f8fdbcd105a3dcd9"
+        }
+      },
+      {
+        "table": "organization.organizations",
+        "left": {
+          "count": 1227,
+          "sha256": "a10f986fe932f8338ee2959e324ccab7bd86783939a1161d107490674839dc2d"
+        },
+        "right": {
+          "count": 1535,
+          "sha256": "109c9870b1bb0035bc500d4a19a706291dfdc59fc2a4cf70e7ba134a34f33335"
+        }
+      },
+      {
+        "table": "organization.workspaces",
+        "left": {
+          "count": 488,
+          "sha256": "cd1d2f94a03532df1ed0842d817f1276fba27e273e2fa19eb5ad21bd3fea4a6f"
+        },
+        "right": {
+          "count": 614,
+          "sha256": "c4b40c1fefd19eba17f7f21a4f84693f91715d16ceb41d0fe1224ffb01360a4d"
+        }
+      },
+      {
+        "table": "s04_test.audit_intents",
+        "left": {
+          "count": 5,
+          "sha256": "7177889b55cef024ef65bae19a1f91805403610ae6313c68e067a2a3ead4040a"
+        },
+        "right": {
+          "count": 5,
+          "sha256": "17336e7f794b6763a5391deb26cc64de4048e9ab76872a2c06b4ee940fd1de14"
+        }
+      },
+      {
+        "table": "s06_test.mutations",
+        "left": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "right": {
+          "count": 6,
+          "sha256": "cbf5969ed5638ac5a5c8d15c8588cb38d367c6d46267024c336eda8c42551554"
+        }
+      }
+    ]
+  },
+  "fixtureInterpretation": "1227->1535 organizations (+308); 488->614 workspaces (+126); s04_test.audit_intents remains 5 rows but hash changes. Established historical opt-in fixtures add retained run-ID scopes and truncate/repopulate synthetic evidence; do not claim invariant data across tests.",
+  "fixtureSourceReferences": [
+    "tests/integration/persistence/test_postgresql.py:63-93",
+    "tests/integration/access/test_access_postgresql.py:69-96",
+    "tests/integration/coordination/test_coordinated_postgresql.py:102-124",
+    "tests/integration/identity/test_identity_postgresql.py:59-72"
+  ],
+  "oneToOneLimit": "Equal counts alone are insufficient. Outbox PK/FK ensures each outbox has exactly one event, append inserts both atomically and runtime cannot delete; tests verify exact IDs/triplets. No global SQL anti-join evidence is exported to independently prove every captured event has an outbox."
+}

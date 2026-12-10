@@ -1,0 +1,212 @@
+"""Synthetic in-memory Audit store and transport. Not PostgreSQL durability or delivery evidence."""
+
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta
+from threading import RLock
+
+from eaag_domain.audit import (
+    AuditEvent,
+    AuditOutboxEntry,
+    AuditRecord,
+    DeliveryState,
+    chain_record,
+    outbox_entry,
+)
+from eaag_domain.errors import DependencyUnavailable, InvalidValue, InvariantViolation
+
+from eaag_application.audit.ports import (
+    AuditIntentWriter,
+    AuditOutboxStore,
+    AuditPartitionReader,
+    AuditReferences,
+    AuditTransport,
+)
+
+MAX_PENDING = 1024
+
+
+@dataclass
+class _Delivery:
+    entry: AuditOutboxEntry
+    attempt_id: str | None = None
+
+
+class MemoryAuditStore(AuditIntentWriter, AuditPartitionReader, AuditOutboxStore):
+    """Closed synthetic partition with stable identity, chain digest and bounded capacity."""
+
+    def __init__(self, *, max_pending: int = MAX_PENDING) -> None:
+        if not 1 <= max_pending <= 1_000_000:
+            raise InvalidValue("invalid-capacity")
+        self.max_pending = max_pending
+        self._committed: dict[str, AuditRecord] = {}
+        self._delivery: dict[str, _Delivery] = {}
+        self._sequence = 0
+        self._last_digest: str | None = None
+        self._lock = RLock()
+
+    # AuditIntentWriter
+    def require_capacity(self) -> None:
+        with self._lock:
+            if (
+                sum(
+                    d.entry.delivery_state is not DeliveryState.ACKED
+                    for d in self._delivery.values()
+                )
+                >= self.max_pending
+            ):
+                raise DependencyUnavailable("Audit durable intent capacity exhausted")
+
+    def append_intent(self, event: AuditEvent) -> AuditRecord:
+        event.__post_init__()
+        with self._lock:
+            if event.audit_event_id in self._committed:
+                existing = self._committed[event.audit_event_id]
+                if existing.event == event:
+                    return existing  # Idempotent same-content replay.
+                raise InvariantViolation("Conflicting audit event identity")
+            self.require_capacity()
+            self._sequence += 1
+            record = chain_record(event, self._sequence, self._last_digest)
+            self._committed[event.audit_event_id] = record
+            self._delivery[event.audit_event_id] = _Delivery(outbox_entry(record))
+            self._last_digest = record.integrity_digest
+            return record
+
+    # AuditPartitionReader
+    def committed(self, audit_event_id: str) -> AuditRecord | None:
+        with self._lock:
+            return self._committed.get(audit_event_id)
+
+    def committed_count(self) -> int:
+        with self._lock:
+            return len(self._committed)
+
+    # AuditOutboxStore
+    def pending(self, limit: int) -> tuple[AuditOutboxEntry, ...]:
+        if not 1 <= limit <= 256:
+            raise InvalidValue("invalid-pending-limit")
+        with self._lock:
+            ordered = sorted(
+                (
+                    d
+                    for d in self._delivery.values()
+                    if d.entry.delivery_state is DeliveryState.PENDING
+                ),
+                key=lambda d: d.entry.record.sequence,
+            )
+            return tuple(d.entry for d in ordered[:limit])
+
+    def claim(self, audit_event_id: str, attempt_id: str, now: datetime, until: datetime) -> bool:
+        with self._lock:
+            delivery = self._delivery.get(audit_event_id)
+            if delivery is None or delivery.entry.delivery_state is not DeliveryState.PENDING:
+                return False
+            entry = delivery.entry
+            delivery.entry = AuditOutboxEntry(
+                entry.record,
+                DeliveryState.CLAIMED,
+                entry.attempts + 1,
+                now,
+                until,
+                entry.last_error_reason,
+            )
+            delivery.attempt_id = attempt_id
+            return True
+
+    def acknowledge(self, audit_event_id: str, attempt_id: str) -> bool:
+        with self._lock:
+            delivery = self._delivery.get(audit_event_id)
+            if delivery is None or delivery.attempt_id != attempt_id:
+                return False
+            entry = delivery.entry
+            if entry.delivery_state is not DeliveryState.CLAIMED:
+                return False
+            delivery.entry = AuditOutboxEntry(entry.record, DeliveryState.ACKED, entry.attempts)
+            delivery.attempt_id = None
+            return True
+
+    def quarantine(self, audit_event_id: str, reason: str) -> bool:
+        with self._lock:
+            delivery = self._delivery.get(audit_event_id)
+            if delivery is None:
+                return False
+            entry = delivery.entry
+            if entry.delivery_state is not DeliveryState.PENDING:
+                return False
+            delivery.entry = AuditOutboxEntry(
+                entry.record, DeliveryState.QUARANTINED, entry.attempts, None, None, reason
+            )
+            delivery.attempt_id = None
+            return True
+
+    def recover_stale(self, now: datetime) -> int:
+        with self._lock:
+            recovered = 0
+            for delivery in self._delivery.values():
+                entry = delivery.entry
+                if (
+                    entry.delivery_state is DeliveryState.CLAIMED
+                    and entry.claim_expires_at is not None
+                    and entry.claim_expires_at <= now
+                ):
+                    delivery.entry = AuditOutboxEntry(
+                        entry.record,
+                        DeliveryState.PENDING,
+                        entry.attempts,
+                        None,
+                        None,
+                        entry.last_error_reason,
+                    )
+                    delivery.attempt_id = None
+                    recovered += 1
+            return recovered
+
+    def pending_count(self) -> int:
+        with self._lock:
+            return self.pending_count_locked()
+
+    def pending_count_locked(self) -> int:
+        return sum(
+            1 for d in self._delivery.values() if d.entry.delivery_state is DeliveryState.PENDING
+        )
+
+
+class SyntheticAuditReferences(AuditReferences):
+    def __init__(self) -> None:
+        self._events = 0
+        self._attempts = 0
+
+    def audit_event_id(self) -> str:
+        self._events += 1
+        return f"audit-event-{self._events}"
+
+    def delivery_attempt_id(self) -> str:
+        self._attempts += 1
+        return f"delivery-attempt-{self._attempts}"
+
+
+@dataclass
+class SyntheticTransport(AuditTransport):
+    """Scripted send outcomes; never contacts a real destination."""
+
+    sent: list[AuditEvent] = field(default_factory=list)
+    succeed: bool = True
+    raise_error: bool = False
+
+    def send(self, event: AuditEvent) -> bool:
+        self.sent.append(event)
+        if self.raise_error:
+            raise ConnectionError("synthetic transport failure")
+        return self.succeed
+
+
+class FixedAuditClock:
+    def __init__(self, at: datetime) -> None:
+        self.at = at
+
+    def now(self) -> datetime:
+        return self.at
+
+
+def later(base: datetime, seconds: int) -> datetime:
+    return base + timedelta(seconds=seconds)

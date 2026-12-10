@@ -1,0 +1,1671 @@
+{
+  "testsRun": 28,
+  "testsPassed": 28,
+  "discoveredTestIds": [
+    "test_audit_postgresql.AuditPostgresTests.test_audit_outbox_storage_failure_rolls_back_full_triplet",
+    "test_audit_postgresql.AuditPostgresTests.test_business_failure_after_intent_rolls_back",
+    "test_audit_postgresql.AuditPostgresTests.test_business_failure_before_intent_rolls_back",
+    "test_audit_postgresql.AuditPostgresTests.test_capacity_boundary_race_and_failed_mutation_preserve_state",
+    "test_audit_postgresql.AuditPostgresTests.test_concurrent_append_forms_single_chain",
+    "test_audit_postgresql.AuditPostgresTests.test_concurrent_claim_has_one_owner",
+    "test_audit_postgresql.AuditPostgresTests.test_concurrent_equivalent_duplicate_has_one_row",
+    "test_audit_postgresql.AuditPostgresTests.test_conflicting_duplicate_identity_rejected",
+    "test_audit_postgresql.AuditPostgresTests.test_cross_tenant_scope_append_rejected",
+    "test_audit_postgresql.AuditPostgresTests.test_delivery_state_transitions",
+    "test_audit_postgresql.AuditPostgresTests.test_direct_malformed_payloads_fail_before_acceptance",
+    "test_audit_postgresql.AuditPostgresTests.test_direct_missing_scope_and_workspace_fail_closed",
+    "test_audit_postgresql.AuditPostgresTests.test_direct_stale_head_rejects_without_chain_change",
+    "test_audit_postgresql.AuditPostgresTests.test_equivalent_retry_does_not_consume_capacity_or_advance_chain",
+    "test_audit_postgresql.AuditPostgresTests.test_exact_capability_roles_and_grants",
+    "test_audit_postgresql.AuditPostgresTests.test_foreign_read_and_delivery_do_not_disclose_or_mutate",
+    "test_audit_postgresql.AuditPostgresTests.test_intent_rolls_back_with_synthetic_mutation",
+    "test_audit_postgresql.AuditPostgresTests.test_missing_scope_rejects_direct_read_and_delivery",
+    "test_audit_postgresql.AuditPostgresTests.test_reader_and_delivery_cannot_append_or_update_content",
+    "test_audit_postgresql.AuditPostgresTests.test_reconstruction_and_lost_ack_redelivery_keep_identity",
+    "test_audit_postgresql.AuditPostgresTests.test_retry_limit_and_quarantine_preserve_obligation",
+    "test_audit_postgresql.AuditPostgresTests.test_reused_claim_nonce_and_invalid_transition_reject",
+    "test_audit_postgresql.AuditPostgresTests.test_runtime_cannot_directly_mutate_immutable_events",
+    "test_audit_postgresql.AuditPostgresTests.test_stale_ack_cannot_acknowledge_newer_claim",
+    "test_audit_postgresql.AuditPostgresTests.test_stale_claim_recovers",
+    "test_audit_postgresql.AuditPostgresTests.test_storage_constraint_failure_rolls_back_mutation_and_event",
+    "test_audit_postgresql.AuditPostgresTests.test_successful_intent_commit_and_read_back",
+    "test_audit_postgresql.AuditPostgresTests.test_validation_failure_rolls_back_mutation"
+  ],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "safeDiagnostics": [
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_audit_outbox_storage_failure_rolls_back_full_triplet",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-mutation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-mutation",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": true
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_business_failure_after_intent_rolls_back",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-mutation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-mutation",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": true
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_business_failure_before_intent_rolls_back",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-mutation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-mutation",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": true
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_capacity_boundary_race_and_failed_mutation_preserve_state",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_concurrent_append_forms_single_chain",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_concurrent_claim_has_one_owner",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_concurrent_equivalent_duplicate_has_one_row",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_conflicting_duplicate_identity_rejected",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": true
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_cross_tenant_scope_append_rejected",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": true
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_delivery_state_transitions",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_direct_malformed_payloads_fail_before_acceptance",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [
+        {
+          "sqlstate": "23514",
+          "category": "constraint-invariant",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "23514",
+          "category": "constraint-invariant",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "23514",
+          "category": "constraint-invariant",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "23514",
+          "category": "constraint-invariant",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "23514",
+          "category": "constraint-invariant",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "23514",
+          "category": "constraint-invariant",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "23514",
+          "category": "constraint-invariant",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "23514",
+          "category": "constraint-invariant",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "23514",
+          "category": "constraint-invariant",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "23514",
+          "category": "constraint-invariant",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "23514",
+          "category": "constraint-invariant",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "23514",
+          "category": "constraint-invariant",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "23514",
+          "category": "constraint-invariant",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "23514",
+          "category": "constraint-invariant",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "23514",
+          "category": "constraint-invariant",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "23514",
+          "category": "constraint-invariant",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "23514",
+          "category": "constraint-invariant",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "23514",
+          "category": "constraint-invariant",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "23514",
+          "category": "constraint-invariant",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "23514",
+          "category": "constraint-invariant",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "23514",
+          "category": "constraint-invariant",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        }
+      ],
+      "expectedRejectionReached": true
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_direct_missing_scope_and_workspace_fail_closed",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [
+        {
+          "sqlstate": "42501",
+          "category": "insufficient-privilege",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "42501",
+          "category": "insufficient-privilege",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "42501",
+          "category": "insufficient-privilege",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "42501",
+          "category": "insufficient-privilege",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "42501",
+          "category": "insufficient-privilege",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "42501",
+          "category": "insufficient-privilege",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        }
+      ],
+      "expectedRejectionReached": true
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_direct_stale_head_rejects_without_chain_change",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [
+        {
+          "sqlstate": "40001",
+          "category": "serialization-conflict",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        }
+      ],
+      "expectedRejectionReached": true
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_equivalent_retry_does_not_consume_capacity_or_advance_chain",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_exact_capability_roles_and_grants",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_foreign_read_and_delivery_do_not_disclose_or_mutate",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_intent_rolls_back_with_synthetic_mutation",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-mutation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-mutation",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_missing_scope_rejects_direct_read_and_delivery",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": true
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_reader_and_delivery_cannot_append_or_update_content",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": true
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_reconstruction_and_lost_ack_redelivery_keep_identity",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_retry_limit_and_quarantine_preserve_obligation",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_reused_claim_nonce_and_invalid_transition_reject",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [
+        {
+          "sqlstate": "23505",
+          "category": "database-failure",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        },
+        {
+          "sqlstate": "23514",
+          "category": "constraint-invariant",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        }
+      ],
+      "expectedRejectionReached": true
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_runtime_cannot_directly_mutate_immutable_events",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": true
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_stale_ack_cannot_acknowledge_newer_claim",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_stale_claim_recovers",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_storage_constraint_failure_rolls_back_mutation_and_event",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-mutation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-mutation",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [
+        {
+          "sqlstate": "23514",
+          "category": "constraint-invariant",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        }
+      ],
+      "expectedRejectionReached": true
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_successful_intent_commit_and_read_back",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-mutation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-mutation",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-intent-write",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-intent-write",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-commit",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-commit",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_postgresql.AuditPostgresTests.test_validation_failure_rolls_back_mutation",
+      "stages": [
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-initialization",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-initial-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-mutation",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-mutation",
+          "outcome": "completed"
+        },
+        {
+          "boundary": "audit-rejected",
+          "expectedRejectionReached": true
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-persisted-state",
+          "outcome": "completed"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "entered"
+        },
+        {
+          "stage": "audit-fixture-retained",
+          "outcome": "completed"
+        }
+      ],
+      "databaseEvents": [
+        {
+          "sqlstate": "23514",
+          "category": "constraint-invariant",
+          "stage": "unclassified",
+          "capability": "owned-persistence"
+        }
+      ],
+      "expectedRejectionReached": true
+    }
+  ],
+  "exitCode": 0,
+  "scope": "Isolated audit foundation; user PostgreSQL opt-in=True",
+  "command": "scripts/run_slice06_tests.py --suite integration --postgresql --authorize-fixtures --reviewed ver02 --output docs/slice-06-2-user-int01.json",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "win32"
+  },
+  "sources": {
+    "infrastructure/database/migrations/versions/s06_001_audit.py": "a7dcf0a4fc088e833fb15f8ce66a458e72a36d80d5a0884addab9338aa2c6e7d",
+    "infrastructure/database/migrations/versions/s06_001_audit.sql": "7b4e281bc05643294fbc748a10fc3ee0db5021436a6b97088d5cf79e80bd0d3e",
+    "scripts/audit_validation.py": "38d0ee9ad04f1d09aee6f252c172eced5470871791925d272dc5c45477924927",
+    "packages/persistence/src/eaag_persistence/audit.py": "b7069d41a2a0320a89047554a37a19d50a9dfa860fe34e4c5fbfafd75d6d8946",
+    "packages/persistence/src/eaag_persistence/configuration.py": "9a71671c0c005836b77c45ef00ccb9412a5797477e238ef233758a5f9548d1ff",
+    "packages/application/src/eaag_application/audit/service.py": "136056358550cbaeb65d5e6560e49619dc533c2dcc149d8afcaab81dc01d3438",
+    "tests/integration/audit/test_audit_postgresql.py": "de7fd108892a4a4e98e822d4a3cbc5b838d69992b63c722d18a0a760d0a90166",
+    "scripts/run_slice06_tests.py": "e52f779f082a5d34b36990b293a859178f560b85e0d1bd93e74afdee37945bb2",
+    "scripts/run_audit_validation.ps1": "d7850cbc95be061d875d32b30c27e931e09b031a496e9c74748c13108c4f0720"
+  }
+}

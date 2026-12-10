@@ -1,0 +1,52 @@
+{
+  "finding": "AUD-LEASE-001",
+  "historicalSource": "s06_001_audit.sql:385-424",
+  "correctionSource": "infrastructure/database/migrations/versions/s063_001_audit_lease.sql",
+  "paths": [
+    "ack",
+    "retry",
+    "claimed quarantine",
+    "new claim"
+  ],
+  "design": "Explicit scoped SELECT FOR UPDATE returns current row, then the only clock_timestamp assignment occurs; inspect and mutate under the same retained transaction lock",
+  "exclusiveValidity": "expiry > post-lock stamp; <= rejects",
+  "recovery": {
+    "changed": false,
+    "analysis": "Existing recover uses volatile clock in UPDATE predicate, not a stored pre-lock stamp. Candidate admission can conservatively miss a newly expired row until next call. Concurrently updated rows have current state/expiry predicate rechecked at READ COMMITTED; no early release or nonce revival.",
+    "requiredEvidence": "Queued recovery and five current-state competition methods authored, not run",
+    "limitations": "No claim of all schedules, clock-regression safety, crash durability or multirow deadlock freedom"
+  },
+  "additionalFindings": [
+    {
+      "id": "AUD-INTEGRITY-002",
+      "classification": "Material isolated persisted-corruption recovery defect requiring separate remediation",
+      "source": "PostgresAuditStore.pending/_record constructs AuditRecord, which raises on digest mismatch before DeliveryWorker.run can iterate/quarantine",
+      "evidence": "Actual invalid-digest reconstruction and diagnostic worker offline tests; no database tampering executed",
+      "impact": "Fail-closed, no data loss demonstrated, but a persisted corrupt pending row strands that batch before quarantine; not certified safe recovery",
+      "boundary": "Ordinary runtime cannot corrupt immutable rows; privileged/disk corruption prerequisites do not justify claiming durable quarantine works",
+      "disposition": "Acceptance blocker; separately authorize narrow persisted-corruption isolation/quarantine and healthy-row continuity task; not fixed by lease migration"
+    },
+    {
+      "finding": "Historical lost-ack test has no actual send",
+      "classification": "Evidence wording limitation; real transport coverage deferred"
+    },
+    {
+      "finding": "Global cross-organization event-ID collision",
+      "classification": "Test coverage improvement; source UNIQUE constraint, not separately database-tested"
+    },
+    {
+      "finding": "Full mixed-state saturation boundary",
+      "classification": "Test coverage improvement; source counts all non-acked, dedicated full mixed-state test outstanding"
+    },
+    {
+      "finding": "Thread/nested diagnostic markers",
+      "classification": "Evidence wording/instrumentation limitation; historical exact assertions preserved; new harness explicitly returns thread-safe bounded facts"
+    },
+    {
+      "finding": "Retention, external trust anchors, physical crash and production sizing",
+      "classification": "Deferred production concerns; no acceptance implied"
+    }
+  ],
+  "disposition": "B. PARTIALLY REMEDIATED \u2014 IMPLEMENTATION OR HANDOFF BLOCKERS REMAIN.",
+  "databaseValidatedAsCorrected": false
+}

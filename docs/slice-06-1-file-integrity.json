@@ -1,0 +1,113 @@
+{
+  "scope": "Exact byte comparison against fresh Slice06.1 prechange inventory; not live DB verification",
+  "head": "a2340195c4a8b20f52a059a18c9f2f0fbac6c510",
+  "baselineFiles": 1034,
+  "unchangedBaselineFiles": 1025,
+  "intendedChanges": {
+    "docs/13-development/open-issues-and-validation.md": {
+      "beforeSha256": "555f94c01ab04208a0c953d2efe16ab37be7cb71820409489d0a92399b5cb186",
+      "afterSha256": "8eee8207bbe7e3480dc83d87251d4d5cb0cad9e9b26b72900242b7c8317caa4e"
+    },
+    "docs/13-development/phase-01-backlog.md": {
+      "beforeSha256": "7dbc13fa8cf3ee778fb8b170178fad3c861c93560a08b0e3e6420b3f4e8bcfd5",
+      "afterSha256": "07bd294090a7c3c31bf7ab459e6baf59e38d39a26b1d4c9099b299951e4426d3"
+    },
+    "docs/13-development/readiness-gates.md": {
+      "beforeSha256": "7fa1023307d464e5e0b66cf88837fcba9f6e702a63fac3e8dbef6a6edd2d5400",
+      "afterSha256": "4e0a2d853a9315149bae64200ef23e5955bdf98857de216f2776f26880183b40"
+    },
+    "infrastructure/database/migrations/versions/s06_001_audit.py": {
+      "beforeSha256": "4bd9647e4f39b6a0193fd9e9f718db89756d838f67d8d510d7b65805b4ea6344",
+      "afterSha256": "298a28c310e8a413c9444a2aa25b926e768786497638e321826a67d6b50d22b8"
+    },
+    "infrastructure/database/migrations/versions/s06_001_audit.sql": {
+      "beforeSha256": "1d0df862f9083a8d8ad83b1d068eed623e294893a3605140da8b48251e896684",
+      "afterSha256": "b7021ef9573c2e8cfef41ec645044095b601ccb58d30993649a6cf4d1cc50520"
+    },
+    "packages/application/src/eaag_application/audit/ports.py": {
+      "beforeSha256": "6b8ec24c8b9ac9a91df51749eab0a8c4e35c8a8ba29a1d203c64cfaf349a9dfb",
+      "afterSha256": "ff89ad4c048a075a83ab25cdf3d36e143c85685bfda7e64cab3c72090b22bb6c"
+    },
+    "packages/application/src/eaag_application/audit/service.py": {
+      "beforeSha256": "a50f20a72e4d63ce34315c72a6c3bdc8c99525991ebb406505de38993a03249d",
+      "afterSha256": "8997e2da6a3a9d01b20f8312e4bf1bb4410eaf2ed29e41b4b693e76d3ba7b0df"
+    },
+    "packages/application/src/eaag_application/testing/audit.py": {
+      "beforeSha256": "b16a05006fff52ab319c8cdc904ec90b243eb1d7bfa8fdcfcae08a02a38a78e4",
+      "afterSha256": "85ac40fdd432d0ca320b1d7ae63783f1dd17439cb61722e7e31b0430d118443d"
+    },
+    "packages/persistence/src/eaag_persistence/audit.py": {
+      "beforeSha256": "3e03a757818fa2b08f50fe8105a5b35901e51647c7591cf0c3f297e62af5872e",
+      "afterSha256": "a9a68da3767d29762ca4ffc2de0ba6670af905f431815646afe2d7e83db2904f"
+    }
+  },
+  "addedFiles": {
+    "docs/13-development/phase-01-slice-06-1-report.md": "6890a06c9620c41191d15c7e1c28c419c418d7d666e349445688e86a3702de4f",
+    "docs/13-development/slice-06-1-postgresql-handoff-v1.md": "69ad4cfbb6c595ef7c50e81c387dedbca2436b5e8a63d81ce28e0b53552dc969",
+    "docs/slice-06-1-architecture-results.json": "2d890669e89f9d02c4ad47a9000dc4951eb115a0b9a543747e46edb7f75896ce",
+    "docs/slice-06-1-audit-results.json": "97ce10932e5820f8896d0398f25ce13f99067681cf618d5a8cf6d379a429945a",
+    "docs/slice-06-1-candidate-migration-hashes.json": "adb28ad65f7e3c6efaefde7f583b45e7914c6713ee3f4658449166091aae0250",
+    "docs/slice-06-1-database-privilege-matrix.json": "d84574e57541634ad5fbe739e648f888dad3280e03335217efddc51ba5ad4a95",
+    "docs/slice-06-1-discovery.json": "e5f83986a5ab53a072a90d449988b36df63eb6db08c1ded31a5221dfff1ffe54",
+    "docs/slice-06-1-final-discovery.json": "2292e64ada251dae657f633f3810761cea73b6c2680cf13d718b611a97f29fc8",
+    "docs/slice-06-1-final-offline-results-password-benchmark.json": "75135da0f199837d058446b169b007c7dfa2d39a94087270397d7521246210a8",
+    "docs/slice-06-1-final-offline-results.json": "f2631afe8b05d936cf7a1d867768f639f189e79e00952b8243fb2fa7c40b249b",
+    "docs/slice-06-1-findings.json": "682a0e2469ccf38e4341bff2bb9f722c8fbfcd1bfdd91cf9b2f875501a5c4326",
+    "docs/slice-06-1-foundation-results.json": "324a459fa64052487e2507b744bceb1802a326022b5e90054c1d958a75a72dda",
+    "docs/slice-06-1-initial-offline-results-password-benchmark.json": "2d424084bb2657ff6b147f79d0bec935fc1c5babb20e9c2b11299e1fa0945c7a",
+    "docs/slice-06-1-initial-offline-results.json": "0846f33b5737657eb5c940fe198570e6a82bc50ae1cce7803d0fc3eaac72d179",
+    "docs/slice-06-1-offline-results-password-benchmark.json": "1f7eeff3e3f2ed0972133d59874f0e650d35931d187a5d532a6aa927bc71da4a",
+    "docs/slice-06-1-offline-results.json": "b659ad66ed6e27f892b5e36311216c7ce5a5cabc6485cae23cdca36c2239f10a",
+    "docs/slice-06-1-parity-results.json": "2f4b996322821e5780129244197dbe118981588b8748cf4cff9ca936ec7c19eb",
+    "docs/slice-06-1-population-and-parity.json": "4772693380e6c98249d02e762d103cbfebbc9ba709df0f8e8c2841dc44d703ed",
+    "docs/slice-06-1-prechange-inventory.json": "84c82637dd38480fa7529a897055235e6d0e85b673594fe468a07085b5c24aa1",
+    "docs/slice-06-1-quality-and-execution-results.json": "a816438d0243651384025c9f316c6f2b57d37fd795b67e342027e72180295247",
+    "docs/slice-06-1-val017-matrix.json": "36d417eb0eeccf4fa2835329d15d364f5bba3c5f6e15ce3ffa044f1f07ef490c",
+    "docs/slice-06-1-verified-architecture-results.json": "23cdec98a140a15786d817e69681278fa28ef89b40d47fcba951fbf235059965",
+    "docs/slice-06-1-verified-audit-results.json": "c2d6642189e2996dcca1229d224a9f740b5933103f50882f7aeb94a422acbb3b",
+    "docs/slice-06-1-verified-discovery.json": "77d5d1b8343b0be01513122db4f6af16b7ff50b0e231c406e4ca4b6cde2f7612",
+    "docs/slice-06-1-verified-offline-results-password-benchmark.json": "8a51e665b925155c903369cfebf36ca5e6ab3f1ed2cebc21843a289dc5f48e31",
+    "docs/slice-06-1-verified-offline-results.json": "a0cf65e3fb7d3790cf8a3878c9b578cc53a7088b4d94f2e15d31997cd2e1b5e1",
+    "docs/slice-06-1-verified-parity-results.json": "7d4ed1077570ed506cc2131e5bf1633b0d711bd38d09492b67b91ed9a70c5a65",
+    "docs/slice-06-1-verified-quality-and-execution-results.json": "b423e61a1470f3f2157c117d69b362bf93fdbc5ae269ae57b8e77457f5c9dc44",
+    "scripts/preflight_slice061.py": "387adb97a18a7b899b1bb8b1a06b524540b501df9f8e58335fc895d9c80aa0d6",
+    "tests/audit/test_audit_hardening.py": "0bcd82b23574876e883b48d3d931500f0a6e531fb6f3657cd30e4d28711df0fe"
+  },
+  "removedFiles": [],
+  "allPreexistingTestFilesByteIdentical": true,
+  "preexistingTestFilesCompared": 52,
+  "historicalEvidenceAppliedMigrationsAdrsLocksResourcesByteIdentical": true,
+  "protectedFilesCompared": 370,
+  "privateIgnoredConfiguration": "Excluded from inventory; not read or modified by agent",
+  "stagedFiles": [],
+  "diffCheckExitCode": 0,
+  "diffCheckOutput": "warning: in the working copy of 'docs/02-requirements/requirements-traceability.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/13-development/open-issues-and-validation.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/13-development/phase-01-backlog.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/13-development/readiness-gates.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/13-development/technical-validation-coverage.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'pyproject.toml', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'scripts/check_import_boundaries.py', LF will be replaced by CRLF the next time Git touches it\n",
+  "foundation": {
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "counts": {
+      "relativeMarkdownLinks": 2823,
+      "markdownFiles": 415,
+      "adrs": 60,
+      "requirementAndAcceptanceDefinitions": 295,
+      "requiredDocumentationPages": 203,
+      "schemas": 25,
+      "mappedExamples": 108,
+      "positiveExamplesValidated": 89,
+      "negativeStructuralMutationsRejected": 585,
+      "inventoriedContracts": 59,
+      "jsonFilesParsed": 1756,
+      "yamlFiles": 2,
+      "openapiOperations": 41,
+      "openapiExamplesValidated": 353,
+      "validationIssuesCovered": 19,
+      "priorityAssertions": 11,
+      "phaseOneBacklogTasksValidated": 18
+    }
+  },
+  "allVerifiedQualityCommandsExitZero": true,
+  "postgresqlExecuted": false,
+  "migrationApplied": false,
+  "disposition": "PARTIALLY REMEDIATED \u2014 SPECIFIC SECURITY OR PERSISTENCE GAP REMAINS"
+}

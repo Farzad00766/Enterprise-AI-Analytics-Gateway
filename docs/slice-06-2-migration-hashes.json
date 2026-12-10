@@ -1,0 +1,16 @@
+{
+  "revision": "s06_001",
+  "downRevision": "s051_001",
+  "availableApplicationEvidence": "user says unapplied; no successful application artifact observed; no live DB inspection",
+  "files": {
+    "infrastructure/database/migrations/versions/s06_001_audit.sql": {
+      "beforeSha256": "b7021ef9573c2e8cfef41ec645044095b601ccb58d30993649a6cf4d1cc50520",
+      "afterSha256": "7b4e281bc05643294fbc748a10fc3ee0db5021436a6b97088d5cf79e80bd0d3e"
+    },
+    "infrastructure/database/migrations/versions/s06_001_audit.py": {
+      "beforeSha256": "298a28c310e8a413c9444a2aa25b926e768786497638e321826a67d6b50d22b8",
+      "afterSha256": "a7dcf0a4fc088e833fb15f8ce66a458e72a36d80d5a0884addab9338aa2c6e7d"
+    }
+  },
+  "appliedByAgent": false
+}

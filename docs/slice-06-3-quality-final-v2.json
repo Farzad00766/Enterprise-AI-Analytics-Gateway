@@ -1,0 +1,42 @@
+{
+  "scope": "Offline engineering checks only; no dependency changes or database",
+  "commands": [
+    {
+      "command": "python -m ruff check .",
+      "exitCode": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "command": "python -m ruff format --check .",
+      "exitCode": 0,
+      "stdout": "169 files already formatted\n",
+      "stderr": ""
+    },
+    {
+      "command": "python -m mypy",
+      "exitCode": 0,
+      "stdout": "Success: no issues found in 117 source files\n",
+      "stderr": ""
+    },
+    {
+      "command": "python -m mypy scripts/audit_lease_harness.py scripts/audit_lease_validation.py scripts/run_slice063_tests.py",
+      "exitCode": 0,
+      "stdout": "Success: no issues found in 3 source files\n",
+      "stderr": ""
+    },
+    {
+      "command": "python -B scripts/check_import_boundaries.py",
+      "exitCode": 0,
+      "stdout": "{\n  \"modules\": 86,\n  \"violations\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": "python -m pip check",
+      "exitCode": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": ""
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,60 @@
+[
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "ruff",
+      "check"
+    ],
+    "exitCode": 1,
+    "output": "packages\\application\\src\\eaag_application\\audit\\mapping.py:1:101: E501 Line too long (102 > 100)\n  |\n1 | \"\"\"Explicit canonical AuditEvent mapping. Internal delivery metadata never enters the wire payload.\"\"\"\n  |                                                                                                     ^^ E501\n2 |\n3 | from eaag_domain.audit import AuditEvent\n  |\n\npackages\\application\\src\\eaag_application\\audit\\ports.py:25:101: E501 Line too long (101 > 100)\n   |\n24 |     def append_intent(self, event: AuditEvent) -> AuditRecord:\n25 |         \"\"\"Validate, assign sequence/digest and durably append intent within the open transaction.\"\"\"\n   |                                                                                                     ^ E501\n   |\n\npackages\\application\\src\\eaag_application\\audit\\service.py:6:56: F401 [*] `eaag_domain.audit.DeliveryState` imported but unused\n  |\n4 | from datetime import timedelta\n5 |\n6 | from eaag_domain.audit import AuditEvent, AuditRecord, DeliveryState, compute_digest\n  |                                                        ^^^^^^^^^^^^^ F401\n7 | from eaag_domain.errors import InvalidValue\n  |\n  = help: Remove unused import: `eaag_domain.audit.DeliveryState`\n\npackages\\domain\\src\\eaag_domain\\audit\\__init__.py:1:101: E501 Line too long (102 > 100)\n  |\n1 | \"\"\"Audit Management pure domain. Append-only protected facts; no persistence/framework/engine imports.\n  |                                                                                                     ^^ E501\n2 |\n3 | The canonical AuditEvent wire shape is authoritative; this module defines the immutable,\n  |\n\npackages\\persistence\\src\\eaag_persistence\\audit.py:1:101: E501 Line too long (103 > 100)\n  |\n1 | \"\"\"Candidate Audit-owned PostgreSQL adapter. Authored, not executed; matches ADR-060 participant model.\n  |                                                                                                     ^^^ E501\n2 |\n3 | The durable append is a transaction participant on the caller's open connection; delivery\n  |\n\npackages\\persistence\\src\\eaag_persistence\\audit.py:21:5: F401 [*] `eaag_domain.audit.outbox_entry` imported but unused\n   |\n19 |     DeliveryState,\n20 |     chain_record,\n21 |     outbox_entry,\n   |     ^^^^^^^^^^^^ F401\n22 | )\n23 | from eaag_domain.errors import AuthorizationDenied, DependencyUnavailable, InvalidValue\n   |\n   = help: Remove unused import: `eaag_domain.audit.outbox_entry`\n\npackages\\persistence\\src\\eaag_persistence\\audit.py:23:76: F401 [*] `eaag_domain.errors.InvalidValue` imported but unused\n   |\n21 |     outbox_entry,\n22 | )\n23 | from eaag_domain.errors import AuthorizationDenied, DependencyUnavailable, InvalidValue\n   |                                                                            ^^^^^^^^^^^^ F401\n24 | from eaag_domain.governance import Scope\n25 | from eaag_domain.values import OrganizationId, PrincipalReference, PrincipalType, WorkspaceId\n   |\n   = help: Remove unused import: `eaag_domain.errors.InvalidValue`\n\npackages\\persistence\\src\\eaag_persistence\\audit.py:166:50: UP017 [*] Use `datetime.UTC` alias\n    |\n164 |         )\n165 |\n166 |         occurred = row[\"occurred_at\"].astimezone(timezone.utc)\n    |                                                  ^^^^^^^^^^^^ UP017\n167 |         event = AuditEvent(\n168 |             row[\"audit_event_id\"],\n    |\n    = help: Convert to `datetime.UTC` alias\n\ntests\\audit\\audit_fixtures.py:3:25: F401 [*] `dataclasses.replace` imported but unused\n  |\n1 | \"\"\"Synthetic Audit fixtures; no PostgreSQL, no real credentials, no production effects.\"\"\"\n2 |\n3 | from dataclasses import replace\n  |                         ^^^^^^^ F401\n4 | from datetime import UTC, datetime\n5 | from types import SimpleNamespace\n  |\n  = help: Remove unused import: `dataclasses.replace`\n\ntests\\audit\\audit_fixtures.py:43:23: B008 Do not perform function call `RedactedMetadata` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable\n   |\n41 |     correlation_id=\"correlation-1\",\n42 |     actor_resolution=ActorResolution.AUTHENTICATED,\n43 |     redacted_metadata=RedactedMetadata(changed_field_names=(\"status\",)),\n   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ B008\n44 |     **changes,\n45 | ):\n   |\n\ntests\\audit\\test_audit_domain.py:1:101: E501 Line too long (101 > 100)\n  |\n1 | \"\"\"Audit domain tests: typed immutable facts, identity, scope, sensitive-data and chain integrity.\"\"\"\n  |                                                                                                     ^ E501\n2 |\n3 | import unittest\n  |\n\ntests\\audit\\test_audit_domain.py:5:22: F401 [*] `datetime.UTC` imported but unused\n  |\n3 | import unittest\n4 | from dataclasses import FrozenInstanceError, replace\n5 | from datetime import UTC, datetime, timedelta, timezone\n  |                      ^^^ F401\n6 |\n7 | from audit_fixtures import AT, ORG_SCOPE, event\n  |\n  = help: Remove unused import: `datetime.UTC`\n\ntests\\audit\\test_audit_domain.py:11:5: F401 [*] `eaag_domain.audit.AuditEvent` imported but unused\n   |\n 9 |     SENSITIVE_CANARY,\n10 |     ActorResolution,\n11 |     AuditEvent,\n   |     ^^^^^^^^^^ F401\n12 |     AuditOutboxEntry,\n13 |     AuditRecord,\n   |\n   = help: Remove unused import: `eaag_domain.audit.AuditEvent`\n\ntests\\audit\\test_audit_domain.py:25:32: F401 [*] `eaag_domain.values.OrganizationId` imported but unused\n   |\n23 | from eaag_domain.errors import InvalidValue\n24 | from eaag_domain.governance import Scope\n25 | from eaag_domain.values import OrganizationId, PrincipalReference, PrincipalType, WorkspaceId\n   |                                ^^^^^^^^^^^^^^ F401\n   |\n   = help: Remove unused import\n\ntests\\audit\\test_audit_domain.py:25:48: F401 [*] `eaag_domain.values.PrincipalReference` imported but unused\n   |\n23 | from eaag_domain.errors import InvalidValue\n24 | from eaag_domain.governance import Scope\n25 | from eaag_domain.values import OrganizationId, PrincipalReference, PrincipalType, WorkspaceId\n   |                                                ^^^^^^^^^^^^^^^^^^ F401\n   |\n   = help: Remove unused import\n\ntests\\audit\\test_audit_domain.py:25:68: F401 [*] `eaag_domain.values.PrincipalType` imported but unused\n   |\n23 | from eaag_domain.errors import InvalidValue\n24 | from eaag_domain.governance import Scope\n25 | from eaag_domain.values import OrganizationId, PrincipalReference, PrincipalType, WorkspaceId\n   |                                                                    ^^^^^^^^^^^^^ F401\n   |\n   = help: Remove unused import\n\ntests\\audit\\test_audit_outbox.py:1:101: E501 Line too long (101 > 100)\n  |\n1 | \"\"\"Outbox and recovery tests: bounded delivery, retry, quarantine, claim races and stale recovery.\"\"\"\n  |                                                                                                     ^ E501\n2 |\n3 | import unittest\n  |\n\ntests\\audit\\test_audit_outbox.py:7:32: F401 [*] `audit_fixtures.event` imported but unused\n  |\n5 | from threading import Barrier\n6 |\n7 | from audit_fixtures import AT, event, fixture, issue\n  |                                ^^^^^ F401\n8 | from eaag_application.testing.audit import later\n9 | from eaag_domain.audit import DeliveryState\n  |\n  = help: Remove unused import: `audit_fixtures.event`\n\ntests\\audit\\test_audit_outbox.py:9:31: F401 [*] `eaag_domain.audit.DeliveryState` imported but unused\n  |\n7 | from audit_fixtures import AT, event, fixture, issue\n8 | from eaag_application.testing.audit import later\n9 | from eaag_domain.audit import DeliveryState\n  |                               ^^^^^^^^^^^^^ F401\n  |\n  = help: Remove unused import: `eaag_domain.audit.DeliveryState`\n\ntests\\audit\\test_audit_outbox.py:129:18: B017 Do not assert blind exception: `Exception`\n    |\n127 |         f = fixture()\n128 |         for kwargs in ({\"batch_limit\": 0}, {\"batch_limit\": 257}, {\"max_attempts\": 0}):\n129 |             with self.assertRaises(Exception):\n    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ B017\n130 |                 DeliveryWorker(f.store, f.transport, _verifier(), f.clock, f.references, **kwargs)\n    |\n\ntests\\integration\\audit\\test_audit_postgresql.py:89:18: B017 Do not assert blind exception: `Exception`\n   |\n87 |         self.store.append_intent(sample_event(\"audit-db-dup\"))\n88 |         with capture_test_failures() as events:\n89 |             with self.assertRaises(Exception):\n   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ B017\n90 |                 self.store.append_intent(sample_event(\"audit-db-dup\"))\n91 |         self.assertTrue(any(e[\"sqlstate\"] == \"23505\" for e in events))\n   |\n\ntests\\integration\\audit\\test_audit_postgresql.py:101:22: B017 Do not assert blind exception: `Exception`\n    |\n 99 |             )\n100 |             with capture_test_failures() as events:\n101 |                 with self.assertRaises(Exception):\n    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ B017\n102 |                     self.store.append_intent_on(connection, sample_event(\"audit-db-foreign\"))\n103 |             connection.rollback()\n    |\n\ntests\\integration\\audit\\test_audit_postgresql.py:109:101: E501 Line too long (103 > 100)\n    |\n107 |         self.store.append_intent(sample_event(\"audit-db-immutable\"))\n108 |         for sql in (\n109 |             \"UPDATE audit.events SET reason_code='tampered' WHERE audit_event_id='audit-db-immutable'\",\n    |                                                                                                     ^^^ E501\n110 |             \"DELETE FROM audit.events WHERE audit_event_id='audit-db-immutable'\",\n111 |             \"INSERT INTO audit.events(audit_event_id,schema_version,event_type,occurred_at,\"\n    |\n\nFound 23 errors.\n[*] 12 fixable with the `--fix` option.\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "ruff",
+      "format",
+      "--check"
+    ],
+    "exitCode": 0,
+    "output": "161 files already formatted\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "mypy"
+    ],
+    "exitCode": 1,
+    "output": "packages\\domain\\src\\eaag_domain\\audit\\__init__.py:160: error: Incompatible types in assignment (expression has type \"str | None\", variable has type \"str\")  [assignment]\npackages\\domain\\src\\eaag_domain\\audit\\__init__.py:186: error: Incompatible types in assignment (expression has type \"str | None\", variable has type \"str\")  [assignment]\npackages\\application\\src\\eaag_application\\audit\\service.py:107: error: Function is missing a type annotation for one or more arguments  [no-untyped-def]\npackages\\persistence\\src\\eaag_persistence\\audit.py:145: error: Function is missing a type annotation for one or more arguments  [no-untyped-def]\nFound 4 errors in 3 files (checked 116 source files)\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "mypy",
+      "scripts/run_slice06_tests.py"
+    ],
+    "exitCode": 0,
+    "output": "Success: no issues found in 1 source file\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "scripts/check_import_boundaries.py"
+    ],
+    "exitCode": 0,
+    "output": "{\n  \"modules\": 86,\n  \"violations\": []\n}\n"
+  },
+  {
+    "command": [
+      "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exitCode": 0,
+    "output": "No broken requirements found.\n"
+  }
+]

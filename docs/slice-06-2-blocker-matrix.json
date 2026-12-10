@@ -1,0 +1,83 @@
+{
+  "blockers": [
+    {
+      "id": "B01",
+      "originalFinding": "Incomplete runtime capability paths",
+      "correction": "static scoped append/head/read/count/pending/transition/recover capabilities; split restricted logins and transaction acquisition",
+      "sourcePaths": [
+        "packages/persistence/src/eaag_persistence/audit.py",
+        "infrastructure/database/migrations/versions/s06_001_audit.sql",
+        "packages/persistence/src/eaag_persistence/configuration.py"
+      ],
+      "closure": "Source-level remediation completed; ready for actual isolated database validation",
+      "offlineEvidence": "docs/slice-06-2-closeout-audit-results.json",
+      "postgresqlEvidence": "docs/slice-06-2-postgresql-test-inventory.json; authored only",
+      "requiredUserVerification": "review source; staged verified target migration and exact focused/regression acceptance",
+      "remainingAssumptions": "trusted application facts/connection scope, privileged offline operator, organization-only profile",
+      "databaseEnforcementActuallyValidated": false
+    },
+    {
+      "id": "B02",
+      "originalFinding": "Python-only payload checks",
+      "correction": "closed SQL validation for canonical fields/metadata/digest shape; authoritative semantic facts and digest equality remain trusted application responsibility",
+      "sourcePaths": [
+        "infrastructure/database/migrations/versions/s06_001_audit.sql",
+        "tests/integration/audit/test_audit_postgresql.py"
+      ],
+      "closure": "Source-level remediation completed; ready for actual isolated database validation",
+      "offlineEvidence": "docs/slice-06-2-closeout-audit-results.json",
+      "postgresqlEvidence": "docs/slice-06-2-postgresql-test-inventory.json; authored only",
+      "requiredUserVerification": "review source; staged verified target migration and exact focused/regression acceptance",
+      "remainingAssumptions": "trusted application facts/connection scope, privileged offline operator, organization-only profile",
+      "databaseEnforcementActuallyValidated": false
+    },
+    {
+      "id": "B03",
+      "originalFinding": "Unsafe all-row fixture deletion",
+      "correction": "unique af-UUID fixture namespaces; cleanup list empty; explicit setup/mutation consent; no runtime deletion or DDL",
+      "sourcePaths": [
+        "tests/integration/audit/test_audit_postgresql.py",
+        "scripts/run_slice06_tests.py"
+      ],
+      "closure": "Source-level remediation completed; ready for actual isolated database validation",
+      "offlineEvidence": "docs/slice-06-2-closeout-audit-results.json",
+      "postgresqlEvidence": "docs/slice-06-2-postgresql-test-inventory.json; authored only",
+      "requiredUserVerification": "review source; staged verified target migration and exact focused/regression acceptance",
+      "remainingAssumptions": "trusted application facts/connection scope, privileged offline operator, organization-only profile",
+      "databaseEnforcementActuallyValidated": false
+    },
+    {
+      "id": "B04",
+      "originalFinding": "No actual business mutation atomicity acceptance",
+      "correction": "s06_test.mutations INSERT shares physical transaction with audit/event/outbox; independently assert triplet on commit/rollback/failure/capacity",
+      "sourcePaths": [
+        "tests/integration/audit/test_audit_postgresql.py",
+        "scripts/audit_validation.py"
+      ],
+      "closure": "Source-level remediation completed; ready for actual isolated database validation",
+      "offlineEvidence": "docs/slice-06-2-closeout-audit-results.json",
+      "postgresqlEvidence": "docs/slice-06-2-postgresql-test-inventory.json; authored only",
+      "requiredUserVerification": "review source; staged verified target migration and exact focused/regression acceptance",
+      "remainingAssumptions": "trusted application facts/connection scope, privileged offline operator, organization-only profile",
+      "databaseEnforcementActuallyValidated": false
+    },
+    {
+      "id": "B05",
+      "originalFinding": "No executable staged provisioning",
+      "correction": "read-only/preflight/provision/verify/repeat Python stages, PowerShell independent test/regression stages; private pending credentials and atomic config backup/replace",
+      "sourcePaths": [
+        "scripts/audit_validation.py",
+        "scripts/run_audit_validation.ps1"
+      ],
+      "closure": "Source-level remediation completed; ready for actual isolated database validation",
+      "offlineEvidence": "docs/slice-06-2-closeout-audit-results.json",
+      "postgresqlEvidence": "docs/slice-06-2-postgresql-test-inventory.json; authored only",
+      "requiredUserVerification": "review source; staged verified target migration and exact focused/regression acceptance",
+      "remainingAssumptions": "trusted application facts/connection scope, privileged offline operator, organization-only profile",
+      "databaseEnforcementActuallyValidated": false
+    }
+  ],
+  "scope": "candidate validation eligibility, NOT production acceptance",
+  "migrationGuard": "default blocked; only reviewed user validation Config attributes token slice062-v1 permits exact candidate workflow",
+  "allValidationIssuesRemainOpen": true
+}

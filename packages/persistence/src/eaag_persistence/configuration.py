@@ -18,6 +18,9 @@ ROLES = frozenset(
         "eaag_s04_access",
         "eaag_s041_coordination",
         "eaag_s051_context",
+        "eaag_s06_audit",
+        "eaag_s06_read",
+        "eaag_s06_dispatch",
     }
 )
 
@@ -96,7 +99,7 @@ def verify_target(engine: Engine, expected_role: str) -> None:
                         "SELECT EXISTS (SELECT 1 FROM pg_class c JOIN pg_roles r "
                         "ON r.oid=c.relowner WHERE r.rolname=current_user "
                         "AND c.relnamespace IN (SELECT oid FROM pg_namespace "
-                        "WHERE nspname IN ('organization','identity')))"
+                        "WHERE nspname IN ('organization','identity','audit','s06_test')))"
                     )
                 ).scalar_one()
                 if unsafe or member or owns:

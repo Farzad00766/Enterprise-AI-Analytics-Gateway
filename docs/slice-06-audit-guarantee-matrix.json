@@ -1,0 +1,54 @@
+{
+  "guarantees": [
+    {
+      "guarantee": "Immutable event representation",
+      "scope": "Domain invariant",
+      "evidence": "AuditEvent frozen; test_audit_domain.test_valid_event_construction_and_immutability"
+    },
+    {
+      "guarantee": "Durable mandatory intent",
+      "scope": "Authored PostgreSQL acceptance test",
+      "evidence": "test_audit_postgresql.test_successful_intent_commit_and_read_back (not executed)"
+    },
+    {
+      "guarantee": "Local transaction atomicity (intent+mutation)",
+      "scope": "Authored PostgreSQL acceptance test",
+      "evidence": "test_audit_postgresql.test_intent_rolls_back_with_synthetic_mutation (not executed)"
+    },
+    {
+      "guarantee": "Recoverable delivery",
+      "scope": "Synthetic fixture behavior",
+      "evidence": "test_audit_outbox.test_stale_claim_recovers_to_pending_then_delivers"
+    },
+    {
+      "guarantee": "Duplicate tolerance / identity conflict",
+      "scope": "Application invariant",
+      "evidence": "test_audit_application duplicate identity tests"
+    },
+    {
+      "guarantee": "Tenant isolation",
+      "scope": "Candidate database enforcement",
+      "evidence": "RLS policies in s06_001_audit.sql; authored tests (not executed)"
+    },
+    {
+      "guarantee": "Unauthorized modification prevention",
+      "scope": "Candidate database enforcement",
+      "evidence": "append-only grants; test_runtime_cannot_directly_mutate_immutable_events (not executed)"
+    },
+    {
+      "guarantee": "Tamper detection",
+      "scope": "Application invariant (ordinary runtime)",
+      "evidence": "IntegrityVerifier; test_integrity_verifier_detects_mutation"
+    },
+    {
+      "guarantee": "Production crash durability",
+      "scope": "Deferred production guarantee",
+      "evidence": null
+    },
+    {
+      "guarantee": "Distributed delivery / exactly-once",
+      "scope": "Deferred production guarantee",
+      "evidence": null
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "availableEvidence": "No docs/slice-06*user* artifact present; user says unapplied; no live inspection",
+  "applied": "Not established live; unapplied according to available evidence",
+  "downRevision": "s051_001",
+  "revision": "s06_001",
+  "executionBlocked": true,
+  "files": {
+    "infrastructure/database/migrations/versions/s06_001_audit.sql": {
+      "beforeSha256": "1d0df862f9083a8d8ad83b1d068eed623e294893a3605140da8b48251e896684",
+      "afterSha256": "b7021ef9573c2e8cfef41ec645044095b601ccb58d30993649a6cf4d1cc50520"
+    },
+    "infrastructure/database/migrations/versions/s06_001_audit.py": {
+      "beforeSha256": "4bd9647e4f39b6a0193fd9e9f718db89756d838f67d8d510d7b65805b4ea6344",
+      "afterSha256": "298a28c310e8a413c9444a2aa25b926e768786497638e321826a67d6b50d22b8"
+    }
+  }
+}

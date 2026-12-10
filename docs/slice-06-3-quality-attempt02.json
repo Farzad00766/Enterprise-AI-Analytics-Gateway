@@ -1,0 +1,42 @@
+{
+  "scope": "Offline engineering checks only; no dependency changes or database",
+  "commands": [
+    {
+      "command": "python -m ruff check .",
+      "exitCode": 1,
+      "stdout": "scripts\\audit_lease_harness.py:217:101: E501 Line too long (103 > 100)\n    |\n215 |                     blocker.execute(\n216 |                         text(\n217 |                             \"SELECT o.* FROM audit.outbox o JOIN audit.events e USING(audit_event_id) \"\n    |                                                                                                     ^^^ E501\n218 |                             \"WHERE e.organization_id=:org AND o.audit_event_id=:id FOR UPDATE OF o\"\n219 |                         ),\n    |\n\nscripts\\audit_lease_validation.py:93:101: E501 Line too long (107 > 100)\n   |\n91 | def security_projection(c: Connection) -> dict[str, Any]:\n92 |     \"\"\"Public catalog attributes only. Never pg_authid, passwords or function bodies in output.\"\"\"\n93 |     schemas = \"'organization','identity','governance','audit','s03_test','s04_test','s041_test','s06_test'\"\n   |                                                                                                     ^^^^^^^ E501\n94 |     queries = {\n95 |         \"roles\": \"SELECT rolname,rolsuper,rolinherit,rolcreaterole,rolcreatedb,rolcanlogin,\"\n   |\n\nscripts\\run_slice063_tests.py:3:1: I001 [*] Import block is un-sorted or un-formatted\n   |\n 1 |   \"\"\"Offline execution/discovery or separately authorized corrected PostgreSQL regression.\"\"\"\n 2 |\n 3 | / import argparse\n 4 | | import io\n 5 | | import json\n 6 | | import os\n 7 | | import platform\n 8 | | import sys\n 9 | | import unittest\n10 | | from typing import Any\n11 | |\n12 | | from run_slice06_tests import AUDIT, AUDIT_DB, POSTGRESQL_DIRS, ROOT\n13 | | from run_slice051_tests import OFFLINE, leaves\n   | |______________________________________________^ I001\n   |\n   = help: Organize imports\n\ntests\\integration\\audit\\test_audit_lease_postgresql.py:175:27: B023 Function definition does not bind loop variable `row`\n    |\n173 |                     poll(\n174 |                         lambda: observer.execute(text(\"SELECT clock_timestamp()\")).scalar_one()\n175 |                         > row[\"claim_expires_at\"],\n    |                           ^^^ B023\n176 |                         3,\n177 |                     )\n    |\n\nFound 4 errors.\n[*] 1 fixable with the `--fix` option.\n",
+      "stderr": ""
+    },
+    {
+      "command": "python -m ruff format --check .",
+      "exitCode": 0,
+      "stdout": "169 files already formatted\n",
+      "stderr": ""
+    },
+    {
+      "command": "python -m mypy",
+      "exitCode": 0,
+      "stdout": "Success: no issues found in 117 source files\n",
+      "stderr": ""
+    },
+    {
+      "command": "python -m mypy scripts/audit_lease_harness.py scripts/audit_lease_validation.py scripts/run_slice063_tests.py",
+      "exitCode": 0,
+      "stdout": "Success: no issues found in 3 source files\n",
+      "stderr": ""
+    },
+    {
+      "command": "python -B scripts/check_import_boundaries.py",
+      "exitCode": 0,
+      "stdout": "{\n  \"modules\": 86,\n  \"violations\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": "python -m pip check",
+      "exitCode": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": ""
+    }
+  ],
+  "passed": false
+}

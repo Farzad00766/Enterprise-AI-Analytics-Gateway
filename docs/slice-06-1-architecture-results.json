@@ -1,0 +1,298 @@
+{
+  "testsRun": 40,
+  "testsPassed": 40,
+  "discoveredTestIds": [
+    "test_access_boundaries.AccessBoundaries.test_domain_and_application_no_infrastructure",
+    "test_access_boundaries.AccessBoundaries.test_import_has_no_network_or_migrations",
+    "test_access_boundaries.AccessBoundaries.test_private_context_dependencies_rejected",
+    "test_audit_boundaries.AuditBoundaryTests.test_audit_application_uses_ports_not_persistence",
+    "test_audit_boundaries.AuditBoundaryTests.test_audit_domain_has_no_side_effect_or_framework_imports",
+    "test_audit_boundaries.AuditBoundaryTests.test_audit_tree_has_no_dynamic_execution",
+    "test_audit_boundaries.AuditBoundaryTests.test_new_graph_preserves_all_boundaries",
+    "test_audit_boundaries.AuditBoundaryTests.test_persistence_may_use_only_audit_ports",
+    "test_audit_boundaries.AuditBoundaryTests.test_production_composition_rejects_before_activating",
+    "test_audit_boundaries.AuditBoundaryTests.test_synthetic_transport_required_in_test_composition",
+    "test_coordination_boundaries.CoordinationBoundaries.test_coordinator_private_context_import_denies",
+    "test_coordination_boundaries.CoordinationBoundaries.test_import_starts_no_services_or_migrations",
+    "test_coordination_boundaries.CoordinationBoundaries.test_production_hosts_reject_before_connect",
+    "test_identity_boundaries.IdentityBoundaries.test_cross_context_identity_internals_are_forbidden",
+    "test_identity_boundaries.IdentityBoundaries.test_domain_and_application_reject_identity_adapters",
+    "test_identity_boundaries.IdentityBoundaries.test_identity_imports_start_no_network_or_migration",
+    "test_persistence_boundaries.PersistenceBoundaries.test_adapters_forbid_hosts_and_other_context_state",
+    "test_persistence_boundaries.PersistenceBoundaries.test_core_forbids_all_persistence_frameworks",
+    "test_persistence_boundaries.PersistenceBoundaries.test_new_composition_import_does_not_connect_or_migrate",
+    "test_policy_boundaries.PolicyBoundaryTests.test_new_graph_preserves_all_boundaries",
+    "test_policy_boundaries.PolicyBoundaryTests.test_policy_adapters_only_in_explicit_host",
+    "test_policy_boundaries.PolicyBoundaryTests.test_policy_application_uses_ports_not_concrete_adapters",
+    "test_policy_boundaries.PolicyBoundaryTests.test_policy_domain_cannot_import_framework_engine_or_effects",
+    "test_policy_boundaries.PolicyBoundaryTests.test_policy_tree_has_no_dynamic_execution_or_environment_calls",
+    "test_policy_boundaries.PolicyBoundaryTests.test_production_composition_rejects_before_accessing_dependencies",
+    "test_policy_boundaries.PolicyBoundaryTests.test_reference_adapter_cannot_reach_foreign_repositories_or_network",
+    "test_slice_boundaries.ImportBoundaryTests.test_actual_graph_has_no_forbidden_edges_or_cycles",
+    "test_slice_boundaries.ImportBoundaryTests.test_all_implemented_modules_import_without_network_initialization",
+    "test_slice_boundaries.ImportBoundaryTests.test_application_cannot_import_host",
+    "test_slice_boundaries.ImportBoundaryTests.test_context_hosts_reject_production_before_accessing_dependencies",
+    "test_slice_boundaries.ImportBoundaryTests.test_context_model_has_no_live_transaction_or_decision_fields",
+    "test_slice_boundaries.ImportBoundaryTests.test_context_orchestrator_cannot_import_foreign_repositories",
+    "test_slice_boundaries.ImportBoundaryTests.test_cycle_fixture_detected",
+    "test_slice_boundaries.ImportBoundaryTests.test_dynamic_execution_imports_detected",
+    "test_slice_boundaries.ImportBoundaryTests.test_fake_import_only_in_explicit_isolated_host",
+    "test_slice_boundaries.ImportBoundaryTests.test_foreign_context_internals_detected",
+    "test_slice_boundaries.ImportBoundaryTests.test_from_import_alias_cannot_hide_foreign_internal_module",
+    "test_slice_boundaries.ImportBoundaryTests.test_production_and_implicit_modes_cannot_wire_fakes",
+    "test_slice_boundaries.ImportBoundaryTests.test_prohibited_domain_imports_detected",
+    "test_slice_boundaries.ImportBoundaryTests.test_relative_imports_are_resolved"
+  ],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "safeDiagnostics": [
+    {
+      "testIdentifier": "test_access_boundaries.AccessBoundaries.test_domain_and_application_no_infrastructure",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_access_boundaries.AccessBoundaries.test_import_has_no_network_or_migrations",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_access_boundaries.AccessBoundaries.test_private_context_dependencies_rejected",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_boundaries.AuditBoundaryTests.test_audit_application_uses_ports_not_persistence",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_boundaries.AuditBoundaryTests.test_audit_domain_has_no_side_effect_or_framework_imports",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_boundaries.AuditBoundaryTests.test_audit_tree_has_no_dynamic_execution",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_boundaries.AuditBoundaryTests.test_new_graph_preserves_all_boundaries",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_boundaries.AuditBoundaryTests.test_persistence_may_use_only_audit_ports",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_boundaries.AuditBoundaryTests.test_production_composition_rejects_before_activating",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_audit_boundaries.AuditBoundaryTests.test_synthetic_transport_required_in_test_composition",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_coordination_boundaries.CoordinationBoundaries.test_coordinator_private_context_import_denies",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_coordination_boundaries.CoordinationBoundaries.test_import_starts_no_services_or_migrations",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_coordination_boundaries.CoordinationBoundaries.test_production_hosts_reject_before_connect",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_identity_boundaries.IdentityBoundaries.test_cross_context_identity_internals_are_forbidden",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_identity_boundaries.IdentityBoundaries.test_domain_and_application_reject_identity_adapters",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_identity_boundaries.IdentityBoundaries.test_identity_imports_start_no_network_or_migration",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_persistence_boundaries.PersistenceBoundaries.test_adapters_forbid_hosts_and_other_context_state",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_persistence_boundaries.PersistenceBoundaries.test_core_forbids_all_persistence_frameworks",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_persistence_boundaries.PersistenceBoundaries.test_new_composition_import_does_not_connect_or_migrate",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_boundaries.PolicyBoundaryTests.test_new_graph_preserves_all_boundaries",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_boundaries.PolicyBoundaryTests.test_policy_adapters_only_in_explicit_host",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_boundaries.PolicyBoundaryTests.test_policy_application_uses_ports_not_concrete_adapters",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_boundaries.PolicyBoundaryTests.test_policy_domain_cannot_import_framework_engine_or_effects",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_boundaries.PolicyBoundaryTests.test_policy_tree_has_no_dynamic_execution_or_environment_calls",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_boundaries.PolicyBoundaryTests.test_production_composition_rejects_before_accessing_dependencies",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_policy_boundaries.PolicyBoundaryTests.test_reference_adapter_cannot_reach_foreign_repositories_or_network",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_slice_boundaries.ImportBoundaryTests.test_actual_graph_has_no_forbidden_edges_or_cycles",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_slice_boundaries.ImportBoundaryTests.test_all_implemented_modules_import_without_network_initialization",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_slice_boundaries.ImportBoundaryTests.test_application_cannot_import_host",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_slice_boundaries.ImportBoundaryTests.test_context_hosts_reject_production_before_accessing_dependencies",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_slice_boundaries.ImportBoundaryTests.test_context_model_has_no_live_transaction_or_decision_fields",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_slice_boundaries.ImportBoundaryTests.test_context_orchestrator_cannot_import_foreign_repositories",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_slice_boundaries.ImportBoundaryTests.test_cycle_fixture_detected",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_slice_boundaries.ImportBoundaryTests.test_dynamic_execution_imports_detected",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_slice_boundaries.ImportBoundaryTests.test_fake_import_only_in_explicit_isolated_host",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_slice_boundaries.ImportBoundaryTests.test_foreign_context_internals_detected",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_slice_boundaries.ImportBoundaryTests.test_from_import_alias_cannot_hide_foreign_internal_module",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_slice_boundaries.ImportBoundaryTests.test_production_and_implicit_modes_cannot_wire_fakes",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_slice_boundaries.ImportBoundaryTests.test_prohibited_domain_imports_detected",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    },
+    {
+      "testIdentifier": "test_slice_boundaries.ImportBoundaryTests.test_relative_imports_are_resolved",
+      "stages": [],
+      "databaseEvents": [],
+      "expectedRejectionReached": false
+    }
+  ],
+  "exitCode": 0,
+  "scope": "Isolated audit foundation; user PostgreSQL opt-in=False",
+  "command": "scripts/run_slice06_tests.py --suite architecture --output docs/slice-06-1-architecture-results.json",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "win32"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "scope": "Source-level concurrency investigation with PostgreSQL 17 authoritative documentation; no database reproduction executed",
+  "disposition": "SOURCE-CONFIRMED DEFECT",
+  "overallRecommendation": "REMEDIATION REQUIRED — SLICE 06.3",
+  "findingId": "AUD-LEASE-001",
+  "severity": "Material isolated delivery-fencing correctness defect; blocks unconditional isolated acceptance",
+  "appliedSource": {
+    "path": "infrastructure/database/migrations/versions/s06_001_audit.sql",
+    "function": "audit.transition(text,text,text,text,text,integer)",
+    "timestampInitializationLine": 385,
+    "claimLeaseCreationLines": [397, 400],
+    "ackAndRetryLines": [406, 414],
+    "claimedQuarantineLines": [420, 424]
+  },
+  "semanticReferences": [
+    "docs/13-development/phase-01-slice-06-2-report.md:129-145: current nonce and unexpired database lease; database-clock recovery",
+    "packages/persistence/src/eaag_persistence/audit.py:234-236: comment claims clock_timestamp fencing, but delegates to applied function using frozen stamp",
+    "docs/06-contracts/audit-event.md:19-30: fail-closed storage/capacity/integrity and recoverable mandatory obligations; does not approve arrival-time lease grandfathering",
+    "ADR-060: scoped local capability direction is not certification of every schedule"
+  ],
+  "authoritativeTechnicalReferences": [
+    {
+      "url": "https://www.postgresql.org/docs/17/plpgsql-declarations.html",
+      "section": "41.3",
+      "fact": "A declaration default expression is evaluated and assigned when its block is entered. It is not automatically recomputed after a statement waits."
+    },
+    {
+      "url": "https://www.postgresql.org/docs/17/transaction-iso.html",
+      "section": "13.2.1",
+      "fact": "READ COMMITTED UPDATE waits for locked/updated target rows. After a committed concurrent update, WHERE is re-evaluated against the updated row; a PL/pgSQL timestamp variable remains unchanged."
+    },
+    {
+      "url": "https://www.postgresql.org/docs/17/explicit-locking.html",
+      "section": "13.3.2",
+      "fact": "SELECT FOR UPDATE blocks conflicting updates until transaction completion, including an otherwise unchanged row."
+    },
+    {
+      "url": "https://www.postgresql.org/docs/17/functions-datetime.html",
+      "section": "9.9.5",
+      "fact": "clock_timestamp() returns actual call time and can change within a statement; storing its result once does not make the stored value advance."
+    }
+  ],
+  "requiredScheduleAnalysis": {
+    "preconditions": "Supported READ COMMITTED profile, finite currently active claim, current nonce, valid organization binding, permitted dispatch capability, conflicting row lock; release before lock_timeout but after remaining lease lifetime",
+    "events": [
+      "T1 holds FOR UPDATE on the exact outbox row without changing its logical state.",
+      "T2 enters audit.transition for ack while database time is before claim deadline; declaration captures stamp.",
+      "T2's UPDATE finds matching claimed row/current nonce/expiry > stamp and waits on T1.",
+      "Database clock passes claim deadline while T2 remains blocked.",
+      "T1 commits or rolls back and releases its row lock.",
+      "T2 can update to acked using the unchanged pre-wait stamp, return true and commit after actual expiry."
+    ],
+    "unchangedLockedRow": "No logical state change invalidates the predicate; lock release is not a request to refresh stamp.",
+    "concurrentlyUpdatedRow": "If a committed update leaves state, nonce and deadline compatible with the original stamp, WHERE recheck still accepts stale time. If recovery/state or nonce changed first, predicate can reject; not every interleaving succeeds.",
+    "waitingRecovery": "Recovery queued behind a successful late ack can recheck the now-acked row and skip it. Waiting recovery does not repair the late acknowledgment or restore the undelivered obligation.",
+    "timeouts": "Adapter lock_timeout is 5 seconds, statement_timeout 30 seconds; default lease is 30 seconds, but nearly expired claims and supported 1-second TTL allow this schedule within timeout.",
+    "actualExecutedOutcome": null,
+    "sourceConclusion": "The function can accept ack using request-entry time rather than time after acquiring the row lock. Reproduction is needed as regression evidence, not to justify treating the source defect as harmless."
+  },
+  "affectedTransitions": [
+    {
+      "operation": "ack",
+      "effect": "Can release undelivered capacity and suppress recovery despite actual lease expiration during lock wait.",
+      "expectedAfterRemediation": "False after post-lock expiry; no state/nonce/attempt/capacity mutation by failed ack."
+    },
+    {
+      "operation": "retry",
+      "effect": "Expired worker can reset claimed state to pending after waiting using pre-expiry stamp.",
+      "expectedAfterRemediation": "False after post-lock expiry; only authorized recovery can requeue an expired lease."
+    },
+    {
+      "operation": "claimed quarantine",
+      "effect": "Expired worker can quarantine using stale stamp; record remains retained but fencing guarantee is violated.",
+      "expectedAfterRemediation": "False after post-lock expiry; retain old state/nonce for recovery."
+    },
+    {
+      "operation": "claim",
+      "effect": "claimed_at/expiry derive from pre-wait stamp, so waiting longer than short TTL can create and report a claim already expired when installed.",
+      "expectedAfterRemediation": "Lease origin at documented post-lock linearization point, or explicit rejection if a requested deadline no longer permits a live lease. No successful already-expired claim."
+    }
+  ],
+  "existingTestCoverage": {
+    "auditPostgresqlMethodsReviewed": 28,
+    "fullRequiredLockWaitScheduleCovered": false,
+    "staleAckMethod": "test_audit_postgresql.AuditPostgresTests.test_stale_ack_cannot_acknowledge_newer_claim",
+    "staleAckActualScope": "Fixture expiry is established before acknowledgment starts; nonce replacement checked sequentially. No row-lock holder or expiry during blocked ack.",
+    "staleRecoveryMethod": "test_audit_postgresql.AuditPostgresTests.test_stale_claim_recovers",
+    "staleRecoveryActualScope": "Exact-ID privileged timestamp change then reconstruction/recovery; no elapsed lease during UPDATE lock wait.",
+    "claimRaceMethod": "test_audit_postgresql.AuditPostgresTests.test_concurrent_claim_has_one_owner",
+    "claimRaceActualScope": "Thread start barrier, true/false and attempts=1; no verified lock wait, expiry deadline or post-lock lease creation test.",
+    "retryAndQuarantineActualScope": "Sequential valid retry cycles and pending quarantine; no claimed quarantine lease-expiry race.",
+    "newDatabaseTestsExecutedByAgent": false
+  },
+  "requiredSlice063RegressionDesign": {
+    "fixture": "Fresh synthetic af-UUID organization, exact event/operation IDs; retained rows; no broad deletion or change to unrelated audit rows",
+    "connections": "Independent physical blocker T1, restricted dispatch transition T2, authorized test-only observer T3; verify distinct pg_backend_pid values",
+    "coordination": [
+      "Create and commit a valid pending event. For ack/retry/claimed-quarantine cases obtain a current nonce and lease through the permitted capability.",
+      "T1 acquires SELECT FOR UPDATE on the exact scoped row. Capture its nonce, attempts, timestamps, state and deadline.",
+      "T2 starts capability before expiry. Observer establishes database-clock time still before deadline AND pg_blocking_pids(T2) includes T1, with matching wait state where authorized. If this precondition cannot be established, fail the test, not pass or skip.",
+      "T3 measures clock_timestamp() until strictly after the recorded deadline while T2 remains demonstrably blocked. Use bounded polling and timeout; a sleep alone is not proof.",
+      "T1 releases only after observed expiry, within configured lock timeout; use a short supported TTL and tightly bounded synchronization, or explicitly authorized test-only timeout settings.",
+      "Collect exact boolean result and commit/rollback outcome; unexpected SQLSTATE/timeout is a failed harness/precondition, not successful security denial.",
+      "T3 independently verifies persisted state, nonce, attempts, deadline, immutable event, outbox identity and undelivered count. Failed stale transitions must not mutate any of these.",
+      "Run a separate recovery operation afterward to verify eligible expired state is recovered and a new nonce works while the old nonce remains rejected."
+    ],
+    "variants": [
+      "Unchanged locked row, separately for ack, retry and claimed quarantine",
+      "Committed benign row update preserving lease/state/nonce, to exercise READ COMMITTED predicate recheck",
+      "Claim creation blocked beyond requested short TTL: verify successful lease is live and based on post-lock time",
+      "Recovery queued while ack is blocked across expiry: verify late ack cannot win using old time",
+      "Positive controls: timely transition accepted; superseded nonce denied; transaction rollback preserves row and claim history"
+    ],
+    "observabilityPrivileges": "Use existing approved offline test monitoring authority. Do not grant general monitoring/admin rights to ordinary dispatch runtime; if visibility is unavailable, report the harness blocker.",
+    "safeDiagnostics": "Static stages and permitted PID/blocking/deadline facts only; no DSNs, passwords, SQL parameter dumps or raw driver error bodies"
+  },
+  "remediationBoundary": {
+    "proposedTask": "Slice 06.3 — Audit Lease Fencing and Concurrent State Transition Hardening",
+    "migration": "New incremental revision following s06_001, chosen after migration-graph review; never modify applied s06_001",
+    "recommendedDirection": "Acquire the scoped outbox row lock first, then sample database clock and validate current state/nonce/expiry under that lock before mutation; derive new leases from the same documented post-lock boundary.",
+    "doNotAssume": "Merely substituting clock_timestamp() in a single UPDATE WHERE is not established as sufficient: expressions may be evaluated before waiting on an unchanged row. Require lock-then-clock regression evidence.",
+    "semanticDecision": "Confirm post-lock state-transition linearization boundary. A separate commit-after-expiry prohibition is not currently specified; do not silently promise commit-time validity or weaken the contract to arrival-time validity.",
+    "preserve": [
+      "Existing immutable events, outbox and claim-history rows",
+      "Capability signatures unless architecture owner approves change",
+      "RLS, restricted roles/callers/owners and search paths",
+      "Historical identifiers and meaningful assertions",
+      "Production-disabled composition and all open validation gates"
+    ],
+    "implementedInCloseout": false
+  }
+}

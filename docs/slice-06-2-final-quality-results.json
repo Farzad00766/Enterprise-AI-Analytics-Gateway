@@ -1,0 +1,150 @@
+[
+  {
+    "command": [
+      ".venv-validation/Scripts/python.exe",
+      "-m",
+      "ruff",
+      "check"
+    ],
+    "exitCode": 0,
+    "output": "All checks passed!\n"
+  },
+  {
+    "command": [
+      ".venv-validation/Scripts/python.exe",
+      "-m",
+      "ruff",
+      "format",
+      "--check"
+    ],
+    "exitCode": 0,
+    "output": "163 files already formatted\n"
+  },
+  {
+    "command": [
+      ".venv-validation/Scripts/python.exe",
+      "-m",
+      "ruff",
+      "check",
+      "scripts/audit_validation.py",
+      "tests/audit/test_audit_capabilities.py"
+    ],
+    "exitCode": 0,
+    "output": "All checks passed!\n"
+  },
+  {
+    "command": [
+      ".venv-validation/Scripts/python.exe",
+      "-m",
+      "ruff",
+      "format",
+      "--check",
+      "scripts/audit_validation.py"
+    ],
+    "exitCode": 0,
+    "output": "1 file already formatted\n"
+  },
+  {
+    "command": [
+      ".venv-validation/Scripts/python.exe",
+      "-m",
+      "mypy"
+    ],
+    "exitCode": 0,
+    "output": "Success: no issues found in 116 source files\n"
+  },
+  {
+    "command": [
+      ".venv-validation/Scripts/python.exe",
+      "-m",
+      "mypy",
+      "scripts/audit_validation.py"
+    ],
+    "exitCode": 0,
+    "output": "Success: no issues found in 1 source file\n"
+  },
+  {
+    "command": [
+      ".venv-validation/Scripts/python.exe",
+      "scripts/check_import_boundaries.py"
+    ],
+    "exitCode": 0,
+    "output": "{\n  \"modules\": 86,\n  \"violations\": []\n}\n"
+  },
+  {
+    "command": [
+      ".venv-validation/Scripts/python.exe",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exitCode": 0,
+    "output": "No broken requirements found.\n"
+  },
+  {
+    "command": [
+      ".venv-validation/Scripts/python.exe",
+      "-B",
+      "scripts/run_slice06_tests.py",
+      "--suite",
+      "offline",
+      "--output",
+      "docs/slice-06-2-final-offline-results.json"
+    ],
+    "exitCode": 0,
+    "output": "{\"testsRun\": 462, \"testsPassed\": 462, \"exitCode\": 0}\n"
+  },
+  {
+    "command": [
+      ".venv-validation/Scripts/python.exe",
+      "-B",
+      "scripts/run_slice06_tests.py",
+      "--suite",
+      "audit",
+      "--output",
+      "docs/slice-06-2-final-audit-results.json"
+    ],
+    "exitCode": 0,
+    "output": "{\"testsRun\": 79, \"testsPassed\": 79, \"exitCode\": 0}\n"
+  },
+  {
+    "command": [
+      ".venv-validation/Scripts/python.exe",
+      "-B",
+      "scripts/run_slice06_tests.py",
+      "--suite",
+      "architecture",
+      "--output",
+      "docs/slice-06-2-final-architecture-results.json"
+    ],
+    "exitCode": 0,
+    "output": "{\"testsRun\": 40, \"testsPassed\": 40, \"exitCode\": 0}\n"
+  },
+  {
+    "command": [
+      ".venv-validation/Scripts/python.exe",
+      "-B",
+      "scripts/run_slice06_tests.py",
+      "--suite",
+      "parity",
+      "--output",
+      "docs/slice-06-2-final-parity-results.json"
+    ],
+    "exitCode": 0,
+    "output": "{\"testsRun\": 246, \"testsPassed\": 246, \"exitCode\": 0}\n"
+  },
+  {
+    "command": [
+      ".venv-validation/Scripts/python.exe",
+      "-B",
+      "scripts/run_slice06_tests.py",
+      "--suite",
+      "offline",
+      "--discover-only",
+      "--output",
+      "docs/slice-06-2-final-discovery.json"
+    ],
+    "exitCode": 0,
+    "output": "{\"testsRun\": 0}\n"
+  }
+]
