@@ -1,5 +1,15 @@
 # Requirements Traceability
 
+FR-AUDITINTENT-001 / SEC-AUDIT-001 / SEC-TENANT-001 / FR-SECRET-001: [Slice07.2 report](../13-development/phase-01-slice-07-2-report.md)
+and [owner decisions](../13-development/slice-07-2-owner-decisions.md) map the versioned v1alpha2
+dual-actor representation, authoritative Workspace scope, integrity-aware protected admission and
+fail-safe revocation to source, tests and remaining durable-validation gaps. Candidate `s072_001`
+is authored, not executed. P1-011/P1-012 Partial; VAL-013/017 Open; production Disabled.
+
+The [Slice 07 matrix](../13-development/slice-07-secret-decisions.md#requirements-traceability)
+records isolated FR-SECRET-001, AC-SECRET-001, FR-CONTEXT-001 and FR-AUDITINTENT-001 coverage
+and traces remaining validation to VAL-013 and the owning context.
+
 FR-AUDITINTENT-001 / SEC-AUDIT-001 / SEC-TENANT-001: [Slice06.3 report](../13-development/phase-01-slice-06-3-report.md)
 and [decision reconciliation](../slice-06-3-lease-decision-reconciliation.json) map the
 post-lock lease correction and scoped negative cases. New incremental s063_001 preserves

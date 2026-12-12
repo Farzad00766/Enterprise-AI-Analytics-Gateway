@@ -1,0 +1,57 @@
+{
+  "scope": "offline-function-projection-proof",
+  "passed": true,
+  "testsRun": 3,
+  "checks": {
+    "focusedTests": {
+      "command": [
+        "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/secrets",
+        "-p",
+        "test_slice0726_function_catalog_proof.py",
+        "-v"
+      ],
+      "exitCode": 0,
+      "output": "test_exact_frozen_hash_is_reproduced_by_one_acl_order_change (test_slice0726_function_catalog_proof.FunctionCatalogProofTests.test_exact_frozen_hash_is_reproduced_by_one_acl_order_change) ... ok\ntest_fresh_migration_order_explains_acl_order (test_slice0726_function_catalog_proof.FunctionCatalogProofTests.test_fresh_migration_order_explains_acl_order) ... ok\ntest_reviewed_sources_and_historical_functions_are_unchanged (test_slice0726_function_catalog_proof.FunctionCatalogProofTests.test_reviewed_sources_and_historical_functions_are_unchanged) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.272s\n\nOK\n"
+    },
+    "ruff": {
+      "command": [
+        "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "tests/secrets/test_slice0726_function_catalog_proof.py"
+      ],
+      "exitCode": 0,
+      "output": "All checks passed!\n"
+    },
+    "format": {
+      "command": [
+        "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "tests/secrets/test_slice0726_function_catalog_proof.py"
+      ],
+      "exitCode": 0,
+      "output": "1 file already formatted\n"
+    }
+  },
+  "newFileSha256": {
+    "tests/secrets/test_slice0726_function_catalog_proof.py": "abb60d26ecaf5b10da237eea6a38c3bca7a2b4525b9c6966e6c9d35c432121d3",
+    "docs/13-development/slice-07-2-6-function-catalog-investigation.md": "a935bcb1c88c5c2671fb807275a587b66767c4d2c91416b9ee6c78b00c873105"
+  },
+  "frozenDiagnosticSha256": "a36664b41beb457dec39c2400ad02a2f9a6db4608bb91f866cbe0648266f647c",
+  "expectedFunctionsSha256": "090126ab8d50435c8f8973226229e612624b7d42fb966a847cdceb9813cad2d2",
+  "reconstructedActualFunctionsSha256": "b189d368a0a730905d6e4bbe68ff36f4a0a1aca9678076ad0497ec6c4f8270a8",
+  "postgresqlAccessed": false,
+  "privateConfigurationAccessed": false,
+  "dockerExecuted": false,
+  "fullRegressionExecuted": false
+}

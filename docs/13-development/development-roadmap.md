@@ -2,6 +2,11 @@
 
 Status: draft engineering specification; no production implementation exists.
 
+**Phase 01 checkpoint.** Slice 07.2 has bounded engineering acceptance through
+Slice 07.2.7 Candidate02. Publication is pending independent review. Gate A
+remains Blocked and Production Runtime remains Disabled.
+[Decision and evidence](slice-07-2-final-engineering-acceptance.md)
+
 ## Dependency-ordered phases
 
 No delivery dates, staffing, effort or budget is assumed. P0 must be reviewed before implementation; P1 additions remain independent optional backlog.

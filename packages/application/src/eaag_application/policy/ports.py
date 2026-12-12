@@ -3,13 +3,13 @@
 from datetime import datetime
 from typing import Protocol
 
-from eaag_domain.context import ResolvedTenantContext
 from eaag_domain.policy import (
     Decision,
     Evaluation,
     Facts,
     Invocation,
     Obligation,
+    PolicyContext,
     PolicyInput,
     ResourceFacts,
 )
@@ -17,10 +17,10 @@ from eaag_domain.values import PrincipalReference, ResourceReference
 
 
 class ContextInformation(Protocol):
-    def resolve(self, authentication: object, invocation: Invocation) -> ResolvedTenantContext: ...
+    def resolve(self, authentication: object, invocation: Invocation) -> PolicyContext: ...
     def revalidate(
-        self, authentication: object, previous: ResolvedTenantContext, invocation: Invocation
-    ) -> ResolvedTenantContext: ...
+        self, authentication: object, previous: PolicyContext, invocation: Invocation
+    ) -> PolicyContext: ...
 
 
 class PolicySource(Protocol):

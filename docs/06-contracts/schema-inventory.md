@@ -1,5 +1,10 @@
 # Canonical schema inventory
 
+The internal [Audit event v1alpha2 schema](../../schemas/platform/audit-event-v1alpha2.schema.json)
+has separate authenticated initiator and executor fields. Its organization and Workspace
+examples and negative role, actor, scope and version cases are registered separately from
+v1alpha1.
+
 Status: Draft 2020-12 contracts. [Machine inventory](../../schemas/inventory.json) is validated for exact file coverage, unique schema/contract IDs and mapped examples. Schema file identifiers preserve the existing namespace; reusable fragments avoid separate files for each Phase 1 value object. No schema validation proves referential integrity, authorization, SQL safety or business arithmetic.
 
 | Identifier / path | Version / owner | Related specification / ADRs | Phase | Examples / evidence |

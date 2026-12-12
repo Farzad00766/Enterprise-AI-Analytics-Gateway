@@ -76,6 +76,17 @@ PERMISSIONS = (
     ),
 )
 
+# Isolated evaluator vocabulary only. Do not feed these entries into the durable
+# permission catalogue or role assignment path.
+ISOLATED_SECRET_PERMISSIONS = tuple(
+    Permission(action, description, scope, action, "Governance")
+    for scope in ("organization", "workspace")
+    for action, description in (
+        ("resource.read", "Read an enrolled synthetic secret target"),
+        ("secret.use", "Use an enrolled synthetic credential at its pinned target"),
+    )
+)
+
 
 def permission(permission_id: str, scope: Scope) -> Permission:
     for value in PERMISSIONS:

@@ -57,6 +57,9 @@ class IdentityPostgresTests(unittest.TestCase):
         cls.passwords = Argon2Passwords()
 
     def setUp(self):
+        from slice0726_fixture import require_legacy_fixture
+
+        require_legacy_fixture(self.migrator, self._testMethodName)
         # Explicit opted-in disposable environment, owned named identity/test tables only.
         # No Organization/Workspace data or migration history is reset.
         with self.migrator.begin() as connection:

@@ -9,10 +9,18 @@ from eaag_domain.audit import (
     AuditOutboxEntry,
     AuditRecord,
     DeliveryState,
+    DualActorAuditEvent,
+    VersionedAuditEvent,
     chain_record,
     outbox_entry,
 )
-from eaag_domain.errors import DependencyUnavailable, InvalidValue, InvariantViolation
+from eaag_domain.errors import (
+    AuthorizationDenied,
+    DependencyUnavailable,
+    InvalidValue,
+    InvariantViolation,
+)
+from eaag_domain.values import OrganizationId, WorkspaceId
 
 from eaag_application.audit.ports import (
     AuditIntentWriter,
@@ -20,6 +28,7 @@ from eaag_application.audit.ports import (
     AuditPartitionReader,
     AuditReferences,
     AuditTransport,
+    WorkspaceOwnership,
 )
 
 MAX_PENDING = 1024
@@ -31,8 +40,15 @@ class _Delivery:
     attempt_id: str | None = None
 
 
-class MemoryAuditStore(AuditIntentWriter, AuditPartitionReader, AuditOutboxStore):
-    """Closed synthetic partition with stable identity, chain digest and bounded capacity."""
+class MemoryAuditStore(
+    AuditIntentWriter, AuditPartitionReader, AuditOutboxStore, WorkspaceOwnership
+):
+    """Closed synthetic partition with stable identity, chain digest and bounded capacity.
+
+    Extends the historical in-memory partition with authoritative Workspace ownership facts and
+    a version-aware append path for the v1alpha2 dual-actor representation. This is synthetic
+    process-local evidence, never PostgreSQL durability or delivery.
+    """
 
     def __init__(self, *, max_pending: int = MAX_PENDING) -> None:
         if not 1 <= max_pending <= 1_000_000:
@@ -40,9 +56,21 @@ class MemoryAuditStore(AuditIntentWriter, AuditPartitionReader, AuditOutboxStore
         self.max_pending = max_pending
         self._committed: dict[str, AuditRecord] = {}
         self._delivery: dict[str, _Delivery] = {}
+        self._owned_workspaces: set[tuple[str, str]] = set()
         self._sequence = 0
         self._last_digest: str | None = None
         self._lock = RLock()
+
+    # WorkspaceOwnership
+    def enroll_workspace(self, organization_id: OrganizationId, workspace_id: WorkspaceId) -> None:
+        if not isinstance(organization_id, OrganizationId) or not isinstance(
+            workspace_id, WorkspaceId
+        ):
+            raise InvalidValue("invalid-workspace-ownership-enrollment")
+        self._owned_workspaces.add((organization_id.value, workspace_id.value))
+
+    def verify(self, organization_id: OrganizationId, workspace_id: WorkspaceId) -> bool:
+        return (organization_id.value, workspace_id.value) in self._owned_workspaces
 
     # AuditIntentWriter
     def require_capacity(self) -> None:
@@ -58,6 +86,23 @@ class MemoryAuditStore(AuditIntentWriter, AuditPartitionReader, AuditOutboxStore
 
     def append_intent(self, event: AuditEvent) -> AuditRecord:
         event.__post_init__()
+        return self._append(event)
+
+    def append_versioned_intent(self, event: VersionedAuditEvent) -> AuditRecord:
+        event.__post_init__()
+        if isinstance(event, DualActorAuditEvent):
+            # Authoritative Workspace ownership is verified, never trusted from the caller.
+            if event.scope.kind == "workspace":
+                assert (
+                    event.scope.organization_id is not None and event.scope.workspace_id is not None
+                )
+                if not self.verify(event.scope.organization_id, event.scope.workspace_id):
+                    raise AuthorizationDenied("Unresolved workspace audit ownership")
+        elif not isinstance(event, AuditEvent):
+            raise InvalidValue("invalid-audit-record")
+        return self._append(event)
+
+    def _append(self, event: VersionedAuditEvent) -> AuditRecord:
         with self._lock:
             if event.audit_event_id in self._committed:
                 existing = self._committed[event.audit_event_id]
@@ -189,11 +234,11 @@ class SyntheticAuditReferences(AuditReferences):
 class SyntheticTransport(AuditTransport):
     """Scripted send outcomes; never contacts a real destination."""
 
-    sent: list[AuditEvent] = field(default_factory=list)
+    sent: list[VersionedAuditEvent] = field(default_factory=list)
     succeed: bool = True
     raise_error: bool = False
 
-    def send(self, event: AuditEvent) -> bool:
+    def send(self, event: VersionedAuditEvent) -> bool:
         self.sent.append(event)
         if self.raise_error:
             raise ConnectionError("synthetic transport failure")

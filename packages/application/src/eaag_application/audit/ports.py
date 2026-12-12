@@ -5,10 +5,16 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Protocol, runtime_checkable
 
-from eaag_domain.audit import AuditEvent, AuditOutboxEntry, AuditRecord, DeliveryState
+from eaag_domain.audit import (
+    AuditEvent,
+    AuditOutboxEntry,
+    AuditRecord,
+    DeliveryState,
+    DualActorAuditEvent,
+    VersionedAuditEvent,
+)
 from eaag_domain.errors import InvalidValue
-from eaag_domain.governance import Scope
-from eaag_domain.values import OrganizationId, identifier
+from eaag_domain.values import OrganizationId, WorkspaceId, identifier
 
 
 class AuditReferences(Protocol):
@@ -29,10 +35,33 @@ class AuditIntentWriter(Protocol):
     def append_intent(self, event: AuditEvent) -> AuditRecord:
         """Atomically recognize duplicates, enforce capacity and append within the transaction."""
 
+    def append_versioned_intent(self, event: VersionedAuditEvent) -> AuditRecord:
+        """Version-aware append. The v1alpha1 path is unchanged; the v1alpha2 path verifies
+        Workspace ownership authoritatively and persists dual-actor attribution."""
+
 
 class AuditPartitionReader(Protocol):
     def committed(self, audit_event_id: str) -> AuditRecord | None: ...
     def committed_count(self) -> int: ...
+
+
+class AdmissionStatus(StrEnum):
+    CONFIRMED = "confirmed"
+    BLOCKED = "integrity-blocked"
+    REJECTED = "not-committed"
+    UNCONFIRMED = "unconfirmed"
+
+
+class VersionedAuditAdmission(Protocol):
+    def admit(self, event: DualActorAuditEvent) -> AdmissionStatus: ...
+    def terminal(self, event: DualActorAuditEvent) -> AdmissionStatus: ...
+    def check_integrity(self, organization_id: OrganizationId) -> AdmissionStatus: ...
+
+
+def delivery_scope_supported(event: VersionedAuditEvent) -> bool:
+    return event.scope.kind == "organization" or (
+        type(event) is DualActorAuditEvent and event.scope.kind == "workspace"
+    )
 
 
 class PersistedIntegrityFailure(StrEnum):
@@ -78,7 +107,8 @@ class ReconstructedAuditCandidate:
             self.entry.delivery_state is not DeliveryState.PENDING
             or self.entry.record.sequence != self.identity.sequence
             or self.entry.record.event.audit_event_id != self.identity.audit_event_id
-            or self.entry.record.event.scope != Scope("organization", self.identity.organization_id)
+            or not delivery_scope_supported(self.entry.record.event)
+            or self.entry.record.event.scope.organization_id != self.identity.organization_id
         ):
             raise InvalidValue("audit-candidate-identity-mismatch")
         self.entry.record.__post_init__()
@@ -139,9 +169,13 @@ class AuditOutboxStore(Protocol):
 
 
 class AuditTransport(Protocol):
-    """Explicit synthetic transport. A False return or raised failure means not delivered."""
+    """Explicit synthetic transport. A False return or raised failure means not delivered.
 
-    def send(self, event: AuditEvent) -> bool: ...
+    Accepts the versioned event union; a synthetic transport that cannot faithfully represent a
+    version must fail closed. Real SIEM compatibility is out of scope.
+    """
+
+    def send(self, event: VersionedAuditEvent) -> bool: ...
 
 
 class AuditIntegrityVerifier(Protocol):
@@ -169,7 +203,7 @@ class VerifiedDeliveryClaim:
         if not isinstance(self.record, AuditRecord):
             raise InvalidValue("typed-audit-claim-required")
         self.record.__post_init__()
-        if self.record.event.scope.kind != "organization":
+        if not delivery_scope_supported(self.record.event):
             raise InvalidValue("unsupported-audit-delivery-scope")
         identifier(self.attempt_id)
 
@@ -191,7 +225,8 @@ class ScopedDeliveryDecision:
         if self.claim is not None:
             self.claim.__post_init__()
         if self.quarantined and self.status not in (
-            ScopedDeliveryStatus.BLOCKED, ScopedDeliveryStatus.WAITING
+            ScopedDeliveryStatus.BLOCKED,
+            ScopedDeliveryStatus.WAITING,
         ):
             raise InvalidValue("invalid-scoped-delivery-quarantine")
 
@@ -210,3 +245,10 @@ class ScopedIntegrityDeliveryStore(Protocol):
 
     def acknowledge(self, audit_event_id: str, attempt_id: str) -> bool: ...
     def recover_stale(self, now: datetime) -> int: ...
+
+
+class WorkspaceOwnership(Protocol):
+    """Authoritative Organization/Workspace-owned ownership fact, never a caller claim."""
+
+    def verify(self, organization_id: OrganizationId, workspace_id: WorkspaceId) -> bool:
+        """Return True only for a workspace that exists and is owned by the exact organization."""

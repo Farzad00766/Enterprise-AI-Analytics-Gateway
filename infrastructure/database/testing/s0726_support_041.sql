@@ -1,0 +1,13 @@
+GRANT USAGE ON SCHEMA organization,governance TO eaag_s041_coordination;
+GRANT SELECT ON organization.organizations,organization.workspaces TO eaag_s041_coordination;
+GRANT EXECUTE ON FUNCTION organization.valid_identifier(text) TO eaag_s041_coordination;
+GRANT SELECT,INSERT,UPDATE ON organization.organization_memberships,organization.workspace_memberships,governance.roles,governance.assignments TO eaag_s041_coordination;
+GRANT SELECT,INSERT,DELETE ON governance.role_permissions TO eaag_s041_coordination;
+GRANT SELECT,INSERT ON governance.administrative_coverage TO eaag_s041_coordination;
+GRANT SELECT ON governance.permissions TO eaag_s041_coordination;
+CREATE SCHEMA IF NOT EXISTS s041_test;
+REVOKE ALL ON SCHEMA s041_test FROM PUBLIC;
+CREATE TABLE IF NOT EXISTS s041_test.audit_intents(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,action varchar(128) NOT NULL,actor varchar(128) NOT NULL);
+GRANT USAGE ON SCHEMA s041_test TO eaag_s041_coordination;
+GRANT INSERT ON s041_test.audit_intents TO eaag_s041_coordination;
+GRANT USAGE ON ALL SEQUENCES IN SCHEMA s041_test TO eaag_s041_coordination;

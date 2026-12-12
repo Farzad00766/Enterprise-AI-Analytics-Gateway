@@ -34,10 +34,30 @@ STAGES = frozenset(
         "audit-commit",
         "audit-persisted-state",
         "audit-fixture-retained",
+        "audit-readback",
+        "audit-quarantine",
+        "audit-final-assertion",
+        "policy-evaluation",
+        "policy-revocation",
+        "policy-revalidation",
     }
 )
 _active: ContextVar[list[dict[str, object]] | None] = ContextVar("s051_test_stages", default=None)
 _SOURCES = {
+    "tests/integration/secrets/test_secret_attribution_postgresql.py": {
+        "setUp",
+        "setUpClass",
+        "worker_transaction",
+        "append",
+        "readback",
+        "test_committed_latch_wins_independent_protected_admission_race",
+    },
+    "scripts/slice0723_race.py": {"observe", "check", "run", "dispatch_transaction"},
+    "packages/persistence/src/eaag_persistence/audit.py": {
+        "transaction",
+        "_append_v2",
+        "committed",
+    },
     "tests/integration/context/test_context_postgresql.py": {
         "setUp",
         "setUpClass",
@@ -122,6 +142,7 @@ _PRODUCT: dict[type[BaseException], str] = {
     errors.ScopeMismatch: "scope-mismatch",
 }
 _STATES = {
+    "53000": "audit-capacity",
     "23505": "unique-conflict",
     "23503": "reference-constraint",
     "23514": "constraint-invariant",

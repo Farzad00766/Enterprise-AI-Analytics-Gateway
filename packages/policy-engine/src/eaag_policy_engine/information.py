@@ -4,7 +4,7 @@ from eaag_application.context.service import ContextResolver
 from eaag_application.identity.session_ports import SessionInput
 from eaag_domain.context import ResolvedTenantContext, ScopeSelector
 from eaag_domain.errors import AuthorizationDenied, InvalidValue
-from eaag_domain.policy import Invocation, ResourceFacts
+from eaag_domain.policy import Invocation, PolicyContext, ResourceFacts
 
 
 class ResolverInformation:
@@ -22,9 +22,11 @@ class ResolverInformation:
         )
 
     def revalidate(
-        self, authentication: object, previous: ResolvedTenantContext, invocation: Invocation
+        self, authentication: object, previous: PolicyContext, invocation: Invocation
     ) -> ResolvedTenantContext:
-        if type(authentication) is not SessionInput:
+        if type(authentication) is not SessionInput or not isinstance(
+            previous, ResolvedTenantContext
+        ):
             raise AuthorizationDenied("Authentication failed")
         return self.resolver.revalidate(authentication, previous, ScopeSelector(invocation.scope))
 

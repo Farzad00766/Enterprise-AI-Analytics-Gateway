@@ -91,8 +91,13 @@ def validate_links(files: list[Path]) -> None:
             elif not resolved.exists():
                 error(f"Broken link: {file.relative_to(ROOT)} -> {target}")
             elif fragment and resolved.suffix == ".md":
-                headings = re.findall(r"^#+\s+(.+)$", resolved.read_text(encoding="utf-8"), re.M)
-                if fragment not in {slugify(h) for h in headings}:
+                target_text = resolved.read_text(encoding="utf-8")
+                headings = re.findall(r"^#+\s+(.+)$", target_text, re.M)
+                line_ref = re.fullmatch(r"L([1-9][0-9]{0,8})", fragment)
+                valid_line = line_ref is not None and int(line_ref[1]) <= len(
+                    target_text.splitlines()
+                )
+                if not valid_line and fragment not in {slugify(h) for h in headings}:
                     error(f"Missing fragment: {file.relative_to(ROOT)} -> {target}")
             count += 1
     COUNTS["relativeMarkdownLinks"] = count

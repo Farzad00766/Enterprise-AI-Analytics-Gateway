@@ -56,14 +56,22 @@ class ContextPostgresTests(unittest.TestCase):
     def setUp(self):
         self.fixture = fixtures.CoordinationPostgresTests()
         self.fixture._testMethodName = self._testMethodName
+        from slice0726_fixture import require_legacy_fixture
+
+        require_legacy_fixture(self.fixture.engines["migrator"], self._testMethodName)
         self.addCleanup(self.cleanup_fixture)
         with stage("fixture-initialization"):
             self.fixture.setUp()
             self.fixture.setup_coverage()
+        self.bind_resolver(BOB)
+
+    def bind_resolver(self, principal):
         now = datetime.now(UTC)
         self.fixture.clock = type("Clock", (), {"now": lambda _: now})()
         with stage("session-authentication"):
-            issued = self.fixture.bootstrap_service().login(BOB.principal_id, self.fixture.password)
+            issued = self.fixture.bootstrap_service().login(
+                principal.principal_id, self.fixture.password
+            )
         self.inputs = SessionInputs(self.fixture.tokens)
         self.proof = self.inputs.bind(issued.token)
         self.store = ContextReadStore(self.engine, self.inputs)

@@ -550,6 +550,30 @@
       "examples": [
         "examples/resources/mcp-endpoint.example.json"
       ]
+    },
+    {
+      "path": "schemas/platform/audit-event-v1alpha2.schema.json",
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha2/platform/audit-event.schema.json",
+      "kind": "dual-actor-audit-event",
+      "owner": "Audit Management",
+      "version": "v1alpha2-draft",
+      "documentation": "docs/06-contracts/audit-event.md",
+      "relatedAdrs": [
+        "ADR-048",
+        "ADR-060"
+      ],
+      "phase": "Phase 01 isolated",
+      "validationStatus": "Structural validation only",
+      "examples": [
+        "examples/platform/AuditEvent-v1alpha2-workspace.json",
+        "examples/platform/AuditEvent-v1alpha2-organization.json"
+      ],
+      "negativeExamples": [
+        "examples/platform/AuditEvent-v1alpha2-invalid-role.json",
+        "examples/platform/AuditEvent-v1alpha2-missing-actor.json",
+        "examples/platform/AuditEvent-v1alpha2-invalid-scope.json",
+        "examples/platform/AuditEvent-v1alpha2-legacy-version.json"
+      ]
     }
   ],
   "contracts": [
@@ -847,6 +871,11 @@
       "contract": "schemas/tools/mcp-endpoint.schema.json",
       "kind": "document",
       "visibility": "internal unless explicitly referenced by management OpenAPI; public schemas are not trusted authority"
+    },
+    {
+      "contract": "schemas/platform/audit-event-v1alpha2.schema.json",
+      "kind": "document",
+      "visibility": "internal Audit evidence"
     }
   ]
 }

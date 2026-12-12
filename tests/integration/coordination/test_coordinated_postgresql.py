@@ -69,12 +69,18 @@ class CoordinationPostgresTests(unittest.TestCase):
             cls.addClassCleanup(engine.dispose)
 
     def setUp(self):
+        from slice0726_fixture import require_legacy_fixture
+
+        run = require_legacy_fixture(self.engines["migrator"], self._testMethodName)
         self.addCleanup(self.reset)
         self.reset()
+        self.seed(run, ALICE, BOB)
+
+    def seed(self, run, alice, bob):
         self.clock = type("Clock", (), {"now": lambda _: AT})()
         self.authority = SyntheticAccessAuthority(audit_available=True)
         self.authority.decisions[
-            (ALICE, "identity.coordinated.disable", Scope("platform"), frozenset())
+            (alice, "identity.coordinated.disable", Scope("platform"), frozenset())
         ] = MutationDecision(True)
         self.audit = Audit()
         self.operator = SyntheticSecurity(operator_allowed=True, audit_available=True)
@@ -87,7 +93,7 @@ class CoordinationPostgresTests(unittest.TestCase):
         self.password = self.tokens.new()
         self.hasher = Argon2Passwords()
         verifier = self.hasher.hash(self.password)
-        for principal in (ALICE, BOB):
+        for principal in (alice, bob):
             with self.identity.begin() as tx:
                 tx.create_local(
                     Principal(
@@ -99,16 +105,19 @@ class CoordinationPostgresTests(unittest.TestCase):
                     verifier,
                 )
                 tx.commit_isolated()
-        suffix = os.environ["EAAG_SLICE02_RUN_ID"] + "-" + self._testMethodName.replace("_", "-")
+        suffix = run + "-" + self._testMethodName.replace("_", "-")
         self.org = OrganizationId(("coord-" + suffix)[:128])
         with PostgresUnitOfWork(
             self.engines["platform"], OrganizationScope(self.org), platform_scope=PlatformScope()
         ) as tx:
-            tx.organizations.add(organization(self.org))
+            tx.organizations.add(organization(self.org, alice))
             tx.commit_persistence_for_test()
         self.scope = Scope("organization", self.org)
 
     def reset(self):
+        from slice0726_fixture import require_legacy_fixture
+
+        require_legacy_fixture(self.engines["migrator"], self._testMethodName)
         with self.engines["migrator"].begin() as connection:
             connection.execute(
                 text(
@@ -123,21 +132,21 @@ class CoordinationPostgresTests(unittest.TestCase):
             )
             connection.execute(text("INSERT INTO identity.installation(singleton) VALUES(true)"))
 
-    def allow(self, action, permissions=frozenset(), scope=None):
-        self.authority.decisions[(ALICE, action, scope or self.scope, permissions)] = (
+    def allow(self, action, permissions=frozenset(), scope=None, *, actor=ALICE):
+        self.authority.decisions[(actor, action, scope or self.scope, permissions)] = (
             MutationDecision(True, permissions)
         )
 
     def call(self, operation, scope=None):
         return self.service.access(scope or self.scope, operation)
 
-    def setup_coverage(self, scope=None):
+    def setup_coverage(self, scope=None, *, alice=ALICE, bob=BOB):
         scope = scope or self.scope
-        self.allow("membership.add", scope=scope)
-        for p in (ALICE, BOB):
-            self.call(lambda service, p=p: service.add_organization(ALICE, scope, p), scope)
+        self.allow("membership.add", scope=scope, actor=alice)
+        for p in (alice, bob):
+            self.call(lambda service, p=p: service.add_organization(alice, scope, p), scope)
         permissions = frozenset({"membership.manage"})
-        self.allow("role.create", permissions, scope)
+        self.allow("role.create", permissions, scope, actor=alice)
         role = Role(
             "candidate-admin",
             ResourceName("Synthetic"),
@@ -145,16 +154,16 @@ class CoordinationPostgresTests(unittest.TestCase):
             tuple(permissions),
             ConcurrencyVersion(1),
         )
-        self.call(lambda service: service.create_role(ALICE, scope, role), scope)
-        self.allow("role.assign", permissions, scope)
-        for p, name in ((ALICE, "assignment-a"), (BOB, "assignment-b")):
+        self.call(lambda service: service.create_role(alice, scope, role), scope)
+        self.allow("role.assign", permissions, scope, actor=alice)
+        for p, name in ((alice, "assignment-a"), (bob, "assignment-b")):
             assignment = RoleAssignment(name, p, role.role_id, scope, ConcurrencyVersion(1))
             self.call(
-                lambda service, assignment=assignment: service.assign(ALICE, scope, assignment),
+                lambda service, assignment=assignment: service.assign(alice, scope, assignment),
                 scope,
             )
-        self.allow("administration.enroll", permissions, scope)
-        self.call(lambda service: service.enroll_continuity(ALICE, scope, permissions), scope)
+        self.allow("administration.enroll", permissions, scope, actor=alice)
+        self.call(lambda service: service.enroll_continuity(alice, scope, permissions), scope)
 
     def status(self, principal):
         with self.identity.begin() as tx:

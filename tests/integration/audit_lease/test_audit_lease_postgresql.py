@@ -20,7 +20,8 @@ class AuditLeasePostgresTests(unittest.TestCase):
         if os.environ.get("EAAG_AUDIT_FIXTURES_AUTHORIZED") != "1":
             raise AuthorizationDenied("Explicit retained synthetic fixture consent required")
         target = (
-            "s064_001" if os.environ.get("EAAG_SLICE064_BARRIER_RUN_POSTGRESQL") == "1"
+            "s072_001" if os.environ.get("EAAG_SLICE072_RUN_POSTGRESQL") == "1"
+            else "s064_001" if os.environ.get("EAAG_SLICE064_BARRIER_RUN_POSTGRESQL") == "1"
             else "s063_001"
         )
         self.h = LeaseHarness(load_config(), target)

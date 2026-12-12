@@ -1,0 +1,264 @@
+{
+  "slice": "07.2.5",
+  "publishedBaseline": {
+    "branch": "main",
+    "commit": "13b7250c0320189fdebb45dae426c60f97d92441",
+    "indexClean": true
+  },
+  "prechangeSha256": "949c1f12179eea6b988470aafd1fe393d9f1207d060ebd2ad8080c50f77d24be",
+  "approvedSourceSha256": "6686b009f92ed955ada7769407cfc533ea767594fc7b6cf3a6611fe5ef5efcb3",
+  "bridgeSourceSha256": "4adca9795ae3416496bf93d905aae8be5860641cade88dfa677f274b99d65931",
+  "reviewArchive": {
+    "name": "slice-07-2-5-source-review.zip",
+    "sha256": null
+  },
+  "preservation": {
+    "protectedCount": 248,
+    "priorAppliedCount": 21,
+    "changedSourceFingerprints": {
+      "scripts/run_slice0725_acceptance.py": {
+        "beforeSha256": null,
+        "afterSha256": "676e43ba46a0ade96b9e9ab8294200e4ebe223c1b69ec136a510167553917997",
+        "beforeBinding": "absent"
+      },
+      "scripts/run_slice0725_offline.py": {
+        "beforeSha256": null,
+        "afterSha256": "178629e2ed0b8ab519a2121741e2e99857f6944a7e1f39c91870d4c0d2a4334e",
+        "beforeBinding": "absent"
+      },
+      "scripts/run_slice072_handoff.py": {
+        "beforeSha256": "0f74197f135cd98f72fa3ec0d601aa2afea4decadc10cb21e4aabba3ac49b8dc",
+        "afterSha256": "62508b379a677af65a7b236fdecfe9b1d740e3639a6748a3af68fcbb54a1b8d7",
+        "beforeBinding": "candidate11"
+      },
+      "tests/secrets/test_slice0725_acceptance.py": {
+        "beforeSha256": null,
+        "afterSha256": "579cdcfa41525d524f7fcabc55cbf479a0ce126799cfa362dc74ddeea9b1aba9",
+        "beforeBinding": "absent"
+      }
+    },
+    "appliedMigrationHashes": {
+      "infrastructure/database/migrations/versions/s02_001_organization.py": "58fe95de1aa8900df46f2793c685b53bea1f1db891829bb05e4c0cda4d0360a4",
+      "infrastructure/database/migrations/versions/s02_001_organization.sql": "36abd286fe6f38416c34d0d035c75b7e8a03551bbaded4ea2e27f87e28c35c74",
+      "infrastructure/database/migrations/versions/s03_001_identity.py": "303d38afe4f8ac02e54739030161898692914b986475cb3d9aad0d6fdc3067a3",
+      "infrastructure/database/migrations/versions/s03_001_identity.sql": "44a1233ce7ef2b32d8e2ef3263c6920e9a2ec2fc91f34c823bd1b6a8e34bec0e",
+      "infrastructure/database/migrations/versions/s041_001_coordination.py": "524c14437d9192996dbceb0f7cff3c6431c00605095f5f61ddfaf27e2ccda97a",
+      "infrastructure/database/migrations/versions/s041_001_coordination.sql": "e3b8f65895b07355fd0b4b278b84fe1328815422b9b01bc20371db97c6a02aa8",
+      "infrastructure/database/migrations/versions/s041_002_platform_bootstrap.py": "474a35be65776f821bfd12ae9531240c37a33ab08f64ed8ba0deb42161b8c8b6",
+      "infrastructure/database/migrations/versions/s041_002_platform_bootstrap.sql": "8a559284d286a0d3dd521f9954867370786f4723a4c3313a22045e57e7471fa0",
+      "infrastructure/database/migrations/versions/s041_003_identifier_check_privilege.py": "02fb3abdfeb11e1130a25b95d7513b2b9c4ee3b73c799733ce4bdfca462c5043",
+      "infrastructure/database/migrations/versions/s04_001_membership_rbac.py": "6d0828f40797caea1e8e98a2c09f54c362997e8b27f7c65d0a97069cf794b96a",
+      "infrastructure/database/migrations/versions/s04_001_membership_rbac.sql": "ca4dd9a419ba7bc6c2a740c815f9180935e5dd2a728e0b920aa0ff45cb63ca92",
+      "infrastructure/database/migrations/versions/s04_002_registry_actions.py": "e11427afad1c68107ccd184a1c80fbec9436d587e42cc620edbd4da89961944e",
+      "infrastructure/database/migrations/versions/s04_003_assignment_integrity.py": "84ba0be93029a3c2d5d6175f83852ee15653e511c282b7274125373ee2a7c110",
+      "infrastructure/database/migrations/versions/s051_001_context_reads.py": "6a7e48ad3581900086c0b89cb68a3070bf8311a10712c62beb0e0c4a8863676e",
+      "infrastructure/database/migrations/versions/s051_001_context_reads.sql": "b9727b1107a696083fe2db547597a778df62c47aaa29bdcd9bbcc4f870f94401",
+      "infrastructure/database/migrations/versions/s063_001_audit_lease.py": "f0f7889b5089a0d646f2c4b52d04f1668bd0a97694cc00a166b7771853337efb",
+      "infrastructure/database/migrations/versions/s063_001_audit_lease.sql": "9003d28ed10f3b18d54857d099cfe35634c4a9a3e5d7735d4fb8dca7fb045489",
+      "infrastructure/database/migrations/versions/s064_001_audit_integrity.py": "e256311b4ec0bda9a27832c6830b7f077a2fa81b0f7abd4423f8454de92e8d1f",
+      "infrastructure/database/migrations/versions/s064_001_audit_integrity.sql": "ef0e2d796bc0d4f02ceeb9494e99a40b4494ab6c27f22d0e70bda938fcb648b6",
+      "infrastructure/database/migrations/versions/s06_001_audit.py": "a7dcf0a4fc088e833fb15f8ce66a458e72a36d80d5a0884addab9338aa2c6e7d",
+      "infrastructure/database/migrations/versions/s06_001_audit.sql": "7b4e281bc05643294fbc748a10fc3ee0db5021436a6b97088d5cf79e80bd0d3e"
+    },
+    "candidateMigrationHashes": {
+      "infrastructure/database/migrations/versions/s072_001_audit_attribution.py": "7bc05ed8719065bf3954905bd391e83ea54705dfc99c419616313860c505218f",
+      "infrastructure/database/migrations/versions/s072_001_audit_attribution.sql": "89f2abde3086ba95d8cef5ca76a1661ce8843c7d2601a6cb1964f948b80903f2"
+    }
+  },
+  "evidence": {
+    "offline": {
+      "path": "slice-07-2-5-offline-candidate01.json",
+      "sha256": "54c7f16d83547a41a8a0332f63d5bfc06859d20ef67f8888e871fc672f6963b2",
+      "companionSha256": "7caefed2d3be87d5da93299657e49770385f0012e4d78f174c4f8636e112224e"
+    },
+    "quality": {
+      "path": "slice-07-2-5-quality-candidate01.json",
+      "sha256": "ad79215e9ad261cd16841734122b1ea01dad0923002fc4513e8e528b3daf88ee"
+    },
+    "foundation": {
+      "path": "slice-07-2-5-foundation-candidate01.json",
+      "sha256": "6ae8dbfb1dc64b95450036ead5f38c5a907fd0e40377e0a0b8722248a6714162",
+      "companionSha256": "63b6d481c4d39b1a67060e7b245ed859e52977a157b94d478f1d59090d15ac11"
+    }
+  },
+  "offline": {
+    "testsRun": 787,
+    "passedCount": 787,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "offlineIds": 787,
+    "postgresqlIds": 214,
+    "newOfflineIds": [
+      "test_slice0723_recovery.RaceDiagnosticsTests.test_committed_latch_proof_requires_completed_exact_observation",
+      "test_slice0723_recovery.RaceDiagnosticsTests.test_exact_observation_is_not_fabricated_from_separate_samples",
+      "test_slice0723_recovery.RaceDiagnosticsTests.test_exact_witness_requires_single_sample_correlation",
+      "test_slice0723_recovery.RaceDiagnosticsTests.test_exact_witness_retained_beyond_sample_limit",
+      "test_slice0723_recovery.RaceDiagnosticsTests.test_exception_facts_publish_only_allowlisted_category_and_state",
+      "test_slice0723_recovery.RaceDiagnosticsTests.test_foundation_checks_preserved_investigation_line_citation_bounds",
+      "test_slice0723_recovery.RaceDiagnosticsTests.test_incorrect_advisory_key_cannot_complete_observation",
+      "test_slice0723_recovery.RaceDiagnosticsTests.test_masked_legacy_wait_preserves_exact_lock_observations",
+      "test_slice0723_recovery.RaceDiagnosticsTests.test_missing_and_unsupported_diagnostics_never_become_observed_values",
+      "test_slice0723_recovery.RaceDiagnosticsTests.test_missing_participant_identification_fails_closed",
+      "test_slice0723_recovery.RaceDiagnosticsTests.test_observation_records_correlated_per_sample_evidence_and_outcome",
+      "test_slice0723_recovery.RaceDiagnosticsTests.test_poll_timeout_is_distinct_from_observer_query_failure",
+      "test_slice0723_recovery.RaceDiagnosticsTests.test_population_publishes_case_phase_under_closed_diagnostics_schema",
+      "test_slice0723_recovery.RaceDiagnosticsTests.test_race_acceptance_requires_completed_durable_latch",
+      "test_slice0723_recovery.RaceDiagnosticsTests.test_race_diagnostics_schema_accepts_durable_latch_proof",
+      "test_slice0723_recovery.RaceDiagnosticsTests.test_rejects_sensitive_or_unrecognized_fact_content",
+      "test_slice0723_recovery.RaceDiagnosticsTests.test_secondary_cleanup_and_diagnostic_errors_do_not_replace_primary",
+      "test_slice0723_recovery.RaceDiagnosticsTests.test_terminal_witness_retained_beyond_sample_limit",
+      "test_slice0723_recovery.RaceDiagnosticsTests.test_unrelated_legacy_wait_cannot_certify_exact_observation",
+      "test_slice0723_recovery.RaceDiagnosticsTests.test_worker_context_is_explicit_and_resets_after_error",
+      "test_slice0723_recovery.RecoveryTests.test_assessment_cannot_drop_predecessor_historical_or_actor_rows",
+      "test_slice0723_recovery.RecoveryTests.test_assessment_rejects_unrelated_drift_and_actor_commitment_changes",
+      "test_slice0723_recovery.RecoveryTests.test_authorize_requires_review_predecessor_for_assessment",
+      "test_slice0723_recovery.RecoveryTests.test_bound_evidence_rejects_unavailable_or_tampered_assessment",
+      "test_slice0723_recovery.RecoveryTests.test_bound_review_rejects_failed_and_mismatched_review",
+      "test_slice0723_recovery.RecoveryTests.test_checkpoint_binds_source_failed_status_assessment_and_one_attempt",
+      "test_slice0723_recovery.RecoveryTests.test_consent_rejects_extra_fixture_authority_and_missing_owner_authority",
+      "test_slice0723_recovery.RecoveryTests.test_continuation_binds_second_failed_attempt_and_linkage",
+      "test_slice0723_recovery.RecoveryTests.test_continuation_preserves_both_failed_attempt_additions",
+      "test_slice0723_recovery.RecoveryTests.test_continuation_rejects_failed_status_rewrite",
+      "test_slice0723_recovery.RecoveryTests.test_continuation_rejects_obsolete_endpoint",
+      "test_slice0723_recovery.RecoveryTests.test_continuation_rejects_tampered_anchor",
+      "test_slice0723_recovery.RecoveryTests.test_dispatch_assessment_rejects_dropped_second_attempt_commitment",
+      "test_slice0723_recovery.RecoveryTests.test_dispatch_assessment_rejects_obsolete_v722_endpoint",
+      "test_slice0723_recovery.RecoveryTests.test_original_failure_cannot_be_a_normal_predecessor",
+      "test_slice0723_recovery.RecoveryTests.test_prior_recovery_rejects_changed_historical_recovery_evidence",
+      "test_slice0723_recovery.RecoveryTests.test_prior_recovery_rejects_mismatched_checkpoint_link",
+      "test_slice0723_recovery.RecoveryTests.test_prior_recovery_rejects_missing_consumption_marker",
+      "test_slice0723_recovery.RecoveryTests.test_read_only_dispatch_uses_no_fixture_consent_or_executor",
+      "test_slice0723_recovery.RecoveryTests.test_recovery_rejects_source_mismatch_before_reading",
+      "test_slice0723_recovery.RecoveryTests.test_review_dispatch_is_fully_offline",
+      "test_slice0723_recovery.RecoveryTests.test_unapproved_review_predecessor_prevents_database_access",
+      "test_slice0725_acceptance.AcceptanceAuthorizationTests.test_accept_requires_owner_and_read_only",
+      "test_slice0725_acceptance.AcceptanceAuthorizationTests.test_accept_requires_review_predecessor",
+      "test_slice0725_acceptance.AcceptanceAuthorizationTests.test_review_requires_review_consent_only",
+      "test_slice0725_acceptance.AcceptanceDispatchTests.test_acceptance_record_satisfies_recovery_acceptance",
+      "test_slice0725_acceptance.AcceptanceDispatchTests.test_acceptance_rejects_retained_endpoint_drift",
+      "test_slice0725_acceptance.AcceptanceDispatchTests.test_acceptance_rejects_sequence_rewind",
+      "test_slice0725_acceptance.AcceptanceDispatchTests.test_review_dispatch_is_fully_offline",
+      "test_slice0725_acceptance.AcceptanceDispatchTests.test_valid_owner_acceptance_sets_attribution_accepted",
+      "test_slice0725_acceptance.AcceptanceProofTests.test_any_error_or_skip_is_rejected",
+      "test_slice0725_acceptance.AcceptanceProofTests.test_any_failed_test_is_rejected",
+      "test_slice0725_acceptance.AcceptanceProofTests.test_failed_durable_latch_is_rejected",
+      "test_slice0725_acceptance.AcceptanceProofTests.test_missing_candidate_absence_boundary_is_rejected",
+      "test_slice0725_acceptance.AcceptanceProofTests.test_missing_durable_latch_is_rejected",
+      "test_slice0725_acceptance.AcceptanceProofTests.test_reversed_durable_latch_is_rejected",
+      "test_slice0725_acceptance.AcceptanceProofTests.test_valid_proof_is_accepted",
+      "test_slice0725_acceptance.AcceptanceProofTests.test_wrong_test_population_is_rejected",
+      "test_slice0725_acceptance.RecoveryAcceptanceValidationTests.test_attribution_not_accepted_is_rejected",
+      "test_slice0725_acceptance.RecoveryAcceptanceValidationTests.test_missing_historical_evidence_is_rejected",
+      "test_slice0725_acceptance.RecoveryAcceptanceValidationTests.test_missing_original_sources_is_rejected",
+      "test_slice0725_acceptance.RecoveryAcceptanceValidationTests.test_raw_recovery_attempt_is_rejected",
+      "test_slice0725_acceptance.RecoveryAcceptanceValidationTests.test_valid_acceptance_is_accepted",
+      "test_slice0725_acceptance.SecretStageContinuationTests.test_original_normal_predecessor_path_remains_supported",
+      "test_slice0725_acceptance.SecretStageContinuationTests.test_secret_normal_path_uses_attribution_predecessor",
+      "test_slice0725_acceptance.SecretStageContinuationTests.test_secret_recovery_path_uses_acceptance_record",
+      "test_slice0725_acceptance.SecretStageContinuationTests.test_secret_requires_recovery_acceptance_or_normal_predecessor",
+      "test_slice0725_acceptance.SuccessfulChainBindingTests.test_binds_real_successful_chain",
+      "test_slice0725_acceptance.SuccessfulChainBindingTests.test_rejects_missing_v724_consumption_marker",
+      "test_slice0725_acceptance.SuccessfulChainBindingTests.test_rejects_tampered_successful_attempt_anchor"
+    ],
+    "newPostgresqlIds": []
+  },
+  "postgresql": {
+    "executed": false,
+    "discovered": 214
+  },
+  "uniqueTestIdentifiers": 1001,
+  "quality": {
+    "passed": true,
+    "candidateChecks": {
+      "architecture": {
+        "command": [
+          "python",
+          "-B",
+          "scripts/check_import_boundaries.py"
+        ],
+        "exitCode": 0,
+        "modules": 99,
+        "violations": []
+      },
+      "ruff": {
+        "command": [
+          "python",
+          "-m",
+          "ruff",
+          "check",
+          "scripts/run_slice0721_offline.py",
+          "scripts/run_slice0723_offline.py",
+          "scripts/run_slice0723_recovery.py",
+          "scripts/run_slice0725_acceptance.py",
+          "scripts/run_slice0725_offline.py",
+          "scripts/run_slice072_handoff.py",
+          "scripts/slice051_diagnostics.py",
+          "scripts/slice0723_race.py",
+          "tests/integration/secrets/test_secret_attribution_postgresql.py",
+          "tests/secrets/test_slice0723_recovery.py",
+          "tests/secrets/test_slice0725_acceptance.py"
+        ],
+        "exitCode": 0
+      },
+      "format": {
+        "command": [
+          "python",
+          "-m",
+          "ruff",
+          "format",
+          "--check",
+          "scripts/run_slice0721_offline.py",
+          "scripts/run_slice0723_offline.py",
+          "scripts/run_slice0723_recovery.py",
+          "scripts/run_slice0725_acceptance.py",
+          "scripts/run_slice0725_offline.py",
+          "scripts/run_slice072_handoff.py",
+          "scripts/slice051_diagnostics.py",
+          "scripts/slice0723_race.py",
+          "tests/integration/secrets/test_secret_attribution_postgresql.py",
+          "tests/secrets/test_slice0723_recovery.py",
+          "tests/secrets/test_slice0725_acceptance.py"
+        ],
+        "exitCode": 0
+      },
+      "types": {
+        "command": [
+          "python",
+          "-m",
+          "mypy",
+          "--follow-imports=silent"
+        ],
+        "exitCode": 0
+      }
+    }
+  },
+  "foundation": {
+    "passed": true,
+    "errors": [],
+    "warnings": []
+  },
+  "operations": {
+    "postgresqlAccessed": false,
+    "postgresqlTestsExecuted": false,
+    "migrationExecuted": false,
+    "fixtureExecuted": false,
+    "productionExecuted": false,
+    "gitStaged": false,
+    "gitPublished": false
+  },
+  "disposition": {
+    "status": "SLICE_07_2_5_OFFLINE_IMPLEMENTED_PENDING_INDEPENDENT_REVIEW",
+    "rootCauseResolved": false,
+    "recoveryValidatedAgainstPostgresql": true,
+    "attributionAccepted": false,
+    "stage08Executed": false,
+    "P1-011": "Partial",
+    "P1-012": "Partial",
+    "VAL-013": "Open",
+    "VAL-017": "Open",
+    "INT-R03": "Unresolved",
+    "GateA": "Blocked",
+    "productionRuntime": "Disabled"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "stage": "offline",
+  "tag": "candidate05",
+  "passed": false,
+  "command": [
+    "python",
+    "-B",
+    "scripts/run_slice0726_offline.py",
+    "--stage",
+    "offline",
+    "--tag",
+    "candidate05"
+  ],
+  "postgresqlTestsExecuted": false,
+  "migrationExecuted": false,
+  "productionExecuted": false,
+  "failureCategory": "ValueError",
+  "companionSha256": "3d2a0770e324a48b65e5b14e335143e80510dda12f4d5d588928f40a6bac7dca",
+  "exitCode": 1
+}

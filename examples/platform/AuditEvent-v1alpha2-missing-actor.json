@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "v1alpha2",
+  "auditEventId": "audit-1",
+  "eventType": "secret-access",
+  "occurredAt": "2026-01-01T00:00:00Z",
+  "scope": {
+    "type": "workspace",
+    "organizationId": "org-bank",
+    "workspaceId": "ws-branch"
+  },
+  "action": "secret.source-read.redeem",
+  "outcome": "denied",
+  "reasonCode": "missing-permission",
+  "requestId": "request-1",
+  "correlationId": "corr-1",
+  "classification": "internal",
+  "redactedMetadata": {},
+  "initiator": {
+    "role": "initiator",
+    "principal": {
+      "principalId": "user-manager",
+      "principalType": "human-user"
+    },
+    "resolution": "authenticated"
+  }
+}

@@ -3,6 +3,8 @@
 from eaag_domain.errors import InvalidValue
 from eaag_domain.policy import (
     ATTRIBUTES,
+    SECRET_ACTIONS,
+    SECRET_RESOURCE_ATTRIBUTES,
     ConstraintRevision,
     Effect,
     Evaluation,
@@ -17,7 +19,7 @@ from eaag_domain.policy import (
     compose_obligations,
     evaluate_expression,
 )
-from eaag_domain.values import PrincipalReference
+from eaag_domain.values import PrincipalReference, PrincipalType
 
 
 class ReferenceEvaluator:
@@ -31,12 +33,30 @@ class ReferenceEvaluator:
     ) -> Evaluation:
         invocation.__post_init__()
         facts.__post_init__()
+        if invocation.action in SECRET_ACTIONS:
+            workload = invocation.action == "secret.use"
+            supplied = {
+                (namespace, path) for namespace, path, value in facts.values if value is not None
+            }
+            if (
+                invocation.credential is None
+                or principal.principal_type
+                is not (PrincipalType.RUNTIME_IDENTITY if workload else PrincipalType.HUMAN_USER)
+                or not all(("resource", path) in supplied for path in SECRET_RESOURCE_ATTRIBUTES)
+            ):
+                return Evaluation(Effect.DENY, "missing-required-facts")
+            if workload and ("subject", "workloadRevision") not in supplied:
+                return Evaluation(Effect.DENY, "missing-required-facts")
         if isinstance(revisions, PolicySelection):
             return self.evaluate_selection(revisions, invocation, principal, permissions, facts)
         if type(revisions) is not tuple or len(revisions) > 1:
             return Evaluation(Effect.DENY, "unsupported-policy-composition")
         try:
-            required = action_permission(invocation.action, invocation.scope)
+            required = action_permission(
+                invocation.action,
+                invocation.scope,
+                isolated_secret=invocation.credential is not None,
+            )
         except InvalidValue:
             return Evaluation(Effect.DENY, "unsupported-action")
         if not revisions:
@@ -46,6 +66,7 @@ class ReferenceEvaluator:
         if (
             revision.reference not in invocation.policies
             or revision.definition.scope != invocation.scope
+            or revision.definition.isolated_secret != (invocation.credential is not None)
         ):
             return Evaluation(Effect.DENY, "policy-scope-mismatch")
         for definition in ATTRIBUTES:

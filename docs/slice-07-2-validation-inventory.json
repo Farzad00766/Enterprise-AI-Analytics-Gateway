@@ -1,0 +1,148 @@
+{
+  "disposition": "partially-implemented-candidate-for-architecture-owner-review",
+  "publishedBaseline": {
+    "branch": "main",
+    "commit": "13b7250c0320189fdebb45dae426c60f97d92441",
+    "tree": "8e8c66732c5a09d8ed8decaadd7446e9cd6f43b1",
+    "parent": "a2340195c4a8b20f52a059a18c9f2f0fbac6c510",
+    "closeoutSha256": "1572ecec3c996801162c889500a5486eaacd53399069db73a8052bb8656780c1"
+  },
+  "immediateBaseline": {
+    "path": "slice-07-1-final-validation-inventory.json",
+    "sha256": "bb412b9f35c9ee9233f6f8c391123e788d3cc640f1080b52753b22e32472058f"
+  },
+  "branch": "main",
+  "head": "13b7250c0320189fdebb45dae426c60f97d92441",
+  "tree": "8e8c66732c5a09d8ed8decaadd7446e9cd6f43b1",
+  "indexClean": true,
+  "sourceFingerprints": {
+    "packages/domain/src/eaag_domain/audit/__init__.py": "1faedbfd0d6210374fb17c98fd6f0e5c8ecf8929eeb899c6d101ad9f2bbf55b7",
+    "packages/application/src/eaag_application/audit/ports.py": "060ca556e7d15d80894c40e1f007a48cbf20aa9efbacc4181c59e017a0deeb14",
+    "packages/application/src/eaag_application/audit/service.py": "fb7df4c0e765acc324b68c3e328f622de5db26b62d6d29ba9ec0c155435dd177",
+    "packages/application/src/eaag_application/secrets/ports.py": "15fabbf96abc47df310ec59340dcc1e43bf31a6c80cf8d1f3ab5d9c5b94506ae",
+    "packages/application/src/eaag_application/secrets/service.py": "108f71b5ad349b9cb5f4ac142a1a71e28965a0916acba18360ce47135f0c9011",
+    "packages/application/src/eaag_application/testing/audit.py": "4f97aba95322e435f640dbee6c7c6ba9e3bad58cd3bf1a5919e2c875d904bfb3",
+    "packages/application/src/eaag_application/testing/secrets.py": "31ed8c63223b9cee85491fe9484bea47e396b55b486065ff0eda3218543e57b8",
+    "packages/persistence/src/eaag_persistence/audit.py": "d4cf61d889fe7061d923b1f98a9bd6d61bda6e946c86e6b24c518102d1fa4c6a",
+    "packages/persistence/src/eaag_persistence/audit_reconstruction.py": "308a45b074d9f34f6a8481e1fc6304cb9147296b9b7948906d12d5884a158d3e",
+    "tests/audit/test_audit_lease_hardening.py": "ef3db0d72dac2d657e8fd0191588f13773236c9028611eacce2f24f025b8ec2f",
+    "pyproject.toml": "05e78a6366f39bafdf285daf56ecab8157dc63e7be7110f481cd04136efb8825",
+    "infrastructure/database/migrations/versions/s072_001_audit_attribution.py": "7bc05ed8719065bf3954905bd391e83ea54705dfc99c419616313860c505218f",
+    "infrastructure/database/migrations/versions/s072_001_audit_attribution.sql": "e8b46466374b84aba3a0f058debfb01c4c84d345e8a72ef5c678c6f443cb46e8",
+    "tests/audit/test_audit_versioning.py": "d538cae5c622ef00457d45dd3b8c15ef0293a9f428986c78f44ecfbbe8bb9401",
+    "tests/audit/test_audit_reconstruction_v2.py": "59a194fbb6576ab36eb2d2e1c621d11ca23e1c6ba7986cc6c20b278a7f645461",
+    "tests/secrets/test_secret_admission.py": "6059930ae3e32764c8fe5f4bc35ba609baded2f1efed0b4622e6164f91f974ad",
+    "tests/integration/secrets/test_secret_attribution_postgresql.py": "56881dfa9c161f35f3d20e3a198df4b13fef25b3308b3cfe3a7bb0fe7659a51a"
+  },
+  "sourceMappings": {
+    "packages/domain/src/eaag_domain/audit/__init__.py": {
+      "published": "16559f12c6e023dbb0bacadd25a569875f33eda6fa3e397b55d032594cf20106",
+      "slice071": null,
+      "slice072": "1faedbfd0d6210374fb17c98fd6f0e5c8ecf8929eeb899c6d101ad9f2bbf55b7"
+    },
+    "packages/application/src/eaag_application/audit/ports.py": {
+      "published": "4a7413c89763ad20c2b2a3d7a28191e2a0146f9b6ffbf0997bd34070984563bc",
+      "slice071": null,
+      "slice072": "060ca556e7d15d80894c40e1f007a48cbf20aa9efbacc4181c59e017a0deeb14"
+    },
+    "packages/application/src/eaag_application/audit/service.py": {
+      "published": "6fd147db7418adee4dfdcf8c21ee22eef5ae22d165494f7a3c83b7ea4f99df2f",
+      "slice071": null,
+      "slice072": "fb7df4c0e765acc324b68c3e328f622de5db26b62d6d29ba9ec0c155435dd177"
+    },
+    "packages/application/src/eaag_application/secrets/ports.py": {
+      "published": null,
+      "slice071": "92e9f23c1384b02903a5a208fc585896936eed7153c69892895436735ccd4eef",
+      "slice072": "15fabbf96abc47df310ec59340dcc1e43bf31a6c80cf8d1f3ab5d9c5b94506ae"
+    },
+    "packages/application/src/eaag_application/secrets/service.py": {
+      "published": null,
+      "slice071": "a6f8c8329805e152b87db80fcd939d63abe95f6720ce2e2183fb8b1bcf93a111",
+      "slice072": "108f71b5ad349b9cb5f4ac142a1a71e28965a0916acba18360ce47135f0c9011"
+    },
+    "packages/application/src/eaag_application/testing/audit.py": {
+      "published": "85ac40fdd432d0ca320b1d7ae63783f1dd17439cb61722e7e31b0430d118443d",
+      "slice071": null,
+      "slice072": "4f97aba95322e435f640dbee6c7c6ba9e3bad58cd3bf1a5919e2c875d904bfb3"
+    },
+    "packages/application/src/eaag_application/testing/secrets.py": {
+      "published": null,
+      "slice071": "0ff848cba927e06af2de352b716215b08e87dbbddfce3fb436560b6396d67322",
+      "slice072": "31ed8c63223b9cee85491fe9484bea47e396b55b486065ff0eda3218543e57b8"
+    },
+    "packages/persistence/src/eaag_persistence/audit.py": {
+      "published": "45555b3bd22edd69310b199465844f705c430d1bafdf766313805d0e60c7f53b",
+      "slice071": null,
+      "slice072": "d4cf61d889fe7061d923b1f98a9bd6d61bda6e946c86e6b24c518102d1fa4c6a"
+    },
+    "packages/persistence/src/eaag_persistence/audit_reconstruction.py": {
+      "published": "58f865d10ed3917b9f5adba1dca3ad22075b269ed196aa0b43a9cbe83e8ab1c2",
+      "slice071": null,
+      "slice072": "308a45b074d9f34f6a8481e1fc6304cb9147296b9b7948906d12d5884a158d3e"
+    },
+    "tests/audit/test_audit_lease_hardening.py": {
+      "published": "6ed6e5b58a529052e1087f5a02cd31cc2338d25036c80340c880bf663fb60ae3",
+      "slice071": null,
+      "slice072": "ef3db0d72dac2d657e8fd0191588f13773236c9028611eacce2f24f025b8ec2f"
+    },
+    "pyproject.toml": {
+      "published": "a54048ff6e24d92d38a997e02763beacaefac7499b0f3db3fa517ed1da1c84e5",
+      "slice071": "05e78a6366f39bafdf285daf56ecab8157dc63e7be7110f481cd04136efb8825",
+      "slice072": "05e78a6366f39bafdf285daf56ecab8157dc63e7be7110f481cd04136efb8825"
+    }
+  },
+  "migrationHashes": {
+    "applied": {
+      "infrastructure/database/migrations/versions/s02_001_organization.py": "58fe95de1aa8900df46f2793c685b53bea1f1db891829bb05e4c0cda4d0360a4",
+      "infrastructure/database/migrations/versions/s02_001_organization.sql": "36abd286fe6f38416c34d0d035c75b7e8a03551bbaded4ea2e27f87e28c35c74",
+      "infrastructure/database/migrations/versions/s03_001_identity.py": "303d38afe4f8ac02e54739030161898692914b986475cb3d9aad0d6fdc3067a3",
+      "infrastructure/database/migrations/versions/s03_001_identity.sql": "44a1233ce7ef2b32d8e2ef3263c6920e9a2ec2fc91f34c823bd1b6a8e34bec0e",
+      "infrastructure/database/migrations/versions/s041_001_coordination.py": "524c14437d9192996dbceb0f7cff3c6431c00605095f5f61ddfaf27e2ccda97a",
+      "infrastructure/database/migrations/versions/s041_001_coordination.sql": "e3b8f65895b07355fd0b4b278b84fe1328815422b9b01bc20371db97c6a02aa8",
+      "infrastructure/database/migrations/versions/s041_002_platform_bootstrap.py": "474a35be65776f821bfd12ae9531240c37a33ab08f64ed8ba0deb42161b8c8b6",
+      "infrastructure/database/migrations/versions/s041_002_platform_bootstrap.sql": "8a559284d286a0d3dd521f9954867370786f4723a4c3313a22045e57e7471fa0",
+      "infrastructure/database/migrations/versions/s041_003_identifier_check_privilege.py": "02fb3abdfeb11e1130a25b95d7513b2b9c4ee3b73c799733ce4bdfca462c5043",
+      "infrastructure/database/migrations/versions/s04_001_membership_rbac.py": "6d0828f40797caea1e8e98a2c09f54c362997e8b27f7c65d0a97069cf794b96a",
+      "infrastructure/database/migrations/versions/s04_001_membership_rbac.sql": "ca4dd9a419ba7bc6c2a740c815f9180935e5dd2a728e0b920aa0ff45cb63ca92",
+      "infrastructure/database/migrations/versions/s04_002_registry_actions.py": "e11427afad1c68107ccd184a1c80fbec9436d587e42cc620edbd4da89961944e",
+      "infrastructure/database/migrations/versions/s04_003_assignment_integrity.py": "84ba0be93029a3c2d5d6175f83852ee15653e511c282b7274125373ee2a7c110",
+      "infrastructure/database/migrations/versions/s051_001_context_reads.py": "6a7e48ad3581900086c0b89cb68a3070bf8311a10712c62beb0e0c4a8863676e",
+      "infrastructure/database/migrations/versions/s051_001_context_reads.sql": "b9727b1107a696083fe2db547597a778df62c47aaa29bdcd9bbcc4f870f94401",
+      "infrastructure/database/migrations/versions/s063_001_audit_lease.py": "f0f7889b5089a0d646f2c4b52d04f1668bd0a97694cc00a166b7771853337efb",
+      "infrastructure/database/migrations/versions/s063_001_audit_lease.sql": "9003d28ed10f3b18d54857d099cfe35634c4a9a3e5d7735d4fb8dca7fb045489",
+      "infrastructure/database/migrations/versions/s064_001_audit_integrity.py": "e256311b4ec0bda9a27832c6830b7f077a2fa81b0f7abd4423f8454de92e8d1f",
+      "infrastructure/database/migrations/versions/s064_001_audit_integrity.sql": "ef0e2d796bc0d4f02ceeb9494e99a40b4494ab6c27f22d0e70bda938fcb648b6",
+      "infrastructure/database/migrations/versions/s06_001_audit.py": "a7dcf0a4fc088e833fb15f8ce66a458e72a36d80d5a0884addab9338aa2c6e7d",
+      "infrastructure/database/migrations/versions/s06_001_audit.sql": "7b4e281bc05643294fbc748a10fc3ee0db5021436a6b97088d5cf79e80bd0d3e"
+    },
+    "candidate": {
+      "infrastructure/database/migrations/versions/s072_001_audit_attribution.py": "7bc05ed8719065bf3954905bd391e83ea54705dfc99c419616313860c505218f",
+      "infrastructure/database/migrations/versions/s072_001_audit_attribution.sql": "e8b46466374b84aba3a0f058debfb01c4c84d345e8a72ef5c678c6f443cb46e8"
+    }
+  },
+  "appliedRevision": "s064_001",
+  "candidateRevision": "s072_001",
+  "testPopulation": {
+    "historicalOffline": 604,
+    "slice07Offline": 24,
+    "slice071Offline": 16,
+    "slice072Offline": 44,
+    "executedOffline": 688,
+    "historicalPostgresql": 199,
+    "slice071Postgresql": 4,
+    "slice072Postgresql": 6,
+    "unexecutedPostgresql": 209,
+    "totalUnique": 897
+  },
+  "quality": {
+    "candidateLint": "passed",
+    "candidateFormat": "passed",
+    "candidateMypy": "passed (132 source files)",
+    "architectureModules": 100,
+    "architectureViolations": 0,
+    "foundation": "docs/slice-07-2-foundation-results.json"
+  },
+  "postgresqlTestsExecuted": false,
+  "migrationExecuted": false,
+  "productionExecuted": false
+}

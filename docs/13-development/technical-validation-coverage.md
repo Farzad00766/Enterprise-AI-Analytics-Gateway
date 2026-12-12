@@ -1,5 +1,11 @@
 # Technical validation coverage — VAL-001 through VAL-019
 
+Slice07.2 [report](phase-01-slice-07-2-report.md): dual-actor Audit attribution, Workspace scope,
+integrity-aware admission and fail-safe revocation are implemented and validated offline only.
+The `s072_001` candidate migration and six new PostgreSQL tests remain unexecuted; durable
+dual-actor recording and live admission/revocation remain VAL-017/013 evidence gaps. All VAL issues
+remain Open.
+
 Slice 06.3 adds user-executed evidence for AUD-LEASE-001 and AUD-VALIDATION-003. The isolated
 lease, Audit and full PostgreSQL regressions passed 19/19, 47/47 and 180/180, respectively.
 The original 669/669 test process preceded a failed Combined stage. Recovery used that
@@ -295,7 +301,7 @@ not full Policy Engine acceptance: [report](phase-01-slice-04-report.md),
 
 **Required decision:** Select offline-compatible provider, key custody/bootstrap, scoped broker, rotation/revocation/recovery and outage design. **Required tests:** Compare managed encrypted store/enterprise vault/OS store; test tenant/audience/expiry, canary redaction, audit, synthetic rotation/revoke/recovery/backup and provider outage.
 
-**Available evidence:** Existing foundation design plus Phase 0.1 structural contracts; see baseline/current validation outputs. No product runtime evidence. **Missing evidence:** Provider-independent schema/design only; no provider/key/access validation.
+**Available evidence:** Phase 0.1 structural contracts plus the [Slice 07 isolated candidate](phase-01-slice-07-report.md) with process-local handle and synthetic provider evidence. **Missing evidence:** Positive central policy enforcement, durable secret Audit participation, workload proof, backend and key custody, rotation and recovery.
 
 **Implementation dependencies:** Owning context contracts and reviewed dependency/security adapter choices; retain original gate: Before real credentials. **Resolution criteria:** Required decision explicitly reviewed and original required evidence plus listed tests actually executed/approved; documentation/schema validation alone is insufficient.
 

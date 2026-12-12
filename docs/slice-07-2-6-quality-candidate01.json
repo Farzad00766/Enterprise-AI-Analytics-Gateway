@@ -1,0 +1,19 @@
+{
+  "stage": "quality",
+  "tag": "candidate01",
+  "passed": false,
+  "command": [
+    "python",
+    "-B",
+    "scripts/run_slice0726_offline.py",
+    "--stage",
+    "quality",
+    "--tag",
+    "candidate01"
+  ],
+  "postgresqlTestsExecuted": false,
+  "migrationExecuted": false,
+  "productionExecuted": false,
+  "failureCategory": "ValueError",
+  "exitCode": 1
+}

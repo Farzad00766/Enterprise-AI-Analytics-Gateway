@@ -2,6 +2,7 @@
 
 import copy
 import unittest
+from contextlib import nullcontext
 from dataclasses import replace
 from unittest.mock import MagicMock, patch
 
@@ -16,6 +17,7 @@ from eaag_application.audit.service import DeliveryWorker, IntegrityVerifier
 from eaag_domain.audit import compute_digest
 from eaag_domain.errors import AuthorizationDenied, DependencyUnavailable, InvalidValue
 from eaag_domain.values import OrganizationId
+from eaag_persistence.audit import PostgresAuditStore
 from eaag_persistence.audit_reconstruction import decode_pending_candidates, reconstruct_record
 
 
@@ -83,6 +85,20 @@ class IsolationStore:
 
 
 class AuditIntegrityIsolationTests(unittest.TestCase):
+    def test_strict_pending_and_versioned_committed_errors_remain_distinct(self):
+        row = pending_row(integrity_digest="0" * 64)
+        store = PostgresAuditStore(MagicMock(), ORG_A, reader=MagicMock())
+        with patch.object(store, "_pending_rows", return_value=[row]):
+            with self.assertRaisesRegex(InvalidValue, "audit-integrity-mismatch"):
+                store.pending(1)
+        connection = MagicMock()
+        connection.execute.return_value.mappings.return_value.one_or_none.return_value = row[
+            "event_payload"
+        ]
+        with patch.object(store, "transaction", return_value=nullcontext(connection)):
+            with self.assertRaisesRegex(DependencyUnavailable, "Audit readback reconstruction"):
+                store.committed("event-a")
+
     def test_strict_historical_reconstruction_reproduces_digest_failure(self):
         with self.assertRaisesRegex(InvalidValue, "audit-integrity-mismatch"):
             reconstruct_record(pending_row(integrity_digest="0" * 64)["event_payload"])

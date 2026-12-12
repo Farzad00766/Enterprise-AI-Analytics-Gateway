@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "s0726-target-diagnostic/v1",
+  "reviewedCandidate04SourceSha256": "510f17416de93bbaf236ebb3908661ed244a88cbfa24a47a48783f8a4bfab581",
+  "diagnosticWrapperSha256": "17d23950038263706b014618f7cf82026e79fd3e3bdfb2e70e4015e83bc4d8f3",
+  "completedBoundaries": [
+    "reviewed-evidence",
+    "configuration",
+    "connected-identity",
+    "system-identifier",
+    "migration-revision",
+    "publication"
+  ],
+  "firstFailedBoundary": "catalog-projection",
+  "invariantCode": "unapproved-catalog-delta",
+  "exceptionCategory": "validation-error",
+  "sqlstate": null,
+  "readOnlyExecutionStatus": "read-only-failed",
+  "targetIdentityVerified": true,
+  "systemIdentifierVerified": true,
+  "catalogSectionMismatches": [
+    {
+      "section": "functions",
+      "expectedSha256": "090126ab8d50435c8f8973226229e612624b7d42fb966a847cdceb9813cad2d2",
+      "actualSha256": "b189d368a0a730905d6e4bbe68ff36f4a0a1aca9678076ad0497ec6c4f8270a8"
+    }
+  ],
+  "exitCode": 1
+}

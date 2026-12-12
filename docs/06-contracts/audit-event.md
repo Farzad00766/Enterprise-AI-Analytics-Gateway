@@ -1,5 +1,18 @@
 # Security audit event and mandatory intent
 
+## Internal dual-actor contract v1alpha2
+
+Workload-mediated operations attribute an authenticated initiator and an independently
+authenticated executor using separate typed fields. The organization is the storage partition.
+An event can also carry its authoritative workspace ID. Legacy single-actor and unresolved
+authentication events retain v1alpha1 and their original canonical bytes. The two actors must
+have different principal IDs, an invariant enforced by domain and persistence code.
+
+The v1alpha2 policy decision field identifies the requester's decision. The workload decision
+is separately enforced and correlated through the request and correlation IDs. Storing both
+decision references in the immutable event would require an approved digest and storage
+revision. See the [versioned schema](../../schemas/platform/audit-event-v1alpha2.schema.json).
+
 Status: Phase 1 draft; no audit store or integrity mechanism implemented.
 
 ## Contract and categories

@@ -1,5 +1,12 @@
 # Contributing
 
+## Slice 07.2 publication review
+
+Use the [publication readiness record](docs/13-development/slice-07-2-publication-readiness.md)
+and its exact file allowlist for independent review. Preserve the original live
+reports and consumption markers. Publication and each Git mutation require
+separate authorization.
+
 ## Slice 04 Membership/RBAC
 
 Reuse the Slice 03 dependency lock; no additional package is needed. After verified

@@ -54,8 +54,9 @@ class AuditLeaseOfflineContracts(unittest.TestCase):
         script = ScriptDirectory.from_config(
             Config(str(ROOT / "infrastructure/database/migrations/alembic.ini"))
         )
-        # Extend the historical single-head assertion to the new guarded candidate.
-        self.assertEqual(script.get_heads(), ["s064_001"])
+        # Single linear head with exact predecessors, including the new guarded candidate.
+        self.assertEqual(script.get_heads(), ["s072_001"])
+        self.assertEqual(script.get_revision("s072_001").down_revision, "s064_001")
         self.assertEqual(script.get_revision("s064_001").down_revision, "s063_001")
         self.assertEqual(script.get_revision("s063_001").down_revision, "s06_001")
 

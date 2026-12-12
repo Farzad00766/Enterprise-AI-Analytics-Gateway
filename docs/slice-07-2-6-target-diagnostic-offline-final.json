@@ -1,0 +1,54 @@
+{
+  "scope": "standalone-target-diagnostic-only",
+  "testsRun": 11,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "passed": true,
+  "testIdentifiers": [
+    "test_actual_catalog_comparison_is_not_replaced_and_only_hashes_leave",
+    "test_actual_constraint_failure_is_identified",
+    "test_candidate04_bindings_are_unchanged",
+    "test_canonical_configuration_is_rejected_without_opening_it",
+    "test_failure_is_published_and_existing_evidence_is_preserved",
+    "test_first_failed_boundary_and_allowlisted_invariant",
+    "test_missing_authorization_prevents_any_work",
+    "test_no_provisioning_migration_or_fixture_calls",
+    "test_successful_progression_and_read_only_defaults",
+    "test_system_identifier_comparison_has_only_read_only_statements",
+    "test_unknown_exception_and_sqlstate_are_sanitized"
+  ],
+  "checks": {
+    "ruff": {
+      "command": [
+        "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "scripts/diagnose_slice0726_target.py",
+        "tests/secrets/test_diagnose_slice0726_target.py"
+      ],
+      "exitCode": 0
+    },
+    "format": {
+      "command": [
+        "E:\\Enterprise AI Gateway\\.venv-validation\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "scripts/diagnose_slice0726_target.py",
+        "tests/secrets/test_diagnose_slice0726_target.py"
+      ],
+      "exitCode": 0
+    }
+  },
+  "newFileSha256": {
+    "scripts/diagnose_slice0726_target.py": "17d23950038263706b014618f7cf82026e79fd3e3bdfb2e70e4015e83bc4d8f3",
+    "tests/secrets/test_diagnose_slice0726_target.py": "38a8f4dc9ee0fa23a27a2aa6e6e52beb8b7d99c5ab7d0a7ee67f9234d60620de"
+  },
+  "postgresqlAccessed": false,
+  "privateConfigurationAccessed": false,
+  "dockerExecuted": false,
+  "historicalRegressionExecuted": false
+}

@@ -360,5 +360,33 @@
   },
   "examples/queries/result-fallback.json": {
     "schema": "schemas/results/result-envelope.schema.json"
+  },
+  "examples/platform/AuditEvent-v1alpha2-workspace.json": {
+    "schema": "schemas/platform/audit-event-v1alpha2.schema.json",
+    "valid": true
+  },
+  "examples/platform/AuditEvent-v1alpha2-organization.json": {
+    "schema": "schemas/platform/audit-event-v1alpha2.schema.json",
+    "valid": true
+  },
+  "examples/platform/AuditEvent-v1alpha2-invalid-role.json": {
+    "schema": "schemas/platform/audit-event-v1alpha2.schema.json",
+    "valid": false,
+    "reason": "Incorrect executor role"
+  },
+  "examples/platform/AuditEvent-v1alpha2-missing-actor.json": {
+    "schema": "schemas/platform/audit-event-v1alpha2.schema.json",
+    "valid": false,
+    "reason": "Missing executor"
+  },
+  "examples/platform/AuditEvent-v1alpha2-invalid-scope.json": {
+    "schema": "schemas/platform/audit-event-v1alpha2.schema.json",
+    "valid": false,
+    "reason": "Workspace ID missing"
+  },
+  "examples/platform/AuditEvent-v1alpha2-legacy-version.json": {
+    "schema": "schemas/platform/audit-event-v1alpha2.schema.json",
+    "valid": false,
+    "reason": "Legacy version on dual-actor contract"
   }
 }

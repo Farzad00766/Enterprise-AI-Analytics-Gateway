@@ -16,6 +16,9 @@ from eaag_domain.governance import Scope
 from eaag_domain.values import PrincipalReference, aware_timestamp, bounded_text, identifier
 
 SCHEMA_VERSION = "v1alpha1"
+SCHEMA_VERSION_V2 = "v1alpha2"
+# Historical v1alpha1 bytes and digests are frozen; reconstruction must never rewrite them.
+SUPPORTED_SCHEMA_VERSIONS = (SCHEMA_VERSION, SCHEMA_VERSION_V2)
 
 # Bounded structural guard, not universal secret detection. Identifiers use canonical lowercase
 # grammar and metadata is typed/allowlisted; this canary makes a sensitive-value rejection
@@ -64,6 +67,13 @@ class ActorResolution(StrEnum):
     UNRESOLVED = "unresolved"
 
 
+class ActorRole(StrEnum):
+    """Versioned attribution role. Not a permission; it only names an actor's operation role."""
+
+    INITIATOR = "initiator"
+    EXECUTOR = "executor"
+
+
 class DeliveryState(StrEnum):
     PENDING = "pending"
     CLAIMED = "claimed"
@@ -102,6 +112,158 @@ class RedactedMetadata:
         for value in (self.attempt_id, self.destination_id):
             if value is not None:
                 identifier(value)
+
+
+@dataclass(frozen=True, slots=True)
+class AuditActor:
+    """One attributed actor in the versioned dual-actor representation."""
+
+    role: ActorRole
+    principal: PrincipalReference
+    resolution: ActorResolution
+
+    def __post_init__(self) -> None:
+        if (
+            not isinstance(self.role, ActorRole)
+            or not isinstance(self.principal, PrincipalReference)
+            or not isinstance(self.resolution, ActorResolution)
+        ):
+            raise InvalidValue("invalid-audit-actor")
+        self.principal.__post_init__()
+        # Partially resolved or unresolved actors are not representable as a dual actor.
+        # Unresolved authentication continues to use the historical single-actor exception.
+        if self.resolution is not ActorResolution.AUTHENTICATED:
+            raise InvalidValue("audit-actor-requires-authenticated-resolution")
+
+
+@dataclass(frozen=True, slots=True)
+class DualActorAuditEvent:
+    """Versioned (v1alpha2) immutable audit fact with independent initiating and executing actors.
+
+    The mandatory dual-actor shape is reserved for operations whose real semantics include both
+    actors, such as workload-mediated human operations. Direct human operations and independently
+    initiated single-actor operations continue to use the historical v1alpha1 representation.
+    """
+
+    audit_event_id: str
+    event_type: EventType
+    occurred_at: datetime
+    scope: Scope
+    action: str
+    outcome: Outcome
+    reason_code: str
+    request_id: str
+    correlation_id: str
+    classification: str
+    initiator: AuditActor
+    executor: AuditActor
+    resource: AuditResource | None = None
+    execution_id: str | None = None
+    policy_decision_id: str | None = None
+    redacted_metadata: RedactedMetadata = RedactedMetadata()
+    schema_version: str = SCHEMA_VERSION_V2
+
+    def __post_init__(self) -> None:
+        if self.schema_version != SCHEMA_VERSION_V2:
+            raise InvalidValue("unsupported-audit-schema")
+        identifier(self.audit_event_id)
+        if not isinstance(self.event_type, EventType) or not isinstance(self.outcome, Outcome):
+            raise InvalidValue("invalid-audit-enumeration")
+        if not isinstance(self.scope, Scope):
+            raise InvalidValue("invalid-audit-field")
+        _utc(self.occurred_at)
+        for field in (
+            self.action,
+            self.reason_code,
+            self.request_id,
+            self.correlation_id,
+            self.classification,
+        ):
+            identifier(field)
+        for optional_field in (self.execution_id, self.policy_decision_id):
+            if optional_field is not None:
+                identifier(optional_field)
+        if self.resource is not None and not isinstance(self.resource, AuditResource):
+            raise InvalidValue("invalid-resource")
+        if not isinstance(self.redacted_metadata, RedactedMetadata):
+            raise InvalidValue("invalid-redacted-metadata")
+        self.redacted_metadata.__post_init__()
+        # Dual-actor attribution: both roles are required, distinct, and authenticated.
+        if self.initiator.role is not ActorRole.INITIATOR:
+            raise InvalidValue("initiator-role-required")
+        if self.executor.role is not ActorRole.EXECUTOR:
+            raise InvalidValue("executor-role-required")
+        self.initiator.__post_init__()
+        self.executor.__post_init__()
+        if self.initiator.principal.principal_id == self.executor.principal.principal_id:
+            raise InvalidValue("audit-actors-must-be-distinct")
+        # Scope: organization or workspace within its owning organization; never platform,
+        # never a missing organization, never a workspace without a workspace identity.
+        if self.scope.kind not in ("organization", "workspace"):
+            raise InvalidValue("unsupported-dual-actor-audit-scope")
+        if self.scope.organization_id is None:
+            raise InvalidValue("audit-scope-requires-organization")
+        if self.scope.kind == "workspace" and self.scope.workspace_id is None:
+            raise InvalidValue("workspace-audit-requires-workspace")
+        if self.scope.kind == "organization" and self.scope.workspace_id is not None:
+            raise InvalidValue("organization-audit-forbids-workspace")
+        # Sensitive-material guard across every free-text field.
+        for free_text in (
+            self.action,
+            self.reason_code,
+            self.classification,
+            self.resource.kind if self.resource else None,
+        ):
+            _no_secret(free_text)
+
+
+def canonical_bytes_v2(event: DualActorAuditEvent) -> bytes:
+    """Deterministic v1alpha2 serialization for the integrity digest, not a wire encoding."""
+    event.__post_init__()
+    parts = [
+        event.schema_version,
+        event.audit_event_id,
+        event.event_type.value,
+        event.occurred_at.isoformat(),
+        event.scope.kind,
+        event.scope.organization_id.value if event.scope.organization_id else "",
+        event.scope.workspace_id.value if event.scope.workspace_id else "",
+        event.action,
+        event.outcome.value,
+        event.reason_code,
+        event.request_id,
+        event.correlation_id,
+        event.classification,
+        event.initiator.role.value,
+        event.initiator.principal.principal_id,
+        event.initiator.principal.principal_type.value,
+        event.initiator.resolution.value,
+        event.executor.role.value,
+        event.executor.principal.principal_id,
+        event.executor.principal.principal_type.value,
+        event.executor.resolution.value,
+    ]
+    if event.resource is not None:
+        parts += [
+            event.resource.resource_id,
+            event.resource.kind,
+            event.resource.revision or "",
+        ]
+    else:
+        parts += ["", "", ""]
+    parts += [
+        event.execution_id or "",
+        event.policy_decision_id or "",
+        ",".join(event.redacted_metadata.changed_field_names),
+        event.redacted_metadata.attempt_id or "",
+        event.redacted_metadata.destination_id or "",
+    ]
+    return "\x1f".join(parts).encode("utf-8")
+
+
+def compute_digest_v2(event: DualActorAuditEvent) -> str:
+    """Plain SHA-256 digest for the versioned representation; same trust model as v1alpha1."""
+    return hashlib.sha256(canonical_bytes_v2(event)).hexdigest()
 
 
 def _utc(value: datetime) -> None:
@@ -233,17 +395,38 @@ def compute_digest(event: AuditEvent) -> str:
     return hashlib.sha256(canonical_bytes(event)).hexdigest()
 
 
+VersionedAuditEvent = AuditEvent | DualActorAuditEvent
+
+
+def versioned_canonical_bytes(event: VersionedAuditEvent) -> bytes:
+    """Dispatch without ever rewriting historical v1alpha1 bytes."""
+    if isinstance(event, DualActorAuditEvent):
+        return canonical_bytes_v2(event)
+    return canonical_bytes(event)
+
+
+def versioned_compute_digest(event: VersionedAuditEvent) -> str:
+    """Digest dispatch. Historical v1alpha1 digests remain exactly equal to compute_digest."""
+    if isinstance(event, DualActorAuditEvent):
+        return compute_digest_v2(event)
+    return compute_digest(event)
+
+
 @dataclass(frozen=True, slots=True)
 class AuditRecord:
-    """Immutable accepted audit fact plus source-local sequence and integrity digest."""
+    """Immutable accepted audit fact plus source-local sequence and integrity digest.
 
-    event: AuditEvent
+    The event may be the historical v1alpha1 representation or the versioned v1alpha2 dual-actor
+    representation. Digests are computed by version; historical v1alpha1 digests never change.
+    """
+
+    event: VersionedAuditEvent
     sequence: int
     previous_digest: str | None
     integrity_digest: str
 
     def __post_init__(self) -> None:
-        if not isinstance(self.event, AuditEvent):
+        if not isinstance(self.event, AuditEvent | DualActorAuditEvent):
             raise InvalidValue("invalid-audit-record")
         self.event.__post_init__()
         if type(self.sequence) is not int or self.sequence < 1:
@@ -252,14 +435,16 @@ class AuditRecord:
             isinstance(self.previous_digest, str) and len(self.previous_digest) == 64
         ):
             raise InvalidValue("invalid-audit-chain")
-        if self.integrity_digest != compute_digest(self.event):
+        if self.integrity_digest != versioned_compute_digest(self.event):
             raise InvalidValue("audit-integrity-mismatch")
         if self.previous_digest == self.integrity_digest:
             raise InvalidValue("self-referential-audit-chain")
 
 
-def chain_record(event: AuditEvent, sequence: int, previous_digest: str | None) -> AuditRecord:
-    return AuditRecord(event, sequence, previous_digest, compute_digest(event))
+def chain_record(
+    event: VersionedAuditEvent, sequence: int, previous_digest: str | None
+) -> AuditRecord:
+    return AuditRecord(event, sequence, previous_digest, versioned_compute_digest(event))
 
 
 @dataclass(frozen=True, slots=True)

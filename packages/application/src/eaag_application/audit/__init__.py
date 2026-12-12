@@ -2,6 +2,7 @@
 
 from eaag_application.audit.isolation import IntegrityIsolationReport, IntegrityIsolationService
 from eaag_application.audit.ports import (
+    AdmissionStatus,
     AuditClock,
     AuditIntegrityVerifier,
     AuditIntentWriter,
@@ -9,11 +10,7 @@ from eaag_application.audit.ports import (
     AuditPartitionReader,
     AuditReferences,
     AuditTransport,
-)
-from eaag_application.audit.scoped_delivery import (
-    ScopedDeliveryReport,
-    ScopedIntegrityDeliveryWorker,
-    ScopedRunOutcome,
+    VersionedAuditAdmission,
 )
 from eaag_application.audit.scoped_delivery import (
     ScopedDeliveryReport,
@@ -28,6 +25,8 @@ from eaag_application.audit.service import (
 )
 
 __all__ = [
+    "AdmissionStatus",
+    "VersionedAuditAdmission",
     "AuditClock",
     "AuditIntentWriter",
     "AuditIntegrityVerifier",

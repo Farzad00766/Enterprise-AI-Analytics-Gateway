@@ -1,0 +1,109 @@
+{
+  "scope": "restricted read-only Git archive replay; no historical extraction directory available",
+  "priorReportSha256": "f378c5ac4501b8efae25537de31f93f3333476dcc6e9414c61d81c6764d7dd67",
+  "paths": {
+    "infrastructure/database/migrations/versions/s064_001_audit_integrity.py": {
+      "published": "e256311b4ec0bda9a27832c6830b7f077a2fa81b0f7abd4423f8454de92e8d1f",
+      "archive": "21a2566943ace21efb38659b25b8ea19faf59f97ce1200436e3b1aa30ed91969",
+      "archiveCrlf": 29,
+      "normalizedIdentical": true
+    },
+    "packages/application/src/eaag_application/audit/__init__.py": {
+      "published": "98de252c47b15f817435c043688b4fda52bf39c29b121f96b0fde385d2bc8b96",
+      "archive": "e126c5ebcb01b7a511a42c1bc7df72f99ab9dc50b955abd05df161ba0e6c5089",
+      "archiveCrlf": 50,
+      "normalizedIdentical": true
+    },
+    "packages/application/src/eaag_application/audit/isolation.py": {
+      "published": "5a5b8610fb11d72cc457127b591f032e03ea8e99bdabbaf8ed08bfb3e5701460",
+      "archive": "6850fde0015ba17be7bed43da38eaacc9b066ff6118653942fbef71a08ee0df8",
+      "archiveCrlf": 81,
+      "normalizedIdentical": true
+    },
+    "packages/application/src/eaag_application/audit/ports.py": {
+      "published": "4a7413c89763ad20c2b2a3d7a28191e2a0146f9b6ffbf0997bd34070984563bc",
+      "archive": "9a00a41dafdee1f3098f974192f1e2f66e3f155b610ab603b01d2cc0f9d3cddc",
+      "archiveCrlf": 212,
+      "normalizedIdentical": true
+    },
+    "packages/application/src/eaag_application/audit/scoped_delivery.py": {
+      "published": "02b94ac617958ab7be6afb03a857b54e174d071637f66ed55f1d197b5bef3eb1",
+      "archive": "ac809220668f72eab2b44b2c487a527170d839f8126854580aeebb345f613121",
+      "archiveCrlf": 123,
+      "normalizedIdentical": true
+    },
+    "packages/persistence/src/eaag_persistence/audit_history.py": {
+      "published": "f1a559a93e28f7f2741e5ccb6a99c20e58dae65a2c12d7e3cfdedeab9f33cd90",
+      "archive": "c189d91dfcb616b0fd0d96e6467698c1e6dcb263f8c25e92ef1fac51096c986e",
+      "archiveCrlf": 119,
+      "normalizedIdentical": true
+    },
+    "packages/persistence/src/eaag_persistence/audit_integrity.py": {
+      "published": "89589173e484d835b3b60c090bd82090869b6d65392e1e5f436e8c21173f6016",
+      "archive": "5e98f66afb91f3e0f2e00bcf36ffb0869e185904bf2518735038f37c63110554",
+      "archiveCrlf": 213,
+      "normalizedIdentical": true
+    },
+    "packages/persistence/src/eaag_persistence/audit_reconstruction.py": {
+      "published": "58f865d10ed3917b9f5adba1dca3ad22075b269ed196aa0b43a9cbe83e8ab1c2",
+      "archive": "7d96d7fbfe0d5037a17c00c4722b6c167f80692316655148b479087f62a83e77",
+      "archiveCrlf": 299,
+      "normalizedIdentical": true
+    },
+    "tests/audit/test_audit_integrity_barrier.py": {
+      "published": "1aeea37d8e97d7c3bf851e810bcafdf92b5e43a79029b8070597e8388df045fa",
+      "archive": "954f6242e92737f28cae7bc2a28d86aaadd5526275b84cc59d9b939fd3fb5d05",
+      "archiveCrlf": 268,
+      "normalizedIdentical": true
+    },
+    "tests/audit/test_audit_integrity_gate_adapter.py": {
+      "published": "11ef9378208537e826da4ab44a1a531e95851e292e5a13b1f8fe741bf79ac52b",
+      "archive": "f2138bbf5b883656c3941ba717a3d68ef8dcf2e5e2b52509c85cd3cf206bdfba",
+      "archiveCrlf": 98,
+      "normalizedIdentical": true
+    },
+    "tests/audit/test_audit_integrity_hardening.py": {
+      "published": "fa4c62a942f09d8a651b01ab53af6956d17330e011470aa08030921467681125",
+      "archive": "f145c828a798a1231c2c2869a666523358c6b3f04a78cf71db781d9f2e16e05b",
+      "archiveCrlf": 181,
+      "normalizedIdentical": true
+    },
+    "tests/audit/test_audit_integrity_live_harness.py": {
+      "published": "eb8365fc516daa7026cb77e73c56e804ff2514668e10a821b99630c0026e1768",
+      "archive": "11d1353314f1f34a63964824f66227ab94da4f0125c0a5fd7e9cfd9f35e6b0a8",
+      "archiveCrlf": 157,
+      "normalizedIdentical": true
+    },
+    "tests/audit/test_audit_integrity_migration.py": {
+      "published": "ff266bcc448c7aa4b982fc947f3034823a375cba85df756b238c515e7c88741f",
+      "archive": "b29339742cdac2dd078d547423c14ec2455cb9c10530abdbb64a51b71b276384",
+      "archiveCrlf": 84,
+      "normalizedIdentical": true
+    },
+    "tests/audit/test_audit_integrity_prior_evidence.py": {
+      "published": "bac563d42962180642e2661c3d262efe067aafd78d86e86f89a7e01a305b06cc",
+      "archive": "5117112d8e02ed94b5700803c389f174a5ff60b1ee2705002f366caa3a6148f6",
+      "archiveCrlf": 78,
+      "normalizedIdentical": true
+    },
+    "tests/integration/audit/test_audit_integrity_postgresql.py": {
+      "published": "01313ca6db08e0f5a5893f7486f183fe3175f9e800377f3e6c120c05d0a912e9",
+      "archive": "8436642be74ab3fa5349a0e92087ec67a422ac8333f7b35b7dab26f8e8ccbbb0",
+      "archiveCrlf": 645,
+      "normalizedIdentical": true
+    },
+    "tests/integration/audit/test_audit_postgresql.py": {
+      "published": "0b694eb389bf46e273db6254ff25ee61ffacc181b501b3d67321f0e43a9ce5da",
+      "archive": "f7aca31ce07b5f344ec51806c71c5d0f0f9c9abc2cc67b960cbc35f87fdac4d6",
+      "archiveCrlf": 604,
+      "normalizedIdentical": true
+    },
+    "tests/integration/audit_lease/test_audit_lease_postgresql.py": {
+      "published": "75339af570aa14d6146310386ecf9c98af360dd717d9e6bf7c80f172bf90df15",
+      "archive": "e58dfcd4ed27aaf3357a374965ba71da5a0e1b08760e48c61f751980f44a15af",
+      "archiveCrlf": 248,
+      "normalizedIdentical": true
+    }
+  },
+  "exitCode": 0
+}

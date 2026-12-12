@@ -13,7 +13,6 @@ from eaag_application.audit.ports import (
 )
 from eaag_domain.audit import DeliveryState
 from eaag_domain.errors import AuthorizationDenied, DependencyUnavailable, InvalidValue
-from eaag_domain.governance import Scope
 from eaag_domain.values import OrganizationId, identifier
 from sqlalchemy import Connection, text
 
@@ -171,7 +170,7 @@ class PostgresIntegrityDeliveryStore(ScopedIntegrityDeliveryStore):
         if not isinstance(claim, VerifiedDeliveryClaim):
             raise InvalidValue("Typed verified audit claim required")
         claim.__post_init__()
-        if claim.record.event.scope != Scope("organization", self.organization_id):
+        if claim.record.event.scope.organization_id != self.organization_id:
             raise AuthorizationDenied("Foreign audit delivery claim")
         fault: HistoryFault | None = None
         with self.store.transaction(self.store.delivery, "eaag_s06_dispatch") as connection:

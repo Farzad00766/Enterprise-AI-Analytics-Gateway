@@ -3,7 +3,14 @@
 from dataclasses import dataclass
 from datetime import timedelta
 
-from eaag_domain.audit import AuditEvent, AuditOutboxEntry, AuditRecord, compute_digest
+from eaag_domain.audit import (
+    AuditEvent,
+    AuditOutboxEntry,
+    AuditRecord,
+    DualActorAuditEvent,
+    VersionedAuditEvent,
+    versioned_compute_digest,
+)
 from eaag_domain.errors import DependencyUnavailable, InvalidValue
 
 from eaag_application.audit.ports import (
@@ -37,9 +44,9 @@ class IntegrityVerifier:
 
     def verify(self, record: AuditRecord) -> bool:
         try:
-            return isinstance(record, AuditRecord) and record.integrity_digest == compute_digest(
-                record.event
-            )
+            return isinstance(
+                record, AuditRecord
+            ) and record.integrity_digest == versioned_compute_digest(record.event)
         except (InvalidValue, AttributeError):
             return False
 
@@ -64,6 +71,13 @@ class AuditService:
         # Capacity reservation and duplicate recognition belong inside the writer's atomic
         # append boundary. A separate preflight would reject an identical retry at saturation.
         return self.writer.append_intent(event)
+
+    def append_versioned_intent(self, event: VersionedAuditEvent) -> AuditRecord:
+        """Validate and durably append a versioned (v1alpha1 or v1alpha2) mandatory intent."""
+        if not isinstance(event, AuditEvent | DualActorAuditEvent):
+            raise InvalidValue("typed-audit-event-required")
+        event.__post_init__()
+        return self.writer.append_versioned_intent(event)
 
     def committed(self, audit_event_id: str) -> AuditRecord | None:
         return self.reader.committed(audit_event_id)

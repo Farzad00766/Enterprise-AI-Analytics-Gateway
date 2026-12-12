@@ -2,6 +2,12 @@
 
 Independent, on-premise-first infrastructure for governed enterprise analytics. Oracle AI, BI platforms and external agents are optional consumers, not core dependencies.
 
+**Current engineering acceptance.** Slice 07.2, through Slice 07.2.7
+Candidate02, has bounded Architecture Owner acceptance. Repository publication
+is pending. Gate A remains Blocked and Production Runtime remains Disabled.
+[Acceptance record](docs/13-development/slice-07-2-final-engineering-acceptance.md) ·
+[Publication readiness](docs/13-development/slice-07-2-publication-readiness.md)
+
 **Status: engineering foundation plus isolated implementation slices.** Organization/Workspace
 domain code and synthetic application tests exist (Slice 01). Slice 02 adds candidate PostgreSQL
 adapters, migration/RLS definitions and opt-in integration tests; all 31 database tests passed

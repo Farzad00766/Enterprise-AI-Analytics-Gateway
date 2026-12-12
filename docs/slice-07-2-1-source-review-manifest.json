@@ -1,0 +1,306 @@
+{
+  "slice": "07.2.1",
+  "validationInventory": {
+    "path": "docs/slice-07-2-1-validation-inventory.json",
+    "sha256": "ae4f996ec660fed97627af105851573ddbebe4d5a7487ddb419f10a53507d8cf"
+  },
+  "reviewPackageFiles": {
+    "docs/06-contracts/audit-event.md": {
+      "sha256": "1f936ff50c431ef7781acf23cec947538b229cbd6bbdd742520fb7db94f43e34",
+      "gitState": "modified",
+      "slice0721State": "modified"
+    },
+    "docs/06-contracts/schema-inventory.md": {
+      "sha256": "9b6d3cd2351b65ac1090133219b0247698677607f048f7341ef40a234bcf3b57",
+      "gitState": "modified",
+      "slice0721State": "modified"
+    },
+    "docs/13-development/phase-01-slice-07-2-1-report.md": {
+      "sha256": "75629b52b63067ebbc8aca0f1314f3ff659a4e1d45c4359a8829b41fbb34cb5e",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "docs/13-development/slice-07-2-1-migration-and-privileges.md": {
+      "sha256": "e377f916fbc586a75c8c51508a9c6d094a0d5e647985ce0f53aab3d1a6e7bca9",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "docs/13-development/slice-07-2-1-postgresql-handoff.md": {
+      "sha256": "7f9ad4a988bbef59a785a43950d0a450a70a61dc4eb1025a534bcaf906850b9d",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "docs/13-development/slice-07-2-1-threat-delta.md": {
+      "sha256": "ed34ad74d8cb6c67cfaf3d118be0349d4f4881495db95f14e97826c3044d6348",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "docs/slice-07-2-1-archive-reconciliation.json": {
+      "sha256": "710a652682a162412d9ee6eee5d9939e61a3f1a4d1e5b849d0071b7804e03a84",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "docs/slice-07-2-1-foundation-candidate01-companion.json": {
+      "sha256": "fc3582c3ed97e6604eb7b2bc6d306b6fba7b0acb87f616575b199560196545e3",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "docs/slice-07-2-1-foundation-candidate01.json": {
+      "sha256": "2322369c9faf3995e4690e1655ea1a3f8e4e220b4dc685f59f357039351ec11c",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "docs/slice-07-2-1-foundation-candidate02-companion.json": {
+      "sha256": "6bd1b7b5db34a3bb86671a91a780d85912b8d97ef26903426e56e01f3690cafe",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "docs/slice-07-2-1-foundation-candidate02.json": {
+      "sha256": "041c99ba49ac4a3625bf3bd182682e23ba3db985a1bb53f6543ac18178a36577",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "docs/slice-07-2-1-foundation-closeout01-companion.json": {
+      "sha256": "65407712fd527169dc930c0145cd8da5061657fecd5ce9d89ce5e257aee7b915",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "docs/slice-07-2-1-foundation-closeout01.json": {
+      "sha256": "d358a607832edaafdc835c64af7702a6adbeaf16e8978263824333a1fc6a0786",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "docs/slice-07-2-1-offline-candidate01-companion.json": {
+      "sha256": "1b4b3165c4e25cb807496c931d5864dedab70492717a0ebca730f8848713c285",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "docs/slice-07-2-1-offline-candidate01.json": {
+      "sha256": "911e3d779b8e31b5c07f085726071aa44f0e08d8ef850a1e1938fa1fd3a10113",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "docs/slice-07-2-1-offline-candidate02-companion.json": {
+      "sha256": "51af8916f0193475c6e89bd0561e46d556dee16c18682dc226032cc7298bba95",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "docs/slice-07-2-1-offline-candidate02.json": {
+      "sha256": "d43fdfd1a4611851bf17dd6dc03f66bb70657a2fbbc63fd9bc237495d84d8256",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "docs/slice-07-2-1-offline-first01-companion.json": {
+      "sha256": "09fd90ebcddc5b1f32a60c59fde41cc5d93b01ae33f9d6ee6f2d7b2aa54adca4",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "docs/slice-07-2-1-offline-first01.json": {
+      "sha256": "2646c3d96934b16e2bd4751d7003f35ad945a1b356b5c3361e1be5a90da26e57",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "docs/slice-07-2-1-offline-second01-companion.json": {
+      "sha256": "8acac8fa1532075a5647b5809d134e9a08169432cd481cb10a1136def10d65b1",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "docs/slice-07-2-1-offline-second01.json": {
+      "sha256": "dfe4e977808fbc9c61042fd2f388442670b49e37f816452710ac3d7f43a1a9a9",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "docs/slice-07-2-1-prechange.json": {
+      "sha256": "a84dc8a462a1b3270076364651bfc4d8b0d0b06e4c7bf2319dde370da8456b9d",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "docs/slice-07-2-1-quality-candidate01.json": {
+      "sha256": "d3bb93aa72460e3a5b48b4af80abc943255b87c68467736e19379e73a85b64cf",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "docs/slice-07-2-1-quality-candidate02.json": {
+      "sha256": "ffa7616d880e4e431d5781316ebacb16a53e2c4095ce8c9490060b8e373b613b",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "examples/platform/AuditEvent-v1alpha2-invalid-role.json": {
+      "sha256": "2830dbbbf81607bc6ed3847222f0d99f7db7d9cbea6d32a414de774e816325b4",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "examples/platform/AuditEvent-v1alpha2-invalid-scope.json": {
+      "sha256": "34e2b64fe1cb53ccd4e6e371c61e1eee568388c9910ef6e1f7bd0a450b78ffb0",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "examples/platform/AuditEvent-v1alpha2-legacy-version.json": {
+      "sha256": "39b8a8afc2ab11871d2ccfe9332f239ce7036da060e21f92c41e6815097a8fc7",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "examples/platform/AuditEvent-v1alpha2-missing-actor.json": {
+      "sha256": "572c20a6ea57889e69f9ca3cc6c675169ed82354c407e98fe7538d85e49094fb",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "examples/platform/AuditEvent-v1alpha2-organization.json": {
+      "sha256": "78d2340f7afd0b11af35da351f75df23562904252202e31fb4f07dd08e17e3d3",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "examples/platform/AuditEvent-v1alpha2-workspace.json": {
+      "sha256": "ef058a106a0d35a5d1b62aec65ed7b7868ca20ebaffa9fd4727354b9aa35e1b6",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "examples/schema-map.json": {
+      "sha256": "1610cd29da59065737d272196f5bdd054c5e7a6c9495c5e6f0a0062d21148a14",
+      "gitState": "modified",
+      "slice0721State": "modified"
+    },
+    "infrastructure/database/migrations/versions/s072_001_audit_attribution.py": {
+      "sha256": "7bc05ed8719065bf3954905bd391e83ea54705dfc99c419616313860c505218f",
+      "gitState": "untracked",
+      "slice0721State": "unchanged-immediate"
+    },
+    "infrastructure/database/migrations/versions/s072_001_audit_attribution.sql": {
+      "sha256": "89f2abde3086ba95d8cef5ca76a1661ce8843c7d2601a6cb1964f948b80903f2",
+      "gitState": "untracked",
+      "slice0721State": "modified"
+    },
+    "packages/application/src/eaag_application/audit/__init__.py": {
+      "sha256": "4f47554a359115a293b8187aff054cb5bf2efd40754c552c581c5a32415a7957",
+      "gitState": "modified",
+      "slice0721State": "modified"
+    },
+    "packages/application/src/eaag_application/audit/ports.py": {
+      "sha256": "2f6aec44d9000c52c49394f4d7c0563a231f9b0a840256a7d082dce13b234432",
+      "gitState": "modified",
+      "slice0721State": "modified"
+    },
+    "packages/application/src/eaag_application/audit/scoped_delivery.py": {
+      "sha256": "a00b97e8047eb630e78cbb2b645589ff982de6c41c50819c2c41d4f0620ff37a",
+      "gitState": "modified",
+      "slice0721State": "modified"
+    },
+    "packages/application/src/eaag_application/policy/service.py": {
+      "sha256": "6501fe9a6cbff701e8e62a7d12a9f4f2787a2ebe7e884c774a5db7200a28bfc5",
+      "gitState": "modified",
+      "slice0721State": "modified"
+    },
+    "packages/application/src/eaag_application/secrets/ports.py": {
+      "sha256": "ac4506447edb019174ce7489a52e574f26e59cb5465c3e92db934c8f9e041fbf",
+      "gitState": "untracked",
+      "slice0721State": "modified"
+    },
+    "packages/application/src/eaag_application/secrets/service.py": {
+      "sha256": "ec094caccddf8273cd065b86b6bed499da27e3c8f6cf4358ce3c2bcd9a88fdb7",
+      "gitState": "untracked",
+      "slice0721State": "modified"
+    },
+    "packages/application/src/eaag_application/testing/secret_policy.py": {
+      "sha256": "5a7c3939727b6860ae6136da0d5fff3b4c47f3f07ce7f9e0272afa252db46df8",
+      "gitState": "untracked",
+      "slice0721State": "modified"
+    },
+    "packages/application/src/eaag_application/testing/secrets.py": {
+      "sha256": "74ed9eba52176e109562bd98d589776497b62ee55fd66af8001cbe5e2dd45cc2",
+      "gitState": "untracked",
+      "slice0721State": "modified"
+    },
+    "packages/domain/src/eaag_domain/audit/__init__.py": {
+      "sha256": "f2bc5c233c88ed6c76cbec297ec8800dca35cdda52136bdd3964af59029d2014",
+      "gitState": "modified",
+      "slice0721State": "modified"
+    },
+    "packages/persistence/src/eaag_persistence/audit.py": {
+      "sha256": "9b86f2ff5f2e98820e96094aca0d9468965ffb56442523659dd17c5770364cf2",
+      "gitState": "modified",
+      "slice0721State": "modified"
+    },
+    "packages/persistence/src/eaag_persistence/audit_integrity.py": {
+      "sha256": "b912b0f588c23f70bf6c48d7167b59ac1657951be1b08ca2fc7f5bafa79e9b31",
+      "gitState": "modified",
+      "slice0721State": "modified"
+    },
+    "packages/persistence/src/eaag_persistence/audit_reconstruction.py": {
+      "sha256": "5605d813bb0767143eb7c01dfebaed6a329f7132a3376f42eaf70da2735dd8be",
+      "gitState": "modified",
+      "slice0721State": "modified"
+    },
+    "pyproject.toml": {
+      "sha256": "03d2d49dac2acd196807888f7444d99684c59bd4bc06f022a150ef0d0b7073e2",
+      "gitState": "modified",
+      "slice0721State": "modified"
+    },
+    "schemas/inventory.json": {
+      "sha256": "896f8b0fdbe6123c6ad709ae231e4f2aa49c5e86d0de9f6ed31b070069bbe9b4",
+      "gitState": "modified",
+      "slice0721State": "modified"
+    },
+    "schemas/platform/audit-event-v1alpha2.schema.json": {
+      "sha256": "a455bac9d07a0627d6ac001e133845cb890ed472cb4659b2d15cd30e47a14a22",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "scripts/run_slice0721_offline.py": {
+      "sha256": "17cb687cf206675d3873dd1243c65f4bed3738fff60e8ab21aa1ff3c7f88987f",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "scripts/run_slice072_handoff.py": {
+      "sha256": "175ca9cf77591ea0b056b3dfcaa5e7229b9d6d6bc44b9a781bfb3df08cfa006f",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "scripts/slice072_catalog.py": {
+      "sha256": "fd51793033ccdda610f4513cfc8bee2a39bcf5cc877343e972d477bdfc998288",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "tests/audit/test_audit_0721_hardening.py": {
+      "sha256": "3ecb146afb7a5d383c8daba6cc53f7f36f87d7590b06048a5cb50b41ccb791b2",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    },
+    "tests/contract/test_hardening_contracts.py": {
+      "sha256": "4be0b012da975bebd795b37d215b743ed6735046af0989811d298febf9a0e316",
+      "gitState": "modified",
+      "slice0721State": "modified"
+    },
+    "tests/integration/audit/test_audit_integrity_postgresql.py": {
+      "sha256": "ce796e4560fa1a48ef40216f9c965c28faf3bce93bced94e69dfa8159565d8e1",
+      "gitState": "modified",
+      "slice0721State": "modified"
+    },
+    "tests/integration/audit/test_audit_postgresql.py": {
+      "sha256": "f8f89ffdbb0eaec2518f4122a4c22e82da4199f7222a02bdd7cb49d2e6db24a8",
+      "gitState": "modified",
+      "slice0721State": "modified"
+    },
+    "tests/integration/audit_lease/test_audit_lease_postgresql.py": {
+      "sha256": "b803e1d1a7ea9caeabc1207023a0a9d1bf83222e9a0664b971fcd04bc1ceb966",
+      "gitState": "modified",
+      "slice0721State": "modified"
+    },
+    "tests/integration/secrets/test_secret_attribution_postgresql.py": {
+      "sha256": "0e59b73ced9ce71a3ae155ff0494c1ecac358d2e4e22c78780b470dfc6c0146f",
+      "gitState": "untracked",
+      "slice0721State": "modified"
+    },
+    "tests/secrets/test_secret_admission.py": {
+      "sha256": "54395bed936f531708ebcb238931abde71df7034b545cb0f3c8639dc4947edb5",
+      "gitState": "untracked",
+      "slice0721State": "modified"
+    },
+    "tests/secrets/test_slice072_handoff.py": {
+      "sha256": "29e90d92ba26b75ea470f62ce115d039a0058199764075193af0be5427da6b89",
+      "gitState": "untracked",
+      "slice0721State": "added"
+    }
+  },
+  "evidenceIncluded": "all newly published successful and failed attempts",
+  "preservedImmediateWorktreeFilesReferTo": "docs/slice-07-2-1-validation-inventory.json"
+}

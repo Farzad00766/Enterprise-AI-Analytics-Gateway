@@ -4,10 +4,25 @@ from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
 
-from eaag_domain.context import security_time
+from eaag_domain.context import FactOrigin, ResolvedTenantContext, security_time
 from eaag_domain.errors import AuthorizationDenied, InvalidValue
-from eaag_domain.governance import PERMISSIONS, Scope, permission
+from eaag_domain.governance import ISOLATED_SECRET_PERMISSIONS, PERMISSIONS, Scope, permission
+from eaag_domain.secrets import SecretBinding, WorkloadIdentity
 from eaag_domain.values import PrincipalReference, ResourceReference, identifier
+
+SECRET_ACTIONS = frozenset(entry.action for entry in ISOLATED_SECRET_PERMISSIONS)
+SECRET_RESOURCE_ATTRIBUTES = (
+    "secretId",
+    "providerId",
+    "secretVersion",
+    "purpose",
+    "audience",
+    "capability",
+    "targetId",
+    "targetRevision",
+    "targetKind",
+    "targetAction",
+)
 
 
 class Effect(StrEnum):
@@ -55,6 +70,11 @@ ATTRIBUTES = (
     Attribute("resource", "classification", "string", "Data Governance", "synthetic-resource"),
     Attribute("context", "consumerType", "string", "Composition", "fixed-isolated-request"),
     Attribute("context", "environmentId", "string", "Composition", "fixed-isolated-request"),
+    Attribute("subject", "workloadRevision", "integer", "Secret Management", "enrolled", True),
+    *(
+        Attribute("resource", path, "string", "Secret Management", "enrolled-target", True)
+        for path in SECRET_RESOURCE_ATTRIBUTES
+    ),
 )
 
 
@@ -223,8 +243,9 @@ def tenant_scope(scope: Scope) -> None:
         raise InvalidValue("unsupported-policy-scope")
 
 
-def action_permission(action: str, scope: Scope) -> str:
-    for item in PERMISSIONS:
+def action_permission(action: str, scope: Scope, *, isolated_secret: bool = False) -> str:
+    declarations = ISOLATED_SECRET_PERMISSIONS if isolated_secret else PERMISSIONS
+    for item in declarations:
         if item.action == action and item.scope_type == scope.kind:
             return item.permission_id
     raise InvalidValue("unsupported-action-mapping")
@@ -283,12 +304,14 @@ class PolicyDefinition:
     scope: Scope
     owner: PrincipalReference
     rules: tuple[Rule, ...]
+    isolated_secret: bool = False
 
     def __post_init__(self) -> None:
         identifier(self.policy_id)
         tenant_scope(self.scope)
         if (
             type(self.owner) is not PrincipalReference
+            or type(self.isolated_secret) is not bool
             or type(self.rules) is not tuple
             or not (1 <= len(self.rules) <= 32)
         ):
@@ -312,7 +335,7 @@ class PolicyDefinition:
                 for value in items:
                     identifier(value)
             for action in rule.actions:
-                action_permission(action, self.scope)
+                action_permission(action, self.scope, isolated_secret=self.isolated_secret)
             if type(rule.conditions) is not tuple or len(rule.conditions) > 256:
                 raise InvalidValue("invalid-conditions")
             for expression in rule.conditions:
@@ -376,6 +399,7 @@ class ResourceFacts:
     scope: Scope
     classification: str
     origin: str = "isolated-synthetic-resource"
+    secret_binding: SecretBinding | None = None
 
     def __post_init__(self) -> None:
         tenant_scope(self.scope)
@@ -385,6 +409,53 @@ class ResourceFacts:
         ):
             raise InvalidValue("unsupported-resource-origin")
         identifier(self.classification)
+        if self.secret_binding is not None and (
+            type(self.secret_binding) is not SecretBinding
+            or self.secret_binding.reference.scope != self.scope
+            or self.secret_binding.target != self.reference
+        ):
+            raise InvalidValue("invalid-credential-use-facts")
+
+
+@dataclass(frozen=True)
+class IsolatedSecretSubject:
+    """Verified authority plus explicit fixture grants, outside the durable role catalogue."""
+
+    evidence: ResolvedTenantContext | WorkloadIdentity
+    permissions: frozenset[str]
+
+    def __post_init__(self) -> None:
+        if type(self.evidence) is ResolvedTenantContext:
+            if self.evidence.origin is not FactOrigin.SYNTHETIC:
+                raise InvalidValue("Synthetic requester authority required")
+            possible = {"resource.read"}
+        elif type(self.evidence) is WorkloadIdentity:
+            possible = {"secret.use"}
+        else:
+            raise InvalidValue("Invalid secret subject evidence")
+        if type(self.permissions) is not frozenset or not self.permissions <= possible:
+            raise InvalidValue("Invalid isolated secret grants")
+
+    @property
+    def principal(self) -> PrincipalReference:
+        if isinstance(self.evidence, WorkloadIdentity):
+            return self.evidence.principal
+        return self.evidence.identity.principal
+
+    @property
+    def scope(self) -> Scope:
+        return self.evidence.scope
+
+    @property
+    def expires_at(self) -> datetime:
+        return self.evidence.expires_at
+
+    def require_current_time(self, now: datetime) -> None:
+        security_time(now)
+        self.evidence.require_current_time(now)
+
+
+PolicyContext = ResolvedTenantContext | IsolatedSecretSubject
 
 
 @dataclass(frozen=True)
@@ -395,6 +466,7 @@ class Invocation:
     scope: Scope
     resource: ResourceReference
     policies: tuple[ResourceReference, ...]
+    credential: SecretBinding | None = None
 
     def __post_init__(self) -> None:
         for value in (self.request_id, self.correlation_id, self.action):
@@ -409,6 +481,13 @@ class Invocation:
             raise InvalidValue("invalid-invocation")
         if len(set(self.policies)) != len(self.policies):
             raise InvalidValue("duplicate-policy-selection")
+        if self.credential is not None and (
+            type(self.credential) is not SecretBinding
+            or self.action not in SECRET_ACTIONS
+            or self.credential.target != self.resource
+            or self.credential.reference.scope != self.scope
+        ):
+            raise InvalidValue("invalid-credential-invocation")
 
 
 @dataclass(frozen=True)
@@ -754,7 +833,7 @@ class ActionDeclaration:
             if not any(
                 (p.action, p.scope_type, p.permission_id, p.owner)
                 == (self.action, self.scope_kind, self.permission_id, self.owner)
-                for p in PERMISSIONS
+                for p in (*PERMISSIONS, *ISOLATED_SECRET_PERMISSIONS)
             ):
                 raise InvalidValue("unapproved-action-mapping")
         elif self.action not in KNOWN_ANALYTICS_ACTIONS:
@@ -810,5 +889,14 @@ def existing_actions() -> ActionRegistry:
     return ActionRegistry(
         tuple(
             ActionDeclaration(p.action, p.scope_type, p.owner, p.permission_id) for p in PERMISSIONS
+        )
+    )
+
+
+def isolated_secret_actions() -> ActionRegistry:
+    return ActionRegistry(
+        tuple(
+            ActionDeclaration(p.action, p.scope_type, p.owner, p.permission_id)
+            for p in ISOLATED_SECRET_PERMISSIONS
         )
     )

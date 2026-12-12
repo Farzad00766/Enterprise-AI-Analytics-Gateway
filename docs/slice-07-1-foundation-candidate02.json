@@ -1,0 +1,127 @@
+{
+  "stage": "foundation",
+  "tag": "candidate02",
+  "command": [
+    "python",
+    "-B",
+    "scripts/run_slice071_offline.py",
+    "--stage",
+    "foundation",
+    "--tag",
+    "candidate02"
+  ],
+  "interpreter": ".venv-validation/Scripts/python.exe",
+  "python": "3.12.10",
+  "platform": "win32",
+  "tools": {
+    "ruff": "0.12.0",
+    "mypy": "1.16.1",
+    "jsonschema": "4.26.0",
+    "openapi-spec-validator": "0.7.2"
+  },
+  "postgresqlTestsExecuted": false,
+  "productionExecuted": false,
+  "immediateInventorySha256": "de1d2faef628b02ea54f38e31150d729e9a133826559de5ffd9ba96caf677edd",
+  "sources": {
+    "packages/application/src/eaag_application/policy/ports.py": "3161b8aaf97d117fc5e159677ff1b1bed5fbb291d79ab706fcc51ad68cc0f74d",
+    "packages/application/src/eaag_application/policy/service.py": "0849b574a57ba22945ee827f657d160d16ea869fab3b5db1999f2b2dd7a211ef",
+    "packages/application/src/eaag_application/secrets/__init__.py": "4a25ad499b25c640db2cbece6c469abed6f746a00ede6c244abbed901dde4105",
+    "packages/application/src/eaag_application/secrets/audit.py": "b7378f568869394de68e8307494cffc8013def9d40a54dbbb6cf26af49e69c51",
+    "packages/application/src/eaag_application/secrets/ports.py": "92e9f23c1384b02903a5a208fc585896936eed7153c69892895436735ccd4eef",
+    "packages/application/src/eaag_application/secrets/service.py": "a6f8c8329805e152b87db80fcd939d63abe95f6720ce2e2183fb8b1bcf93a111",
+    "packages/application/src/eaag_application/testing/secret_authority.py": "507aff1a245e615b7e03c07444112e89de1cc2f734ec6e07db975fec2cca8c80",
+    "packages/application/src/eaag_application/testing/secret_policy.py": "16584c68e69fe0d1d83ad8d0628d23ea8c674bfd426b6707ac4e0204e5d2a033",
+    "packages/application/src/eaag_application/testing/secrets.py": "0ff848cba927e06af2de352b716215b08e87dbbddfce3fb436560b6396d67322",
+    "packages/domain/src/eaag_domain/governance/__init__.py": "5836163b825ad5c7cd321a075816b7dcbb53503c795fbc78779c145b4d671e9d",
+    "packages/domain/src/eaag_domain/policy/__init__.py": "488f04d146751874c3d42affa81844673d2bbd6e1974acc40f837e6e029ee0ed",
+    "packages/domain/src/eaag_domain/secrets/__init__.py": "d54579a6313a6ccd6cf042e31ace39e6e604fb5d1dd27b29a66b2ab39ed64d06",
+    "packages/policy-engine/src/eaag_policy_engine/information.py": "e013478a7d0fc1b20ed5ea6c905112dc8e1c3f5ae26d39fb062aafd0baa84c7f",
+    "packages/policy-engine/src/eaag_policy_engine/reference.py": "92a84687d15ca989be524b7e824b31f0c8d62f0b8dd070dfa536e0c8c325c512",
+    "pyproject.toml": "05e78a6366f39bafdf285daf56ecab8157dc63e7be7110f481cd04136efb8825",
+    "scripts/run_slice071_handoff.py": "e82efe34b48295955a560bfbdb3918e721990432618c3069e49a554d15e4e724",
+    "scripts/run_slice071_offline.py": "c370a5e155bc72589ea738e2a185428754446bc3f210e96639cb996d8a342bb8",
+    "scripts/run_slice07_offline.py": "52b8eacc9169bde1f9ca1ed65fcca1a56f1bb26a6e9af9d12d21112ee5f771d6",
+    "scripts/slice071_quality.py": "bb04253c4cb37cc47e843681f17d1166ce2efca1165122e5ff56910bd988d36c",
+    "tests/integration/secrets/test_secret_audit_postgresql.py": "570f66c393fc19076c82eb9cd48b24ba309c91b1a08f5a44d74d890cd3fd8ed7",
+    "tests/secrets/test_secret_authority_integration.py": "b64560cbce9388a7adfaa0a35929a0f9ffd558b81f9d0178ae93b207aadc9f86",
+    "tests/secrets/test_secret_broker.py": "e971e2e1f890fa6e3452d0e4e204b2cb7d9b2665019e5541e83f2f1800185b2e",
+    "tests/secrets/test_secret_contracts.py": "668270b23fc3fdf8e6253d2ef6028449f6dfe61bfbea0b691ea78ef940d18e56",
+    "tests/secrets/test_secret_handoff_guards.py": "55e2f5833d02c0af8bbf9790fe268161f270ac14bc02f1dc4a33f677705ea6b1"
+  },
+  "sourceMappings": {
+    "packages/application/src/eaag_application/policy/ports.py": {
+      "published": "a00a23df965a8fb1d7fb757005ece3594ceb6126def6e9767708ab515280cd32",
+      "slice07": "a00a23df965a8fb1d7fb757005ece3594ceb6126def6e9767708ab515280cd32",
+      "slice071": "3161b8aaf97d117fc5e159677ff1b1bed5fbb291d79ab706fcc51ad68cc0f74d"
+    },
+    "packages/application/src/eaag_application/policy/service.py": {
+      "published": "bff0813cd4aef34f9bef9989730054f5c688511e21be83bb2fc1cd6312bdfef9",
+      "slice07": "bff0813cd4aef34f9bef9989730054f5c688511e21be83bb2fc1cd6312bdfef9",
+      "slice071": "0849b574a57ba22945ee827f657d160d16ea869fab3b5db1999f2b2dd7a211ef"
+    },
+    "packages/application/src/eaag_application/secrets/ports.py": {
+      "published": null,
+      "slice07": "0cf0230329a2ba71aebf86ef3e55d4c16e9f709f95b22a12c49575f766d65163",
+      "slice071": "92e9f23c1384b02903a5a208fc585896936eed7153c69892895436735ccd4eef"
+    },
+    "packages/application/src/eaag_application/secrets/service.py": {
+      "published": null,
+      "slice07": "8e7966f33d4de94c2fff6742d67eada397eedbe683022f52f9db8d2dfb2d328f",
+      "slice071": "a6f8c8329805e152b87db80fcd939d63abe95f6720ce2e2183fb8b1bcf93a111"
+    },
+    "packages/domain/src/eaag_domain/governance/__init__.py": {
+      "published": "94dfdcc5ddd651bf0e97eda3378dddd2c49c31ed996890dffa85b502ab545eda",
+      "slice07": "94dfdcc5ddd651bf0e97eda3378dddd2c49c31ed996890dffa85b502ab545eda",
+      "slice071": "5836163b825ad5c7cd321a075816b7dcbb53503c795fbc78779c145b4d671e9d"
+    },
+    "packages/domain/src/eaag_domain/policy/__init__.py": {
+      "published": "18304b8bf5e0032638923b495b63bd5bcf6557f3ba94e25ef527d7c506534c28",
+      "slice07": "18304b8bf5e0032638923b495b63bd5bcf6557f3ba94e25ef527d7c506534c28",
+      "slice071": "488f04d146751874c3d42affa81844673d2bbd6e1974acc40f837e6e029ee0ed"
+    },
+    "packages/domain/src/eaag_domain/secrets/__init__.py": {
+      "published": null,
+      "slice07": "a06a28a5bf877df21af5157b9968445bb9d9c9fcb2663af0df7df4ca2b4089d6",
+      "slice071": "d54579a6313a6ccd6cf042e31ace39e6e604fb5d1dd27b29a66b2ab39ed64d06"
+    },
+    "packages/policy-engine/src/eaag_policy_engine/information.py": {
+      "published": "dbcd3d9493159ade949222a0b8a61a2cd20a42e62be80843aaf8aa3591724547",
+      "slice07": "dbcd3d9493159ade949222a0b8a61a2cd20a42e62be80843aaf8aa3591724547",
+      "slice071": "e013478a7d0fc1b20ed5ea6c905112dc8e1c3f5ae26d39fb062aafd0baa84c7f"
+    },
+    "packages/policy-engine/src/eaag_policy_engine/reference.py": {
+      "published": "e2a60ac90e70669be56856b8d5ae6ef91fa6104d6966fe3e7d61524e03c3fd4d",
+      "slice07": "e2a60ac90e70669be56856b8d5ae6ef91fa6104d6966fe3e7d61524e03c3fd4d",
+      "slice071": "92a84687d15ca989be524b7e824b31f0c8d62f0b8dd070dfa536e0c8c325c512"
+    },
+    "pyproject.toml": {
+      "published": "a54048ff6e24d92d38a997e02763beacaefac7499b0f3db3fa517ed1da1c84e5",
+      "slice07": "ae3a6fec699c74f4b6eb8eb56f7c88da6985b029c51556243b3ecbcc9af8fe29",
+      "slice071": "05e78a6366f39bafdf285daf56ecab8157dc63e7be7110f481cd04136efb8825"
+    },
+    "tests/secrets/test_secret_broker.py": {
+      "published": null,
+      "slice07": "551b0c630f7bd287006a42b3c76ce602de38b813f2e1fe0779469e21a37f058a",
+      "slice071": "e971e2e1f890fa6e3452d0e4e204b2cb7d9b2665019e5541e83f2f1800185b2e"
+    },
+    "tests/secrets/test_secret_contracts.py": {
+      "published": null,
+      "slice07": "6eb4ebe52259acea46b0f4f780c29969900908cabbdb7b1a04ee0596f710e6fa",
+      "slice071": "668270b23fc3fdf8e6253d2ef6028449f6dfe61bfbea0b691ea78ef940d18e56"
+    }
+  },
+  "syntaxPassed": true,
+  "foundationCommand": [
+    "python",
+    "-B",
+    "scripts/validate_foundation.py",
+    "--require-jsonschema",
+    "--require-openapi",
+    "--output",
+    "docs/tmp7z34xxb2/foundation.tmp"
+  ],
+  "foundationExitCode": 0,
+  "passed": true,
+  "companionSha256": "a2a6c378940d0dba9a6ee481f5a9ddeacd06b25ae2a84a50f8470f2b664e939d",
+  "exitCode": 0
+}

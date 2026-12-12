@@ -1,6 +1,16 @@
 # Open Issues And Validation
 
-**Current Slice 06.4 status — AUD-ACCEPT-01 (2026-12-10):** Isolated Audit Foundation
+Slice07.2 [report](phase-01-slice-07-2-report.md): versioned v1alpha2 dual-actor Audit, authoritative
+Workspace scope, integrity-aware protected admission and fail-safe emergency revocation are
+implemented offline. The candidate `s072_001` migration is authored, not executed; six new owner-only
+PostgreSQL tests are authored, not run. VAL-013/017 and all other open issues remain Open;
+INT-R03 unresolved for production; Gate A Blocked; production Disabled.
+
+**Current Slice 07 status:** VAL-013 remains Open. The isolated candidate exposes policy vocabulary,
+workload authentication and durable Audit gaps. See the [decision register](slice-07-secret-decisions.md).
+VAL-017 and INT-R03 keep their existing dispositions.
+
+**Slice 06.4 closeout — AUD-ACCEPT-01 (2026-12-10):** Isolated Audit Foundation
 accepted for Slice 06 through 06.4 only. User-operated `s064_001` migration is committed;
 604/604 offline, 199/199 PostgreSQL and 803/803 combined tests passed, with all 803 exact
 identifiers retained. Final Capture/Repeat/Verify and 30/30 historical subset comparisons

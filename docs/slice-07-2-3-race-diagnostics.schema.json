@@ -1,0 +1,549 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Slice 07.2.3 Attribution race diagnostics",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "testIdentifier": {
+      "const": "test_secret_attribution_postgresql.SecretAttributionPostgresTests.test_committed_latch_wins_independent_protected_admission_race"
+    },
+    "events": {
+      "type": "array",
+      "maxItems": 48,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "boundary": {
+            "enum": [
+              "blocked-assertion",
+              "candidate-absence",
+              "dispatch",
+              "durable-latch",
+              "latch",
+              "observer",
+              "observer-query",
+              "poll",
+              "seed",
+              "submission",
+              "unrelated-scope",
+              "worker",
+              "worker-append",
+              "worker-readback",
+              "worker-result"
+            ]
+          },
+          "outcome": {
+            "enum": [
+              "completed",
+              "entered",
+              "error",
+              "timeout"
+            ]
+          },
+          "exception": {
+            "$ref": "#/$defs/exception"
+          }
+        },
+        "required": [
+          "boundary",
+          "outcome"
+        ]
+      }
+    },
+    "facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "exactBlockingRelationship": {
+          "type": "boolean"
+        },
+        "expectedAdvisoryLock": {
+          "type": "boolean"
+        },
+        "latchReasonMatches": {
+          "type": "boolean"
+        },
+        "participantsIdentified": {
+          "type": "boolean"
+        },
+        "waitVisible": {
+          "type": "boolean"
+        },
+        "legacyWaitObserved": {
+          "type": "boolean"
+        },
+        "exactBlockingObserved": {
+          "type": "boolean"
+        },
+        "advisoryKeyObserved": {
+          "type": "boolean"
+        },
+        "waitVisibleObserved": {
+          "type": "boolean"
+        },
+        "admissionStatus": {
+          "enum": [
+            "confirmed",
+            "integrity-blocked",
+            "not-committed",
+            "unconfirmed"
+          ]
+        },
+        "dispatchOutcome": {
+          "enum": [
+            "committed",
+            "rolled-back",
+            "unknown"
+          ]
+        },
+        "observationOutcome": {
+          "enum": [
+            "completed",
+            "timeout",
+            "query-error",
+            "exact-observation-rejected"
+          ]
+        },
+        "pollElapsedMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60000
+        }
+      },
+      "required": []
+    },
+    "samples": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "legacyWait": {
+            "type": "boolean"
+          },
+          "participantsIdentified": {
+            "type": "boolean"
+          },
+          "waitVisible": {
+            "type": "boolean"
+          },
+          "advisoryKey": {
+            "type": "boolean"
+          },
+          "exactBlocking": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "legacyWait",
+          "participantsIdentified",
+          "waitVisible",
+          "advisoryKey",
+          "exactBlocking"
+        ]
+      }
+    },
+    "sampleCount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4096
+    },
+    "exactWitness": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/witness"
+        }
+      ]
+    },
+    "terminalWitness": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/witness"
+        }
+      ]
+    },
+    "testErrors": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/testException"
+      }
+    }
+  },
+  "required": [
+    "testIdentifier",
+    "events",
+    "facts",
+    "samples",
+    "sampleCount",
+    "exactWitness",
+    "terminalWitness",
+    "testErrors"
+  ],
+  "$defs": {
+    "witness": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ordinal": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "legacyWait": {
+          "type": "boolean"
+        },
+        "participantsIdentified": {
+          "type": "boolean"
+        },
+        "waitVisible": {
+          "type": "boolean"
+        },
+        "advisoryKey": {
+          "type": "boolean"
+        },
+        "exactBlocking": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "ordinal",
+        "legacyWait",
+        "participantsIdentified",
+        "waitVisible",
+        "advisoryKey",
+        "exactBlocking"
+      ]
+    },
+    "exception": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "exceptionClass": {
+          "enum": [
+            "AssertionError",
+            "AuthorizationDenied",
+            "ConcurrencyConflict",
+            "DBAPIError",
+            "DependencyUnavailable",
+            "HarnessFailure",
+            "InvalidValue",
+            "InvariantViolation",
+            "KeyError",
+            "MissingReference",
+            "ObservationUnavailable",
+            "RuntimeError",
+            "SQLAlchemyError",
+            "ScopeMismatch",
+            "TimeoutError",
+            "TypeError",
+            "UnclassifiedException",
+            "ValueError"
+          ]
+        },
+        "productCategory": {
+          "enum": [
+            "concurrency-conflict",
+            "dependency-unavailable",
+            "eligibility-rejection",
+            "invalid-value",
+            "invariant-violation",
+            "missing-reference",
+            "scope-mismatch",
+            "unclassified-error"
+          ]
+        },
+        "category": {
+          "enum": [
+            "aborted-transaction",
+            "audit-capacity",
+            "concurrency-conflict",
+            "constraint-invariant",
+            "deadlock",
+            "dependency-unavailable",
+            "eligibility-rejection",
+            "exact-observation-unavailable",
+            "insufficient-privilege",
+            "invalid-value",
+            "invariant-violation",
+            "lock-unavailable",
+            "missing-reference",
+            "observation-timeout",
+            "query-cancelled",
+            "read-only-violation",
+            "reference-constraint",
+            "scope-mismatch",
+            "serialization-conflict",
+            "unclassified-error",
+            "undefined-function",
+            "unique-conflict",
+            "worker-result-timeout"
+          ]
+        },
+        "sqlstates": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "enum": [
+              "23503",
+              "23505",
+              "23514",
+              "25006",
+              "25P02",
+              "40001",
+              "40P01",
+              "42501",
+              "42883",
+              "53000",
+              "55P03",
+              "57014"
+            ]
+          }
+        },
+        "sourceFrames": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/sourceFrame"
+          }
+        }
+      },
+      "required": [
+        "exceptionClass",
+        "productCategory",
+        "category",
+        "sqlstates",
+        "sourceFrames"
+      ]
+    },
+    "testException": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "exceptionClass": {
+          "enum": [
+            "AssertionError",
+            "AuthorizationDenied",
+            "ConcurrencyConflict",
+            "DBAPIError",
+            "DependencyUnavailable",
+            "HarnessFailure",
+            "InvalidValue",
+            "InvariantViolation",
+            "KeyError",
+            "MissingReference",
+            "ObservationUnavailable",
+            "RuntimeError",
+            "SQLAlchemyError",
+            "ScopeMismatch",
+            "TimeoutError",
+            "TypeError",
+            "UnclassifiedException",
+            "ValueError"
+          ]
+        },
+        "productCategory": {
+          "enum": [
+            "concurrency-conflict",
+            "dependency-unavailable",
+            "eligibility-rejection",
+            "invalid-value",
+            "invariant-violation",
+            "missing-reference",
+            "scope-mismatch",
+            "unclassified-error"
+          ]
+        },
+        "category": {
+          "enum": [
+            "aborted-transaction",
+            "audit-capacity",
+            "concurrency-conflict",
+            "constraint-invariant",
+            "deadlock",
+            "dependency-unavailable",
+            "eligibility-rejection",
+            "exact-observation-unavailable",
+            "insufficient-privilege",
+            "invalid-value",
+            "invariant-violation",
+            "lock-unavailable",
+            "missing-reference",
+            "observation-timeout",
+            "query-cancelled",
+            "read-only-violation",
+            "reference-constraint",
+            "scope-mismatch",
+            "serialization-conflict",
+            "unclassified-error",
+            "undefined-function",
+            "unique-conflict",
+            "worker-result-timeout"
+          ]
+        },
+        "sqlstates": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "enum": [
+              "23503",
+              "23505",
+              "23514",
+              "25006",
+              "25P02",
+              "40001",
+              "40P01",
+              "42501",
+              "42883",
+              "53000",
+              "55P03",
+              "57014"
+            ]
+          }
+        },
+        "sourceFrames": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/sourceFrame"
+          }
+        },
+        "phase": {
+          "enum": [
+            "class-or-unobserved",
+            "class-setup",
+            "class-teardown",
+            "cleanup",
+            "setup",
+            "teardown",
+            "test"
+          ]
+        }
+      },
+      "required": [
+        "exceptionClass",
+        "productCategory",
+        "category",
+        "sqlstates",
+        "sourceFrames",
+        "phase"
+      ]
+    },
+    "sourceFrame": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "module": {
+              "const": "tests/integration/secrets/test_secret_attribution_postgresql.py"
+            },
+            "function": {
+              "enum": [
+                "append",
+                "readback",
+                "setUp",
+                "setUpClass",
+                "test_committed_latch_wins_independent_protected_admission_race",
+                "worker_transaction"
+              ]
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "module",
+            "function",
+            "line"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "module": {
+              "const": "scripts/slice0723_race.py"
+            },
+            "function": {
+              "enum": [
+                "check",
+                "dispatch_transaction",
+                "observe",
+                "run"
+              ]
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "module",
+            "function",
+            "line"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "module": {
+              "const": "packages/persistence/src/eaag_persistence/audit.py"
+            },
+            "function": {
+              "enum": [
+                "_append_v2",
+                "committed",
+                "transaction"
+              ]
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "module",
+            "function",
+            "line"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "module": {
+              "const": "packages/persistence/src/eaag_persistence/repositories.py"
+            },
+            "function": {
+              "enum": [
+                "_database",
+                "add",
+                "database_call"
+              ]
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "module",
+            "function",
+            "line"
+          ]
+        }
+      ]
+    }
+  }
+}

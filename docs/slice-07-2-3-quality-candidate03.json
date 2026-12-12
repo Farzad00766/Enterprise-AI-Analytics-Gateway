@@ -1,0 +1,20 @@
+{
+  "stage": "quality",
+  "tag": "candidate03",
+  "passed": false,
+  "command": [
+    "python",
+    "-B",
+    "scripts/run_slice0723_offline.py",
+    "--stage",
+    "quality",
+    "--tag",
+    "candidate03"
+  ],
+  "prechangeSha256": "949c1f12179eea6b988470aafd1fe393d9f1207d060ebd2ad8080c50f77d24be",
+  "postgresqlTestsExecuted": false,
+  "migrationExecuted": false,
+  "productionExecuted": false,
+  "failureCategory": "ValueError",
+  "exitCode": 1
+}

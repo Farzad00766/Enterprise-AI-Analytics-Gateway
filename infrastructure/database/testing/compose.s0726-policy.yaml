@@ -1,0 +1,25 @@
+name: eaag-s0726-policy
+services:
+  postgres:
+    image: postgres:17.7-bookworm
+    labels:
+      eaag.test-only: s0726-policy-isolated
+    environment:
+      POSTGRES_USER: eaag_s02_admin
+      POSTGRES_DB: eaag_slice02_test
+      POSTGRES_PASSWORD_FILE: /run/secrets/policy_admin
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    secrets: [policy_admin]
+    ports: ["127.0.0.1:55436:5432"]
+    volumes: [policy_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "eaag_s02_admin", "-d", "eaag_slice02_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  policy_data:
+    name: eaag-s0726-policy-data
+secrets:
+  policy_admin:
+    file: ${EAAG_S0726_ADMIN_FILE:?Set dedicated Policy fixture admin secret file}

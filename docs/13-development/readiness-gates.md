@@ -1,6 +1,15 @@
 # Phase-based architecture readiness gates
 
-**Current Slice 06.4 status — AUD-ACCEPT-01 (2026-12-10):** Isolated Audit Foundation
+Slice07.2 [report](phase-01-slice-07-2-report.md): offline implementation of dual-actor Audit,
+Workspace scope, protected admission and fail-safe revocation is complete; the `s072_001`
+candidate migration and six new PostgreSQL tests await separate owner authorization and execution.
+No VAL issue closes and no gate advances. P1-011/P1-012 Partial; Gate A Blocked; production Disabled.
+
+**Current Slice 07 status:** Isolated Secret Management is a partial implementation candidate.
+VAL-013 and VAL-017 remain Open. Gate A remains Blocked and Production Runtime remains Disabled.
+See the [Slice 07 report](phase-01-slice-07-report.md).
+
+**Slice 06.4 closeout — AUD-ACCEPT-01 (2026-12-10):** Isolated Audit Foundation
 accepted for Slice 06 through 06.4 only. User-operated `s064_001` migration is committed;
 604/604 offline, 199/199 PostgreSQL and 803/803 combined tests passed, with all 803 exact
 identifiers retained. Final Capture/Repeat/Verify and 30/30 historical subset comparisons

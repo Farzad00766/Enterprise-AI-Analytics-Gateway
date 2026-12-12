@@ -67,6 +67,13 @@ class AccessPostgresTests(unittest.TestCase):
             cls.addClassCleanup(engine.dispose)
 
     def setUp(self):
+        from slice0726_fixture import require_legacy_fixture
+
+        run = require_legacy_fixture(self.migrator, self._testMethodName)
+        suffix = self._testMethodName.replace("_", "-")
+        self.org = OrganizationId("access-" + run + "-" + suffix)
+        self.other = OrganizationId("foreign-" + run + "-" + suffix)
+        self.ws = WorkspaceId("ws-" + run + "-" + suffix)
         with self.migrator.begin() as connection:
             connection.execute(
                 text(
@@ -83,11 +90,6 @@ class AccessPostgresTests(unittest.TestCase):
 
         platform = TestDatabase(data["platform"], MARKER).engine()
         self.addCleanup(platform.dispose)
-        run = os.environ["EAAG_SLICE02_RUN_ID"]
-        suffix = self._testMethodName.replace("_", "-")
-        self.org = OrganizationId("access-" + run + "-" + suffix)
-        self.other = OrganizationId("foreign-" + run + "-" + suffix)
-        self.ws = WorkspaceId("ws-" + run + "-" + suffix)
         for org in (self.org, self.other):
             with PostgresUnitOfWork(
                 platform, OrganizationScope(org), platform_scope=PlatformScope()

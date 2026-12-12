@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/eaag/v1alpha2/platform/audit-event.schema.json",
+  "title": "Dual-actor Audit event",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "v1alpha2"
+    },
+    "auditEventId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+    },
+    "eventType": {
+      "enum": [
+        "authentication",
+        "authorization-denied",
+        "membership-change",
+        "role-assignment",
+        "policy-change",
+        "secret-access",
+        "resource-publish",
+        "discovery",
+        "query-execution",
+        "tool-execution",
+        "pipeline-execution",
+        "ai-exposure",
+        "bi-export",
+        "configuration-import",
+        "configuration-export",
+        "extension-install",
+        "organization-change",
+        "workspace-change",
+        "principal-change",
+        "secret-metadata-change",
+        "audit-read",
+        "resource-read",
+        "policy-preview"
+      ]
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "(?:Z|\\+00:00)$"
+    },
+    "scope": {
+      "$ref": "#/$defs/TenantScope"
+    },
+    "action": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+    },
+    "resource": {
+      "type": "object",
+      "properties": {
+        "resourceId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        }
+      },
+      "required": [
+        "resourceId",
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "outcome": {
+      "enum": [
+        "succeeded",
+        "denied",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "reasonCode": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+    },
+    "requestId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+    },
+    "correlationId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+    },
+    "executionId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+    },
+    "policyDecisionId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+    },
+    "classification": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+    },
+    "redactedMetadata": {
+      "type": "object",
+      "properties": {
+        "changedFieldNames": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "attemptId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        },
+        "destinationId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "initiator": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "const": "initiator"
+        },
+        "principal": {
+          "$ref": "#/$defs/PrincipalReference"
+        },
+        "resolution": {
+          "const": "authenticated"
+        }
+      },
+      "required": [
+        "role",
+        "principal",
+        "resolution"
+      ],
+      "additionalProperties": false
+    },
+    "executor": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "const": "executor"
+        },
+        "principal": {
+          "$ref": "#/$defs/PrincipalReference"
+        },
+        "resolution": {
+          "const": "authenticated"
+        }
+      },
+      "required": [
+        "role",
+        "principal",
+        "resolution"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "auditEventId",
+    "eventType",
+    "occurredAt",
+    "scope",
+    "action",
+    "outcome",
+    "reasonCode",
+    "requestId",
+    "correlationId",
+    "classification",
+    "redactedMetadata",
+    "initiator",
+    "executor"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "TenantScope": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "organization"
+            },
+            "organizationId": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+            }
+          },
+          "required": [
+            "type",
+            "organizationId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "workspace"
+            },
+            "organizationId": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+            },
+            "workspaceId": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]{0,127}$"
+            }
+          },
+          "required": [
+            "type",
+            "organizationId",
+            "workspaceId"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "PrincipalReference": {
+      "type": "object",
+      "properties": {
+        "principalId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,127}(?![\\s\\S])"
+        },
+        "principalType": {
+          "$ref": "#/$defs/PrincipalType"
+        }
+      },
+      "required": [
+        "principalId",
+        "principalType"
+      ],
+      "additionalProperties": false
+    },
+    "PrincipalType": {
+      "enum": [
+        "human-user",
+        "service-account",
+        "external-application",
+        "mcp-client",
+        "runtime-identity"
+      ]
+    }
+  }
+}

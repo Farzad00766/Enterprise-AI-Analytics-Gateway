@@ -1,6 +1,15 @@
 # Phase 1 dependency-ordered backlog
 
-**Current Slice 06.4 status — AUD-ACCEPT-01 (2026-12-10):** Isolated Audit Foundation
+Slice07.2 [report](phase-01-slice-07-2-report.md): SEC-OWNER-05..08 are implemented offline —
+versioned dual-actor Audit, authoritative Workspace scope, integrity-aware protected admission and
+fail-safe revocation. Candidate `s072_001` is authored, not executed; six PostgreSQL tests are
+authored, not run. P1-011/P1-012 remain Partial; all VAL gates Open; production Disabled.
+
+**Current Slice 07 status:** P1-012 is a partial isolated implementation candidate. A positive
+Policy Engine route, workload authority and durable Audit participation require review.
+See the [Slice 07 report](phase-01-slice-07-report.md).
+
+**Slice 06.4 closeout — AUD-ACCEPT-01 (2026-12-10):** Isolated Audit Foundation
 accepted for Slice 06 through 06.4 only. User-operated `s064_001` migration is committed;
 604/604 offline, 199/199 PostgreSQL and 803/803 combined tests passed, with all 803 exact
 identifiers retained. Final Capture/Repeat/Verify and 30/30 historical subset comparisons
@@ -298,8 +307,9 @@ platform-scope audit and durable external delivery remain unresolved. VAL-017 st
 
 ## P1-012 — Secret provider and broker
 
-**Current disposition:** Not started; eligible for isolated synthetic development after controlled
-publication of AUD-ACCEPT-01. No production prerequisite is waived.
+**Current disposition:** Partial isolated candidate. Typed reference/binding, process-local
+handle lifecycle and synthetic provider are available for offline review. Positive runtime
+authorization, durable audit integration, backend selection and recovery remain open.
 
 **Owner:** Secret Management. **Objective:** Validate scoped reference/handle resolution with synthetic material.
 

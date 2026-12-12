@@ -1,0 +1,8 @@
+{
+  "checkpoint": {
+    "tag": "v727-checkpoint02",
+    "sha256": "33a8a5bfcd49a432267a6d5e3cacc6ed22f5750b36659599d9b939005935c114"
+  },
+  "attemptTag": "v727-attempt02",
+  "repeatTag": "v727-repeat02"
+}

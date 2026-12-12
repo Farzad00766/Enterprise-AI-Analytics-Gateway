@@ -4,7 +4,6 @@ from dataclasses import dataclass
 from enum import StrEnum
 
 from eaag_domain.errors import AuthorizationDenied, DependencyUnavailable, InvalidValue
-from eaag_domain.governance import Scope
 from eaag_domain.values import OrganizationId
 
 from eaag_application.audit.ports import (
@@ -72,8 +71,9 @@ class ScopedIntegrityDeliveryWorker:
         if not isinstance(decision, ScopedDeliveryDecision):
             raise DependencyUnavailable("Invalid scoped audit delivery result")
         decision.__post_init__()
-        if decision.claim is not None and decision.claim.record.event.scope != Scope(
-            "organization", self.organization_id
+        if (
+            decision.claim is not None
+            and decision.claim.record.event.scope.organization_id != self.organization_id
         ):
             raise AuthorizationDenied("Foreign audit delivery claim")
         return decision

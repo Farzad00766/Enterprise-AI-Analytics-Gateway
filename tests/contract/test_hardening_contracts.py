@@ -23,7 +23,12 @@ class HardeningContractTests(unittest.TestCase):
         return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
     def errors(self, target, instance):
-        validator = Draft202012Validator({"$ref": BASE + target}, registry=self.registry, format_checker=FormatChecker())
+        path, marker, fragment = target.partition("#")
+        identifier = self.read(f"schemas/{path}")["$id"]
+        validator = Draft202012Validator(
+            {"$ref": identifier + marker + fragment},
+            registry=self.registry, format_checker=FormatChecker(),
+        )
         return list(validator.iter_errors(instance))
 
     def reject_change(self, target, example, path, value=None, delete=False):

@@ -61,7 +61,9 @@ class PostgresIntegration(RepositoryContract, unittest.TestCase):
         verify_target(cls.migrator, "eaag_s02_migrator")
 
     def setUp(self):
-        run = os.environ["EAAG_SLICE02_RUN_ID"]
+        from slice0726_fixture import require_legacy_fixture
+
+        run = require_legacy_fixture(self.migrator, self._testMethodName)
         suffix = self._testMethodName.replace("_", "-")
         self.org_id = OrganizationId(f"org-r{run}-{suffix}")
         self.other_id = OrganizationId(f"other-r{run}-{suffix}")

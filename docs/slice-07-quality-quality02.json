@@ -1,0 +1,178 @@
+{
+  "stage": "quality",
+  "command": [
+    "python",
+    "-B",
+    "scripts/run_slice07_offline.py",
+    "--stage",
+    "quality",
+    "--tag",
+    "quality02"
+  ],
+  "python": "3.12.10",
+  "interpreter": ".venv-validation/Scripts/python.exe",
+  "platform": "win32",
+  "preChangeInventorySha256": "f92a84a8886695764c3c2fcd6f97eee7af200254739fda876d218e47fe66b7a0",
+  "postgresqlFixturesAuthorized": false,
+  "postgresqlTestsExecuted": false,
+  "productionExecuted": false,
+  "limitations": [
+    "Synthetic permits and volatile audit only",
+    "No provider, database or production enablement validation"
+  ],
+  "historicalFingerprintSets": [
+    "priorEvidenceBindings",
+    "sourceBindings",
+    "historicalEvidenceBindings",
+    "appliedMigrationArtifacts",
+    "closeoutArtifactBindings"
+  ],
+  "sourceFingerprints": {
+    "packages/application/src/eaag_application/secrets/__init__.py": "4a25ad499b25c640db2cbece6c469abed6f746a00ede6c244abbed901dde4105",
+    "packages/application/src/eaag_application/secrets/ports.py": "0cf0230329a2ba71aebf86ef3e55d4c16e9f709f95b22a12c49575f766d65163",
+    "packages/application/src/eaag_application/secrets/service.py": "8e7966f33d4de94c2fff6742d67eada397eedbe683022f52f9db8d2dfb2d328f",
+    "packages/application/src/eaag_application/testing/secrets.py": "0ff848cba927e06af2de352b716215b08e87dbbddfce3fb436560b6396d67322",
+    "packages/domain/src/eaag_domain/secrets/__init__.py": "a06a28a5bf877df21af5157b9968445bb9d9c9fcb2663af0df7df4ca2b4089d6",
+    "pyproject.toml": "ae3a6fec699c74f4b6eb8eb56f7c88da6985b029c51556243b3ecbcc9af8fe29",
+    "scripts/run_slice07_offline.py": "52b8eacc9169bde1f9ca1ed65fcca1a56f1bb26a6e9af9d12d21112ee5f771d6",
+    "tests/secrets/test_secret_broker.py": "551b0c630f7bd287006a42b3c76ce602de38b813f2e1fe0779469e21a37f058a",
+    "tests/secrets/test_secret_contracts.py": "6eb4ebe52259acea46b0f4f780c29969900908cabbdb7b1a04ee0596f710e6fa"
+  },
+  "historicalSourceMapping": {
+    "pyproject.toml": {
+      "historical": "a54048ff6e24d92d38a997e02763beacaefac7499b0f3db3fa517ed1da1c84e5",
+      "current": "ae3a6fec699c74f4b6eb8eb56f7c88da6985b029c51556243b3ecbcc9af8fe29",
+      "reason": "Package registration and lint coverage for Slice 07"
+    }
+  },
+  "candidateSyntaxPassed": true,
+  "checks": {
+    "architecture": {
+      "command": [
+        "python",
+        "-B",
+        "scripts/check_import_boundaries.py"
+      ],
+      "exitCode": 0,
+      "modules": 96,
+      "violations": []
+    },
+    "repositoryLint": {
+      "command": [
+        "python",
+        "-m",
+        "ruff",
+        "check",
+        "--output-format=json",
+        "."
+      ],
+      "exitCode": 1,
+      "diagnosticCount": 68,
+      "diagnosticPaths": [
+        "infrastructure/database/migrations/versions/s064_001_audit_integrity.py",
+        "packages/application/src/eaag_application/audit/__init__.py",
+        "packages/application/src/eaag_application/audit/isolation.py",
+        "packages/application/src/eaag_application/audit/scoped_delivery.py",
+        "packages/persistence/src/eaag_persistence/audit_history.py",
+        "packages/persistence/src/eaag_persistence/audit_integrity.py",
+        "tests/audit/test_audit_integrity_barrier.py",
+        "tests/audit/test_audit_integrity_gate_adapter.py",
+        "tests/audit/test_audit_integrity_hardening.py",
+        "tests/audit/test_audit_integrity_live_harness.py",
+        "tests/audit/test_audit_integrity_migration.py",
+        "tests/audit/test_audit_integrity_prior_evidence.py",
+        "tests/integration/audit/test_audit_integrity_postgresql.py"
+      ]
+    },
+    "candidateLint": {
+      "command": [
+        "python",
+        "-m",
+        "ruff",
+        "check",
+        "scripts/run_slice07_offline.py",
+        "packages/domain/src/eaag_domain/secrets/__init__.py",
+        "packages/application/src/eaag_application/secrets/ports.py",
+        "packages/application/src/eaag_application/secrets/service.py",
+        "packages/application/src/eaag_application/secrets/__init__.py",
+        "tests/secrets/test_secret_broker.py",
+        "tests/secrets/test_secret_contracts.py",
+        "packages/application/src/eaag_application/testing/secrets.py"
+      ],
+      "exitCode": 0
+    },
+    "repositoryFormat": {
+      "command": [
+        "python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "exitCode": 1,
+      "paths": [
+        "infrastructure\\database\\migrations\\versions\\s064_001_audit_integrity.py",
+        "packages\\application\\src\\eaag_application\\audit\\ports.py",
+        "packages\\application\\src\\eaag_application\\audit\\scoped_delivery.py",
+        "packages\\persistence\\src\\eaag_persistence\\audit_history.py",
+        "packages\\persistence\\src\\eaag_persistence\\audit_integrity.py",
+        "packages\\persistence\\src\\eaag_persistence\\audit_reconstruction.py",
+        "tests\\audit\\test_audit_integrity_barrier.py",
+        "tests\\audit\\test_audit_integrity_gate_adapter.py",
+        "tests\\audit\\test_audit_integrity_hardening.py",
+        "tests\\audit\\test_audit_integrity_live_harness.py",
+        "tests\\audit\\test_audit_integrity_migration.py",
+        "tests\\audit\\test_audit_integrity_prior_evidence.py",
+        "tests\\integration\\audit\\test_audit_integrity_postgresql.py",
+        "tests\\integration\\audit\\test_audit_postgresql.py",
+        "tests\\integration\\audit_lease\\test_audit_lease_postgresql.py"
+      ]
+    },
+    "candidateFormat": {
+      "command": [
+        "python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "scripts/run_slice07_offline.py",
+        "packages/domain/src/eaag_domain/secrets/__init__.py",
+        "packages/application/src/eaag_application/secrets/ports.py",
+        "packages/application/src/eaag_application/secrets/service.py",
+        "packages/application/src/eaag_application/secrets/__init__.py",
+        "tests/secrets/test_secret_broker.py",
+        "tests/secrets/test_secret_contracts.py",
+        "packages/application/src/eaag_application/testing/secrets.py"
+      ],
+      "exitCode": 0
+    },
+    "repositoryTypes": {
+      "command": [
+        "python",
+        "-m",
+        "mypy"
+      ],
+      "exitCode": 1,
+      "paths": [
+        "packages\\persistence\\src\\eaag_persistence\\audit_reconstruction.py"
+      ]
+    },
+    "candidateTypes": {
+      "command": [
+        "python",
+        "-m",
+        "mypy",
+        "--follow-imports=silent",
+        "packages/domain/src/eaag_domain/secrets/__init__.py",
+        "packages/application/src/eaag_application/secrets/ports.py",
+        "packages/application/src/eaag_application/secrets/service.py",
+        "packages/application/src/eaag_application/secrets/__init__.py",
+        "packages/application/src/eaag_application/testing/secrets.py"
+      ],
+      "exitCode": 0
+    }
+  },
+  "passed": true,
+  "exitCode": 0
+}

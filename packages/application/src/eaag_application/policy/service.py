@@ -4,7 +4,6 @@ from dataclasses import dataclass
 from threading import Lock
 from weakref import WeakKeyDictionary
 
-from eaag_domain.context import ResolvedTenantContext
 from eaag_domain.errors import (
     AuthorizationDenied,
     ConcurrencyConflict,
@@ -17,11 +16,15 @@ from eaag_domain.policy import (
     Evaluation,
     Facts,
     Invocation,
+    IsolatedSecretSubject,
+    PolicyContext,
     PolicyInput,
     PolicySelection,
     ResourceFacts,
     selected_references,
 )
+from eaag_domain.secrets import WorkloadIdentity
+from eaag_domain.values import PrincipalReference
 
 from eaag_application.policy.ports import (
     AuditIntent,
@@ -45,10 +48,12 @@ class IssuedDecision:
 class Binding:
     authentication: object
     invocation: Invocation
-    context: ResolvedTenantContext | None
+    context: PolicyContext | None
     resource: ResourceFacts | None
     revisions: PolicyInput
     decision: Decision
+    protective: bool
+    audit_confirmed: bool
 
 
 class PolicyService:
@@ -70,6 +75,29 @@ class PolicyService:
         self._lock = Lock()
 
     def evaluate(self, authentication: object, invocation: Invocation) -> IssuedDecision:
+        return self._evaluate(authentication, invocation, protective=False)
+
+    def _record(
+        self,
+        decision: Decision,
+        invocation: Invocation,
+        principal: PrincipalReference | None,
+        phase: str,
+        *,
+        protective: bool,
+    ) -> bool:
+        try:
+            if self.audit.record(decision, invocation, principal, phase) is True:
+                return True
+        except Exception:
+            pass
+        if not protective:
+            raise DependencyUnavailable("Mandatory policy audit intent unavailable")
+        return False
+
+    def _evaluate(
+        self, authentication: object, invocation: Invocation, *, protective: bool
+    ) -> IssuedDecision:
         with self._lock:
             if len(self._issued) >= 128:
                 raise DependencyUnavailable("Isolated policy invocation capacity exceeded")
@@ -87,7 +115,11 @@ class PolicyService:
                 raise AuthorizationDenied("Scoped context unavailable")
             resource = self.resources.resolve(invocation)
             resource.__post_init__()
-            if resource.scope != context.scope or resource.reference != invocation.resource:
+            if (
+                resource.scope != context.scope
+                or resource.reference != invocation.resource
+                or resource.secret_binding != invocation.credential
+            ):
                 raise AuthorizationDenied("Scoped resource unavailable")
             revisions = self.policies.select(invocation.policies)
             if selected_references(revisions) != invocation.policies:
@@ -100,7 +132,7 @@ class PolicyService:
             facts = self.facts(context, resource)
             try:
                 result = self.evaluator.evaluate(
-                    revisions, invocation, context.identity.principal, context.permissions, facts
+                    revisions, invocation, self.principal(context), context.permissions, facts
                 )
                 if type(result) is not Evaluation or type(result.effect) is not Effect:
                     raise InvalidValue("invalid-evaluator-response")
@@ -135,30 +167,60 @@ class PolicyService:
             expiry,
             invocation.correlation_id,
         )
-        principal = context.identity.principal if context is not None else None
-        if self.audit.record(decision, invocation, principal, "evaluation") is not True:
-            raise DependencyUnavailable("Mandatory policy audit intent unavailable")
+        principal = self.principal(context) if context is not None else None
+        recorded = self._record(
+            decision, invocation, principal, "evaluation", protective=protective
+        )
         handle = IssuedDecision()
         with self._lock:
             if len(self._issued) >= 128:
                 raise DependencyUnavailable("Isolated policy invocation capacity exceeded")
             self._issued[handle] = Binding(
-                authentication, invocation, context, resource, revisions, decision
+                authentication,
+                invocation,
+                context,
+                resource,
+                revisions,
+                decision,
+                protective,
+                recorded,
             )
         return handle
 
     @staticmethod
-    def facts(context: ResolvedTenantContext, resource: ResourceFacts) -> Facts:
+    def principal(context: PolicyContext) -> PrincipalReference:
+        if isinstance(context, IsolatedSecretSubject):
+            return context.principal
+        return context.identity.principal
+
+    @staticmethod
+    def stable_context(context: PolicyContext) -> tuple[object, ...]:
+        if isinstance(context, IsolatedSecretSubject):
+            if isinstance(context.evidence, WorkloadIdentity):
+                return (context.evidence, context.permissions)
+            return (*PolicyService.stable_context(context.evidence), context.permissions)
+        return (context.identity, context.scope, context.versions, context.permissions)
+
+    @staticmethod
+    def facts(context: PolicyContext, resource: ResourceFacts) -> Facts:
         org = context.scope.organization_id
         assert org is not None
+        evidence = context.evidence if isinstance(context, IsolatedSecretSubject) else context
+        workload = isinstance(evidence, WorkloadIdentity)
         values: list[tuple[str, str, object]] = [
-            ("subject", "principalId", context.identity.principal.principal_id),
+            ("subject", "principalId", PolicyService.principal(context).principal_id),
             ("subject", "organizationId", org.value),
-            ("subject", "authenticationStrength", context.identity.authentication.strength),
+            (
+                "subject",
+                "authenticationStrength",
+                "workload"
+                if isinstance(evidence, WorkloadIdentity)
+                else evidence.identity.authentication.strength,
+            ),
             ("subject", "permissionIds", tuple(sorted(context.permissions))),
             ("resource", "organizationId", org.value),
             ("resource", "classification", resource.classification),
-            ("context", "consumerType", "human"),
+            ("context", "consumerType", "workload" if workload else "human"),
             ("context", "environmentId", "isolated-synthetic"),
         ]
         if context.scope.workspace_id is not None:
@@ -166,6 +228,26 @@ class PolicyService:
                 ("subject", "workspaceId", context.scope.workspace_id.value),
                 ("resource", "workspaceId", context.scope.workspace_id.value),
             ]
+        if isinstance(evidence, WorkloadIdentity):
+            values.append(("subject", "workloadRevision", evidence.revision))
+        if resource.secret_binding is not None and isinstance(context, IsolatedSecretSubject):
+            binding = resource.secret_binding
+            ref = binding.reference
+            values.extend(
+                ("resource", name, value)
+                for name, value in (
+                    ("secretId", ref.secret_id),
+                    ("providerId", ref.provider_id),
+                    ("secretVersion", ref.version),
+                    ("purpose", ref.purpose.value),
+                    ("audience", binding.audience),
+                    ("capability", binding.operation.value),
+                    ("targetId", binding.target.resource_id),
+                    ("targetRevision", binding.target.revision),
+                    ("targetKind", binding.target_kind),
+                    ("targetAction", "resource.read"),
+                )
+            )
         return Facts(tuple(values))
 
     def inspect(self, handle: IssuedDecision) -> Decision:
@@ -175,16 +257,52 @@ class PolicyService:
             raise AuthorizationDenied("Unissued or consumed policy decision")
         return binding.decision
 
+    def inspect_context(self, handle: IssuedDecision) -> PolicyContext:
+        """Internal context snapshot; only enforcement of the same handle permits an effect."""
+        with self._lock:
+            binding = self._issued.get(handle) if type(handle) is IssuedDecision else None
+        if binding is None or binding.context is None:
+            raise AuthorizationDenied("No resolved policy context")
+        return binding.context
+
     def enforce(
         self, handle: IssuedDecision, authentication: object, invocation: Invocation
     ) -> tuple[int, ...]:
+        binding, _ = self._enforce(handle, authentication, invocation, protective=False)
+        # The ordinary public enforcement path is the only one with a composed effect.
+        return self.enforcement.perform(invocation, binding.decision.result.obligations)
+
+    def authorize_protective_revocation(
+        self, authentication: object, invocation: Invocation
+    ) -> tuple[PolicyContext, Decision, bool]:
+        if (
+            type(invocation) is not Invocation
+            or invocation.credential is None
+            or invocation.action not in {"resource.read", "secret.use"}
+        ):
+            raise AuthorizationDenied("Invalid protective revocation evaluation")
+        handle = self._evaluate(authentication, invocation, protective=True)
+        binding, confirmed = self._enforce(handle, authentication, invocation, protective=True)
+        assert binding.context is not None
+        return binding.context, binding.decision, confirmed
+
+    def _enforce(
+        self,
+        handle: IssuedDecision,
+        authentication: object,
+        invocation: Invocation,
+        *,
+        protective: bool,
+    ) -> tuple[Binding, bool]:
         with self._lock:
             binding = self._issued.pop(handle, None) if type(handle) is IssuedDecision else None
-        if binding is None:
+        if binding is None or binding.protective != protective:
             raise AuthorizationDenied("Unissued or consumed policy decision")
         if binding.authentication is not authentication or binding.invocation is not invocation:
             raise AuthorizationDenied("Policy invocation binding mismatch")
         decision = binding.decision
+        if protective and decision.result.effect is Effect.FAILURE:
+            raise DependencyUnavailable("Protective revocation authority unavailable")
         if decision.result.effect is not Effect.ALLOW or binding.context is None:
             raise AuthorizationDenied("Current policy Allow required")
         now = self.clock.now()
@@ -192,11 +310,8 @@ class PolicyService:
         if not decision.evaluated_at <= now < decision.expires_at:
             raise AuthorizationDenied("Policy decision expired")
         context = self.information.revalidate(authentication, binding.context, invocation)
-        if (
-            context.identity != binding.context.identity
-            or context.scope != invocation.scope
-            or context.versions != binding.context.versions
-            or context.permissions != binding.context.permissions
+        if context.scope != invocation.scope or self.stable_context(context) != self.stable_context(
+            binding.context
         ):
             raise AuthorizationDenied("Policy context binding mismatch")
         if self.policies.select(invocation.policies) != binding.revisions:
@@ -207,7 +322,7 @@ class PolicyService:
         fresh_result = self.evaluator.evaluate(
             binding.revisions,
             invocation,
-            context.identity.principal,
+            self.principal(context),
             context.permissions,
             self.facts(context, binding.resource),
         )
@@ -217,11 +332,8 @@ class PolicyService:
             raise AuthorizationDenied("Mandatory obligation unavailable")
         context.require_current_time(self.clock.now())
         binding.context.require_current_time(self.clock.now())
-        if (
-            self.audit.record(decision, invocation, context.identity.principal, "enforcement")
-            is not True
-        ):
-            raise DependencyUnavailable("Mandatory policy audit intent unavailable")
+        recorded = self._record(
+            decision, invocation, self.principal(context), "enforcement", protective=protective
+        )
         binding.context.require_current_time(self.clock.now())
-        # No caller callback/SQL/network effect; only the composed synthetic port.
-        return self.enforcement.perform(invocation, decision.result.obligations)
+        return binding, binding.audit_confirmed and recorded

@@ -85,13 +85,21 @@ class AuditPostgresTests(unittest.TestCase):
         ):
             cls.addClassCleanup(engine.dispose)
             verify_target(engine, role)
+        cls.audit_revision = (
+            "s072_001"
+            if os.environ.get("EAAG_SLICE072_RUN_POSTGRESQL") == "1"
+            else "s064_001"
+            if os.environ.get("EAAG_SLICE064_BARRIER_RUN_POSTGRESQL") == "1"
+            else "s063_001"
+            if os.environ.get("EAAG_SLICE063_RUN_POSTGRESQL") == "1"
+            else "s06_001"
+        )
         with cls.migrator.connect() as c:
-            if c.execute(
-                text("SELECT version_num FROM s02_migrations.alembic_version")
-            ).scalar_one() != (
-                "s064_001" if os.environ.get("EAAG_SLICE064_BARRIER_RUN_POSTGRESQL") == "1"
-                else "s063_001" if os.environ.get("EAAG_SLICE063_RUN_POSTGRESQL") == "1"
-                else "s06_001"
+            if (
+                c.execute(
+                    text("SELECT version_num FROM s02_migrations.alembic_version")
+                ).scalar_one()
+                != cls.audit_revision
             ):
                 raise AuthorizationDenied("Audit fixture revision mismatch")
 
@@ -536,16 +544,13 @@ class AuditPostgresTests(unittest.TestCase):
         )
 
     def test_exact_capability_roles_and_grants(self):
-        from audit_validation import verify_privileges
+        from slice072_catalog import verify_profile_security
 
         with self.migrator.connect() as c:
-            if os.environ.get("EAAG_SLICE064_BARRIER_RUN_POSTGRESQL") == "1":
-                from audit_integrity_inspection import verify_barrier_security
-
-                _, result = verify_barrier_security(c)
-                self.assertFalse(result["directRuntimeColumnAccess"])
-            else:
-                result = verify_privileges(c)
+            c.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY"))
+            result = verify_profile_security(c, self.audit_revision)
+        if self.audit_revision in {"s064_001", "s072_001"}:
+            self.assertFalse(result["directRuntimeColumnAccess"])
         self.assertFalse(result["directRuntimeTableAccess"])
         self.assertFalse(result["ownerMemberships"])
         self.assertFalse(result["publicExecute"])

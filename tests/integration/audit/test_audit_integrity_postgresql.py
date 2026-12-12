@@ -32,6 +32,7 @@ from eaag_domain.governance import Scope
 from eaag_domain.values import OrganizationId
 from eaag_persistence.audit import PostgresAuditStore
 from eaag_persistence.configuration import MARKER, TestDatabase, verify_target
+from slice051_diagnostics import stage
 from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
 from test_audit_postgresql import APPEND, sample_event
@@ -69,7 +70,11 @@ class AuditIntegrityPostgresTests(unittest.TestCase):
 
         with cls.migrator.connect() as c:
             c.execute(text("SET TRANSACTION READ ONLY"))
-            if os.environ.get("EAAG_SLICE064_BARRIER_RUN_POSTGRESQL") == "1":
+            if os.environ.get("EAAG_SLICE072_RUN_POSTGRESQL") == "1":
+                from slice072_catalog import inspect_after
+
+                inspect_after(c)
+            elif os.environ.get("EAAG_SLICE064_BARRIER_RUN_POSTGRESQL") == "1":
                 from audit_integrity_inspection import inspect_candidate
 
                 inspect_candidate(c)
@@ -135,14 +140,17 @@ class AuditIntegrityPostgresTests(unittest.TestCase):
         return result
 
     def test_persisted_invalid_middle_record_is_quarantined_without_delivery(self):
-        first = self.store.append_intent(self.new_event("first"))
-        bad = self.corrupt()
-        last = self.store.append_intent(self.new_event("last"))
+        with stage("audit-intent-write"):
+            first = self.store.append_intent(self.new_event("first"))
+            bad = self.corrupt()
+            last = self.store.append_intent(self.new_event("last"))
         self.assertEqual(last.previous_digest, "0" * 64)
         ids = (first.event.audit_event_id, bad, last.event.audit_event_id)
         before = {e: self.raw_fingerprint(e) for e in ids}
         history = self.history(bad)
-        with self.assertRaisesRegex(InvalidValue, "audit-integrity-mismatch"):
+        with stage("audit-readback"), self.assertRaisesRegex(
+            InvalidValue, "audit-integrity-mismatch"
+        ):
             self.store.pending(3)
         self.assertEqual(self.store.counts(), {"events": 3, "undelivered": 3, "pending": 3})
         transport = SyntheticTransport()
@@ -153,7 +161,8 @@ class AuditIntegrityPostgresTests(unittest.TestCase):
         with self.assertRaises(DependencyUnavailable):
             worker.run()
         self.assertEqual(transport.sent, [])
-        report = IntegrityIsolationService(self.store, batch_limit=3).run()
+        with stage("audit-quarantine"):
+            report = IntegrityIsolationService(self.store, batch_limit=3).run()
         self.assertEqual(
             (report.examined, report.quarantined, report.individually_valid_withheld), (3, 1, 2)
         )
@@ -168,7 +177,9 @@ class AuditIntegrityPostgresTests(unittest.TestCase):
             [x.identity.audit_event_id for x in persisted.pending_candidates(3)],
             [first.event.audit_event_id, last.event.audit_event_id],
         )
-        with self.assertRaises(InvalidValue):
+        with stage("audit-final-assertion"), self.assertRaisesRegex(
+            DependencyUnavailable, "Audit readback reconstruction"
+        ):
             persisted.committed(bad)
 
     def test_concurrent_isolation_only_one_transition_succeeds(self):
