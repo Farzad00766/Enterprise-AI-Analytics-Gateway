@@ -1,5 +1,20 @@
 # Phase-based architecture readiness gates
 
+## Current readiness assessment
+
+The current baseline is the [accepted Slice 07.2.7 Candidate02 engineering closeout](slice-07-2-final-engineering-acceptance.md), including accepted canonical revision `s072_001` and 1,049 historically validated combined tests. This is bounded engineering acceptance. P1-011 and P1-012 remain partial, VAL-013 and VAL-017 remain open, and INT-R03 remains unresolved for production. This assessment closes no validation issue or readiness gate.
+
+| Scope | Current status |
+|---|---|
+| Gate A | BLOCKED |
+| Gates B, C, E and F | NOT EVALUATED |
+| Gate D | BLOCKED FOR EXECUTION |
+| Production runtime | DISABLED |
+
+## Historical assessments and gate criteria
+
+Pending migration and validation statements below describe earlier checkpoints. Use the current assessment above for the accepted engineering baseline and current readiness. Historical records and applicable gate criteria remain in force within their recorded scope.
+
 Slice07.2 [report](phase-01-slice-07-2-report.md): offline implementation of dual-actor Audit,
 Workspace scope, protected admission and fail-safe revocation is complete; the `s072_001`
 candidate migration and six new PostgreSQL tests await separate owner authorization and execution.

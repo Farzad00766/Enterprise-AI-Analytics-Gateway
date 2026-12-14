@@ -2,6 +2,10 @@
 
 Status: draft engineering specification; no production implementation exists.
 
+## Authority and historical context
+
+This document records the Balanced MVP engineering baseline and its original P0/P1/P2 priorities. The [approved Product Definition v1.0](../01-product/first-release-product-definition.md) and [RD decisions](../13-development/product-roadmap-decisions.md) govern first-release product scope and delivery sequencing where they differ from this baseline or the legacy Product Definition. Existing architecture, security, historical evidence and readiness requirements remain applicable.
+
 ## P0 release boundary
 
 - Organization/workspace and memberships: requirements IDENT ORG WORK.

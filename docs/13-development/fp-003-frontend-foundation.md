@@ -1,0 +1,17 @@
+# EAAG-FP-003 — Frontend Foundation
+
+Status is prepared for review. Requires separate package authorization and an accepted FP-001 planning baseline. The owning surface is the Web Console with shared presentation contracts. Trace P1-016 and AC-PHASEONE-006 to the [Phase 1 backlog](phase-01-backlog.md), [frontend architecture](../09-frontend/frontend-architecture.md) and [dependency rules](dependency-rules.md).
+
+## Repo and approved foundation
+
+[Web Console](../../apps/web-console/README.md) and [shared-ui](../../packages/shared-ui/README.md) are scaffold directories. There is no existing React application or frontend build in the inspected baseline. RD-P07 approves React, TypeScript and Vite, with Velora UI as visual reference and Ant Design as the enterprise component foundation. TS-002 may run within FP-003 and must establish exact Velora source/version, licensing, Ant Design compatibility, RTL and accessible/local asset behavior before broad implementation. Record the result in the package review and obtain separate approval only for an unresolved material decision or protected operation that requires it. Dependency selection and installation require explicit authorization. Legacy provisional Tailwind/shadcn choices do not supersede RD-P07. React Router, TanStack Query, Zustand, React Flow, Monaco Editor, Apache ECharts, i18next, Vitest, Testing Library and Playwright remain evaluation candidates.
+
+## Execution sequence and acceptance
+
+1. Define shell navigation for Platform Administration, Analytics & AI Studio and Analytics Workspace. Add empty, loading, denied, unavailable and unauthenticated states without advertising unimplemented capabilities. Use shared EAAG semantic tokens mapped to accessible components and preserve EAAG visual identity.
+2. Establish Persian/English dictionaries, RTL and LTR layout and localized dates and numbers. Exercise keyboard navigation, visible focus, reading order, labels, language switching and mixed-direction text. Keep messages and formats out of business logic.
+3. Define the reviewed management REST DTO boundary before integration. The server derives identity/session and workspace authority from trusted context. The browser handles expiry, logout, tenant switches, cancellation, sanitized errors and cache clearing. Do not let UI capability visibility substitute for permission checks. No browser access to the database or Secret Broker.
+4. Build and test with the approved build/dependency profile. Package fonts, icons, scripts and style assets locally. Verify reproducible build from approved offline artifacts and operation with public CDN/network access blocked. Validate locale, keyboard navigation, tenant state cleanup, deny/expired states and DTO parity. Test framework and dependency acquisition require separate approval.
+5. Start shell, tokens, asset packaging, localization and mock contract fixtures independently of FP-002. Coordinate health/readiness and base/error/correlation DTOs with FP-002. Real authentication, session recovery and tenant management need FP-004/005, reviewed APIs and applicable security/readiness clearance.
+
+Non-goals include protected backend effects, token/session-server implementation, analytical features, visual pipeline design and production deployment. Development mocks contain synthetic identities only and cannot grant backend authority. [Application runtime handoff](fp-002-application-runtime.md)
