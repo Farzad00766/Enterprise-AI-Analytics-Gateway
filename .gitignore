@@ -8,6 +8,7 @@
 *.pfx
 .venv/
 .venv-validation/
+.venv-fp002/
 __pycache__/
 *.egg-info/
 .slice02-test/

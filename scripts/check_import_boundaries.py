@@ -74,6 +74,10 @@ def violations(module: str, imports: set[str]) -> list[str]:
     }[layer]
     if module == "eaag_control_plane.postgresql_test":
         allowed = allowed | {"sqlalchemy"}
+    if module == "eaag_control_plane.http":
+        allowed = allowed | {"fastapi", "pydantic", "starlette"}
+    if module == "eaag_control_plane.__main__":
+        allowed = allowed | {"uvicorn"}
     failures: list[str] = []
     for target in sorted(imports):
         root = target.split(".")[0]
