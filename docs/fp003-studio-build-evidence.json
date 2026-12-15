@@ -1,0 +1,98 @@
+{
+  "product": [
+    {
+      "path": "assets/drag-measure-DvDVnW1h.js",
+      "bytes": 14744,
+      "gzipBytes": 5168,
+      "sha256": "09a72169f7ef4ffba79dac9980bfdc422024489473873c72abf8d1202e94fa84"
+    },
+    {
+      "path": "assets/index-6H88Ewec.js",
+      "bytes": 494280,
+      "gzipBytes": 160961,
+      "sha256": "07cdf3903f62b2e4b5e898dfc0c45cf4cfbe2b839f9211aca881075419222d23"
+    },
+    {
+      "path": "assets/index-B-qIfA1j.css",
+      "bytes": 91431,
+      "gzipBytes": 15263,
+      "sha256": "b98708e999c7f34c5ae7066423f1a13d10a1f4b7ee8e996936650dab8c045709"
+    },
+    {
+      "path": "assets/layout-fetched-pagenRQI.js",
+      "bytes": 36613,
+      "gzipBytes": 11535,
+      "sha256": "648d4447e4b239d32dd9ea1b4f0c458d44c6a7bdad5c56792fe11d9401b3150c"
+    },
+    {
+      "path": "assets/measure-B3PZJT7d.js",
+      "bytes": 2843,
+      "gzipBytes": 1267,
+      "sha256": "04cdfc8b2c51dc141d66fdde3ab34cc4bcbaae9a36d38727fd73c0b2a8194109"
+    },
+    {
+      "path": "assets/rolldown-runtime-Dl_DZoUm.js",
+      "bytes": 590,
+      "gzipBytes": 357,
+      "sha256": "7a1c0346b11423c38dcbc809c9d58e8fe4ec9729b5485a68ba43b83bcbff0a89"
+    }
+  ],
+  "developmentStudio": [
+    {
+      "path": "assets/as-number-CtAxsfIe.js",
+      "bytes": 156,
+      "gzipBytes": 155,
+      "sha256": "26c7eccb89862a025c56c9a7d560305c2975c058ca429c74261982e70fef3713"
+    },
+    {
+      "path": "assets/ComponentStudio-BI1c5XFR.js",
+      "bytes": 256635,
+      "gzipBytes": 76851,
+      "sha256": "a8c7719c76b7662028411c0e108b2c0abc5a154e188a6c6d49c810167ea2348c"
+    },
+    {
+      "path": "assets/ComponentStudio-nLnTX1dS.css",
+      "bytes": 4830,
+      "gzipBytes": 1336,
+      "sha256": "d66bd14334d394801d7e3f7105135352f7e351122e282d1a6435afca7ba99e37"
+    },
+    {
+      "path": "assets/drag-measure-wKfNXiFs.js",
+      "bytes": 14753,
+      "gzipBytes": 5154,
+      "sha256": "aceb8033268dda7cb94dfee1cd2cbb781077f2b663d0c0c7db50ab8b6f0d4c41"
+    },
+    {
+      "path": "assets/index-B-qIfA1j.css",
+      "bytes": 91431,
+      "gzipBytes": 15263,
+      "sha256": "b98708e999c7f34c5ae7066423f1a13d10a1f4b7ee8e996936650dab8c045709"
+    },
+    {
+      "path": "assets/index-vjOVUvJM.js",
+      "bytes": 496889,
+      "gzipBytes": 161877,
+      "sha256": "e87f1d2d7feb69238ac6a934895aef0a839de329c3bbdbe6b9d1cf9f411f5cd5"
+    },
+    {
+      "path": "assets/layout-fetched-Davvy3Bd.js",
+      "bytes": 36546,
+      "gzipBytes": 11501,
+      "sha256": "a8aa8d02794d6a859e154e95085c8e723808f1fca370c01290b6f2705d976589"
+    },
+    {
+      "path": "assets/measure-C93y72me.js",
+      "bytes": 2845,
+      "gzipBytes": 1269,
+      "sha256": "4d1b78e5e52846969cb5627c1374eb2d2cf003ccd1c7f47b59a3d2a6cdabc8cd"
+    }
+  ],
+  "productStudioIsolation": {
+    "noStudioChunk": true,
+    "noStudioRoute": true,
+    "noSyntheticTable": true,
+    "noDemoImages": true,
+    "noStudioCssSelectors": true
+  },
+  "finalCoherentRun": "scripts/validate_fp003_studio.ps1 executed after all code changes; documentation bookkeeping and Foundation recheck followed."
+}

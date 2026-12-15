@@ -1,0 +1,27 @@
+{
+  "node": "26.15.0",
+  "npm": "11.21.3",
+  "arch": "win32-x64",
+  "nodePath": "E:\\Enterprise AI Gateway\\.tools\\node-v26.15.0-verified\\node.exe",
+  "nodeSha256": "833569f1bb586ea2e7547383f02b5f1fc3fb70fd9204399c40625603c3794588",
+  "npmPath": "E:\\Enterprise AI Gateway\\.tools\\node-v26.15.0-verified\\node_modules\\npm\\bin\\npm-cli.js",
+  "npmCliSha256": "3ce7cba6f5128dd5f54c98b6a5036b0f850496878cc2e21044b675fe3c594e3e",
+  "archiveUrl": "https://nodejs.org/dist/v26.15.0/node-v26.15.0-win-x64.zip",
+  "archiveSha256": "879421a4c4fc4c77a55c8e12ac1e1dadb3c4d4a52292d89d86a853468ba97f53",
+  "executableUrl": "https://nodejs.org/dist/v26.15.0/win-x64/node.exe",
+  "manifestUrl": "https://nodejs.org/dist/v26.15.0/SHASUMS256.txt",
+  "manifestSha256": "0a5106b8a9598fabcc280d53757553ed0f5168f26b61b93a08ccb74f32a67d38",
+  "authenticode": "Valid; OpenJS Foundation (checked before execution)",
+  "archiveExecutableNotExecuted": true,
+  "archiveExecutableSha256": "0f5adbd4ce3862a1e2105a32f0eeef8343ce57292547ca2e41b2f82ffb86dc73",
+  "composition": "Official manifest-verified standalone executable plus npm/files from official manifest-verified same-version ZIP.",
+  "metadataDateDiscrepancy": {
+    "releasePage": "2026-12-09",
+    "officialIndex": "2026-12-07"
+  },
+  "persistentPathChanged": false,
+  "systemNodeReplaced": false,
+  "lockfileSha256": "7729ba0c980c3b16db51d9863943b86ff931fc945c71e3710a7bd8ed4cce4554",
+  "installLifecyclePolicy": "npm ci --ignore-scripts",
+  "versionsAndChildPaths": "{\"execPath\":\"E:\\\\Enterprise AI Gateway\\\\.tools\\\\node-v26.15.0-verified\\\\node.exe\",\"version\":\"v26.15.0\",\"arch\":\"x64\",\"lts\":\"Lithium\"}\n11.21.3\n\n> eaag@0.1.0 toolchain:info\n> node -p \"JSON.stringify({execPath:process.execPath,version:process.version,npm:process.env.npm_execpath,npmNode:process.env.npm_node_execpath})\"\n\n{\"execPath\":\"E:\\\\Enterprise AI Gateway\\\\.tools\\\\node-v26.15.0-verified\\\\node.exe\",\"version\":\"v26.15.0\",\"npm\":\"E:\\\\Enterprise AI Gateway\\\\.tools\\\\node-v26.15.0-verified\\\\node_modules\\\\npm\\\\bin\\\\npm-cli.js\",\"npmNode\":\"E:\\\\Enterprise AI Gateway\\\\.tools\\\\node-v26.15.0-verified\\\\node.exe\"}\n"
+}

@@ -1,0 +1,148 @@
+@import "tailwindcss";
+/* Expose optional shared utility names to the single Tailwind compiler without
+   shipping the development effects stylesheet in the product artifact. */
+@reference "@eaag/shared-ui/velora-effects.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source "../../../packages/shared-ui/src";
+
+:root {
+  --brand: var(--primary);
+  --brand-from: var(--primary);
+  --brand-via: var(--primary-hover);
+  --brand-to: var(--info);
+  --card: var(--panel);
+  --card-foreground: var(--foreground);
+  --destructive: var(--error);
+  --background: var(--eaag-surface-canvas);
+  --panel: var(--eaag-surface-panel);
+  --foreground: var(--eaag-text-primary);
+  --muted: var(--eaag-text-muted);
+  --muted-foreground: var(--eaag-text-secondary);
+  --border: var(--eaag-border-subtle);
+  --border-control: var(--eaag-border-control);
+  --primary: var(--eaag-action-primary);
+  --primary-hover: var(--eaag-action-hover);
+  --primary-foreground: #ffffff;
+  --selection: var(--eaag-selection-bg);
+  --ring: var(--eaag-focus-ring);
+  --success: var(--eaag-status-success);
+  --success-bg: var(--eaag-status-success-bg);
+  --warning: var(--eaag-status-warning);
+  --warning-bg: var(--eaag-status-warning-bg);
+  --error: var(--eaag-status-error);
+  --error-bg: var(--eaag-status-error-bg);
+  --info: var(--eaag-status-info);
+  --info-bg: var(--eaag-status-info-bg);
+  --neutral: var(--eaag-status-neutral);
+  --neutral-bg: var(--eaag-status-neutral-bg);
+}
+
+.dark {
+  --background: var(--eaag-dark-canvas);
+  --panel: var(--eaag-dark-panel);
+  --foreground: var(--eaag-dark-ink);
+  --muted: var(--eaag-dark-mute);
+  --muted-foreground: var(--eaag-dark-sub);
+  --border: var(--eaag-dark-line);
+  --border-control: var(--eaag-dark-edge);
+  --primary: var(--eaag-dark-primary);
+  --primary-hover: var(--eaag-dark-hover);
+  --primary-foreground: var(--eaag-dark-onPrimary);
+  --selection: var(--eaag-dark-selection);
+  --ring: var(--eaag-dark-primary);
+  --success: var(--eaag-dark-success);
+  --success-bg: var(--eaag-dark-successBg);
+  --warning: var(--eaag-dark-warning);
+  --warning-bg: var(--eaag-dark-warningBg);
+  --error: var(--eaag-dark-error);
+  --error-bg: var(--eaag-dark-errorBg);
+  --info: var(--eaag-dark-info);
+  --info-bg: var(--eaag-dark-infoBg);
+  --neutral-bg: var(--eaag-dark-neutralBg);
+}
+
+@theme inline {
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-destructive: var(--destructive);
+  --color-background: var(--background);
+  --color-panel: var(--panel);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-control: var(--border-control);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-selection: var(--selection);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-error: var(--error);
+  --color-error-bg: var(--error-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --color-neutral: var(--neutral);
+  --color-neutral-bg: var(--neutral-bg);
+  --radius-control: var(--eaag-radius-control);
+  --radius-panel: var(--eaag-radius-panel);
+  --font-sans: "Inter", "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+a {
+  color: var(--primary);
+}
+
+/* EAAG motion conventions reuse the owner-designated tokens unchanged. */
+:root {
+  --motion-feedback: var(--eaag-motion-quick);
+  --motion-entrance: var(--eaag-motion-overlay);
+}
+:focus-visible { outline: var(--eaag-focus-width) solid var(--ring); outline-offset: var(--eaag-focus-offset); }
+.eaag-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--eaag-radius-control); background: var(--primary); color: var(--primary-foreground); font-weight: 700; }
+.eaag-nav-heading, .eaag-nav-label { opacity: 0; transition: opacity var(--motion-feedback); }
+.group\/sidebar:is(:hover, :focus-within, [data-expanded]) :is(.eaag-nav-heading, .eaag-nav-label) { opacity: 1; }
+.eaag-nav-heading { height: 30px; overflow: hidden; white-space: nowrap; padding-top: 12px; }
+.eaag-nav-drawer[open] { animation: eaag-drawer var(--motion-entrance) ease-out; }
+@keyframes eaag-drawer { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
+[dir="rtl"] .eaag-nav-drawer[open] { animation-name: eaag-drawer-rtl; }
+@keyframes eaag-drawer-rtl { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { z-index: 1; }
+[data-slot="spotlight-card"] { border-radius: var(--eaag-radius-panel); }
+[data-slot="sidebar-body"] { transition-duration: var(--motion-entrance); }
+[data-slot="theme-toggler"], [data-state] { transition-duration: var(--motion-feedback); }
+[data-slot="sidebar"] [class*="transition-"] { transition-duration: var(--motion-entrance); }
+button[data-state] span { transition-duration: var(--motion-feedback); }
+@media (max-width: 767px) {
+  header button, [data-slot="sidebar"] button { min-width: var(--eaag-size-target-touch); min-height: var(--eaag-size-target-touch); }
+}
+.eaag-connection { position: relative; min-height: 160px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px; }
+.eaag-connection-node { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; padding: 16px; border: 1px solid var(--border); border-radius: var(--eaag-radius-panel); background: var(--panel); font-size: 13px; font-weight: 600; }
+[dir="rtl"] body { font-family: "Vazirmatn", "Inter", sans-serif; }
+@media (max-width: 480px) {
+  .eaag-connection { padding: 18px 10px; gap: 16px; }
+  .eaag-connection-node { flex-direction: column; padding: 12px 8px; max-width: 45%; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  [data-slot="blur-fade"] { opacity: 1 !important; filter: none !important; transform: none !important; }
+}

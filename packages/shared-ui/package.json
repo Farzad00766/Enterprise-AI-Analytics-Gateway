@@ -1,0 +1,30 @@
+{
+  "name": "@eaag/shared-ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "EAAG shared presentational components and design tokens.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./velora-catalogue": "./src/velora/catalogue.ts",
+    "./tokens.css": "./src/tokens.css",
+    "./velora-effects.css": "./src/velora/effects.css"
+  },
+  "dependencies": {
+    "@radix-ui/react-dropdown-menu": "2.2.4",
+    "@radix-ui/react-select": "2.4.4",
+    "@radix-ui/react-slot": "^1.5.3",
+    "@tanstack/react-table": "8.21.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.91.0",
+    "motion": "15.0.2",
+    "tailwind-merge": "^3.7.3"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

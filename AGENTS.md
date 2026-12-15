@@ -18,6 +18,18 @@ This repository is an engineering foundation, not a working product. Implement o
 12. Preserve existing user-authored files and modifications, especially `resources/images/`. Investigate before replacing anything.
 13. **Never execute `git commit` or `git push`.** If needed, provide PowerShell commands for the user to run. Do not stage files unless explicitly requested.
 
+## Accepted frontend foundation and reuse
+
+FP-003 has explicit bounded [Owner engineering acceptance](docs/13-development/fp-003-owner-engineering-acceptance.md).
+Before frontend work, inspect the development-only Component Studio
+(`/__dev/components`), its [adoption map](apps/web-console/src/features/design-system/catalogue.ts)
+and [shared-ui](packages/shared-ui/README.md). Reuse EAAG components, the complete
+27-component Velora selection, semantic tokens and approved Pencil reference before
+introducing alternatives. Record a concrete gap and obtain required dependency/material
+design approval first. Preserve localization, RTL/LTR, themes, accessibility, reduced
+motion, source/license provenance and product/Studio isolation. Studio examples do
+not authorize protected effects or future packages. Gate A BLOCKED; Production DISABLED.
+
 ## Foundation checks
 
 Run `python scripts/validate_foundation.py`. This validates documentation and draft contracts only, not production behavior. No dependencies, network services or infrastructure should be installed merely to populate scaffolding.

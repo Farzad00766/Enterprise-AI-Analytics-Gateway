@@ -1,0 +1,50 @@
+[
+  {
+    "task": "versions",
+    "exitCode": 0,
+    "log": "E:\\Enterprise AI Gateway\\.tools\\validation\\versions.txt",
+    "logSha256": "ab8a62aeaf80489ca3155caa0534c2d7fb3aa0f753b4e432873b97be7cfb3947"
+  },
+  {
+    "task": "ci",
+    "exitCode": 0,
+    "log": "E:\\Enterprise AI Gateway\\.tools\\validation\\ci.txt",
+    "logSha256": "b3240fc24ac2b24962092b442558195e40d574f8a34f775bb5cc320bb83d1ff5"
+  },
+  {
+    "task": "ls",
+    "exitCode": 0,
+    "log": "E:\\Enterprise AI Gateway\\.tools\\validation\\ls.txt",
+    "logSha256": "a9802e8b6806eaf1831d43943e1a62613a85eb4edad34364a49e17c973ec23c8"
+  },
+  {
+    "task": "audit",
+    "exitCode": 0,
+    "log": "E:\\Enterprise AI Gateway\\.tools\\validation\\audit.txt",
+    "logSha256": "d18801981411cdd561f17fdcfe7ca60970e5147cd3e4467558526d372d530930"
+  },
+  {
+    "task": "typecheck",
+    "exitCode": 0,
+    "log": "E:\\Enterprise AI Gateway\\.tools\\validation\\typecheck.txt",
+    "logSha256": "1708a06613af91d5a3e42f84db0ad81a432314ba8763d73a0a840d6eb3c03432"
+  },
+  {
+    "task": "build",
+    "exitCode": 0,
+    "log": "E:\\Enterprise AI Gateway\\.tools\\validation\\build.txt",
+    "logSha256": "b2695a13afccde598c748e735d2e269488fd0437dacc2502efae683ef2b1958c"
+  },
+  {
+    "task": "build:studio",
+    "exitCode": 0,
+    "log": "E:\\Enterprise AI Gateway\\.tools\\validation\\build-studio.txt",
+    "logSha256": "e03663de94a7bd451ac190899259b9f1e9db658326fd5ac8dcf68bc201fec6b0"
+  },
+  {
+    "task": "test",
+    "exitCode": 0,
+    "log": "E:\\Enterprise AI Gateway\\.tools\\validation\\test.txt",
+    "logSha256": "f68dff7d23617e72870a49e027fdc849a1e8def74b17508bfa006f5b5b655c1c"
+  }
+]

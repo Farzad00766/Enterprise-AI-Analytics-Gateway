@@ -1,0 +1,175 @@
+{
+  "baselineHead": "a6fcc072083700ae95ae3eca78dcf5d2dbd7175e",
+  "reviewDate": "2026-12-15",
+  "veloraVersion": "unversioned official registry; immutable local snapshots",
+  "license": "MIT",
+  "copyright": "2026 Aigars Silkalns",
+  "ownerApprovedMotion": "15.0.2",
+  "components": [
+    {
+      "name": "animated-beam",
+      "registryUrl": "https://velora.colorlib.com/r/animated-beam.json",
+      "registryPath": "packages/shared-ui/src/velora/upstream/animated-beam.json",
+      "registrySha256": "0adb934abbbd200a81ea9621a4c9065b38667c2e917749894f601637ebcf2d24",
+      "upstreamSourceSha256": "655d03f303f3ed2052d794ad7877e82d4e1cca669f32c5d01866f59e267c6a8c",
+      "adaptedSource": "packages/shared-ui/src/velora/animated-beam.tsx",
+      "adaptedSourceSha256": "32796c1b4f0c63e850f170ccec404f2a80e57883bb8a020ff6d2d941b274aa90",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "animated-sidebar",
+      "registryUrl": "https://velora.colorlib.com/r/animated-sidebar.json",
+      "registryPath": "packages/shared-ui/src/velora/upstream/animated-sidebar.json",
+      "registrySha256": "ae126239a39c1d00bb45c78a6461ffb82567d6133f45efa4470d1d57e3639dc3",
+      "upstreamSourceSha256": "3f0fe5acc87936d087519ac39aed73b5f767f0c13683bb42b917720c3455f95e",
+      "adaptedSource": "packages/shared-ui/src/velora/animated-sidebar.tsx",
+      "adaptedSourceSha256": "95830f0b69664016dc848eee6e2b55247f5986aa886c0ee5cec9126a747aa99d",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "blur-fade",
+      "registryUrl": "https://velora.colorlib.com/r/blur-fade.json",
+      "registryPath": "packages/shared-ui/src/velora/upstream/blur-fade.json",
+      "registrySha256": "a4752171476e779c6576c4264b4991698a56158d231ab66c4a9da7e1144e237b",
+      "upstreamSourceSha256": "58ae914ec0f86eedcc79adbe1b0b8a78bbd1dd5d69bf961b58d43b98bbb90649",
+      "adaptedSource": "packages/shared-ui/src/velora/blur-fade.tsx",
+      "adaptedSourceSha256": "7f1912029ca69c2148b11a96cb926b2e4a9230189d04682af78df11c717bdfe5",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "grid-pattern",
+      "registryUrl": "https://velora.colorlib.com/r/grid-pattern.json",
+      "registryPath": "packages/shared-ui/src/velora/upstream/grid-pattern.json",
+      "registrySha256": "96fcc1a6681580e139412f735412d38588f961017ce608f9eb418aa0565f5e24",
+      "upstreamSourceSha256": "d576a59d20b773c59f05c8c7138af14ebe26f594f1822f7d6c77f141535bda41",
+      "adaptedSource": "packages/shared-ui/src/velora/grid-pattern.tsx",
+      "adaptedSourceSha256": "b688d46cce58600e5512d4608d6e6480930777f8b4de85914a4cd71927d108a8",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "spotlight-card",
+      "registryUrl": "https://velora.colorlib.com/r/spotlight-card.json",
+      "registryPath": "packages/shared-ui/src/velora/upstream/spotlight-card.json",
+      "registrySha256": "cd73d1e981c3258c47cb180ae181707731c9d884158311378351b56ae79bcec0",
+      "upstreamSourceSha256": "6fca1f541f763a3ff5ef4da035da23dbf700fb079cd26b5316d3b18f66b27406",
+      "adaptedSource": "packages/shared-ui/src/velora/spotlight-card.tsx",
+      "adaptedSourceSha256": "1f07d19faf3bdb65307f8541460163cb31ad84da2f0589e55f67211a568e25b1",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "stateful-button",
+      "registryUrl": "https://velora.colorlib.com/r/stateful-button.json",
+      "registryPath": "packages/shared-ui/src/velora/upstream/stateful-button.json",
+      "registrySha256": "838fab7b11f28ccfa70baee34e7277c4b89198ff34f41574c69de7e466264014",
+      "upstreamSourceSha256": "2ebc40a78fdac35228e8a4ba96be6fec5bcff22dbff70025d1444e691528cd7a",
+      "adaptedSource": "packages/shared-ui/src/velora/stateful-button.tsx",
+      "adaptedSourceSha256": "9c908c90191bd0dbae8bcf29cbef8e646525044384167789755e4e44c97b00bf",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "theme-toggler",
+      "registryUrl": "https://velora.colorlib.com/r/theme-toggler.json",
+      "registryPath": "packages/shared-ui/src/velora/upstream/theme-toggler.json",
+      "registrySha256": "d7c4fba0cd4b21c13f6e4027a7e48416728885ed4ad940c1de8d4f5b0c2109d4",
+      "upstreamSourceSha256": "537ef76a643e94700ce1ee3b9cf633fb9ff8565f42b7acbaab7a95c02b1ad2fe",
+      "adaptedSource": "packages/shared-ui/src/velora/theme-toggler.tsx",
+      "adaptedSourceSha256": "97f925eacb6f7a589248ce29a9c96c8ede5780b690c89e39149b8e8e9e533bd2",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    }
+  ],
+  "newDependencies": {
+    "node_modules/framer-motion": {
+      "version": "15.0.2",
+      "resolved": "https://registry.npmjs.org/framer-motion/-/framer-motion-15.0.2.tgz",
+      "integrity": "sha512-/yY8W6Fkgno4UreORp3I/DzVa2IBCjMWEZ4/c0QdYApKpsBaVY1eRRVbLMh1DviJsZvl/hCDCkrjMGXec2dgsw==",
+      "license": "MIT",
+      "dependencies": {
+        "motion-dom": "15.0.2",
+        "motion-utils": "15.0.0"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0",
+        "react-dom": "^18.0.0 || ^19.0.0",
+        "remix": "^3.1.0"
+      },
+      "peerDependenciesMeta": {
+        "react": {
+          "optional": true
+        },
+        "react-dom": {
+          "optional": true
+        },
+        "remix": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/motion": {
+      "version": "15.0.2",
+      "resolved": "https://registry.npmjs.org/motion/-/motion-15.0.2.tgz",
+      "integrity": "sha512-rMvRwalAK0f36b/6QJKeGQIPTJrkqt54+Nf2bXsxouavWMt7T+bRvWe7k43do1S+GXYWINNHkOuAUGRNXF5fhg==",
+      "license": "MIT",
+      "dependencies": {
+        "framer-motion": "15.0.2"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0",
+        "react-dom": "^18.0.0 || ^19.0.0",
+        "remix": "^3.1.0"
+      },
+      "peerDependenciesMeta": {
+        "react": {
+          "optional": true
+        },
+        "react-dom": {
+          "optional": true
+        },
+        "remix": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/motion-dom": {
+      "version": "15.0.2",
+      "resolved": "https://registry.npmjs.org/motion-dom/-/motion-dom-15.0.2.tgz",
+      "integrity": "sha512-fFpgpfgrANJ7Xp+MY7USe//PCHPXMsWOq7udKFP0qhNLsv8+r/vTm3qTMQZL5NWKNtxBltDUNvIA2UZMFCql9g==",
+      "license": "MIT",
+      "dependencies": {
+        "motion-utils": "15.0.0"
+      }
+    },
+    "node_modules/motion-utils": {
+      "version": "15.0.0",
+      "resolved": "https://registry.npmjs.org/motion-utils/-/motion-utils-15.0.0.tgz",
+      "integrity": "sha512-n1UOgSR8ec3XouH9/QG9JCPYgnzzETEAYtbb1CzMHgm2n2hz+udAY30PzyecDOsSBd8Mh7ZdOq3VwyqQieAnFg==",
+      "license": "MIT"
+    }
+  },
+  "tokensSha256": "6c94689be444f258f0fbf420e4c857b5754610470ed25d66d877d58f9976ffb2",
+  "preservedPublicationReviewSha256": "1ed2b0087f1d1910d45b6000c417a1f356930bd9d500cf1843229053bec035f2"
+}

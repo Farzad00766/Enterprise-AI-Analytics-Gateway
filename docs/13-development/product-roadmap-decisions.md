@@ -189,7 +189,12 @@ distinctions.
 
 Publication does not itself grant execution permission.
 
-## RD-P07 — APPROVED — Option B
+## RD-P07 — APPROVED — Option B (amended for FP-003)
+
+FP-003 and TS-002-D01–D04 are now explicitly accepted within the bounded
+controlled-development engineering scope:
+[Owner acceptance and limitations](fp-003-owner-engineering-acceptance.md).
+This does not authorize future packages or lift Gate A/production restrictions.
 Modular Frontend
 
 Approved frontend foundation:
@@ -198,10 +203,28 @@ Approved frontend foundation:
 - TypeScript.
 - Vite.
 - Velora UI.
-- Ant Design.
+- shadcn/ui + Tailwind CSS 4.
 
 Velora UI is the visual design reference.
-Ant Design is the enterprise component foundation.
+shadcn/ui + Tailwind CSS 4 is the enterprise component foundation.
+
+Current FP-003 Owner policy requires all 27 selected actual Velora components,
+demonstrated in a development-only Component Studio, not an operational product
+showcase. See [current completion record](fp-003-component-studio.md).
+Intended future use does not authorize future Feature Packages.
+
+The subsequent Owner-authorized FP-003 visual integration also permits actual
+reviewed source-owned Velora components, not exclusively passive inspiration.
+The [explicit 24-component selection](fp-003-velora-catalogue.md) is integrated
+with shared EAAG tokens and shadcn/Radix controls; no second UI framework.
+
+> **FP-003 amendment (Owner, 2026-12-15).** The original RD-P07 named Ant Design
+> as the enterprise component foundation. Before frontend implementation began,
+> the Owner replaced Ant Design with **shadcn/ui + Tailwind CSS 4**, which shares
+> the exact stack of the confirmed Velora UI visual reference and avoids a second
+> component framework and styling system. Ant Design remains available for future
+> evaluation but is not installed for FP-003. See the
+> [FP-003 technology assessment](fp-003-technology-assessment.md).
 
 Maintain an independent EAAG visual identity and
 centralized design tokens.
@@ -238,7 +261,7 @@ Evaluate, but do not yet install or approve:
 - Playwright.
 
 The exact Velora UI source, version, compatibility with
-Ant Design, and licensing must be validated.
+shadcn/ui and Tailwind CSS 4, and licensing must be validated.
 
 ## RD-P08 — APPROVED — Option B
 Rapid Feature Development

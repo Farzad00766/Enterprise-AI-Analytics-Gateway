@@ -1,0 +1,48 @@
+import i18n from "../../app/i18n";
+
+const en = {
+  title: "EAAG Component Studio · Development only",
+  synthetic: "Synthetic development example — never product telemetry or customer data.",
+  language: "Language", direction: "Layout direction", theme: "Theme", reduced: "Reduced-motion preview",
+  viewport: "Preview width", full: "Full width", category: "Category", all: "All",
+  systemReduced: "Your operating system requests reduced motion; Studio preview motion is locked off.",
+  tokens: "Design Tokens", typography: "Typography", navigation: "Navigation", data: "Data Display",
+  cards: "Cards and Layout", backgrounds: "Backgrounds", effects: "Visual Effects",
+  buttons: "Buttons", motion: "Motion", process: "Process and Timeline",
+  source: "Official source", license: "License", states: "Supported states", intended: "Intended EAAG use",
+  limitations: "Studio-only synthetic examples; future use does not authorize future business modules.",
+  sample: "Sample", sampleA: "Synthetic Alpha", sampleB: "Synthetic Beta", sampleC: "Synthetic Gamma",
+  value: "Value", normal: "Normal", loading: "Loading", empty: "Empty", error: "Error",
+  syntheticTable: "Synthetic Studio table", syntheticFailure: "Synthetic failure — no real operation failed.",
+  selected: "Selected rows", increase: "Increase supplied value", decrease: "Decrease supplied value",
+  add: "Add sample item", remove: "Remove sample item", completed: "Completed", pending: "Pending", failed: "Failed",
+  fail: "Fail synthetic step", syntheticRecord: "Synthetic chronological record, UTC; not operational history.",
+  syntheticPromise: "Manually settle this synthetic Promise. Success is not displayed before resolution.",
+  start: "Start synthetic action", resolve: "Resolve action", reject: "Reject action", disabled: "Toggle disabled state",
+  replay: "Replay entrance", light: "Light", dark: "Dark", on: "On", off: "Off",
+  typographySample: "Governed analytics, clear decisions.", tokenNote: "Existing EAAG semantic tokens; no replacement palette.",
+};
+const fa: typeof en = {
+  title: "استودیوی کامپوننت EAAG · فقط توسعه",
+  synthetic: "نمونهٔ ساختگی توسعه؛ نه تله‌متری محصول یا دادهٔ مشتری.",
+  language: "زبان", direction: "جهت چیدمان", theme: "پوسته", reduced: "پیش‌نمایش کاهش حرکت",
+  viewport: "عرض پیش‌نمایش", full: "عرض کامل", category: "دسته", all: "همه",
+  systemReduced: "سیستم‌عامل شما کاهش حرکت را درخواست کرده است؛ حرکت پیش‌نمایش استودیو قفل شده است.",
+  tokens: "توکن‌های طراحی", typography: "تایپوگرافی", navigation: "ناوبری", data: "نمایش داده",
+  cards: "کارت و چیدمان", backgrounds: "پس‌زمینه‌ها", effects: "جلوه‌های بصری",
+  buttons: "دکمه‌ها", motion: "حرکت", process: "فرایند و خط زمان",
+  source: "سورس رسمی", license: "مجوز", states: "حالت‌های پشتیبانی‌شده", intended: "کاربرد موردنظر EAAG",
+  limitations: "نمونه‌های ساختگی فقط در استودیو؛ کاربرد آینده مجوز اجرای ماژول کسب‌وکار نیست.",
+  sample: "نمونه", sampleA: "نمونهٔ آلفا", sampleB: "نمونهٔ بتا", sampleC: "نمونهٔ گاما",
+  value: "مقدار", normal: "عادی", loading: "بارگذاری", empty: "خالی", error: "خطا",
+  syntheticTable: "جدول ساختگی استودیو", syntheticFailure: "خطای نمایشی؛ هیچ عملیات واقعی شکست نخورده است.",
+  selected: "ردیف‌های انتخاب‌شده", increase: "افزایش مقدار ورودی", decrease: "کاهش مقدار ورودی",
+  add: "افزودن نمونه", remove: "حذف نمونه", completed: "تکمیل‌شده", pending: "در انتظار", failed: "ناموفق",
+  fail: "شکست مرحلهٔ نمایشی", syntheticRecord: "رکورد زمانی ساختگی با زمان UTC؛ نه تاریخچهٔ عملیات.",
+  syntheticPromise: "این Promise نمایشی را دستی تعیین‌تکلیف کنید؛ موفقیت پیش از نتیجه نمایش داده نمی‌شود.",
+  start: "شروع اقدام نمایشی", resolve: "موفق کردن اقدام", reject: "ناموفق کردن اقدام", disabled: "تغییر حالت غیرفعال",
+  replay: "تکرار ورود", light: "روشن", dark: "تیره", on: "فعال", off: "غیرفعال",
+  typographySample: "تحلیل تحت حاکمیت، تصمیم روشن.", tokenNote: "توکن‌های معنایی موجود EAAG؛ بدون پالت جایگزین.",
+};
+i18n.addResourceBundle("en", "translation", { studio: en }, true, true);
+i18n.addResourceBundle("fa", "translation", { studio: fa }, true, true);

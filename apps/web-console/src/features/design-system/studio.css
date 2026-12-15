@@ -1,0 +1,16 @@
+@import "@eaag/shared-ui/velora-effects.css";
+
+.eaag-studio[data-reduced="true"] *, .eaag-studio[data-reduced="true"] *::before,
+.eaag-studio[data-reduced="true"] *::after { animation: none !important; transition: none !important; }
+.eaag-studio[data-reduced="true"] [data-slot="3d-card-item"] { transform: none !important; }
+.eaag-studio-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding: 16px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--eaag-radius-panel); }
+.eaag-studio-controls label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.eaag-studio-controls select { min-height: 36px; border: 1px solid var(--border-control); border-radius: var(--eaag-radius-control); padding: 4px 8px; color: var(--foreground); background: var(--panel); }
+.eaag-studio-categories { display: flex; flex-wrap: wrap; gap: 8px; }
+.eaag-token-swatch { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--border); border-radius: var(--eaag-radius-control); }
+.eaag-token-swatch::before { content: ""; width: 36px; height: 36px; background: var(--swatch); border: 1px solid var(--border-control); border-radius: var(--eaag-radius-control); }
+@media (prefers-reduced-motion: reduce) {
+  .eaag-studio *, .eaag-studio *::before, .eaag-studio *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .eaag-studio [data-slot="3d-card-item"], .eaag-studio [data-slot="wobble-card"], .eaag-studio [data-slot="tilt-card"],
+  .eaag-studio [data-slot="wobble-card"] > div, .eaag-studio [data-slot="3d-card"] > div { transform: none !important; }
+}

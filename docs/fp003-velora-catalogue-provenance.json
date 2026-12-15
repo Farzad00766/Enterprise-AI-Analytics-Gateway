@@ -1,0 +1,1582 @@
+{
+  "scope": "24 requested Velora components plus 3 retained original sources and 4 required shadcn primitives",
+  "baselineHead": "a6fcc072083700ae95ae3eca78dcf5d2dbd7175e",
+  "reviewDate": "2026-12-15",
+  "veloraVersion": "unversioned registry; SHA-256 snapshots",
+  "components": [
+    {
+      "name": "3d-card",
+      "registryUrl": "https://velora.colorlib.com/r/3d-card.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/3d-card.json",
+      "snapshotSha256": "e152189ac23389a7c4aa820a95d0c0ec5123ee427ec3f3029e90179f70612788",
+      "upstreamSourceSha256": "fa00bc6b72e5ddf2f7169d0039cc49616d437be61b3f5541d292ae35dae87dc7",
+      "adaptedSource": "packages/shared-ui/src/velora/3d-card.tsx",
+      "adaptedSourceSha256": "62f56171a111bf330094ad654fe0f1e7a67c93149c72114429192250b51d3108",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "3d-marquee",
+      "registryUrl": "https://velora.colorlib.com/r/3d-marquee.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/3d-marquee.json",
+      "snapshotSha256": "b119e47c4dffcbd6be8db8862a4d079ea63cb70e7fc21fe451d52755c30b855f",
+      "upstreamSourceSha256": "a6e6aa68932574b5231abc25e50dfe34aed35807bc4451ba54074e1a9f86645d",
+      "adaptedSource": "packages/shared-ui/src/velora/3d-marquee.tsx",
+      "adaptedSourceSha256": "bae5a5e1cec11479a6dfc6fcf40a20e6d81f2b744878d264fc3b47f73b4b138b",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "animated-beam",
+      "registryUrl": "https://velora.colorlib.com/r/animated-beam.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/animated-beam.json",
+      "snapshotSha256": "0adb934abbbd200a81ea9621a4c9065b38667c2e917749894f601637ebcf2d24",
+      "upstreamSourceSha256": "655d03f303f3ed2052d794ad7877e82d4e1cca669f32c5d01866f59e267c6a8c",
+      "adaptedSource": "packages/shared-ui/src/velora/animated-beam.tsx",
+      "adaptedSourceSha256": "4d341888df97623835e4334b4ac6df26185693d8c59d8e4c42a51a7fe43c9e08",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "animated-list",
+      "registryUrl": "https://velora.colorlib.com/r/animated-list.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/animated-list.json",
+      "snapshotSha256": "37a0630d468c1a74ecb780ed6fadfe13b44ff90fea279aa2b00f01bae2c7898a",
+      "upstreamSourceSha256": "b0b25e360b7d92104dcd4d632a53d5a48115e989c50c8442cd9239add64f9b3e",
+      "adaptedSource": "packages/shared-ui/src/velora/animated-list.tsx",
+      "adaptedSourceSha256": "2a5091211f8f37850da53d1bef41e30396eafeb12f8ad8295172d4a4c855417b",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "animated-sidebar",
+      "registryUrl": "https://velora.colorlib.com/r/animated-sidebar.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/animated-sidebar.json",
+      "snapshotSha256": "ae126239a39c1d00bb45c78a6461ffb82567d6133f45efa4470d1d57e3639dc3",
+      "upstreamSourceSha256": "3f0fe5acc87936d087519ac39aed73b5f767f0c13683bb42b917720c3455f95e",
+      "adaptedSource": "packages/shared-ui/src/velora/animated-sidebar.tsx",
+      "adaptedSourceSha256": "95830f0b69664016dc848eee6e2b55247f5986aa886c0ee5cec9126a747aa99d",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "aurora-background",
+      "registryUrl": "https://velora.colorlib.com/r/aurora-background.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/aurora-background.json",
+      "snapshotSha256": "bf8e253d4a13e2015fc3ce58c5be713302176a85c3d95ca3f220d16f18a5fbed",
+      "upstreamSourceSha256": "e201c54734ea012afd354a8b4c3f3cc48c44ff6a6e325fe44994367ab782cc98",
+      "adaptedSource": "packages/shared-ui/src/velora/aurora-background.tsx",
+      "adaptedSourceSha256": "ed63c2ef30ba258a5492a2ac0d545ed9f38620ddb9272ca8f2b33cef298525f1",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "background-beams",
+      "registryUrl": "https://velora.colorlib.com/r/background-beams.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/background-beams.json",
+      "snapshotSha256": "668518af955cab850413aa57ddb89538474a64c4db1b676ccad1f4b4e1fe3446",
+      "upstreamSourceSha256": "f22e9bb6fd303a2f8d40712a7546ad367c547d524ea3876d8ab6c1ab1f701e1a",
+      "adaptedSource": "packages/shared-ui/src/velora/background-beams.tsx",
+      "adaptedSourceSha256": "3a2050bb67531a7a50d987dd4d13e6b6a04e71ac562aedb8ffebf54cf04744bf",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "background-boxes",
+      "registryUrl": "https://velora.colorlib.com/r/background-boxes.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/background-boxes.json",
+      "snapshotSha256": "ca1288fa9f42e85f33f8653acc80fcb9c8395fe0bb0b41e1db7e4d87c917a73e",
+      "upstreamSourceSha256": "224cfab9c09d80933fb99bd3523c7ca25628d841d2a3f698af1d5705d8ae9462",
+      "adaptedSource": "packages/shared-ui/src/velora/background-boxes.tsx",
+      "adaptedSourceSha256": "f215c9e9b706668d66ccfada9459901280be41c91a478ecb39a6cdde4a7a2c53",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "bento-grid",
+      "registryUrl": "https://velora.colorlib.com/r/bento-grid.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/bento-grid.json",
+      "snapshotSha256": "f3bdcd927a8dbd50982a78e38ddf7e9a1437199f7e9febc31e7d246fdae7ade4",
+      "upstreamSourceSha256": "528c800941bab28d39424ba6e9613895dd25ac377b54f248fd16445e045244f6",
+      "adaptedSource": "packages/shared-ui/src/velora/bento-grid.tsx",
+      "adaptedSourceSha256": "26b564a29c5cc2866ea85807c2eee55813ff889417f7fce687371e8f1fa46a8c",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "blur-fade",
+      "registryUrl": "https://velora.colorlib.com/r/blur-fade.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/blur-fade.json",
+      "snapshotSha256": "a4752171476e779c6576c4264b4991698a56158d231ab66c4a9da7e1144e237b",
+      "upstreamSourceSha256": "58ae914ec0f86eedcc79adbe1b0b8a78bbd1dd5d69bf961b58d43b98bbb90649",
+      "adaptedSource": "packages/shared-ui/src/velora/blur-fade.tsx",
+      "adaptedSourceSha256": "7a6642ebc13232f554677323407a95608cb477ccd1314e5b314fa10a47b74d0b",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "border-beam",
+      "registryUrl": "https://velora.colorlib.com/r/border-beam.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/border-beam.json",
+      "snapshotSha256": "ce071be1262de0cdf3e429364884550ae0599e9b1073f79795474cc208abe640",
+      "upstreamSourceSha256": "2861d5920620573f202fa8b09301d27a4642f7f45e58690e191d13fc76bc914b",
+      "adaptedSource": "packages/shared-ui/src/velora/border-beam.tsx",
+      "adaptedSourceSha256": "2de01c123c591b71df04ea587d1e0799754deea06e627649cd07ed51885d09b2",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "card-hover-effect",
+      "registryUrl": "https://velora.colorlib.com/r/card-hover-effect.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/card-hover-effect.json",
+      "snapshotSha256": "6ec8d63aa379a14d35b913185955d5c06eea5bed2262e197146a788b650c3d88",
+      "upstreamSourceSha256": "4c21e57649b801a7644f317d466c0535157e09c9de0fb1f89db25672dec3dd01",
+      "adaptedSource": "packages/shared-ui/src/velora/card-hover-effect.tsx",
+      "adaptedSourceSha256": "32d419cf3f701898099570338408c3ee0272ed4bcb30051331d5f1f2421d40d7",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "data-grid",
+      "registryUrl": "https://velora.colorlib.com/r/data-grid.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/data-grid.json",
+      "snapshotSha256": "66f23fe90e3d93de0169a440d6aa95f1c7a09d7ab872d82ff01bdc5f334adfa9",
+      "upstreamSourceSha256": "b12545b95ea0a6a206080b554507e0902e3132cf00b5cf7bd9683c81a5d316e2",
+      "adaptedSource": "packages/shared-ui/src/velora/data-grid.tsx",
+      "adaptedSourceSha256": "331fb199c34b86fd4ba3b2a7b898c2d19ea70fc76afc71c39cb906f6067775d8",
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "button",
+        "dropdown-menu",
+        "input",
+        "select",
+        "skeleton",
+        "table"
+      ]
+    },
+    {
+      "name": "dock",
+      "registryUrl": "https://velora.colorlib.com/r/dock.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/dock.json",
+      "snapshotSha256": "c381b0d045204b4995a12df151e4b582c1be440193da77954318ac95f023d4ec",
+      "upstreamSourceSha256": "ecbf0346e743541c7c6203a387c1bd40e7f3d865a167e7d6e57f8d7ce1f6f040",
+      "adaptedSource": "packages/shared-ui/src/velora/dock.tsx",
+      "adaptedSourceSha256": "f39ed8dc9ff6854c611b9bb50cd248e55ae08c34670d3fc1a7ea767ed405375d",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "glowing-effect",
+      "registryUrl": "https://velora.colorlib.com/r/glowing-effect.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/glowing-effect.json",
+      "snapshotSha256": "80acf9b2f369e6d544843e5d50e78492e683febfd346f523f9b4b5c70f633a6a",
+      "upstreamSourceSha256": "27ee46586b7b1eae238a54d0525ec05f913afb3673039cc09678cf3d0d243a4c",
+      "adaptedSource": "packages/shared-ui/src/velora/glowing-effect.tsx",
+      "adaptedSourceSha256": "4bb35734c9ddf10990bacc78a35441e1ca608f839c1ce969270c5029c9e1a3d8",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "grid-pattern",
+      "registryUrl": "https://velora.colorlib.com/r/grid-pattern.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/grid-pattern.json",
+      "snapshotSha256": "96fcc1a6681580e139412f735412d38588f961017ce608f9eb418aa0565f5e24",
+      "upstreamSourceSha256": "d576a59d20b773c59f05c8c7138af14ebe26f594f1822f7d6c77f141535bda41",
+      "adaptedSource": "packages/shared-ui/src/velora/grid-pattern.tsx",
+      "adaptedSourceSha256": "b688d46cce58600e5512d4608d6e6480930777f8b4de85914a4cd71927d108a8",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "moving-border",
+      "registryUrl": "https://velora.colorlib.com/r/moving-border.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/moving-border.json",
+      "snapshotSha256": "6665700014c74b599582878b4ee0d1086f7e41b267891dd4d5a3182819126c35",
+      "upstreamSourceSha256": "58cfa63fd4636e749db8c5db2108f5d7d356fefc6467999a200e33fc74cc279a",
+      "adaptedSource": "packages/shared-ui/src/velora/moving-border.tsx",
+      "adaptedSourceSha256": "9a22ecdc566bc490a192c6562c0149bf2918c0732dc5254dfdfc923d17dc6f95",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "multi-step-loader",
+      "registryUrl": "https://velora.colorlib.com/r/multi-step-loader.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/multi-step-loader.json",
+      "snapshotSha256": "f997f977708e81f9e8dd8e1615d3701e3a77cd396d9577f970d4d5f7a9eced28",
+      "upstreamSourceSha256": "e090d5883152e3886249c6d2dde90e2f79ee2b3c6e08dfc3a808c4a69211cdb2",
+      "adaptedSource": "packages/shared-ui/src/velora/multi-step-loader.tsx",
+      "adaptedSourceSha256": "c3a1ce59bef5236d323d935a0a9c19d6e90d1afc4403a257e8c3590f6fbb330a",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "number-ticker",
+      "registryUrl": "https://velora.colorlib.com/r/number-ticker.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/number-ticker.json",
+      "snapshotSha256": "05736f7bb418f2df597e758911cc64c57c011ab91da7f39845a27957538ccf7c",
+      "upstreamSourceSha256": "28f45bb7fd990eedc2cbc81d276bf10a1db4e8bdc027a5442ecf9e07dd872c57",
+      "adaptedSource": "packages/shared-ui/src/velora/number-ticker.tsx",
+      "adaptedSourceSha256": "a828a3df0d10b7a180b3c9caf1dca37f0da2c61812b6334a3e60da6424d3aeee",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "ripple",
+      "registryUrl": "https://velora.colorlib.com/r/ripple.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/ripple.json",
+      "snapshotSha256": "300a86659a640537b94c8a902e158ceb3ea81e3626186576ff37462a18f7e6d5",
+      "upstreamSourceSha256": "69c7fb68e7e3b611a349d843eadae6919ecb03a867db6c23e255f7af72617906",
+      "adaptedSource": "packages/shared-ui/src/velora/ripple.tsx",
+      "adaptedSourceSha256": "0708dcd9b12a893fe51b57b6dcaf90b5b074082a6333f934177b3f2e40da5a3a",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "shadcn-dropdown-menu",
+      "registryUrl": "https://ui.shadcn.com/r/styles/new-york/dropdown-menu.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/shadcn-dropdown-menu.json",
+      "snapshotSha256": "dbd4c0a23be34f2709108597c992528659df65c39b7a0afd17e1701d3ea5c361",
+      "upstreamSourceSha256": "dc109123ecd59af01d07aa9f3a8e8a7085bd3f337388c5369799ab1ce6c2d45f",
+      "adaptedSource": "packages/shared-ui/src/components/dropdown-menu.tsx",
+      "adaptedSourceSha256": "0b72aa7cf6ced60ee6b682325e3d48c251c6fd6d9da8913db6c7958ade8e67f4",
+      "dependencies": [
+        "@radix-ui/react-dropdown-menu"
+      ],
+      "registryDependencies": []
+    },
+    {
+      "name": "shadcn-input",
+      "registryUrl": "https://ui.shadcn.com/r/styles/new-york/input.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/shadcn-input.json",
+      "snapshotSha256": "4d1a3b126cc62485b225e3da32d4a56df851c95c5a24035af1f1c80f33726cfa",
+      "upstreamSourceSha256": "6299a6a387dc55e528aec4342deaea0b83f1ea3a365c135a31a18ee55334f441",
+      "adaptedSource": "packages/shared-ui/src/components/input.tsx",
+      "adaptedSourceSha256": "da1f1d3c7d9418990a95782dbf3f9233a1975582eecd805299f3e3b7b9cfc151",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "shadcn-select",
+      "registryUrl": "https://ui.shadcn.com/r/styles/new-york/select.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/shadcn-select.json",
+      "snapshotSha256": "574c730b6dc8b37e5cfa8e19159e4a1d2ee54c17b927bd4003ff26c8b7a6edfb",
+      "upstreamSourceSha256": "3d93ae07a8f3fe121ba60f4439e26bd7859f247eb8bfcafcf4b4a8a069888eec",
+      "adaptedSource": "packages/shared-ui/src/components/select.tsx",
+      "adaptedSourceSha256": "f0d6810c96aea29228f96de7e7ae072b565a2a4bc41152c8381e2efc55f1efbd",
+      "dependencies": [
+        "@radix-ui/react-select"
+      ],
+      "registryDependencies": []
+    },
+    {
+      "name": "shadcn-table",
+      "registryUrl": "https://ui.shadcn.com/r/styles/new-york/table.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/shadcn-table.json",
+      "snapshotSha256": "0cf28e873dde65e036d5805297dbcedaa0eb98bc33723b7f337293971ad1aa02",
+      "upstreamSourceSha256": "a4a6972c2d47d465d7f02c1dc4a6cbfeda7a97e46479c1b0cebdaf26bf9b497a",
+      "adaptedSource": "packages/shared-ui/src/components/table.tsx",
+      "adaptedSourceSha256": "aad840d0945f2159839e2923968c71dda011f8614bd0633857f5848e2d9c6b92",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "shimmer-button",
+      "registryUrl": "https://velora.colorlib.com/r/shimmer-button.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/shimmer-button.json",
+      "snapshotSha256": "92c17eb98b4bdef842b3c1ddf52e3d0ce3f6211388cf8a3f7cfd407cff25f9aa",
+      "upstreamSourceSha256": "7dadf68bc0e79d8108573478aab80ec69c64be3b79f625251a3b3c0de37c670e",
+      "adaptedSource": "packages/shared-ui/src/velora/shimmer-button.tsx",
+      "adaptedSourceSha256": "9a5aea01531c8506c77e5cb703a521fdb25df20c797b8b6500d8b89cf9701ccb",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "spotlight-card",
+      "registryUrl": "https://velora.colorlib.com/r/spotlight-card.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/spotlight-card.json",
+      "snapshotSha256": "cd73d1e981c3258c47cb180ae181707731c9d884158311378351b56ae79bcec0",
+      "upstreamSourceSha256": "6fca1f541f763a3ff5ef4da035da23dbf700fb079cd26b5316d3b18f66b27406",
+      "adaptedSource": "packages/shared-ui/src/velora/spotlight-card.tsx",
+      "adaptedSourceSha256": "1f07d19faf3bdb65307f8541460163cb31ad84da2f0589e55f67211a568e25b1",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "stateful-button",
+      "registryUrl": "https://velora.colorlib.com/r/stateful-button.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/stateful-button.json",
+      "snapshotSha256": "838fab7b11f28ccfa70baee34e7277c4b89198ff34f41574c69de7e466264014",
+      "upstreamSourceSha256": "2ebc40a78fdac35228e8a4ba96be6fec5bcff22dbff70025d1444e691528cd7a",
+      "adaptedSource": "packages/shared-ui/src/velora/stateful-button.tsx",
+      "adaptedSourceSha256": "9c908c90191bd0dbae8bcf29cbef8e646525044384167789755e4e44c97b00bf",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "theme-toggler",
+      "registryUrl": "https://velora.colorlib.com/r/theme-toggler.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/theme-toggler.json",
+      "snapshotSha256": "d7c4fba0cd4b21c13f6e4027a7e48416728885ed4ad940c1de8d4f5b0c2109d4",
+      "upstreamSourceSha256": "537ef76a643e94700ce1ee3b9cf633fb9ff8565f42b7acbaab7a95c02b1ad2fe",
+      "adaptedSource": "packages/shared-ui/src/velora/theme-toggler.tsx",
+      "adaptedSourceSha256": "914dfcce5d690cd9c91e0323765e9e676c65a23b7695cdfee2cfa68a12892ff9",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "tilt-card",
+      "registryUrl": "https://velora.colorlib.com/r/tilt-card.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/tilt-card.json",
+      "snapshotSha256": "870322585ea403efc886bee5250c63f670626c395639a6714bb8d2c3c4371832",
+      "upstreamSourceSha256": "23eeb1d4c5b0a17b68b9dad2d83b11d8c316c0591a357955b05abcb9bd14b865",
+      "adaptedSource": "packages/shared-ui/src/velora/tilt-card.tsx",
+      "adaptedSourceSha256": "bc025fadcf96fd27005fdf6e2e04c1a1a2c86d80ff60c05bba76f0c0412f144d",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "timeline",
+      "registryUrl": "https://velora.colorlib.com/r/timeline.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/timeline.json",
+      "snapshotSha256": "111409364948e30333fd1dcbcb979e14fe9b44c37f8e5b570370db95516076a8",
+      "upstreamSourceSha256": "19e989871d04e5f4fc72ee26157da69f9eaaf8aea016d55c04ffe0d3bb5a80b4",
+      "adaptedSource": "packages/shared-ui/src/velora/timeline.tsx",
+      "adaptedSourceSha256": "cbb3d6336d52c23317d8867b68c960e6d4b810f33e93e05e9df793413374c723",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "wobble-card",
+      "registryUrl": "https://velora.colorlib.com/r/wobble-card.json",
+      "snapshot": "packages/shared-ui/src/velora/upstream/wobble-card.json",
+      "snapshotSha256": "35b079b424d7939c9e050de006e7df884e27506da77e6d0f298f529be3d668e1",
+      "upstreamSourceSha256": "6a506aff7979d4dbc9e71d988be3d7d4cc00772c7b880c7cdc1239b237871f97",
+      "adaptedSource": "packages/shared-ui/src/velora/wobble-card.tsx",
+      "adaptedSourceSha256": "156da6e4235c6b212f8f4af88f2164f369e17d2627970398d330c6c8f63acce2",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    }
+  ],
+  "packageLockSha256": "7729ba0c980c3b16db51d9863943b86ff931fc945c71e3710a7bd8ed4cce4554",
+  "tokensSha256": "6c94689be444f258f0fbf420e4c857b5754610470ed25d66d877d58f9976ffb2",
+  "sourceLicenses": "Velora and shadcn MIT; notices packaged locally",
+  "runtimeDependencies": {
+    "node_modules/@floating-ui/core": {
+      "version": "1.8.0",
+      "resolved": "https://registry.npmjs.org/@floating-ui/core/-/core-1.8.0.tgz",
+      "integrity": "sha512-0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ==",
+      "license": "MIT",
+      "dependencies": {
+        "@floating-ui/utils": "^0.2.12"
+      }
+    },
+    "node_modules/@floating-ui/dom": {
+      "version": "1.8.0",
+      "resolved": "https://registry.npmjs.org/@floating-ui/dom/-/dom-1.8.0.tgz",
+      "integrity": "sha512-yXSrzeHZBTZadLOlfyhCkJHNeLJnHRnRInwdZ40L7ZiaAtrBwoYlsDrX3v5zB1Utk7CLfzcOVnVVWoXEky7Ceg==",
+      "license": "MIT",
+      "dependencies": {
+        "@floating-ui/core": "^1.8.0",
+        "@floating-ui/utils": "^0.2.12"
+      }
+    },
+    "node_modules/@floating-ui/react-dom": {
+      "version": "2.1.9",
+      "resolved": "https://registry.npmjs.org/@floating-ui/react-dom/-/react-dom-2.1.9.tgz",
+      "integrity": "sha512-JDjEFGCpImxDCA7JJKviA0M9+RtmJdj0m/NVU5IMgBK+AmZouAQQ7/+2GLH0GXXY0YMw9oXPB8hKdbPYg5QLYg==",
+      "license": "MIT",
+      "dependencies": {
+        "@floating-ui/dom": "^1.8.0"
+      },
+      "peerDependencies": {
+        "react": ">=16.8.0",
+        "react-dom": ">=16.8.0"
+      }
+    },
+    "node_modules/@floating-ui/utils": {
+      "version": "0.2.12",
+      "resolved": "https://registry.npmjs.org/@floating-ui/utils/-/utils-0.2.12.tgz",
+      "integrity": "sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==",
+      "license": "MIT"
+    },
+    "node_modules/@fontsource/ibm-plex-mono": {
+      "version": "5.3.2",
+      "resolved": "https://registry.npmjs.org/@fontsource/ibm-plex-mono/-/ibm-plex-mono-5.3.2.tgz",
+      "integrity": "sha512-FTiS2Eikv25AeMo5qslJhEAV4VWzREQE37VzgXCd3ekccNCGaegEhJdj+rPTvAIxNbshImF1GzOcLFQR9d6T/w==",
+      "license": "OFL-1.1",
+      "funding": {
+        "url": "https://github.com/sponsors/ayuhito"
+      }
+    },
+    "node_modules/@fontsource/inter": {
+      "version": "5.3.2",
+      "resolved": "https://registry.npmjs.org/@fontsource/inter/-/inter-5.3.2.tgz",
+      "integrity": "sha512-I+pXQo1WKffhFiryhbijhnUhoTYAy5WXaAXrRWe7VzMFEKUyQEnSrbNB3IogsYpw1rD0RUNm5SzrV5CCuBMQ7w==",
+      "license": "OFL-1.1",
+      "funding": {
+        "url": "https://github.com/sponsors/ayuhito"
+      }
+    },
+    "node_modules/@fontsource/vazirmatn": {
+      "version": "5.3.1",
+      "resolved": "https://registry.npmjs.org/@fontsource/vazirmatn/-/vazirmatn-5.3.1.tgz",
+      "integrity": "sha512-FLDgsKsNRbybRT36LLUfHra3EOWqMM5ZFhnjEdZSmWmXtGq6k/ZtHqUhxQHu2ZajjSiQK9x/XGmtmk45dDkHqA==",
+      "license": "OFL-1.1",
+      "funding": {
+        "url": "https://github.com/sponsors/ayuhito"
+      }
+    },
+    "node_modules/@radix-ui/react-arrow": {
+      "version": "1.1.20",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-arrow/-/react-arrow-1.1.20.tgz",
+      "integrity": "sha512-hRuxpiY9akpOFe1LBzSXvST2/qzor5POE2cTyWMcvmCrIp+EZhSnQu11ml9+5gS0A0j7OQ0m0uH/v2N3VGDUPw==",
+      "license": "MIT",
+      "dependencies": {
+        "@radix-ui/react-primitive": "2.2.3"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "@types/react-dom": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+        "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        },
+        "@types/react-dom": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/react-collection": {
+      "version": "1.2.3",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-collection/-/react-collection-1.2.3.tgz",
+      "integrity": "sha512-ByuDXrnXmEkaOj+eKZ5BnABpbedXP8Vr5fqjaOxqqWJjyDL/3/aI+tXldG56M3xYgW2rwDYryFlVLOG5c31NQA==",
+      "license": "MIT",
+      "dependencies": {
+        "@radix-ui/react-compose-refs": "1.1.7",
+        "@radix-ui/react-context": "1.3.2",
+        "@radix-ui/react-primitive": "2.2.3",
+        "@radix-ui/react-slot": "1.5.3",
+        "@radix-ui/react-use-layout-effect": "1.1.6"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "@types/react-dom": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+        "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        },
+        "@types/react-dom": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/react-compose-refs": {
+      "version": "1.1.7",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-compose-refs/-/react-compose-refs-1.1.7.tgz",
+      "integrity": "sha512-e6g9aoeXgkZmhXjQAgEYEfZp9Pn7xu/RquJI2SkR+QvAZy6rMP2zUcZJOXcmzAL2/arwQrx69L+3KfkJsqNG7Q==",
+      "license": "MIT",
+      "peerDependencies": {
+        "@types/react": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/react-context": {
+      "version": "1.3.2",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-context/-/react-context-1.3.2.tgz",
+      "integrity": "sha512-phE60tbercHmwN6uy8iREpTCVcIRJc3eihj3NlwbVPOL4cdO0zWlgAu5Cl9trFz2lmRhXGW2ar1IPyvkNc832w==",
+      "license": "MIT",
+      "peerDependencies": {
+        "@types/react": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/react-direction": {
+      "version": "1.2.2",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-direction/-/react-direction-1.2.2.tgz",
+      "integrity": "sha512-dNiNHNfvt2T3yr5qONBNi2a9KBuYohbW3ReM8F10VnOYhl4mDFa2qWuUUWI70ebr4yevCTaB+787GCxd+Sb0WA==",
+      "license": "MIT",
+      "peerDependencies": {
+        "@types/react": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/react-dismissable-layer": {
+      "version": "1.2.4",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-dismissable-layer/-/react-dismissable-layer-1.2.4.tgz",
+      "integrity": "sha512-DphCV/FMD1DPI9+iG/dH3o7XPgTXB6hEl1UETcDrGP2Jt5DXEPArKMC9hsST2TQp2QD4U+cNdQBWU0uZ5vx5RA==",
+      "license": "MIT",
+      "dependencies": {
+        "@radix-ui/react-compose-refs": "1.1.7",
+        "@radix-ui/react-primitive": "2.2.3",
+        "@radix-ui/react-use-callback-ref": "1.1.7",
+        "@radix-ui/react-use-effect-event": "0.0.7",
+        "@radix-ui/utils": "0.0.5"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "@types/react-dom": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+        "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        },
+        "@types/react-dom": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/react-dropdown-menu": {
+      "version": "2.2.4",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-dropdown-menu/-/react-dropdown-menu-2.2.4.tgz",
+      "integrity": "sha512-xk5mIZsQS/pA6dDcI3DVLGpG0TsIll5+kEClUguESriYU3Gx01oLImX8kVTiERf0uPwZuEbFhkxlHyGs/LLlng==",
+      "license": "MIT",
+      "dependencies": {
+        "@radix-ui/react-compose-refs": "1.1.7",
+        "@radix-ui/react-context": "1.3.2",
+        "@radix-ui/react-id": "1.1.6",
+        "@radix-ui/react-menu": "2.2.4",
+        "@radix-ui/react-primitive": "2.2.3",
+        "@radix-ui/react-use-controllable-state": "1.3.3",
+        "@radix-ui/utils": "0.0.5"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "@types/react-dom": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+        "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        },
+        "@types/react-dom": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/react-focus-guards": {
+      "version": "1.2.2",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-focus-guards/-/react-focus-guards-1.2.2.tgz",
+      "integrity": "sha512-/OofybH0EeMGXMFMOF1dElj0SRIbCJjq54MsGXSAIjDjvUWoLbdlK6bCu4CtXeNlDvOgEoyfY13FskmyQBS3mQ==",
+      "license": "MIT",
+      "peerDependencies": {
+        "@types/react": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/react-focus-scope": {
+      "version": "1.3.4",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-focus-scope/-/react-focus-scope-1.3.4.tgz",
+      "integrity": "sha512-dIPLYWS/3xXyI4ps4gDjKDVvJyrohS0jLNqV+QCZTl7ZwSWvKYI+fq11WTCJvwFCvu7zgI3Zi5k5s36Ay2l1+A==",
+      "license": "MIT",
+      "dependencies": {
+        "@radix-ui/react-compose-refs": "1.1.7",
+        "@radix-ui/react-primitive": "2.2.3",
+        "@radix-ui/react-use-callback-ref": "1.1.7"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "@types/react-dom": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+        "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        },
+        "@types/react-dom": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/react-id": {
+      "version": "1.1.6",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-id/-/react-id-1.1.6.tgz",
+      "integrity": "sha512-JUdaGKOeSt6TbL9rVYQbG4Dvfm84fmbUUS6caYo9D98TNXCNqc2bcpYjfp7NvVAE44cZVM4r/PiTV8cOqUOOOw==",
+      "license": "MIT",
+      "dependencies": {
+        "@radix-ui/react-use-layout-effect": "1.1.6"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/react-menu": {
+      "version": "2.2.4",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-menu/-/react-menu-2.2.4.tgz",
+      "integrity": "sha512-WD57+zEjNDHkwkb4IKHGUppV+itHbLkgumAT6cUsDYXGSAYjKouUph/Qa9z4UigXuDN2cwJFOrFUyvkmsjwXSg==",
+      "license": "MIT",
+      "dependencies": {
+        "@radix-ui/react-collection": "1.2.3",
+        "@radix-ui/react-compose-refs": "1.1.7",
+        "@radix-ui/react-context": "1.3.2",
+        "@radix-ui/react-direction": "1.2.2",
+        "@radix-ui/react-dismissable-layer": "1.2.4",
+        "@radix-ui/react-focus-guards": "1.2.2",
+        "@radix-ui/react-focus-scope": "1.3.4",
+        "@radix-ui/react-id": "1.1.6",
+        "@radix-ui/react-popper": "1.4.3",
+        "@radix-ui/react-portal": "1.2.3",
+        "@radix-ui/react-presence": "1.1.13",
+        "@radix-ui/react-primitive": "2.2.3",
+        "@radix-ui/react-roving-focus": "1.2.4",
+        "@radix-ui/react-slot": "1.5.3",
+        "@radix-ui/react-use-callback-ref": "1.1.7",
+        "@radix-ui/utils": "0.0.5",
+        "react-remove-scroll": "^2.7.2"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "@types/react-dom": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+        "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        },
+        "@types/react-dom": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/react-popper": {
+      "version": "1.4.3",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-popper/-/react-popper-1.4.3.tgz",
+      "integrity": "sha512-cI8RKE4rWhxpix1T9Tc6lIHoSi4kGkFsLCtSsEXm4sXZQ1de7q9MfpYEXYeGaZh6X2qImQva8pvK+YLyHD3Bag==",
+      "license": "MIT",
+      "dependencies": {
+        "@floating-ui/react-dom": "^2.0.0",
+        "@radix-ui/react-arrow": "1.1.20",
+        "@radix-ui/react-compose-refs": "1.1.7",
+        "@radix-ui/react-context": "1.3.2",
+        "@radix-ui/react-primitive": "2.2.3",
+        "@radix-ui/react-use-callback-ref": "1.1.7",
+        "@radix-ui/react-use-layout-effect": "1.1.6",
+        "@radix-ui/react-use-size": "1.1.7",
+        "@radix-ui/utils": "0.0.5"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "@types/react-dom": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+        "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        },
+        "@types/react-dom": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/react-portal": {
+      "version": "1.2.3",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-portal/-/react-portal-1.2.3.tgz",
+      "integrity": "sha512-PB+XSGO/f6/Mcp4rNBLUVGwciOr7GsCyC3oM37Kdgd6dv1LmQLm4nk+HqkzaRCxF7oKMU0goyvVLF14TshnNcw==",
+      "license": "MIT",
+      "dependencies": {
+        "@radix-ui/react-primitive": "2.2.3",
+        "@radix-ui/react-use-layout-effect": "1.1.6"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "@types/react-dom": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+        "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        },
+        "@types/react-dom": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/react-presence": {
+      "version": "1.1.13",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-presence/-/react-presence-1.1.13.tgz",
+      "integrity": "sha512-+a0yHItzfR+mFM/N1G1LYyEXajSVL2g7tRXkhsITErBOQlvy+ggor3bT7NEBywnXtPTI23ifPmrpvzavV2BAxg==",
+      "license": "MIT",
+      "dependencies": {
+        "@radix-ui/react-use-layout-effect": "1.1.6"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "@types/react-dom": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+        "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        },
+        "@types/react-dom": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/react-primitive": {
+      "version": "2.2.3",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-primitive/-/react-primitive-2.2.3.tgz",
+      "integrity": "sha512-ZjzQ6DzzYzcdRDYq9IuA5sjee7PN+a0/WvFzfTuhrWk8KVSZzheX+9FKi5gytinF0WDf72LLP5xlyDg6dlduIg==",
+      "license": "MIT",
+      "dependencies": {
+        "@radix-ui/react-slot": "1.5.3"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "@types/react-dom": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+        "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        },
+        "@types/react-dom": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/react-roving-focus": {
+      "version": "1.2.4",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-roving-focus/-/react-roving-focus-1.2.4.tgz",
+      "integrity": "sha512-cTpX2Jn+4yZGh6fzwkylUbufCDiGVYPbnyT/fF6EnK0+LAnJWgn+J1tzDSfi9jP9chqpmRmrpLVo1HbYiWV8Uw==",
+      "license": "MIT",
+      "dependencies": {
+        "@radix-ui/react-collection": "1.2.3",
+        "@radix-ui/react-compose-refs": "1.1.7",
+        "@radix-ui/react-context": "1.3.2",
+        "@radix-ui/react-direction": "1.2.2",
+        "@radix-ui/react-id": "1.1.6",
+        "@radix-ui/react-primitive": "2.2.3",
+        "@radix-ui/react-use-callback-ref": "1.1.7",
+        "@radix-ui/react-use-controllable-state": "1.3.3",
+        "@radix-ui/react-use-is-hydrated": "0.1.5",
+        "@radix-ui/react-use-layout-effect": "1.1.6",
+        "@radix-ui/utils": "0.0.5"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "@types/react-dom": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+        "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        },
+        "@types/react-dom": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/react-select": {
+      "version": "2.4.4",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-select/-/react-select-2.4.4.tgz",
+      "integrity": "sha512-TYmbtyBrLuqYojfMNf3T0Fk8cF/VldATC0SyHx/TLgcrjPEiH+crdEBW+ZUOBkFFP7LLeinK37Ck71CSJ8ZibQ==",
+      "license": "MIT",
+      "dependencies": {
+        "@radix-ui/react-collection": "1.2.3",
+        "@radix-ui/react-compose-refs": "1.1.7",
+        "@radix-ui/react-context": "1.3.2",
+        "@radix-ui/react-direction": "1.2.2",
+        "@radix-ui/react-dismissable-layer": "1.2.4",
+        "@radix-ui/react-focus-guards": "1.2.2",
+        "@radix-ui/react-focus-scope": "1.3.4",
+        "@radix-ui/react-id": "1.1.6",
+        "@radix-ui/react-popper": "1.4.3",
+        "@radix-ui/react-portal": "1.2.3",
+        "@radix-ui/react-presence": "1.1.13",
+        "@radix-ui/react-primitive": "2.2.3",
+        "@radix-ui/react-slot": "1.5.3",
+        "@radix-ui/react-use-callback-ref": "1.1.7",
+        "@radix-ui/react-use-controllable-state": "1.3.3",
+        "@radix-ui/react-use-layout-effect": "1.1.6",
+        "@radix-ui/react-visually-hidden": "1.2.16",
+        "@radix-ui/utils": "0.0.5",
+        "react-remove-scroll": "^2.7.2"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "@types/react-dom": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+        "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        },
+        "@types/react-dom": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/react-slot": {
+      "version": "1.5.3",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-slot/-/react-slot-1.5.3.tgz",
+      "integrity": "sha512-PUCzX7PM79VFt+jMLiZGZc6zUYrslrWvUt6aqDZJmH8/5Jlt4rio6ctY7IReD3Uyjn8wW11xorBuwX8bvbxL1Q==",
+      "license": "MIT",
+      "dependencies": {
+        "@radix-ui/react-compose-refs": "1.1.7",
+        "@radix-ui/utils": "0.0.5"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/react-use-callback-ref": {
+      "version": "1.1.7",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-use-callback-ref/-/react-use-callback-ref-1.1.7.tgz",
+      "integrity": "sha512-wu6l4yZ2EFm4UVmBs0yD2yYsvT1n/cOV2t3RBO72qO76DsQOJFobsAGA1yocMN4dYPTvm6Qr6FR2aiu+uxl4Tg==",
+      "license": "MIT",
+      "dependencies": {
+        "@radix-ui/react-use-layout-effect": "1.1.6"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/react-use-controllable-state": {
+      "version": "1.3.3",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-use-controllable-state/-/react-use-controllable-state-1.3.3.tgz",
+      "integrity": "sha512-7fhMFU/cH0C/37Uxa5uXQ7OBy/Je7qDEcDI/gjldG9fasI/hDZp/tpXdY9LVLrUh41WFpT6UvbcjnAdoClDTAA==",
+      "license": "MIT",
+      "dependencies": {
+        "@radix-ui/react-use-effect-event": "0.0.7",
+        "@radix-ui/react-use-layout-effect": "1.1.6",
+        "@radix-ui/utils": "0.0.5"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/react-use-effect-event": {
+      "version": "0.0.7",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-use-effect-event/-/react-use-effect-event-0.0.7.tgz",
+      "integrity": "sha512-ucPbzze8BOWZrh+N1HvqRcBpW5YfL3msKyiySJErjAhPV1AwjyxTDlK27TymXoiSDlQ/AoHGUmDwMTjo6gGQdw==",
+      "license": "MIT",
+      "dependencies": {
+        "@radix-ui/react-use-layout-effect": "1.1.6"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/react-use-is-hydrated": {
+      "version": "0.1.5",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-use-is-hydrated/-/react-use-is-hydrated-0.1.5.tgz",
+      "integrity": "sha512-SWifunAVx+RtHiFet4LMu37B6JTH4nAFxOLsw0P7ne/o/O0Xm17jFxjnnjjKxt8Fw9K2Sc55jSyxux/aVzRPXQ==",
+      "license": "MIT",
+      "peerDependencies": {
+        "@types/react": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/react-use-layout-effect": {
+      "version": "1.1.6",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-use-layout-effect/-/react-use-layout-effect-1.1.6.tgz",
+      "integrity": "sha512-mnR6QNdzRgmbQdGUqsX87EfKC+4xYwrOJcRNAJB8P4GrNOPBovLC+0RNqYCsKY9wVy2UklIL+dnqR9g3WBEMDQ==",
+      "license": "MIT",
+      "peerDependencies": {
+        "@types/react": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/react-use-size": {
+      "version": "1.1.7",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-use-size/-/react-use-size-1.1.7.tgz",
+      "integrity": "sha512-SVU8lpdEaNRFgItlPb+/jP5EJ9+bFGGlntsHEPipVa2eDWX2am1SFBBJz0gC6ICEApimGOwdgQAPNngPae9/KA==",
+      "license": "MIT",
+      "dependencies": {
+        "@radix-ui/react-use-layout-effect": "1.1.6"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/react-visually-hidden": {
+      "version": "1.2.16",
+      "resolved": "https://registry.npmjs.org/@radix-ui/react-visually-hidden/-/react-visually-hidden-1.2.16.tgz",
+      "integrity": "sha512-PHKm/BT45rQgY9w0uCYXO9uny09+ofowxhBUU1h4Kj6IcGfqXH/0Ppb4dVdOvzmJe5Gl7NzrofAsEzaHJVIDhg==",
+      "license": "MIT",
+      "dependencies": {
+        "@radix-ui/react-primitive": "2.2.3"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "@types/react-dom": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+        "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        },
+        "@types/react-dom": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@radix-ui/utils": {
+      "version": "0.0.5",
+      "resolved": "https://registry.npmjs.org/@radix-ui/utils/-/utils-0.0.5.tgz",
+      "integrity": "sha512-oWD8ir4kwvjnW3Qk6NJLRSYxnzZeQWuLX1uGu5X3RR3IXMoGIGRipKLoVAXpYE0AGjZIs3rIQI/LTjN+7/ZmeA==",
+      "license": "MIT",
+      "peerDependencies": {
+        "@types/react": "*",
+        "@types/react-dom": "*",
+        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+        "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        },
+        "@types/react-dom": {
+          "optional": true
+        },
+        "react": {
+          "optional": true
+        },
+        "react-dom": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@tanstack/react-table": {
+      "version": "8.21.3",
+      "resolved": "https://registry.npmjs.org/@tanstack/react-table/-/react-table-8.21.3.tgz",
+      "integrity": "sha512-5nNMTSETP4ykGegmVkhjcS8tTLW6Vl4axfEGQN3v0zdHYbK4UfoqfPChclTrJ4EoK9QynqAu9oUf8VEmrpZ5Ww==",
+      "license": "MIT",
+      "dependencies": {
+        "@tanstack/table-core": "8.21.3"
+      },
+      "engines": {
+        "node": ">=12"
+      },
+      "funding": {
+        "type": "github",
+        "url": "https://github.com/sponsors/tannerlinsley"
+      },
+      "peerDependencies": {
+        "react": ">=16.8",
+        "react-dom": ">=16.8"
+      }
+    },
+    "node_modules/@tanstack/table-core": {
+      "version": "8.21.3",
+      "resolved": "https://registry.npmjs.org/@tanstack/table-core/-/table-core-8.21.3.tgz",
+      "integrity": "sha512-ldZXEhOBb8Is7xLs01fR3YEc3DERiz5silj8tnGkFZytt1abEvl/GhUmCE0PMLaMPTa3Jk4HbKmRlHmu+gCftg==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=12"
+      },
+      "funding": {
+        "type": "github",
+        "url": "https://github.com/sponsors/tannerlinsley"
+      }
+    },
+    "node_modules/@types/react": {
+      "version": "19.3.4",
+      "resolved": "https://registry.npmjs.org/@types/react/-/react-19.3.4.tgz",
+      "integrity": "sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==",
+      "devOptional": true,
+      "license": "MIT",
+      "dependencies": {
+        "csstype": "^3.2.2"
+      }
+    },
+    "node_modules/@types/react-dom": {
+      "version": "19.3.0",
+      "resolved": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.3.0.tgz",
+      "integrity": "sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==",
+      "devOptional": true,
+      "license": "MIT",
+      "peerDependencies": {
+        "@types/react": "^19.3.0"
+      }
+    },
+    "node_modules/class-variance-authority": {
+      "version": "0.7.1",
+      "resolved": "https://registry.npmjs.org/class-variance-authority/-/class-variance-authority-0.7.1.tgz",
+      "integrity": "sha512-Ka+9Trutv7G8M6WT6SeiRWz792K5qEqIGEGzXKhAE6xOWAY6pPH8U+9IY3oCMv6kqTmLsv7Xh/2w2RigkePMsg==",
+      "license": "Apache-2.0",
+      "dependencies": {
+        "clsx": "^2.1.1"
+      },
+      "funding": {
+        "url": "https://polar.sh/cva"
+      }
+    },
+    "node_modules/clsx": {
+      "version": "2.1.1",
+      "resolved": "https://registry.npmjs.org/clsx/-/clsx-2.1.1.tgz",
+      "integrity": "sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=6"
+      }
+    },
+    "node_modules/cookie": {
+      "version": "1.1.1",
+      "resolved": "https://registry.npmjs.org/cookie/-/cookie-1.1.1.tgz",
+      "integrity": "sha512-ei8Aos7ja0weRpFzJnEA9UHJ/7XQmqglbRwnf2ATjcB9Wq874VKH9kfjjirM6UhU2/E5fFYadylyhFldcqSidQ==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=18"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/csstype": {
+      "version": "3.2.4",
+      "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+      "integrity": "sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==",
+      "devOptional": true,
+      "license": "MIT"
+    },
+    "node_modules/detect-node-es": {
+      "version": "1.1.0",
+      "resolved": "https://registry.npmjs.org/detect-node-es/-/detect-node-es-1.1.0.tgz",
+      "integrity": "sha512-ypdmJU/TbBby2Dxibuv7ZLW3Bs1QEmM7nHjEANfohJLvE0XVujisn1qPJcZxg+qDucsr+bP6fLD1rPS3AhJ7EQ==",
+      "license": "MIT"
+    },
+    "node_modules/framer-motion": {
+      "version": "15.0.2",
+      "resolved": "https://registry.npmjs.org/framer-motion/-/framer-motion-15.0.2.tgz",
+      "integrity": "sha512-/yY8W6Fkgno4UreORp3I/DzVa2IBCjMWEZ4/c0QdYApKpsBaVY1eRRVbLMh1DviJsZvl/hCDCkrjMGXec2dgsw==",
+      "license": "MIT",
+      "dependencies": {
+        "motion-dom": "15.0.2",
+        "motion-utils": "15.0.0"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0",
+        "react-dom": "^18.0.0 || ^19.0.0",
+        "remix": "^3.1.0"
+      },
+      "peerDependenciesMeta": {
+        "react": {
+          "optional": true
+        },
+        "react-dom": {
+          "optional": true
+        },
+        "remix": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/get-nonce": {
+      "version": "1.0.1",
+      "resolved": "https://registry.npmjs.org/get-nonce/-/get-nonce-1.0.1.tgz",
+      "integrity": "sha512-FJhYRoDaiatfEkUK8HKlicmu/3SGFD51q3itKDGoSTysQJBnfOcxU5GxnhE1E6soB76MbT0MBtnKJuXyAx+96Q==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=6"
+      }
+    },
+    "node_modules/html-parse-stringify": {
+      "version": "4.0.1",
+      "resolved": "https://registry.npmjs.org/html-parse-stringify/-/html-parse-stringify-4.0.1.tgz",
+      "integrity": "sha512-0zHsZJrK7S3K2aucXWL6ycoYJ/iNtIcFHC/nYQgFklPtrv5LpJctIiSCroWZWeuoXvuyFdzp6KzjJQ+OT5MfFw==",
+      "license": "MIT",
+      "funding": {
+        "url": "https://locize.com"
+      }
+    },
+    "node_modules/i18next": {
+      "version": "27.2.12",
+      "resolved": "https://registry.npmjs.org/i18next/-/i18next-27.2.12.tgz",
+      "integrity": "sha512-4jpNA4vesbGXIvhT4Y6DjdjhrqLFGIzFdFbg5KiOtkFk33dHRcllrfb5bJHLSK2ZSOFIhfqAYZtBZJ2MaEQrnw==",
+      "funding": [
+        {
+          "type": "individual",
+          "url": "https://www.locize.com/i18next"
+        },
+        {
+          "type": "individual",
+          "url": "https://www.i18next.com/how-to/faq#i18next-is-awesome.-how-can-i-support-the-project"
+        },
+        {
+          "type": "individual",
+          "url": "https://www.locize.com"
+        }
+      ],
+      "license": "MIT",
+      "engines": {
+        "node": ">=22"
+      },
+      "peerDependencies": {
+        "typescript": "^5 || ^6 || ^7"
+      },
+      "peerDependenciesMeta": {
+        "typescript": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/lucide-react": {
+      "version": "1.91.0",
+      "resolved": "https://registry.npmjs.org/lucide-react/-/lucide-react-1.91.0.tgz",
+      "integrity": "sha512-v8ouIvdloBZ/EMVvyCNvQ9wipkMRlo0XKEotm8cQdquuZOwfhUdh8WFSdCJpejPrFGC6Pjv2PbFajRVH8oZ7Ug==",
+      "license": "ISC",
+      "peerDependencies": {
+        "@types/react": "*",
+        "react": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/motion": {
+      "version": "15.0.2",
+      "resolved": "https://registry.npmjs.org/motion/-/motion-15.0.2.tgz",
+      "integrity": "sha512-rMvRwalAK0f36b/6QJKeGQIPTJrkqt54+Nf2bXsxouavWMt7T+bRvWe7k43do1S+GXYWINNHkOuAUGRNXF5fhg==",
+      "license": "MIT",
+      "dependencies": {
+        "framer-motion": "15.0.2"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0",
+        "react-dom": "^18.0.0 || ^19.0.0",
+        "remix": "^3.1.0"
+      },
+      "peerDependenciesMeta": {
+        "react": {
+          "optional": true
+        },
+        "react-dom": {
+          "optional": true
+        },
+        "remix": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/motion-dom": {
+      "version": "15.0.2",
+      "resolved": "https://registry.npmjs.org/motion-dom/-/motion-dom-15.0.2.tgz",
+      "integrity": "sha512-fFpgpfgrANJ7Xp+MY7USe//PCHPXMsWOq7udKFP0qhNLsv8+r/vTm3qTMQZL5NWKNtxBltDUNvIA2UZMFCql9g==",
+      "license": "MIT",
+      "dependencies": {
+        "motion-utils": "15.0.0"
+      }
+    },
+    "node_modules/motion-utils": {
+      "version": "15.0.0",
+      "resolved": "https://registry.npmjs.org/motion-utils/-/motion-utils-15.0.0.tgz",
+      "integrity": "sha512-n1UOgSR8ec3XouH9/QG9JCPYgnzzETEAYtbb1CzMHgm2n2hz+udAY30PzyecDOsSBd8Mh7ZdOq3VwyqQieAnFg==",
+      "license": "MIT"
+    },
+    "node_modules/react": {
+      "version": "19.3.1",
+      "resolved": "https://registry.npmjs.org/react/-/react-19.3.1.tgz",
+      "integrity": "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=0.10.0"
+      }
+    },
+    "node_modules/react-dom": {
+      "version": "19.3.1",
+      "resolved": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz",
+      "integrity": "sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==",
+      "license": "MIT",
+      "dependencies": {
+        "scheduler": "^0.28.0"
+      },
+      "peerDependencies": {
+        "react": "^19.3.1"
+      }
+    },
+    "node_modules/react-i18next": {
+      "version": "18.0.3",
+      "resolved": "https://registry.npmjs.org/react-i18next/-/react-i18next-18.0.3.tgz",
+      "integrity": "sha512-S84rtVuaKuiRtoCOspbGEaDlFjka+KvK/A5YCOr4LQ41XF3iJOrJ5rqQTD/jJHFVUf6X1i4ZMN5PGGgpz8NN6g==",
+      "license": "MIT",
+      "dependencies": {
+        "html-parse-stringify": "^4.0.1"
+      },
+      "engines": {
+        "node": ">=22"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "i18next": ">= 27.0.1",
+        "react": ">= 18.0.0",
+        "typescript": "^5 || ^6 || ^7"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        },
+        "typescript": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/react-remove-scroll": {
+      "version": "2.7.2",
+      "resolved": "https://registry.npmjs.org/react-remove-scroll/-/react-remove-scroll-2.7.2.tgz",
+      "integrity": "sha512-Iqb9NjCCTt6Hf+vOdNIZGdTiH1QSqr27H/Ek9sv/a97gfueI/5h1s3yRi1nngzMUaOOToin5dI1dXKdXiF+u0Q==",
+      "license": "MIT",
+      "dependencies": {
+        "react-remove-scroll-bar": "^2.3.7",
+        "react-style-singleton": "^2.2.3",
+        "tslib": "^2.1.0",
+        "use-callback-ref": "^1.3.3",
+        "use-sidecar": "^1.1.3"
+      },
+      "engines": {
+        "node": ">=10"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/react-remove-scroll-bar": {
+      "version": "2.3.9",
+      "resolved": "https://registry.npmjs.org/react-remove-scroll-bar/-/react-remove-scroll-bar-2.3.9.tgz",
+      "integrity": "sha512-U6bw41y+wEfQ0cIkoAsQOjJh1X73O4QA9HukDUY3wFeFyFWfKMHt4P7l44hfM6WesWeOH3gR3zHyInHNvKKcXg==",
+      "license": "MIT",
+      "dependencies": {
+        "react-style-singleton": "^2.2.2",
+        "tslib": "^2.0.0"
+      },
+      "engines": {
+        "node": ">=10"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/react-router": {
+      "version": "7.18.7",
+      "resolved": "https://registry.npmjs.org/react-router/-/react-router-7.18.7.tgz",
+      "integrity": "sha512-nXl672FFobymVY/Ywbo0DnlXV/+VXOB5pOslCeuVqoegwwL7sau2yASdyGoWHvPRxAoqUBrAiFZRdli4nT7Wow==",
+      "license": "MIT",
+      "dependencies": {
+        "cookie": "^1.0.1",
+        "set-cookie-parser": "^2.6.0"
+      },
+      "engines": {
+        "node": ">=20.0.0"
+      },
+      "peerDependencies": {
+        "@types/react": ">=18",
+        "react": ">=18",
+        "react-dom": ">=18"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        },
+        "react-dom": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/react-router-dom": {
+      "version": "7.18.7",
+      "resolved": "https://registry.npmjs.org/react-router-dom/-/react-router-dom-7.18.7.tgz",
+      "integrity": "sha512-EBWBKV1TjvScebAIvidowN0Bfh9Bg7p54IDBRVJkFXz0wBKTBblDNLxUvCewx/GdzTiC7VWV/MOjWqsLWEMygA==",
+      "license": "MIT",
+      "dependencies": {
+        "react-router": "7.18.7"
+      },
+      "engines": {
+        "node": ">=20.0.0"
+      },
+      "peerDependencies": {
+        "react": ">=18",
+        "react-dom": ">=18"
+      }
+    },
+    "node_modules/react-style-singleton": {
+      "version": "2.2.3",
+      "resolved": "https://registry.npmjs.org/react-style-singleton/-/react-style-singleton-2.2.3.tgz",
+      "integrity": "sha512-b6jSvxvVnyptAiLjbkWLE/lOnR4lfTtDAl+eUC7RZy+QQWc6wRzIV2CE6xBuMmDxc2qIihtDCZD5NPOFl7fRBQ==",
+      "license": "MIT",
+      "dependencies": {
+        "get-nonce": "^1.0.0",
+        "tslib": "^2.0.0"
+      },
+      "engines": {
+        "node": ">=10"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/scheduler": {
+      "version": "0.28.0",
+      "resolved": "https://registry.npmjs.org/scheduler/-/scheduler-0.28.0.tgz",
+      "integrity": "sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==",
+      "license": "MIT"
+    },
+    "node_modules/set-cookie-parser": {
+      "version": "2.7.3",
+      "resolved": "https://registry.npmjs.org/set-cookie-parser/-/set-cookie-parser-2.7.3.tgz",
+      "integrity": "sha512-irZHtTqurLna57KQG/s+fzOwv/J6XSH4cs8M/vsrY3uCaQ3S6+QJguAH0WdN47SXlk82voMZ4naWMQf8fdEoIg==",
+      "license": "MIT"
+    },
+    "node_modules/tailwind-merge": {
+      "version": "3.7.3",
+      "resolved": "https://registry.npmjs.org/tailwind-merge/-/tailwind-merge-3.7.3.tgz",
+      "integrity": "sha512-mso1nJGehpi+6B8vjy21KqSBRiH07O2gTohSaf7TjbNTYRtT8CHqKJ+6IykDEhfE8e1UpKX7Cx5WjL3QI7jbrQ==",
+      "license": "MIT",
+      "funding": {
+        "type": "github",
+        "url": "https://github.com/sponsors/dcastil"
+      }
+    },
+    "node_modules/tslib": {
+      "version": "2.9.1",
+      "resolved": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
+      "integrity": "sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==",
+      "license": "0BSD"
+    },
+    "node_modules/typescript": {
+      "version": "5.9.3",
+      "resolved": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
+      "integrity": "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==",
+      "devOptional": true,
+      "license": "Apache-2.0",
+      "bin": {
+        "tsc": "bin/tsc",
+        "tsserver": "bin/tsserver"
+      },
+      "engines": {
+        "node": ">=14.17"
+      }
+    },
+    "node_modules/use-callback-ref": {
+      "version": "1.3.3",
+      "resolved": "https://registry.npmjs.org/use-callback-ref/-/use-callback-ref-1.3.3.tgz",
+      "integrity": "sha512-jQL3lRnocaFtu3V00JToYz/4QkNWswxijDaCVNZRiRTO3HQDLsdu1ZtmIUvV4yPp+rvWm5j0y0TG/S61cuijTg==",
+      "license": "MIT",
+      "dependencies": {
+        "tslib": "^2.0.0"
+      },
+      "engines": {
+        "node": ">=10"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/use-sidecar": {
+      "version": "1.1.3",
+      "resolved": "https://registry.npmjs.org/use-sidecar/-/use-sidecar-1.1.3.tgz",
+      "integrity": "sha512-Fedw0aZvkhynoPYlA5WXrMCAMm+nSWdZt6lzJQ7Ok8S6Q+VsHmHpRWndVRJ8Be0ZbkfPc5LRYH+5XrzXcEeLRQ==",
+      "license": "MIT",
+      "dependencies": {
+        "detect-node-es": "^1.1.0",
+        "tslib": "^2.0.0"
+      },
+      "engines": {
+        "node": ">=10"
+      },
+      "peerDependencies": {
+        "@types/react": "*",
+        "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        }
+      }
+    }
+  },
+  "runtimeLicenseNoticeCount": 65,
+  "runtimeNoticeFilesMissing": []
+}

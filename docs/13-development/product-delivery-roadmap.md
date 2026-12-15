@@ -20,3 +20,14 @@ F2 brings capability-specific infrastructure and security into the relevant pack
 The PostgreSQL reference path is the M1–M5 sequencing preference. Other connectors may proceed in parallel when their contracts and gates permit. They are first-release acceptance inputs, while semantic and assistant development can start on the reference path. External OIDC is optional for starting analytical development. Authentication, authorization, recovery, durable audit and secret protection remain required where applicable.
 
 Gate A remains Blocked and Production Runtime Disabled. A runnable development increment uses only separately authorized isolated paths until applicable gates permit real effects. [Readiness gates](readiness-gates.md)
+
+## Current FP-003 delivery disposition
+
+The Product Owner explicitly accepted FP-003 as
+`EAAG-FP-003_FRONTEND_FOUNDATION_ENGINEERING_ACCEPTED` within controlled-development
+engineering scope. [Formal record and accepted limitations](fp-003-owner-engineering-acceptance.md).
+This accepts the shell, 27-component collection, isolated toolchain, development-only
+Studio and real FP-002 Health integration, not M1 as a whole, production or identity.
+Future frontend packages must inspect/reuse the Component Studio and shared-ui
+catalogue before introducing components. FP-004 remains unstarted; Gate A BLOCKED,
+Production DISABLED. No change to FP-002's own acceptance record is implied.

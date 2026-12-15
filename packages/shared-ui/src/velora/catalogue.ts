@@ -1,0 +1,21 @@
+/** Explicit optional entrypoint: gallery dependencies do not enter the health shell. */
+export { DataGrid, type ColumnDef, type DataGridMessages } from "./data-grid";
+export { Dock, DockIcon } from "./dock";
+export { BentoGrid, BentoCard } from "./bento-grid";
+export { HoverCards } from "./card-hover-effect";
+export { WobbleCard } from "./wobble-card";
+export { TiltCard } from "./tilt-card";
+export { Card3D, Card3DItem } from "./3d-card";
+export { Marquee3D } from "./3d-marquee";
+export { AuroraBackground } from "./aurora-background";
+export { BackgroundBeams } from "./background-beams";
+export { BackgroundBoxes } from "./background-boxes";
+export { Ripple } from "./ripple";
+export { BorderBeam } from "./border-beam";
+export { MovingBorder } from "./moving-border";
+export { GlowingEffect } from "./glowing-effect";
+export { ShimmerButton } from "./shimmer-button";
+export { NumberTicker } from "./number-ticker";
+export { AnimatedList } from "./animated-list";
+export { MultiStepLoader } from "./multi-step-loader";
+export { Timeline } from "./timeline";

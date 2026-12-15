@@ -31,5 +31,8 @@ Thumbs.db
 *.sqlite*
 *.duckdb*
 .local/
+# Reviewed project-local toolchains and downloads; never publish.
+/.tools/
+/apps/web-console/studio-dist/
 # User-owned screenshots require separate publication review
 /resources/images/

@@ -1,0 +1,57 @@
+/* Velora UI registry keyframes, MIT (LICENSE), mapped to EAAG semantic tokens. */
+@theme inline {
+  --color-brand: var(--primary);
+  --color-brand-foreground: var(--primary-foreground);
+  --color-brand-from: var(--primary);
+  --color-brand-via: var(--primary-hover);
+  --color-brand-to: var(--info);
+  --color-input: var(--border-control);
+  --color-popover: var(--panel);
+  --color-popover-foreground: var(--foreground);
+  --color-accent: var(--selection);
+  --color-accent-foreground: var(--foreground);
+  --animate-marquee-vertical: marquee-vertical var(--duration, 40s) linear infinite;
+  --animate-aurora-1: aurora-1 14s ease-in-out infinite alternate;
+  --animate-aurora-2: aurora-2 18s ease-in-out infinite alternate;
+  --animate-aurora-3: aurora-3 22s ease-in-out infinite alternate;
+  --animate-ripple-ring: ripple-ring 3s ease-out infinite;
+  --animate-moving-border: moving-border var(--mb-duration, 4s) linear infinite;
+  --animate-shimmer: shimmer 2.5s linear infinite;
+}
+:root {
+  --brand: var(--primary);
+  --brand-from: var(--primary);
+  --brand-via: var(--primary-hover);
+  --brand-to: var(--info);
+}
+@keyframes marquee-vertical { from { transform: translateY(0); } to { transform: translateY(calc(-100% - var(--gap))); } }
+@keyframes aurora-1 { 0% { transform: translate(-10%, -12%) scale(1); } 50% { transform: translate(12%, 8%) scale(1.25); } 100% { transform: translate(-6%, 14%) scale(.95); } }
+@keyframes aurora-2 { 0% { transform: translate(12%, 10%) scale(1.1); } 50% { transform: translate(-14%, -6%) scale(.9); } 100% { transform: translate(8%, -12%) scale(1.2); } }
+@keyframes aurora-3 { 0% { transform: translate(0%, 16%) scale(.95); } 50% { transform: translate(10%, -10%) scale(1.15); } 100% { transform: translate(-12%, 4%) scale(1); } }
+@keyframes ripple-ring { from { transform: scale(.6); opacity: .5; } to { transform: scale(2.2); opacity: 0; } }
+@keyframes moving-border { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+.eaag-preview { position: relative; isolation: isolate; overflow: hidden; border: 1px solid var(--border); border-radius: var(--eaag-radius-panel); background: var(--panel); }
+.eaag-preview[data-motion-paused="true"] *, .eaag-preview[data-motion-paused="true"] *::before, .eaag-preview[data-motion-paused="true"] *::after {
+  animation-play-state: paused !important; transition: none !important;
+}
+.eaag-preview :is([data-slot="3d-card-item"], [data-slot="wobble-card"], [data-slot="tilt-card"]) { max-width: 100%; }
+.eaag-preview [data-slot="marquee-3d"] { height: 260px; }
+.eaag-preview [data-slot="aurora-background"] > div { width: 24rem; height: 20rem; filter: blur(60px); }
+[data-slot="dock"], [data-slot="bento-card"], [data-slot="hover-cards"] a, [data-slot="data-grid"] :is(th,td) { border-color: var(--border); }
+[data-slot="dock-icon"] { background: var(--neutral-bg); color: var(--foreground); }
+[data-slot="data-grid"] { min-width: 0; }
+[data-slot="data-grid"] * { border-color: var(--border); }
+[data-slot="data-grid"] thead { background: var(--neutral-bg); }
+[data-slot="data-grid"] tbody tr:hover { background: var(--selection); }
+[data-slot="data-grid"] :is(input, button[role="combobox"]) { border-color: var(--border-control); }
+[data-slot="data-grid"] th { text-align: start; }
+[data-slot="data-grid"] > div:last-child > div { flex-wrap: wrap; gap: .5rem; }
+[data-slot="data-grid"] [aria-label] svg { flex-shrink: 0; }
+[dir="rtl"] [data-slot="data-grid"] button svg[class*="chevron"] { transform: scaleX(-1); }
+[data-slot="multi-step-loader"] { color: var(--foreground); }
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="wobble-card"], [data-slot="wobble-card"] > div,
+  [data-slot="tilt-card"], [data-slot="3d-card"] > div, [data-slot="3d-card-item"] { transform: none !important; }
+}

@@ -111,7 +111,7 @@ def validate_documents() -> None:
         file = ROOT / path
         if not file.exists():
             error(f"Missing required artifact: {path}")
-    md = [p for p in ROOT.rglob("*.md") if p.relative_to(ROOT).parts[0] not in {".git", "resources", ".venv", ".venv-validation", "node_modules"}]
+    md = [p for p in ROOT.rglob("*.md") if p.relative_to(ROOT).parts[0] not in {".git", "resources", ".venv", ".venv-validation", "node_modules", ".tools"}]
     validate_links(md)
     for path in manifest["documentationPaths"]:
         file = ROOT / path

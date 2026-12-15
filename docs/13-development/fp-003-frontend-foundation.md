@@ -1,12 +1,39 @@
 # EAAG-FP-003 — Frontend Foundation
 
-Status is prepared for review. Requires separate package authorization and an accepted FP-001 planning baseline. The owning surface is the Web Console with shared presentation contracts. Trace P1-016 and AC-PHASEONE-006 to the [Phase 1 backlog](phase-01-backlog.md), [frontend architecture](../09-frontend/frontend-architecture.md) and [dependency rules](dependency-rules.md).
+Status: `EAAG-FP-003_FRONTEND_FOUNDATION_ENGINEERING_ACCEPTED`, explicitly accepted
+by the Product Owner within controlled-development engineering scope.
+[Acceptance, evidence and known limitations](fp-003-owner-engineering-acceptance.md).
+The owning surface is the Web Console/shared-ui presentation; no new domain aggregate.
+Trace P1-016 and AC-PHASEONE-006 to the [Phase 1 backlog](phase-01-backlog.md),
+[frontend architecture](../09-frontend/frontend-architecture.md) and
+[dependency rules](dependency-rules.md). Gate A BLOCKED; Production DISABLED.
 
 ## Repo and approved foundation
 
-[Web Console](../../apps/web-console/README.md) and [shared-ui](../../packages/shared-ui/README.md) are scaffold directories. There is no existing React application or frontend build in the inspected baseline. RD-P07 approves React, TypeScript and Vite, with Velora UI as visual reference and Ant Design as the enterprise component foundation. TS-002 may run within FP-003 and must establish exact Velora source/version, licensing, Ant Design compatibility, RTL and accessible/local asset behavior before broad implementation. Record the result in the package review and obtain separate approval only for an unresolved material decision or protected operation that requires it. Dependency selection and installation require explicit authorization. Legacy provisional Tailwind/shadcn choices do not supersede RD-P07. React Router, TanStack Query, Zustand, React Flow, Monaco Editor, Apache ECharts, i18next, Vitest, Testing Library and Playwright remain evaluation candidates.
+Current completion authority and acceptance scope:
+[27-component development-only Studio and isolated Node](fp-003-component-studio.md).
+This supersedes the earlier operational `/design-system` showcase route.
+
+[Web Console](../../apps/web-console/README.md) and [shared-ui](../../packages/shared-ui/README.md)
+contain the accepted React/TypeScript/Vite implementation, shadcn/Radix, Tailwind 4,
+EAAG tokens, Motion and complete 27-component source-owned Velora collection.
+React Router, i18next and Vitest/Testing Library are selected, not unresolved
+candidates. TS-002-D01 through D04 are finally OWNER_APPROVED within this scope.
+Unselected technologies (TanStack Query, Zustand, React Flow, Monaco, ECharts and
+Playwright) are not authorized by acceptance. The development-only Component Studio
+and shared-ui catalogue are mandatory inspection/reuse references for future
+frontend packages; new components require a documented gap and applicable approval.
 
 ## Execution sequence and acceptance
+
+The [24-component extension](fp-003-velora-catalogue.md) is historical; the accepted
+collection has 27 components including Stateful Button, Blur Fade and official
+grid-pattern's DotPattern. Core controls remain shadcn/Radix; Studio is
+development-only, not an operational business page.
+
+The requirements below describe the original execution sequence. Delivered scope
+and limitations follow the acceptance record; identity/session and tenant
+lifecycle mechanics remain future FP-004/005 work, not accepted behavior.
 
 1. Define shell navigation for Platform Administration, Analytics & AI Studio and Analytics Workspace. Add empty, loading, denied, unavailable and unauthenticated states without advertising unimplemented capabilities. Use shared EAAG semantic tokens mapped to accessible components and preserve EAAG visual identity.
 2. Establish Persian/English dictionaries, RTL and LTR layout and localized dates and numbers. Exercise keyboard navigation, visible focus, reading order, labels, language switching and mixed-direction text. Keep messages and formats out of business logic.

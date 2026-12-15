@@ -1,0 +1,23 @@
+{
+  "name": "eaag",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Enterprise AI Analytics Gateway — frontend foundation (FP-003).",
+  "workspaces": [
+    "apps/web-console",
+    "packages/shared-ui"
+  ],
+  "scripts": {
+    "studio": "npm run studio --workspace apps/web-console",
+    "build:studio": "npm run build:studio --workspace apps/web-console",
+    "toolchain:info": "node -p \"JSON.stringify({execPath:process.execPath,version:process.version,npm:process.env.npm_execpath,npmNode:process.env.npm_node_execpath})\"",
+    "dev": "npm run dev --workspace apps/web-console",
+    "build": "npm run build --workspace apps/web-console",
+    "typecheck": "npm run typecheck --workspace apps/web-console",
+    "test": "npm run test --workspace apps/web-console",
+    "test:watch": "npm run test:watch --workspace apps/web-console"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

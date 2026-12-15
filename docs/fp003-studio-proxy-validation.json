@@ -1,0 +1,151 @@
+{
+  "actualLoopbackRequests": [
+    {
+      "method": "GET",
+      "path": "/api/v1/health/live",
+      "host": "127.0.0.1:5173",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "b31689b7-6f4b-484e-9a77-d513bc3e311d",
+      "body": "{\"status\":\"alive\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/health/ready",
+      "host": "127.0.0.1:5173",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "f706aa0e-42af-435c-a397-cee313a0ba71",
+      "body": "{\"status\":\"ready\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users",
+      "host": "127.0.0.1:5173",
+      "status": 404,
+      "expected": 404,
+      "passed": true,
+      "requestId": null,
+      "body": "{\"error\":{\"code\":\"proxy_path_denied\",\"message\":\"Development request denied.\"}}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/health/live",
+      "host": "127.0.0.1:5173",
+      "status": 405,
+      "expected": 405,
+      "passed": true,
+      "requestId": null,
+      "body": "{\"error\":{\"code\":\"proxy_method_denied\",\"message\":\"Development request denied.\"}}"
+    },
+    {
+      "method": "HEAD",
+      "path": "/api/v1/health/live",
+      "host": "127.0.0.1:5173",
+      "status": 405,
+      "expected": 405,
+      "passed": true,
+      "requestId": null,
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/../api/v1/health/live",
+      "host": "127.0.0.1:5173",
+      "status": 404,
+      "expected": 404,
+      "passed": true,
+      "requestId": null,
+      "body": "{\"error\":{\"code\":\"proxy_path_denied\",\"message\":\"Development request denied.\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/%61pi/v1/health/live",
+      "host": "127.0.0.1:5173",
+      "status": 404,
+      "expected": 404,
+      "passed": true,
+      "requestId": null,
+      "body": "{\"error\":{\"code\":\"proxy_path_denied\",\"message\":\"Development request denied.\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "//api/v1/health/live",
+      "host": "127.0.0.1:5173",
+      "status": 404,
+      "expected": 404,
+      "passed": true,
+      "requestId": null,
+      "body": "{\"error\":{\"code\":\"proxy_path_denied\",\"message\":\"Development request denied.\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/health/live?target=http://example.com",
+      "host": "127.0.0.1:5173",
+      "status": 404,
+      "expected": 404,
+      "passed": true,
+      "requestId": null,
+      "body": "{\"error\":{\"code\":\"proxy_path_denied\",\"message\":\"Development request denied.\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/health/live",
+      "host": "localhost:5173",
+      "status": 403,
+      "expected": 403,
+      "passed": true,
+      "requestId": null,
+      "body": "{\"error\":{\"code\":\"host_denied\",\"message\":\"Development request denied.\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/health/live",
+      "host": "evil.example",
+      "status": 403,
+      "expected": 403,
+      "passed": true,
+      "requestId": null,
+      "body": "Blocked request. This host (\"evil.example\") is not allowed.\nTo allow this host, add \"evil.example\" to `server.allowedHosts` in vite.config.js."
+    }
+  ],
+  "allPassed": true,
+  "actualBackendStopped": {
+    "status": 502,
+    "requestId": null,
+    "body": "{\"error\":{\"code\":\"backend_unavailable\",\"message\":\"Backend unavailable.\"}}",
+    "passed": true
+  },
+  "operationalPreviewIsolation": [
+    {
+      "path": "/__dev/components",
+      "status": 404,
+      "bodyExcerpt": "{\"error\":{\"code\":\"studio_disabled\",\"message\":\"Development request denied.\"}}",
+      "expected": 404,
+      "passed": true
+    },
+    {
+      "path": "/design-system",
+      "status": 404,
+      "bodyExcerpt": "{\"error\":{\"code\":\"studio_disabled\",\"message\":\"Development request denied.\"}}",
+      "expected": 404,
+      "passed": true
+    },
+    {
+      "path": "/api/v1/health/live",
+      "status": 404,
+      "bodyExcerpt": "{\"error\":{\"code\":\"proxy_path_denied\",\"message\":\"Development request denied.\"}}",
+      "expected": 404,
+      "passed": true
+    },
+    {
+      "path": "/system-health",
+      "status": 200,
+      "bodyExcerpt": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-w",
+      "expected": 200,
+      "passed": true
+    }
+  ]
+}

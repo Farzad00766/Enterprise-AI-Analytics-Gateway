@@ -1,0 +1,308 @@
+{
+  "registryCount": 27,
+  "dotPattern": "Official DotPattern export in grid-pattern registry; no invented dot-pattern registry ID",
+  "reviewDate": "2026-12-15",
+  "licenseUrl": "https://raw.githubusercontent.com/ColorlibHQ/velora-ui/main/LICENSE",
+  "componentCount": 27,
+  "license": "MIT; Copyright (c) 2026 Aigars Silkalns",
+  "components": [
+    {
+      "registryId": "3d-card",
+      "url": "https://velora.colorlib.com/r/3d-card.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/3d-card.json",
+      "snapshotSha256": "e152189ac23389a7c4aa820a95d0c0ec5123ee427ec3f3029e90179f70612788",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "registryId": "3d-marquee",
+      "url": "https://velora.colorlib.com/r/3d-marquee.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/3d-marquee.json",
+      "snapshotSha256": "b119e47c4dffcbd6be8db8862a4d079ea63cb70e7fc21fe451d52755c30b855f",
+      "dependencies": [
+        null
+      ]
+    },
+    {
+      "registryId": "animated-beam",
+      "url": "https://velora.colorlib.com/r/animated-beam.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/animated-beam.json",
+      "snapshotSha256": "0adb934abbbd200a81ea9621a4c9065b38667c2e917749894f601637ebcf2d24",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "registryId": "animated-list",
+      "url": "https://velora.colorlib.com/r/animated-list.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/animated-list.json",
+      "snapshotSha256": "37a0630d468c1a74ecb780ed6fadfe13b44ff90fea279aa2b00f01bae2c7898a",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "registryId": "animated-sidebar",
+      "url": "https://velora.colorlib.com/r/animated-sidebar.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/animated-sidebar.json",
+      "snapshotSha256": "ae126239a39c1d00bb45c78a6461ffb82567d6133f45efa4470d1d57e3639dc3",
+      "dependencies": [
+        null
+      ]
+    },
+    {
+      "registryId": "aurora-background",
+      "url": "https://velora.colorlib.com/r/aurora-background.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/aurora-background.json",
+      "snapshotSha256": "bf8e253d4a13e2015fc3ce58c5be713302176a85c3d95ca3f220d16f18a5fbed",
+      "dependencies": [
+        null
+      ]
+    },
+    {
+      "registryId": "background-beams",
+      "url": "https://velora.colorlib.com/r/background-beams.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/background-beams.json",
+      "snapshotSha256": "668518af955cab850413aa57ddb89538474a64c4db1b676ccad1f4b4e1fe3446",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "registryId": "background-boxes",
+      "url": "https://velora.colorlib.com/r/background-boxes.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/background-boxes.json",
+      "snapshotSha256": "ca1288fa9f42e85f33f8653acc80fcb9c8395fe0bb0b41e1db7e4d87c917a73e",
+      "dependencies": [
+        null
+      ]
+    },
+    {
+      "registryId": "bento-grid",
+      "url": "https://velora.colorlib.com/r/bento-grid.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/bento-grid.json",
+      "snapshotSha256": "f3bdcd927a8dbd50982a78e38ddf7e9a1437199f7e9febc31e7d246fdae7ade4",
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "registryId": "blur-fade",
+      "url": "https://velora.colorlib.com/r/blur-fade.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/blur-fade.json",
+      "snapshotSha256": "a4752171476e779c6576c4264b4991698a56158d231ab66c4a9da7e1144e237b",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "registryId": "border-beam",
+      "url": "https://velora.colorlib.com/r/border-beam.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/border-beam.json",
+      "snapshotSha256": "ce071be1262de0cdf3e429364884550ae0599e9b1073f79795474cc208abe640",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "registryId": "card-hover-effect",
+      "url": "https://velora.colorlib.com/r/card-hover-effect.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/card-hover-effect.json",
+      "snapshotSha256": "6ec8d63aa379a14d35b913185955d5c06eea5bed2262e197146a788b650c3d88",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "registryId": "data-grid",
+      "url": "https://velora.colorlib.com/r/data-grid.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/data-grid.json",
+      "snapshotSha256": "66f23fe90e3d93de0169a440d6aa95f1c7a09d7ab872d82ff01bdc5f334adfa9",
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ]
+    },
+    {
+      "registryId": "dock",
+      "url": "https://velora.colorlib.com/r/dock.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/dock.json",
+      "snapshotSha256": "c381b0d045204b4995a12df151e4b582c1be440193da77954318ac95f023d4ec",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "registryId": "glowing-effect",
+      "url": "https://velora.colorlib.com/r/glowing-effect.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/glowing-effect.json",
+      "snapshotSha256": "80acf9b2f369e6d544843e5d50e78492e683febfd346f523f9b4b5c70f633a6a",
+      "dependencies": [
+        null
+      ]
+    },
+    {
+      "registryId": "grid-pattern",
+      "url": "https://velora.colorlib.com/r/grid-pattern.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/grid-pattern.json",
+      "snapshotSha256": "96fcc1a6681580e139412f735412d38588f961017ce608f9eb418aa0565f5e24",
+      "dependencies": [
+        null
+      ]
+    },
+    {
+      "registryId": "moving-border",
+      "url": "https://velora.colorlib.com/r/moving-border.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/moving-border.json",
+      "snapshotSha256": "6665700014c74b599582878b4ee0d1086f7e41b267891dd4d5a3182819126c35",
+      "dependencies": [
+        null
+      ]
+    },
+    {
+      "registryId": "multi-step-loader",
+      "url": "https://velora.colorlib.com/r/multi-step-loader.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/multi-step-loader.json",
+      "snapshotSha256": "f997f977708e81f9e8dd8e1615d3701e3a77cd396d9577f970d4d5f7a9eced28",
+      "dependencies": [
+        null
+      ]
+    },
+    {
+      "registryId": "number-ticker",
+      "url": "https://velora.colorlib.com/r/number-ticker.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/number-ticker.json",
+      "snapshotSha256": "05736f7bb418f2df597e758911cc64c57c011ab91da7f39845a27957538ccf7c",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "registryId": "ripple",
+      "url": "https://velora.colorlib.com/r/ripple.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/ripple.json",
+      "snapshotSha256": "300a86659a640537b94c8a902e158ceb3ea81e3626186576ff37462a18f7e6d5",
+      "dependencies": [
+        null
+      ]
+    },
+    {
+      "registryId": "shimmer-button",
+      "url": "https://velora.colorlib.com/r/shimmer-button.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/shimmer-button.json",
+      "snapshotSha256": "92c17eb98b4bdef842b3c1ddf52e3d0ce3f6211388cf8a3f7cfd407cff25f9aa",
+      "dependencies": [
+        null
+      ]
+    },
+    {
+      "registryId": "spotlight-card",
+      "url": "https://velora.colorlib.com/r/spotlight-card.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/spotlight-card.json",
+      "snapshotSha256": "cd73d1e981c3258c47cb180ae181707731c9d884158311378351b56ae79bcec0",
+      "dependencies": [
+        null
+      ]
+    },
+    {
+      "registryId": "stateful-button",
+      "url": "https://velora.colorlib.com/r/stateful-button.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/stateful-button.json",
+      "snapshotSha256": "838fab7b11f28ccfa70baee34e7277c4b89198ff34f41574c69de7e466264014",
+      "dependencies": [
+        null
+      ]
+    },
+    {
+      "registryId": "theme-toggler",
+      "url": "https://velora.colorlib.com/r/theme-toggler.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/theme-toggler.json",
+      "snapshotSha256": "d7c4fba0cd4b21c13f6e4027a7e48416728885ed4ad940c1de8d4f5b0c2109d4",
+      "dependencies": [
+        null
+      ]
+    },
+    {
+      "registryId": "tilt-card",
+      "url": "https://velora.colorlib.com/r/tilt-card.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/tilt-card.json",
+      "snapshotSha256": "870322585ea403efc886bee5250c63f670626c395639a6714bb8d2c3c4371832",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "registryId": "timeline",
+      "url": "https://velora.colorlib.com/r/timeline.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/timeline.json",
+      "snapshotSha256": "111409364948e30333fd1dcbcb979e14fe9b44c37f8e5b570370db95516076a8",
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "registryId": "wobble-card",
+      "url": "https://velora.colorlib.com/r/wobble-card.json",
+      "sourceAvailable": true,
+      "sameSourceAsSnapshot": true,
+      "snapshot": "packages/shared-ui/src/velora/upstream/wobble-card.json",
+      "snapshotSha256": "35b079b424d7939c9e050de006e7df884e27506da77e6d0f298f529be3d668e1",
+      "dependencies": [
+        "motion"
+      ]
+    }
+  ]
+}

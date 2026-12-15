@@ -14,7 +14,26 @@ src/eaag_shared_ui/ with explicit public ports; shared-ui uses src/components an
 
 ## Implementation status
 
-P0 specification only; adapter libraries remain provisional. No production implementation exists here.
+The current [27-component Studio](../../docs/13-development/fp-003-component-studio.md)
+maintains source-owned adaptations and explicit supported/intended-use mapping.
+Studio examples are never operational telemetry; reusable components accept only
+presentation data and cannot grant identity, tenant or management authority.
+
+FP-003 presentation implementation is explicitly Owner engineering-accepted within
+controlled development; [acceptance and limitations](../../docs/13-development/fp-003-owner-engineering-acceptance.md).
+Production remains disabled. The Studio and shared-ui catalogue are mandatory
+inspection/reuse references for future frontend packages; document a gap before
+proposing alternatives. The original scaffold description above is historical.
+
+FP-003 adds maintained React presentation components and EAAG tokens.
+Selected source-owned Velora components live under `src/velora`, with unchanged
+registry snapshots, MIT notice and explicit adaptations. See
+[Velora integration](../../docs/13-development/fp-003-velora-integration.md).
+They consume presentation props only and perform no backend or tenant-policy work.
+
+The Owner's [24-component extension](../../docs/13-development/fp-003-velora-catalogue.md)
+adds the optional `@eaag/shared-ui/velora-catalogue` entrypoint so catalogue-only
+sources and table dependencies need not load on the System Health route.
 
 ## Specification and acceptance
 
