@@ -1,0 +1,69 @@
+{
+  "status": "EAAG-FP-004_BLOCKED",
+  "actual": [
+    {
+      "check": "integrated-memory-02",
+      "tests": 50,
+      "scope": "Memory/service/ASGI/profile; verifier doubles",
+      "command": ".venv-fp002/Scripts/python.exe -B -m unittest discover -s tests/fp004 -p test_*.py -v",
+      "exitCode": 0,
+      "logSha256": "b52e44c40b9412c43cdf1c107cd74478151fd9b6e0aa39fffb197b47bfb5655b"
+    },
+    {
+      "check": "integrated-runtime-unit",
+      "tests": 13,
+      "scope": "FP002 runtime unit",
+      "command": ".venv-fp002/Scripts/python.exe -B -m unittest discover -s tests/unit -p test_application_runtime.py -v",
+      "exitCode": 0,
+      "logSha256": "8c890ac0b02c1d6a1ebb5086013b1a43ffd163a6a5ca146490f10129cc100fd6"
+    },
+    {
+      "check": "integrated-runtime-http",
+      "tests": 6,
+      "scope": "FP002 real loopback HTTP",
+      "command": ".venv-fp002/Scripts/python.exe -B -m unittest discover -s tests/integration/runtime -p test_runtime_http.py -v",
+      "exitCode": 0,
+      "logSha256": "76e6bd9a1a4c27eb3830f0ad924bd52ae3559ee1895a3a6e91691820c0c3b044"
+    },
+    {
+      "check": "integrated-quality-02",
+      "tests": null,
+      "scope": "touched Python Ruff",
+      "command": "ruff check touched Identity/Policy/target/host/tests/evidence sources",
+      "exitCode": 0,
+      "logSha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0"
+    },
+    {
+      "check": "integrated-architecture",
+      "tests": null,
+      "scope": "107 modules",
+      "command": ".venv-validation/Scripts/python.exe -B scripts/check_import_boundaries.py",
+      "exitCode": 0,
+      "logSha256": "7a58da4b5d3c6e028f780632c62be5b2716c752bf20fe654ecf3903f5d223e38"
+    }
+  ],
+  "nonDuplicatedTestCount": 69,
+  "historicalFrontendReused": {
+    "tests": 138,
+    "suites": 11,
+    "rerun": false
+  },
+  "failedThenRecovered": {
+    "check": "integrated-quality-01",
+    "exitCode": 1,
+    "errors": 1,
+    "reason": "E501; formatting corrected",
+    "logSha256": "a857df1b2728410e0e0e1da7e2f9cbcd82a3be65660d999cf01d1136ab818d2c"
+  },
+  "foundation": {
+    "passed": true,
+    "reportSha256": "12de90303d2c82a0d62624578c28d2a54f2e7c65b194097847bca2a4a7fb64a8"
+  },
+  "blockers": [
+    "Docker Engine unavailable",
+    "B01/B02 not implemented",
+    "persistent composition/harness incomplete"
+  ],
+  "historicalCheckpoint": true,
+  "supersededBy": "fp004-closure-results.json"
+}

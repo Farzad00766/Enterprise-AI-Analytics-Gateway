@@ -1,0 +1,97 @@
+[
+  {
+    "check": "identity-backend",
+    "exitCode": 0,
+    "logSha256": "960e4523b1660420826b2c9c453461beed3de4f0808c55cae52f11f8822898be",
+    "tests": 28,
+    "scope": "prior controlled Memory/security run",
+    "evidence": "retained; not rerun by collector"
+  },
+  {
+    "check": "fp002-runtime-unit",
+    "exitCode": 0,
+    "logSha256": "eb219047e3820aee01242f3a56c7aa4d46df305dc4c4de1e1c57e84d0ed8ac8e"
+  },
+  {
+    "check": "fp002-runtime-http",
+    "exitCode": 0,
+    "logSha256": "400160ccfbb79f161cecbbacead3e9c6c605c30fbb05dd4b53d4927bc8fdf2a3"
+  },
+  {
+    "check": "python-quality",
+    "exitCode": 0,
+    "logSha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0"
+  },
+  {
+    "check": "npm-versions",
+    "exitCode": 0,
+    "logSha256": "ab8a62aeaf80489ca3155caa0534c2d7fb3aa0f753b4e432873b97be7cfb3947",
+    "evidence": "retained unchanged-frontend evidence; not rerun for D01"
+  },
+  {
+    "check": "npm-ls",
+    "exitCode": 0,
+    "logSha256": "a9802e8b6806eaf1831d43943e1a62613a85eb4edad34364a49e17c973ec23c8",
+    "evidence": "retained unchanged-frontend evidence; not rerun for D01"
+  },
+  {
+    "check": "npm-typecheck",
+    "exitCode": 0,
+    "logSha256": "1708a06613af91d5a3e42f84db0ad81a432314ba8763d73a0a840d6eb3c03432",
+    "evidence": "retained unchanged-frontend evidence; not rerun for D01"
+  },
+  {
+    "check": "npm-test",
+    "exitCode": 0,
+    "logSha256": "c42249deefa1f549a3a342e225f5cf8e29c0d6b8c72e4ed6f7c2cb710096927e",
+    "evidence": "retained unchanged-frontend evidence; not rerun for D01"
+  },
+  {
+    "check": "npm-build",
+    "exitCode": 0,
+    "logSha256": "45bd4161aab38266e124586b9c7580aa33342ef9d0f6fba1807eb2894f8c7e79",
+    "evidence": "retained unchanged-frontend evidence; not rerun for D01"
+  },
+  {
+    "check": "npm-build-studio",
+    "exitCode": 0,
+    "logSha256": "1598b13b87754d3b4946a83411edb4ea7eababb564dd7aa072ca72235f447149",
+    "evidence": "retained unchanged-frontend evidence; not rerun for D01"
+  },
+  {
+    "check": "python-dependency-consistency",
+    "exitCode": 0,
+    "logSha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf"
+  },
+  {
+    "check": "architecture",
+    "exitCode": 0,
+    "logSha256": "14fe8055f1b4612f03908646bafaffd890c4aee5a3b4cc1a9d2b3c71242ef267"
+  },
+  {
+    "check": "identity-openapi",
+    "exitCode": 0,
+    "logSha256": "3b0e973026fec9c1c34aedbc26cf34dd9c9dfb194542af045f774e18afd34bf3"
+  },
+  {
+    "check": "foundation",
+    "exitCode": 0,
+    "logSha256": "acf24869369ecda5e5dd38b4cfb5042191033da0089a6bad145cd914338ed6f3"
+  },
+  {
+    "check": "integrated-backend",
+    "exitCode": 0,
+    "tests": 50,
+    "scope": "Memory/security/ASGI plus verifier doubles; no PostgreSQL",
+    "logSha256": "b52e44c40b9412c43cdf1c107cd74478151fd9b6e0aa39fffb197b47bfb5655b"
+  },
+  {
+    "check": "final-closure",
+    "scope": "verified retained actual execution, not rerun",
+    "tests": 100,
+    "exitCode": 0,
+    "source": "fp004-postgresql-validation-results.json",
+    "sha256": "213200f92188ded53fa61b1509329d1d08e1dd4c485d8aa5a6f130c193dde5f9",
+    "frontendReusedTests": 138
+  }
+]

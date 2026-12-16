@@ -16,6 +16,18 @@ Control plane owns management definitions and revisions. Data plane owns scoped 
 
 ## Release gate
 
+Current FP004 dual-profile composition and canonical platform Audit are implemented
+and exercised on a dedicated target; [final bounded closure](../13-development/fp-004-engineering-closure.md).
+Earlier blocked FP004 description below is superseded, not a current runtime limitation.
+
+FP004-D01 approves dual controlled Memory/PostgreSQL direction with one Identity
+service and shared HTTP/security/frontend contracts. Memory is process-local.
+Working PostgreSQL composition is not yet implemented: organization-only durable
+Audit does not admit platform Identity/bootstrap events, and the historical
+target verifier must not be bypassed.
+[Actual reuse assessment](../13-development/fp-004-dual-profile-assessment.md).
+This adds no production authority or implicit acceptance of new database mechanics.
+
 Phase 0.1 accepts definition/revision/publication/execution separation under [ADR-036](../adr/ADR-036-definition-revision-publication-execution-separation.md) while retaining resource-specific lifecycle and storage mechanics as proposals. The [Platform Foundation specification](../13-development/phase-01-platform-foundation.md) defines the next implementation boundary; [readiness gates](../13-development/readiness-gates.md) distinguish pure domain code from protected effect enablement. No future analytical subsystem must be implemented merely to start isolated Phase 1 modeling.
 
 No production business logic exists. Review contracts and architecture, resolve blocking PoCs, then implement the roadmap in dependency order.

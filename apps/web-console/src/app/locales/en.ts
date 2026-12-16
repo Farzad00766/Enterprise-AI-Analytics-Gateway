@@ -1,10 +1,10 @@
 export const en = {
   app: {
-    name: "EAAG",
+    name: "ORACLE NEXUS",
     skipToContent: "Skip to main content",
   },
   nav: {
-    designSystem: "EAAG Design System",
+    designSystem: "NEXUS Design System",
     componentStudio: "Component Studio · DEV ONLY",
     openNavigation: "Open navigation",
     closeNavigation: "Close navigation",
@@ -41,13 +41,13 @@ export const en = {
     language: "Language",
   },
   design: {
-    title: "EAAG Design System",
-    introduction: "Source-owned Velora components, functional shadcn/Radix controls, and the EAAG semantic theme.",
+    title: "NEXUS Design System",
+    introduction: "Source-owned Velora components, functional shadcn/Radix controls, and the NEXUS semantic theme.",
     previewNote: "Interactive design preview only — not runtime status, business data, or a future capability.",
     component: "Component", preview: "Preview", usage: "Used in", catalogue: "Reviewed component catalogue",
     play: "Enable preview motion", pause: "Pause preview motion", officialSource: "Official source (external documentation)",
     search: "Search components…", empty: "No matching components.", try: "Try interaction",
-    sampleTitle: "EAAG presentation layer", sampleDescription: "Accessible, source-owned components sharing semantic tokens.",
+    sampleTitle: "NEXUS presentation layer", sampleDescription: "Accessible, source-owned components sharing semantic tokens.",
     decorative: "Decorative design sample. No operational activity is represented.",
     interactions: "Preview interactions", componentCount: "Reviewed components in this catalogue — not an operational metric.",
     themeNote: "Changes the application's real non-sensitive theme preference.",
@@ -58,7 +58,7 @@ export const en = {
     loaderNote: "No background work runs. Advance each preview step manually.",
     step1: "Source review", step2: "Token mapping", step3: "Interactive preview",
     sourceReview: "The official registry source and MIT license are retained locally.",
-    tokenMapping: "The EAAG palette and motion preferences remain authoritative.",
+    tokenMapping: "The NEXUS palette and motion preferences remain authoritative.",
     close: "Close preview", done: "Done", next: "Next preview step", gridNote: "The actual Data Grid is the searchable component catalogue below.",
     usages: { shell: "Application shell", health: "System Health", catalogue: "Component catalogue", preview: "Design preview" },
     gridMessages: {

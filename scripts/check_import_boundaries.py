@@ -76,7 +76,7 @@ def violations(module: str, imports: set[str]) -> list[str]:
         allowed = allowed | {"sqlalchemy"}
     if module == "eaag_control_plane.http":
         allowed = allowed | {"fastapi", "pydantic", "starlette"}
-    if module == "eaag_control_plane.__main__":
+    if module in {"eaag_control_plane.__main__", "eaag_control_plane.identity_runtime"}:
         allowed = allowed | {"uvicorn"}
     failures: list[str] = []
     for target in sorted(imports):
@@ -97,7 +97,7 @@ def violations(module: str, imports: set[str]) -> list[str]:
         if (
             root == "eaag_policy_engine"
             and layer == "eaag_control_plane"
-            and module != ("eaag_control_plane.policy_test")
+            and module not in {"eaag_control_plane.policy_test", "eaag_control_plane.identity_runtime"}
         ):
             failures.append(f"{module} -> {target}: policy adapters outside explicit test host")
         if layer == "eaag_policy_engine" and root in {
@@ -132,12 +132,13 @@ def violations(module: str, imports: set[str]) -> list[str]:
                 "eaag_control_plane.access_test",
                 "eaag_control_plane.coordination_test",
                 "eaag_control_plane.context_test",
+                "eaag_control_plane.identity_runtime",
             }:
                 failures.append(f"{module} -> {target}: persistence outside explicit test host")
         if (
             layer == "eaag_control_plane"
             and root == "eaag_identity_adapters"
-            and module != "eaag_control_plane.identity_test"
+            and module not in {"eaag_control_plane.identity_test", "eaag_control_plane.identity_runtime"}
         ):
             failures.append(f"{module} -> {target}: identity adapters outside explicit test host")
         if root not in allowed and root not in sys.stdlib_module_names:

@@ -4,7 +4,7 @@ import type { ServerResponse } from "node:http";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
-import { developmentBoundary, isAPIRequest, proxyFailureBody } from "./dev/health-boundary.ts";
+import { developmentBoundary, identityMethods, isAPIRequest, proxyFailureBody } from "./dev/health-boundary.ts";
 
 export default defineConfig(({ mode }) => ({
   define: { __EAAG_STUDIO_BUILD__: JSON.stringify(mode === "studio") },
@@ -55,8 +55,9 @@ export default defineConfig(({ mode }) => ({
         target: "http://127.0.0.1:8765",
         changeOrigin: true,
         configure(proxy) {
-          proxy.on("proxyReq", (request) => {
-            for (const header of ["authorization", "cookie", "x-forwarded-host", "x-forwarded-proto", "x-forwarded-for"]) request.removeHeader(header);
+          proxy.on("proxyReq", (request, incoming) => {
+            for (const header of ["authorization", "forwarded", "x-forwarded-host", "x-forwarded-proto", "x-forwarded-for"]) request.removeHeader(header);
+            if (!identityMethods.has(incoming.url ?? "")) request.removeHeader("cookie");
           });
           // Deterministic, sanitized development-proxy error for an unreachable
           // backend, distinct from an invalid application response. No

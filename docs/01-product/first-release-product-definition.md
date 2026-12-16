@@ -1,5 +1,11 @@
 # EAAG Product Definition v1.0 and first-release scope
 
+> **Brand (BRAND-001):** the product is now user-facing branded **ORACLE NEXUS**
+> (short **NEXUS**), described as the Enterprise AI Analytics Gateway. This
+> approved definition body is preserved verbatim; `EAAG` remains the internal
+> engineering identifier during transition. See
+> [BRAND-001](../13-development/product-roadmap-decisions.md#brand-001--approved--oracle-nexus-product-naming).
+
 The Product Owner approved the planning baseline and nine delivery decisions. Initial market is Iran with international design. EAAG is an independent, provider-agnostic enterprise AI analytics platform for human business users, AI, BI and enterprise applications. On-premise is the first-release deployment target with future cloud support. Read-only applies to external operational sources. Authorized management of EAAG's own records remains subject to its security controls.
 
 [Approved Product Definition v1.0](https://docs.google.com/document/d/17Jrtmei7f0SU2mbNJiMDUjVZWZKOi9f-hV2fWDL8Ww4/edit) · [Approved roadmap decisions](../13-development/product-roadmap-decisions.md)

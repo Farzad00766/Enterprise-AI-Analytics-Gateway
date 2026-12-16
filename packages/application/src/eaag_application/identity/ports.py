@@ -13,6 +13,15 @@ from eaag_domain.identity import (
     SecretText,
     Session,
 )
+from eaag_domain.policy import Evaluation
+
+
+class PrincipalSelfAuthorization(Protocol):
+    """Closed current-principal decision; no tenant or management authority."""
+
+    def evaluate_current_principal(
+        self, identity: AuthenticatedIdentity, now: datetime
+    ) -> Evaluation: ...
 
 
 class PasswordHasher(Protocol):

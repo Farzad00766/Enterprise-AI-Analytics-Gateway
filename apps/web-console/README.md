@@ -1,5 +1,7 @@
 # Web Console
 
+> User-facing product brand: **ORACLE NEXUS** (short **NEXUS**); EAAG remains the internal engineering identifier (BRAND-001).
+
 ## Purpose and responsibilities
 
 Browser UI for governed analytical authoring and exploration. The owner must validate inputs, maintain scoped identity and expose only reviewed public interfaces.
@@ -53,6 +55,14 @@ The browser is untrusted: no credentials, session authority or policy evaluation
 live here. Gate A remains Blocked and Production Runtime remains Disabled.
 
 ## Implementation status
+
+FP-004 adds `/login`, a server-restored session context, protected application
+routes and a current-account/logout menu. It reuses shared-ui and the existing
+FP-002 health endpoints. Start `scripts/fp004-runtime.ps1 -Bootstrap` separately,
+then `scripts/fp003-node.ps1 -Task dev`. Product URL is
+`http://127.0.0.1:5173/system-health` (redirects to login when unauthenticated);
+Studio remains development-only at `/__dev/components`.
+No authentication credentials are stored in browser storage.
 
 The [Velora integration](../../docs/13-development/fp-003-velora-integration.md)
 adds actual source-owned sidebar, theme transition, cards, stateful refresh,

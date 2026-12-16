@@ -1,5 +1,9 @@
 # Enterprise AI Analytics Gateway
 
+> **Product brand: ORACLE NEXUS** (short **NEXUS**). The heading above is the
+> retained descriptive designation. `EAAG` remains the internal engineering
+> identifier during transition; see [BRAND-001](docs/13-development/product-roadmap-decisions.md#brand-001--approved--oracle-nexus-product-naming).
+
 Independent, on-premise-first infrastructure for governed enterprise analytics. Oracle AI, BI platforms and external agents are optional consumers, not core dependencies.
 
 **Current engineering acceptance.** Slice 07.2, through Slice 07.2.7

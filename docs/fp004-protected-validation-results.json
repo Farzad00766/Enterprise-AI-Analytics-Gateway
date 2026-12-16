@@ -1,0 +1,21 @@
+{
+  "status": "BLOCKED_AT_DOCKER_METADATA_PREFLIGHT",
+  "executed": {
+    "commands": [
+      "docker ps -a --format '{{.ID}} {{.Names}} {{.Image}} {{.Status}}'",
+      "docker volume ls --format '{{.Name}}'",
+      "docker image ls --format '{{.Repository}}:{{.Tag}} {{.ID}}'"
+    ],
+    "exitCode": 1,
+    "error": "Docker Desktop Linux Engine named pipe unavailable"
+  },
+  "targetCreated": false,
+  "databaseConnections": 0,
+  "migrationsExecuted": false,
+  "postgresqlTestsExecuted": 0,
+  "applicationRestartExecuted": false,
+  "containerRestartExecuted": false,
+  "historicalTargetsAccessed": false,
+  "volumesDeleted": false,
+  "note": "No container/volume ownership could be verified; no further protected effects"
+}

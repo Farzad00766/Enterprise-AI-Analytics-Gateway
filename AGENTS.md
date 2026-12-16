@@ -18,6 +18,17 @@ This repository is an engineering foundation, not a working product. Implement o
 12. Preserve existing user-authored files and modifications, especially `resources/images/`. Investigate before replacing anything.
 13. **Never execute `git commit` or `git push`.** If needed, provide PowerShell commands for the user to run. Do not stage files unless explicitly requested.
 
+## Product naming (BRAND-001)
+
+The user-facing product brand is **ORACLE NEXUS** (short **NEXUS**), with
+**Enterprise AI Analytics Gateway** as the descriptive designation. Reuse the
+central constants in `packages/shared-ui/src/brand.ts` and the `Brand`/`BrandMark`
+components; do not hard-code product names. `EAAG` remains an internal engineering
+identifier: keep `eaag_*` namespaces, `@eaag/*` packages, `eaag.` browser storage
+keys, session cookie/CSRF header names, database identities and historical
+records unchanged. Do not reuse Oracle Corporation logos/trade dress or imply
+affiliation. Trademark clearance is unverified.
+
 ## Accepted frontend foundation and reuse
 
 FP-003 has explicit bounded [Owner engineering acceptance](docs/13-development/fp-003-owner-engineering-acceptance.md).
@@ -32,6 +43,25 @@ not authorize protected effects or future packages. Gate A BLOCKED; Production D
 
 ## Foundation checks
 
+FP004-D01 authorizes dual controlled profiles. The subsequent Owner integrated
+completion task additionally authorizes protected execution only on a newly
+created, positively verified task-owned FP-004 isolated target. Historical
+targets and private `.slice02-test` contents remain forbidden. Verify Docker
+ownership, numeric-loopback boundary, database marker/role/revision and source
+preservation before any protected operation. If the engine is unavailable,
+do not start/reconfigure shared infrastructure or touch retained resources
+merely to bypass preflight; continue independent source/offline work.
+Preserve one Identity service and no PostgreSQL-to-Memory fallback. Consult
+`docs/13-development/fp-004-dual-profile-assessment.md` before persistent composition:
+platform Audit, dedicated target verification and lifecycle parity are unresolved.
+That assessment is a historical checkpoint: final controlled implementation and
+execution are recorded in `docs/13-development/fp-004-engineering-closure.md`.
+Future durable features must use shared application/owning persistence ports,
+not ControlledStore internals. Memory serves isolated development; approved SQL
+serves required durable integration. Stateless components need no forced persistence.
+Do not run historical Slice fixtures or access retained targets. No visual tools
+or new screenshots are authorized for the current FP-004 completion.
+
 Run `python scripts/validate_foundation.py`. This validates documentation and draft contracts only, not production behavior. No dependencies, network services or infrastructure should be installed merely to populate scaffolding.
 
 ## Phase 0.1 hardening constraints
@@ -41,6 +71,17 @@ Use the [portable validation environment](CONTRIBUTING.md) and require both JSON
 ADR-036 architectural separation is Accepted; ADR-037/038/041/045 detailed mechanics remain Proposed. Read [Phase 1 contracts](docs/06-contracts/platform-foundation.md), [implementation specification](docs/13-development/phase-01-platform-foundation.md), [backlog](docs/13-development/phase-01-backlog.md) and [readiness gates](docs/13-development/readiness-gates.md). Pure domain/fake-port work differs from security adapter implementation and protected runtime enablement. VAL-006/013/016/017 remain mandatory effect/credential/bootstrap/audit validation gates; schema/document existence cannot bypass them. No production implementation starts automatically after documentation hardening.
 
 ## Approved Feature Package workflow
+
+FP004 now has explicit formal Owner engineering acceptance:
+`docs/13-development/fp-004-owner-engineering-acceptance.md`.
+Publication remains PENDING_OWNER_PUBLICATION; FP005 NOT_STARTED. Do not request
+the already granted acceptance again or infer permission to stage/commit/push.
+Future durable packages use shared application/approved persistence ports and
+applicable Memory/PostgreSQL parity, explicit composition and no fallback;
+never couple to ControlledStore internals. Before adding platform operations,
+review the 4096-event Audit budget and remediate before exhaustion (even before
+FP048); never disable/discard mandatory Audit. New actions/capabilities require
+review. Stateless capabilities need no unnecessary database.
 
 Read the [approved product definition](docs/01-product/first-release-product-definition.md), [roadmap decisions](docs/13-development/product-roadmap-decisions.md), applicable ADRs and the [Feature Package backlog](docs/13-development/feature-package-backlog.md). Verify the latest explicitly accepted baseline before work. Implement only the approved Feature Package, reuse domain and application components, and integrate backend/API/frontend where the package needs them.
 

@@ -1,5 +1,31 @@
 # Approved product roadmap decisions
 
+## FP004 formal Owner engineering acceptance
+
+Owner explicitly approved
+`EAAG-FP-004_DUAL_PROFILE_IDENTITY_SESSION_ENGINEERING_ACCEPTED`.
+[Formal record](fp-004-owner-engineering-acceptance.md). Publication pending Owner.
+FP001/002/003 accepted/published; FP005 NOT_STARTED. Neither M1 nor First Release
+is complete. FP004-D01 remains an ongoing shared-port/dual-profile/no-fallback
+engineering constraint; future platform Audit capacity/actions require review.
+
+## FP004-D01 — OWNER_APPROVED — Dual Controlled Runtime Profiles
+
+The subsequent Integrated Engineering Completion task explicitly authorizes
+creation/migration/tests/restart on a new positively verified FP-004 isolated
+target only. This supersedes the earlier execution prohibition below for that
+new target, not for retained historical databases or private configuration.
+Canonical SQL fixed-window admission and initial-platform-subject protection
+remain authoritative for parity; Memory is corrected rather than weakening SQL.
+
+Owner selected Option C: Controlled Memory and Controlled PostgreSQL for FP-004.
+Shared Identity logic, Policy/Audit/security and HTTP/frontend contracts; no
+PostgreSQL-to-Memory fallback. No production, real identities, Gate closure or
+protected database execution authority. Direction approved; persistent
+composition is blocked by actual capability/target/parity mismatches in the
+[reuse assessment](fp-004-dual-profile-assessment.md). Security-boundary and
+migration mechanics require the separately scoped review specified by Owner.
+
 Product Owner approved all nine decisions for Product Definition v1.0. See the [product scope](../01-product/first-release-product-definition.md), [delivery roadmap](product-delivery-roadmap.md) and [Feature Package backlog](feature-package-backlog.md).
 
 ## RD-P01 — APPROVED — Option C
@@ -320,3 +346,31 @@ with integrated backend and frontend.
 
 Do not wait for all connectors before starting
 semantic analytics and AI assistant development.
+
+## BRAND-001 — APPROVED — ORACLE NEXUS product naming
+
+Owner-directed global product rebranding (FP-004 amendment, 2026-12-15).
+
+- Previous product designation: EAAG (user-facing).
+- New canonical product name: **ORACLE NEXUS**.
+- Short brand name: **NEXUS** (space-constrained wordmarks).
+- Product description: **Enterprise AI Analytics Gateway** (retained descriptive designation).
+- User-facing policy: ORACLE NEXUS is the primary commercial brand; NEXUS is
+  emphasized in the wordmark; EAAG is no longer user-facing primary branding.
+- Preserved technical identifiers: `eaag_*` Python namespaces, `@eaag/*`
+  packages, `eaag.` browser storage keys, `eaag_controlled_session` cookie,
+  `X-EAAG-CSRF` header, database roles/schemas, migration revisions, audit event
+  identifiers and the repository/directory/remote. No namespace migration is
+  authorized by this amendment.
+- Oracle Database remains an independent supported external data source; the
+  product brand does not imply affiliation with or endorsement by Oracle
+  Corporation, and no Oracle logos/trade dress are reused.
+- External trademark clearance: unverified. Internal development branding is not
+  external commercial approval.
+- Historical evidence: accepted FP-001/002/003 evidence, slice acceptance records,
+  publication manifests, source hashes, migrations, screenshots, upstream Velora
+  snapshots and third-party notices are preserved unmodified in their original context.
+
+Central brand configuration: `packages/shared-ui/src/brand.ts`.
+Shared Brand component: `packages/shared-ui/src/components/brand.tsx`.
+

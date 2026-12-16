@@ -23,6 +23,25 @@ from eaag_domain.values import PrincipalReference, PrincipalType
 
 
 class ReferenceEvaluator:
+    def evaluate_current_principal(self, identity, now) -> Evaluation:
+        """Identity-owned principal-self port, never arbitrary caller context."""
+        from eaag_policy_engine.identity_self import PrincipalSelfContext
+
+        return self.evaluate_identity_self(
+            PrincipalSelfContext(
+                identity, identity.principal.principal_id,
+                "identity.read-self", "controlled-development",
+            ), now,
+        )
+
+    def evaluate_identity_self(self, context, now) -> Evaluation:
+        """Closed additive entrypoint approved in FP004-SEC-01; no tenant fallback."""
+        from eaag_policy_engine.identity_self import PrincipalSelfContext
+
+        if type(context) is not PrincipalSelfContext:
+            return Evaluation(Effect.DENY, "authorization-input-unavailable")
+        return context.evaluate(now)
+
     def evaluate(
         self,
         revisions: PolicyInput,

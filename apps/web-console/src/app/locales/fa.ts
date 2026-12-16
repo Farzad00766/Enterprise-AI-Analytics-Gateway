@@ -1,10 +1,10 @@
 export const fa = {
   app: {
-    name: "EAAG",
+    name: "ORACLE NEXUS",
     skipToContent: "پرش به محتوای اصلی",
   },
   nav: {
-    designSystem: "سیستم طراحی EAAG",
+    designSystem: "سیستم طراحی NEXUS",
     componentStudio: "استودیوی کامپوننت · فقط توسعه",
     openNavigation: "باز کردن ناوبری",
     closeNavigation: "بستن ناوبری",
@@ -41,13 +41,13 @@ export const fa = {
     language: "زبان",
   },
   design: {
-    title: "سیستم طراحی EAAG",
-    introduction: "کامپوننت‌های سورس‌محور Velora، کنترل‌های کاربردی shadcn/Radix و پوستهٔ معنایی EAAG.",
+    title: "سیستم طراحی NEXUS",
+    introduction: "کامپوننت‌های سورس‌محور Velora، کنترل‌های کاربردی shadcn/Radix و پوستهٔ معنایی NEXUS.",
     previewNote: "فقط پیش‌نمایش تعاملی طراحی؛ نه وضعیت میزبان، دادهٔ کسب‌وکار یا قابلیت آینده.",
     component: "کامپوننت", preview: "پیش‌نمایش", usage: "محل استفاده", catalogue: "فهرست کامپوننت‌های بررسی‌شده",
     play: "فعال کردن حرکت نمونه", pause: "توقف حرکت نمونه", officialSource: "سورس رسمی (مستندات خارجی)",
     search: "جستجوی کامپوننت…", empty: "کامپوننتی پیدا نشد.", try: "آزمایش تعامل",
-    sampleTitle: "لایهٔ نمایشی EAAG", sampleDescription: "کامپوننت‌های دسترس‌پذیر و سورس‌محور با توکن‌های معنایی مشترک.",
+    sampleTitle: "لایهٔ نمایشی NEXUS", sampleDescription: "کامپوننت‌های دسترس‌پذیر و سورس‌محور با توکن‌های معنایی مشترک.",
     decorative: "نمونهٔ تزئینی طراحی؛ نشان‌دهندهٔ فعالیت عملیاتی نیست.",
     interactions: "تعامل‌های نمونه", componentCount: "تعداد کامپوننت‌های بررسی‌شدهٔ این فهرست؛ نه یک سنجهٔ عملیاتی.",
     themeNote: "ترجیح غیرحساس پوستهٔ واقعی برنامه را تغییر می‌دهد.",
@@ -58,7 +58,7 @@ export const fa = {
     loaderNote: "کاری در پس‌زمینه اجرا نمی‌شود؛ هر مرحلهٔ نمونه را دستی پیش ببرید.",
     step1: "بررسی سورس", step2: "نگاشت توکن", step3: "پیش‌نمایش تعاملی",
     sourceReview: "سورس رجیستری رسمی و مجوز MIT به‌صورت محلی نگه‌داری می‌شوند.",
-    tokenMapping: "پالت EAAG و ترجیح‌های حرکتی مرجع باقی می‌مانند.",
+    tokenMapping: "پالت NEXUS و ترجیح‌های حرکتی مرجع باقی می‌مانند.",
     close: "بستن نمونه", done: "انجام شد", next: "مرحلهٔ بعدی نمونه", gridNote: "Data Grid واقعی، فهرست قابل‌جستجوی کامپوننت‌ها در پایین همین صفحه است.",
     usages: { shell: "شل برنامه", health: "سلامت سامانه", catalogue: "فهرست کامپوننت‌ها", preview: "نمونهٔ طراحی" },
     gridMessages: {

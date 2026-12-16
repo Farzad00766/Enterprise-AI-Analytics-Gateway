@@ -6,7 +6,7 @@ from eaag_control_plane.runtime import ApplicationRuntime, ExecutionMode, Runtim
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="EAAG control plane")
+    parser = argparse.ArgumentParser(description="ORACLE NEXUS control plane")
     parser.add_argument("--mode", choices=tuple(ExecutionMode), required=True)
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8765)

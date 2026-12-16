@@ -1,0 +1,66 @@
+{
+  "scope": "retained product build; no frontend rebuild for D01",
+  "method": "decimal kB=bytes/1000; gzip level 9, mtime 0, each JS independently",
+  "artifacts": [
+    {
+      "path": "apps/web-console/dist/assets/AppShell-ClFf6wxV.js",
+      "bytes": 8870,
+      "gzipBytes": 3299,
+      "sha256": "37a503a9037c673dbe3b6306e89d81557e41a720e3084704218bb9f1387ccb93"
+    },
+    {
+      "path": "apps/web-console/dist/assets/drag-measure-dKESOFl4.js",
+      "bytes": 14759,
+      "gzipBytes": 5159,
+      "sha256": "126d3c13cc72df55715d4ea6b83ac935262391206f4c620f776c35243f44bf26"
+    },
+    {
+      "path": "apps/web-console/dist/assets/index-DCRuk2fF.js",
+      "bytes": 335888,
+      "gzipBytes": 106955,
+      "sha256": "88defd233108c3bf9eba7ea79f9d8400c99d24f702007eb72e42aa419db63c41"
+    },
+    {
+      "path": "apps/web-console/dist/assets/layout-fetched-CvTHk5iN.js",
+      "bytes": 36629,
+      "gzipBytes": 11533,
+      "sha256": "7bbd84d4b8313007be596605c425fbe3e875cbbfff3718f68ca22774f9f61412"
+    },
+    {
+      "path": "apps/web-console/dist/assets/LoginPage-CuGYJVfQ.js",
+      "bytes": 33944,
+      "gzipBytes": 11182,
+      "sha256": "a76d3ebfe1a72858eb737bf3877d05d5a47501b5dd9c9ed83c638ded0e2f78e0"
+    },
+    {
+      "path": "apps/web-console/dist/assets/measure-D_Nj7Cwr.js",
+      "bytes": 2843,
+      "gzipBytes": 1269,
+      "sha256": "08ba0ac05786545ce9720680d77c067cd771253d5afb37aeac6a3168b5b67c5f"
+    },
+    {
+      "path": "apps/web-console/dist/assets/PresentationControls-Df4Chy-n.js",
+      "bytes": 1419,
+      "gzipBytes": 768,
+      "sha256": "b08114b71d0137d972a9885a2f66cff33491f223fd50342583ed001f479e61a3"
+    },
+    {
+      "path": "apps/web-console/dist/assets/src-Cl8hni8Q.js",
+      "bytes": 241230,
+      "gzipBytes": 81646,
+      "sha256": "3a9b4f6a6d4b9db7e8a6263097ac604e4729448b5aa7e32fbb3e781cd4fdb3b6"
+    },
+    {
+      "path": "apps/web-console/dist/assets/SystemHealthPage-B0dyvrgI.js",
+      "bytes": 9616,
+      "gzipBytes": 3311,
+      "sha256": "0d5bbe3b12b77462ba0ac8a9b133ca215370d48644075a4cec50bb2cce92d523"
+    }
+  ],
+  "totalBytes": 685198,
+  "totalGzipBytes": 225122,
+  "note": "sum of artifacts is not initial route transfer or browser performance",
+  "motionAttribution": "measure/drag-measure/layout-fetched named chunks; shared src is mixed; no precise exclusive Motion byte attribution",
+  "priorReportedMainKB": 628,
+  "fp003ReportedMainKB": 494.28
+}

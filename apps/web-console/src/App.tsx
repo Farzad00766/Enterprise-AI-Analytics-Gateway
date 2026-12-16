@@ -2,8 +2,10 @@ import { lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
-import { AppShell } from "./app/AppShell";
-import { SystemHealthPage } from "./features/system-health/SystemHealthPage";
+import { ProtectedRoute, SessionProvider } from "./features/identity/session";
+const AppShell = lazy(() => import("./app/AppShell").then(module => ({ default: module.AppShell })));
+const SystemHealthPage = lazy(() => import("./features/system-health/SystemHealthPage").then(module => ({ default: module.SystemHealthPage })));
+const LoginPage = lazy(() => import("./features/identity/LoginPage").then(module => ({ default: module.LoginPage })));
 const ComponentStudio = (import.meta.env.DEV || __EAAG_STUDIO_BUILD__)
   ? lazy(() => import("./features/design-system/ComponentStudio").then((module) => ({ default: module.ComponentStudio })))
   : null;
@@ -22,15 +24,24 @@ export function App() {
   const { t } = useTranslation();
   return (
     <BrowserRouter>
+      <SessionProvider>
+      <Suspense fallback={<p role="status">{t("health.checking")}</p>}>
       <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route element={<ProtectedRoute />}>
         <Route element={<AppShell />}>
           <Route index element={<Navigate to="/system-health" replace />} />
           <Route path="/system-health" element={<SystemHealthPage />} />
-          {ComponentStudio && <Route path="/__dev/components" element={<Suspense fallback={<p role="status">{t("health.checking")}</p>}><ComponentStudio /></Suspense>} />}
-          {ComponentStudio && <Route path="/design-system" element={<Navigate to="/__dev/components" replace />} />}
           <Route path="*" element={<NotFound />} />
         </Route>
+        </Route>
+        <Route element={<AppShell />}>
+          {ComponentStudio && <Route path="/__dev/components" element={<Suspense fallback={<p role="status">{t("health.checking")}</p>}><ComponentStudio /></Suspense>} />}
+          {ComponentStudio && <Route path="/design-system" element={<Navigate to="/__dev/components" replace />} />}
+        </Route>
       </Routes>
+      </Suspense>
+      </SessionProvider>
     </BrowserRouter>
   );
 }

@@ -2,6 +2,11 @@
 
 Status: draft engineering specification; no production implementation exists.
 
+> **Brand (BRAND-001):** the user-facing product name is **ORACLE NEXUS**
+> (short **NEXUS**), sourced from `packages/shared-ui/src/brand.ts` and the shared
+> `Brand`/`BrandMark` components. `EAAG` remains an internal engineering identifier;
+> technical tokens/keys/namespaces are unchanged.
+
 ## Composition
 
 The Owner-approved [complete FP-003 Component Studio](../13-development/fp-003-component-studio.md)

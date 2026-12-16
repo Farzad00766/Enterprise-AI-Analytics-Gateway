@@ -1,5 +1,65 @@
 # Open Issues And Validation
 
+## FP004 accepted controlled limitations
+
+Formal [Owner acceptance](fp-004-owner-engineering-acceptance.md) retains the
+following limitations; this consolidates earlier FP004 notes, not duplicate global
+issue creation. Existing VAL013/VAL017 and security gates remain open.
+
+| Retained limitation | Remediation owner / required boundary |
+|---|---|
+| Local HTTP non-Secure cookie exception | Runtime/security owner: reviewed TLS deployment before non-loopback use |
+| 4096-event platform Audit capacity | Audit owner + each persistent platform package: inspect consumption, projected events and remaining capacity; remediate before exhaustion even before FP048; mandatory Audit never disabled/discarded |
+| No external Audit delivery | Audit/delivery package owner: separately approved sink/retention/backpressure validation |
+| No production secrets backend | Secret Management owner / VAL013: protected lifecycle/backend validation before production |
+| Plain SHA256 cannot resist malicious privileged DBA | Audit/security owner / VAL017: production integrity trust decision and validation |
+| Psycopg binary libpq 16.4, CVE-2025-1094 caveat | Dependency/security owner: reviewed binary refresh/advisory assessment before broader deployment; current UTF8/bound-query path does not quote into psql |
+| Principal-self authorization only | Policy + future context owners: reviewed action/capability extensions, no implied tenant/platform administration |
+| No operational SLO/capacity/recovery validation | Runtime/operations owner: bounded operational validation before release readiness |
+| ORACLE NEXUS trademark clearance unverified | Product/legal owner: external clearance before commercial claims |
+| Synthetic blocklist/controlled bootstrap | Identity/security owner: production corpus/operator/recovery review; no default credential or bootstrap replay |
+
+Future persistent features must share application contracts/approved ports,
+retain explicit Memory/SQL composition and applicable parity checks, and never
+depend on ControlledStore internals or silently fall back. Stateless features
+need no unnecessary persistence. Platform actions require reviewed capabilities.
+
+## FP004-D01 implementation blockers (not global VAL closure)
+
+Final disposition: B01–B05 resolved within the executed controlled profile;
+[evidence and remaining controlled limitations](fp-004-engineering-closure.md).
+The following blocker paragraphs are historical discovery checkpoints.
+No global VAL issue, Gate A or Production status changes.
+
+Integrated completion update: B04 is implemented via a shared Identity transaction
+and Policy port; B05 Memory fixed-window/initial-subject protection is corrected.
+B03 has dedicated base-verifier source/probe tests, not actual target proof.
+B01/B02 and persistent composition remain open. Docker metadata preflight failed
+because the Linux Engine pipe is unavailable; no protected operation followed.
+[Actual execution](fp-004-integrated-engineering-progress.md).
+
+Dual-profile direction is OWNER_APPROVED. PostgreSQL composition remains blocked:
+canonical Audit accepts organization scope only but bootstrap/Identity emit platform
+events; dedicated target conflicts with historical fixed verifier; cross-process
+authoritative current-read transaction is missing; Memory/SQL throttle windows and
+initial-platform-subject disablement differ. These require reviewed additive
+security mechanics, not DB execution alone.
+[Exact sources, reuse and remediation](fp-004-dual-profile-assessment.md).
+No historical target access or migration/grant/RLS change was performed.
+
+## FP-004 controlled integration disposition
+
+Owner explicitly approved the bounded dependency and security composition decisions
+FP004-DEP-01 and FP004-SEC-01 during this package. The process-local identity/session/
+Governance/Audit profile has no restart durability or PostgreSQL claim. Principal-self
+Policy does not authorize tenant or platform-management actions. Numeric-loopback
+HTTP uses an explicit controlled-only non-Secure cookie exception with HttpOnly,
+SameSite Strict, exact Origin/custom-header CSRF and Host enforcement. The existing
+Argon2 graph is hash-pinned; direct OSV query was unavailable (HTTP 403), while
+versioned PyPI vulnerability metadata had no entries. These are scoped facts and
+limitations, not global VAL-001/002/006/013/016/017 closure. Gate A BLOCKED;
+Production DISABLED. [Package specification](fp-004-identity-session.md).
+
 Slice07.2 [report](phase-01-slice-07-2-report.md): versioned v1alpha2 dual-actor Audit, authoritative
 Workspace scope, integrity-aware protected admission and fail-safe emergency revocation are
 implemented offline. The candidate `s072_001` migration is authored, not executed; six new owner-only

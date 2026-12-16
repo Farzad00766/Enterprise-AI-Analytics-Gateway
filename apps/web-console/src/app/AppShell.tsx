@@ -1,64 +1,21 @@
 import { useEffect, useState } from "react";
-import { Languages } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Outlet, useLocation } from "react-router-dom";
 
-import { AnimatedSidebar, Button, ThemeToggler } from "@eaag/shared-ui";
+import { AnimatedSidebar, Brand } from "@eaag/shared-ui";
 
-import i18n, { persistLocale, type AppLocale } from "./i18n";
+import i18n, { type AppLocale } from "./i18n";
 import { environments } from "./navigation";
 import { Sidebar } from "./Sidebar";
-import { applyTheme, persistTheme, storedTheme, type Theme } from "./theme";
+import { applyTheme, storedTheme } from "./theme";
+import { LanguageToggle, ThemeToggle } from "./PresentationControls";
+export { LanguageToggle, ThemeToggle } from "./PresentationControls";
+import { AccountMenu } from "../features/identity/AccountMenu";
 
 function applyDirection(locale: AppLocale) {
   const dir = locale === "fa" ? "rtl" : "ltr";
   document.documentElement.lang = locale;
   document.documentElement.dir = dir;
-}
-
-function LanguageToggle() {
-  const { t, i18n: instance } = useTranslation();
-  const current = instance.resolvedLanguage === "fa" ? "fa" : "en";
-  const next: AppLocale = current === "fa" ? "en" : "fa";
-
-  return (
-    <Button
-      variant="ghost"
-      size="sm"
-      onClick={() => {
-        void instance.changeLanguage(next);
-        persistLocale(next);
-        applyDirection(next);
-      }}
-      aria-label={t("nav.language")}
-    >
-      <Languages />
-      {current === "fa" ? "EN" : "فارسی"}
-    </Button>
-  );
-}
-
-function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>(() => storedTheme());
-  const { t } = useTranslation();
-  useEffect(() => {
-    const update = () => setTheme(storedTheme());
-    window.addEventListener("eaag-theme-change", update);
-    return () => window.removeEventListener("eaag-theme-change", update);
-  }, []);
-
-  return (
-    <ThemeToggler
-      isDark={theme === "dark"}
-      label={t(theme === "dark" ? "nav.lightTheme" : "nav.darkTheme")}
-      onToggle={() => {
-        const next: Theme = theme === "dark" ? "light" : "dark";
-        setTheme(next);
-        persistTheme(next);
-        applyTheme(next);
-      }}
-    />
-  );
 }
 
 export function AppShell() {
@@ -87,11 +44,12 @@ export function AppShell() {
         {t("app.skipToContent")}
       </a>
       <header className="flex min-h-14 shrink-0 items-center gap-3 border-b border-border bg-panel px-4">
-        <span className="text-base font-bold tracking-tight">{t("app.name")}</span>
+        <Brand variant="full" className="text-base" />
         <span className="min-w-0 text-xs sm:text-sm font-semibold text-muted-foreground">
           {active ? t(active.labelKey) : t("nav.environments.platform")}
         </span>
         <div className="ms-auto flex items-center gap-1">
+          <AccountMenu />
           <ThemeToggle />
           <LanguageToggle />
         </div>

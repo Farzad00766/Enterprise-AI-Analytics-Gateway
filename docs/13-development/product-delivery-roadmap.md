@@ -1,5 +1,23 @@
 # Product delivery roadmap
 
+Current: FP001/002/003 accepted and published; **FP004 formally Owner engineering
+accepted, PENDING_OWNER_PUBLICATION**; FP005 NOT_STARTED.
+[Authority](fp-004-owner-engineering-acceptance.md). M1/First Release not complete.
+
+Current FP004: dual controlled profiles implemented and protected SQL/HTTP/restart
+validated; [engineering closure](fp-004-engineering-closure.md), Owner acceptance
+pending. Earlier FP004 blocked notes below are superseded checkpoints.
+
+FP004-D01 dual controlled persistence is Owner-approved. Memory remains functional;
+the PostgreSQL implementation is blocked by source-confirmed security-capability
+and parity gaps, not complete/pending execution only.
+[Disposition](fp-004-dual-profile-assessment.md). No FP-005 begins.
+
+FP-004 controlled vertical integration is implemented and undergoing final targeted
+validation under explicit FP004-DEP-01/SEC-01 decisions.
+[Scope and limits](fp-004-identity-session.md). No FP-004 Owner acceptance or
+FP-005 start is recorded. Gate A BLOCKED; Production DISABLED.
+
 [Product definition](../01-product/first-release-product-definition.md) · [Decisions](product-roadmap-decisions.md) · [Feature Package backlog](feature-package-backlog.md) · [Technical spikes](technical-spike-register.md) · [Engineering reconciliation](roadmap-backlog-reconciliation.md) · [Development workflow](rapid-feature-development.md)
 
 M0 is the accepted engineering baseline, Slice 07.2.7 Candidate02 on main at `beca66df5d03b84ea11a10a9f4d1b9ca1e1feaf8`, tree `b236414571bc6405255afdbd63203da4574dfe6a`, migration `s072_001`. Historical validation recorded 1,049 successful tests (835 offline, 212 canonical PostgreSQL, 2 isolated PostgreSQL Policy). Acceptance is bounded engineering acceptance. [Acceptance record](slice-07-2-final-engineering-acceptance.md)

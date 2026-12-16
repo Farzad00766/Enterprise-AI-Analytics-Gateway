@@ -65,7 +65,7 @@ export function ComponentStudio() {
       <p className="sm:col-span-2">{t("studio.tokenNote")}</p>
       {["primary", "panel", "foreground", "success", "warning", "error", "border", "selection"].map((token) => <div key={token} className="eaag-token-swatch" style={{ "--swatch": `var(--${token})` } as React.CSSProperties}><code dir="ltr">--{token}</code></div>)}
     </section> : category === "typography" ? <section className="space-y-4 rounded-panel border border-border p-6">
-      <h2 className="text-3xl font-bold">{t("studio.typographySample")}</h2><p>{t("studio.typographySample")}</p><code dir="ltr">EAAG / API / X-Request-ID / 0123456789</code><p>{new Intl.NumberFormat(i18n.language).format(123456.78)}</p>
+      <h2 className="text-3xl font-bold">{t("studio.typographySample")}</h2><p>{t("studio.typographySample")}</p><code dir="ltr">ORACLE NEXUS / API / X-Request-ID / 0123456789</code><p>{new Intl.NumberFormat(i18n.language).format(123456.78)}</p>
     </section> : <>
       <div className="flex flex-wrap gap-2" aria-label={t("design.component")}>{visible.map((item) => <Button key={item.id} variant={selected === item.id ? "default" : "outline"} onClick={() => { setSelected(item.id); setPlaying(false); }} aria-pressed={selected === item.id}><bdi>{item.name}</bdi></Button>)}</div>
       <section className="space-y-3" aria-labelledby="studio-component-name">

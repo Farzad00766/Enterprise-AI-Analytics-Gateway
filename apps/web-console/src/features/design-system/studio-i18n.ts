@@ -1,7 +1,7 @@
 import i18n from "../../app/i18n";
 
 const en = {
-  title: "EAAG Component Studio · Development only",
+  title: "NEXUS Component Studio · Development only",
   synthetic: "Synthetic development example — never product telemetry or customer data.",
   language: "Language", direction: "Layout direction", theme: "Theme", reduced: "Reduced-motion preview",
   viewport: "Preview width", full: "Full width", category: "Category", all: "All",
@@ -9,7 +9,7 @@ const en = {
   tokens: "Design Tokens", typography: "Typography", navigation: "Navigation", data: "Data Display",
   cards: "Cards and Layout", backgrounds: "Backgrounds", effects: "Visual Effects",
   buttons: "Buttons", motion: "Motion", process: "Process and Timeline",
-  source: "Official source", license: "License", states: "Supported states", intended: "Intended EAAG use",
+  source: "Official source", license: "License", states: "Supported states", intended: "Intended NEXUS use",
   limitations: "Studio-only synthetic examples; future use does not authorize future business modules.",
   sample: "Sample", sampleA: "Synthetic Alpha", sampleB: "Synthetic Beta", sampleC: "Synthetic Gamma",
   value: "Value", normal: "Normal", loading: "Loading", empty: "Empty", error: "Error",
@@ -20,10 +20,10 @@ const en = {
   syntheticPromise: "Manually settle this synthetic Promise. Success is not displayed before resolution.",
   start: "Start synthetic action", resolve: "Resolve action", reject: "Reject action", disabled: "Toggle disabled state",
   replay: "Replay entrance", light: "Light", dark: "Dark", on: "On", off: "Off",
-  typographySample: "Governed analytics, clear decisions.", tokenNote: "Existing EAAG semantic tokens; no replacement palette.",
+  typographySample: "Governed analytics, clear decisions.", tokenNote: "Existing NEXUS semantic tokens; no replacement palette.",
 };
 const fa: typeof en = {
-  title: "استودیوی کامپوننت EAAG · فقط توسعه",
+  title: "استودیوی کامپوننت NEXUS · فقط توسعه",
   synthetic: "نمونهٔ ساختگی توسعه؛ نه تله‌متری محصول یا دادهٔ مشتری.",
   language: "زبان", direction: "جهت چیدمان", theme: "پوسته", reduced: "پیش‌نمایش کاهش حرکت",
   viewport: "عرض پیش‌نمایش", full: "عرض کامل", category: "دسته", all: "همه",
@@ -31,7 +31,7 @@ const fa: typeof en = {
   tokens: "توکن‌های طراحی", typography: "تایپوگرافی", navigation: "ناوبری", data: "نمایش داده",
   cards: "کارت و چیدمان", backgrounds: "پس‌زمینه‌ها", effects: "جلوه‌های بصری",
   buttons: "دکمه‌ها", motion: "حرکت", process: "فرایند و خط زمان",
-  source: "سورس رسمی", license: "مجوز", states: "حالت‌های پشتیبانی‌شده", intended: "کاربرد موردنظر EAAG",
+  source: "سورس رسمی", license: "مجوز", states: "حالت‌های پشتیبانی‌شده", intended: "کاربرد موردنظر NEXUS",
   limitations: "نمونه‌های ساختگی فقط در استودیو؛ کاربرد آینده مجوز اجرای ماژول کسب‌وکار نیست.",
   sample: "نمونه", sampleA: "نمونهٔ آلفا", sampleB: "نمونهٔ بتا", sampleC: "نمونهٔ گاما",
   value: "مقدار", normal: "عادی", loading: "بارگذاری", empty: "خالی", error: "خطا",
@@ -42,7 +42,7 @@ const fa: typeof en = {
   syntheticPromise: "این Promise نمایشی را دستی تعیین‌تکلیف کنید؛ موفقیت پیش از نتیجه نمایش داده نمی‌شود.",
   start: "شروع اقدام نمایشی", resolve: "موفق کردن اقدام", reject: "ناموفق کردن اقدام", disabled: "تغییر حالت غیرفعال",
   replay: "تکرار ورود", light: "روشن", dark: "تیره", on: "فعال", off: "غیرفعال",
-  typographySample: "تحلیل تحت حاکمیت، تصمیم روشن.", tokenNote: "توکن‌های معنایی موجود EAAG؛ بدون پالت جایگزین.",
+  typographySample: "تحلیل تحت حاکمیت، تصمیم روشن.", tokenNote: "توکن‌های معنایی موجود NEXUS؛ بدون پالت جایگزین.",
 };
 i18n.addResourceBundle("en", "translation", { studio: en }, true, true);
 i18n.addResourceBundle("fa", "translation", { studio: fa }, true, true);

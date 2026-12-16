@@ -1,5 +1,7 @@
 # Control Plane
 
+> User-facing product brand: **ORACLE NEXUS** (short **NEXUS**); EAAG remains the internal engineering identifier (BRAND-001).
+
 ## Purpose and responsibilities
 
 Modular management API composition root and background-job host entry points. The owner must validate inputs, maintain scoped identity and expose only reviewed public interfaces.
@@ -13,6 +15,35 @@ Allowed: application ports, domain and infrastructure adapters. Forbidden: cross
 src/eaag_control_plane/{api,modules,adapters}; separate background-worker entrypoint. Introduce executable files only in the approved implementation phase, accompanied by tests, ownership and requirement references.
 
 ## Implementation status
+
+FP004 formally Owner engineering accepted, pending Owner publication:
+[formal record](../../docs/13-development/fp-004-owner-engineering-acceptance.md).
+Startup remains unchanged; no source/migration/lock/runtime behavior changed
+during acceptance registration.
+
+Current dual-profile runtime: [Owner startup guide](../../docs/13-development/fp-004-owner-startup.md).
+PostgreSQL is executable and validated at `fp004_002`; the earlier fail-closed
+placeholder description below is historical. No default password or production mode.
+
+FP004-D01: `scripts/fp004-runtime.ps1 -PersistenceProfile memory -Bootstrap`
+explicitly selects the working process-local profile. Direct Python CLI now requires
+`--persistence-profile`. `postgresql` is recognized but fails closed before any
+resource acquisition: platform Audit and dedicated target capabilities are not
+implemented. It is not a working persistent runtime.
+[Reuse/blockers and handoff](../../docs/13-development/fp-004-dual-profile-assessment.md).
+
+FP-004 adds a separate explicit controlled identity entrypoint while preserving
+the FP-002 health host source. From a repository-root interactive PowerShell:
+
+```powershell
+.\scripts\fp004-runtime.ps1 -Bootstrap
+```
+
+Enter only a synthetic PrincipalId/display name and a securely prompted password;
+never supply a password as a command argument. The account/session/audit state is
+process-local and disappears on shutdown. Do not start the health-only host on the
+same port simultaneously. [Scope, API, security and limitations](../../docs/13-development/fp-004-identity-session.md).
+Stop this owned foreground process with Ctrl+C; do not terminate unrelated processes.
 
 Slice 04.1 adds explicit `isolated-coordination-test` and `isolated-atomic-bootstrap-test`
 composition. Both reject production before connecting. No endpoints/services are started;

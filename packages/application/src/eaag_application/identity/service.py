@@ -13,6 +13,7 @@ from eaag_domain.identity import (
     SecretText,
     Session,
 )
+from eaag_domain.policy import Effect
 from eaag_domain.values import (
     ConcurrencyVersion,
     PrincipalReference,
@@ -30,6 +31,7 @@ from eaag_application.identity.ports import (
     OIDCVerifier,
     OperatorAuthorization,
     PasswordHasher,
+    PrincipalSelfAuthorization,
     Tokens,
 )
 
@@ -191,22 +193,44 @@ class LocalIdentityService:
         return SessionIssued(AuthenticatedIdentity(principal.reference, context), token)
 
     def validate(self, token: SecretText) -> AuthenticatedIdentity:
-        now = self.clock.now()
-        digest = self.tokens.digest(token)
         with self.store.begin() as tx:
-            session = tx.session(digest)
-            if session is None:
-                raise AuthorizationDenied("Authentication failed")
-            principal, credential = (
-                tx.principal(session.principal_id),
-                tx.credential(session.principal_id),
-            )
-            if principal is None or credential is None:
-                raise AuthorizationDenied("Authentication failed")
-            session.require_live(now, principal, credential)
-            tx.touch_session(digest, min(session.context.expires_at, now + timedelta(minutes=15)))
+            principal, session = self._validate_on(tx, token)
             tx.commit_isolated()
         return AuthenticatedIdentity(principal.reference, session.context)
+
+    def _validate_on(
+        self, tx: IdentityTransaction, token: SecretText
+    ) -> tuple[Principal, Session]:
+        """One owning transaction for lifecycle validation and idle renewal."""
+        now = self.clock.now()
+        digest = self.tokens.digest(token)
+        session = tx.session(digest)
+        if session is None:
+            raise AuthorizationDenied("Authentication failed")
+        principal, credential = (
+            tx.principal(session.principal_id), tx.credential(session.principal_id),
+        )
+        if principal is None or credential is None:
+            raise AuthorizationDenied("Authentication failed")
+        session.require_live(now, principal, credential)
+        tx.touch_session(digest, min(session.context.expires_at, now + timedelta(minutes=15)))
+        return principal, session
+
+    def current_account(
+        self, token: SecretText, authorization: PrincipalSelfAuthorization | None
+    ) -> Principal:
+        """Validated self read, Policy and mandatory Audit under the same port transaction."""
+        if authorization is None:
+            raise DependencyUnavailable("Policy unavailable")
+        with self.store.begin() as tx:
+            principal, session = self._validate_on(tx, token)
+            identity = AuthenticatedIdentity(principal.reference, session.context)
+            decision = authorization.evaluate_current_principal(identity, self.clock.now())
+            if decision.effect is not Effect.ALLOW or decision.obligations:
+                raise AuthorizationDenied("Self access denied")
+            self._audit(tx, "identity.read-self", "allowed", principal.reference.principal_id)
+            tx.commit_isolated()
+        return principal
 
     def logout(self, token: SecretText) -> None:
         digest = self.tokens.digest(token)

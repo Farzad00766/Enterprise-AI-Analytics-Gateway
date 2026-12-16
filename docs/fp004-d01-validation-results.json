@@ -1,0 +1,65 @@
+{
+  "status": "EAAG-FP-004_BLOCKED",
+  "scope": "historical D01 checkpoint; see integrated results for subsequent remediation",
+  "executed": [
+    {
+      "check": "d01-backend",
+      "command": ".venv-fp002/Scripts/python.exe -B -m unittest discover -s tests/fp004 -p test_*.py -v",
+      "exitCode": 0,
+      "scope": "offline / controlled Memory only",
+      "logSha256": "b70002966f616001973ff5526d153e22430b20ea84a619b27c335e3f45a94eb0"
+    },
+    {
+      "check": "d01-quality-retry",
+      "command": ".venv-validation/Scripts/python.exe -B -m ruff check apps/control-plane/src/eaag_control_plane/identity_profiles.py apps/control-plane/src/eaag_control_plane/identity_runtime.py tests/fp004 scripts/fp004_collect_evidence.py",
+      "exitCode": 0,
+      "scope": "offline / controlled Memory only",
+      "logSha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0"
+    },
+    {
+      "check": "d01-architecture",
+      "command": ".venv-validation/Scripts/python.exe -B scripts/check_import_boundaries.py",
+      "exitCode": 0,
+      "scope": "offline / controlled Memory only",
+      "logSha256": "9633f0f26c72974603bbe93fb61c746d9fecacf55053400feecfb293bc0c1d3d"
+    },
+    {
+      "check": "d01-foundation",
+      "exitCode": 0,
+      "command": ".venv-validation/Scripts/python.exe -B scripts/validate_foundation.py --require-jsonschema --require-openapi --output docs/fp004-foundation-results.json",
+      "scope": "documentation and draft contracts only",
+      "logSha256": "6e62b279a74dd5a9a4d478fd4d272e93c37f31401787e3b2f988fdac2374ddc2"
+    }
+  ],
+  "backendTests": 38,
+  "retainedMemoryBackendTests": 28,
+  "retainedFrontendTests": 138,
+  "retainedFrontendSuites": 11,
+  "frontendRerunForD01": false,
+  "initialQualityFailure": {
+    "exitCode": 1,
+    "errors": 8,
+    "kind": "E501",
+    "logSha256": "c89ee4c9eacb137d7b9e7c0a06bf65ce18b1fa68849e9d0c3e37a7c939449777",
+    "disposition": "line length corrected; targeted retry passed"
+  },
+  "foundationReportPassed": true,
+  "foundationSha256": "12de90303d2c82a0d62624578c28d2a54f2e7c65b194097847bca2a4a7fb64a8",
+  "notExecuted": [
+    "PostgreSQL connection/composition/parity",
+    "persistent contracts",
+    "protected fixture/migration/Docker",
+    "restart/durability",
+    "protected Owner preflight",
+    "browser/visual checks"
+  ],
+  "implementationGaps": [
+    "canonical platform Audit capability/same-connection transaction",
+    "dedicated target verifier",
+    "persistent authoritative current read",
+    "throttle and initial-platform-subject lifecycle parity",
+    "working PostgreSQL composition and protected execution harness"
+  ],
+  "historicalCheckpoint": true,
+  "supersededBy": "fp004-closure-results.json"
+}

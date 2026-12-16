@@ -118,6 +118,7 @@ a {
 }
 :focus-visible { outline: var(--eaag-focus-width) solid var(--ring); outline-offset: var(--eaag-focus-offset); }
 .eaag-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--eaag-radius-control); background: var(--primary); color: var(--primary-foreground); font-weight: 700; }
+.nexus-mark { display: inline-grid; place-items: center; }
 .eaag-nav-heading, .eaag-nav-label { opacity: 0; transition: opacity var(--motion-feedback); }
 .group\/sidebar:is(:hover, :focus-within, [data-expanded]) :is(.eaag-nav-heading, .eaag-nav-label) { opacity: 1; }
 .eaag-nav-heading { height: 30px; overflow: hidden; white-space: nowrap; padding-top: 12px; }

@@ -43,7 +43,7 @@ export function ComponentPreview({ id, playing }: { id: string; playing: boolean
   const background = (effect: React.ReactNode) => <div className="relative min-h-60 overflow-hidden rounded-panel">{effect}<div className="pointer-events-none relative z-10 p-8"><h3 className="font-semibold">{t("design.sampleTitle")}</h3><p className="mt-2 text-sm text-muted-foreground">{t("design.decorative")}</p></div></div>;
   switch (id) {
     case "animated-sidebar": return <AnimatedSidebar className="h-72">
-      <SidebarBody title="EAAG" logo={<PanelLeft aria-hidden />} label={t("design.preview")}
+      <SidebarBody title="NEXUS" logo={<PanelLeft aria-hidden />} label={t("design.preview")}
         pinLabel={t("nav.pinNavigation")} openLabel={t("nav.openNavigation")} closeLabel={t("nav.closeNavigation")}>
         <SidebarLink href="/system-health" label={t("health.title")} icon={<Activity aria-hidden />} />
       </SidebarBody><div className="min-w-0 flex-1 p-6">{t("design.shellNote")}</div>

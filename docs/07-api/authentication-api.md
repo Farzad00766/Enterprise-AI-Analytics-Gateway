@@ -4,6 +4,13 @@ Status: draft engineering specification; no production implementation exists.
 
 ## Ownership and routes
 
+FP-004 adds the [controlled browser profile](../../packages/contracts/openapi/controlled-identity.yaml)
+for local login, canonical `/api/v1/auth/me` and logout. Its Principal DTO is reused
+from the general draft; cookie/Origin/CSRF and FP-002 error/UUID transport bindings
+are explicitly profile-specific, not implicit changes to unrelated draft operations.
+The [FP-004 specification](../13-development/fp-004-identity-session.md) describes
+the Owner-authorized controlled composition and its non-production limitations.
+
 Owner: Identity Management. Canonical Phase 1 identity-read operations are `GET /api/v1/auth/me`, `/api/v1/auth/organizations` and `/api/v1/auth/workspaces`; organization-scoped service-account routes are in OpenAPI. Local login/logout/token/bootstrap transport payloads remain gated by VAL-016 and are not falsely specified as implemented or covered by the current management OpenAPI. Their security behavior is normative in the [bootstrap specification](../08-security/local-identity-bootstrap.md).
 
 ## Payload and result

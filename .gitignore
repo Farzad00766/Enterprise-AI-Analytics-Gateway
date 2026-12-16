@@ -9,6 +9,7 @@
 .venv/
 .venv-validation/
 .venv-fp002/
+.venv-fp004/
 __pycache__/
 *.egg-info/
 .slice02-test/

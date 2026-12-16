@@ -1,7 +1,7 @@
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
-import { SidebarBody, SidebarLink } from "@eaag/shared-ui";
+import { BrandMark, BrandWordmark, SidebarBody, SidebarLink } from "@eaag/shared-ui";
 
 import { environments } from "./navigation";
 
@@ -12,8 +12,8 @@ export function Sidebar() {
   return (
     <SidebarBody
       label={t("app.name")}
-      title="EAAG"
-      logo={<span className="eaag-mark" aria-hidden>E</span>}
+      title={<BrandWordmark />}
+      logo={<BrandMark />}
       openLabel={t("nav.openNavigation")}
       closeLabel={t("nav.closeNavigation")}
       pinLabel={t("nav.pinNavigation")}

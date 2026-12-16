@@ -1,0 +1,4 @@
+.eaag-login[data-reduced="true"] *,
+.eaag-login[data-reduced="true"] *::before,
+.eaag-login[data-reduced="true"] *::after { animation: none !important; transition: none !important; }
+.eaag-login[data-reduced="true"] [data-slot="blur-fade"] { opacity: 1 !important; filter: none !important; transform: none !important; }

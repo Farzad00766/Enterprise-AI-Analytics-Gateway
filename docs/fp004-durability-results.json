@@ -1,0 +1,214 @@
+{
+  "scope": "actual task-owned Memory/PostgreSQL HTTP and restart, not browser",
+  "passed": true,
+  "exitCode": 0,
+  "containerId": "28382ba82e7a371090f92f3cde5d4c9a24b6da75b316c7eea999a5ae90a4533a",
+  "clusterId": "7719777560986583084",
+  "volume": "eaag-fp004-postgres-data",
+  "database": "eaag_fp004_controlled",
+  "migration": "fp004_002",
+  "checks": [
+    {
+      "scenario": "memory unauthenticated me denied",
+      "passed": true
+    },
+    {
+      "scenario": "memory invalid login sanitized",
+      "passed": true
+    },
+    {
+      "scenario": "memory exact Origin login",
+      "passed": true
+    },
+    {
+      "scenario": "memory CSRF login",
+      "passed": true
+    },
+    {
+      "scenario": "memory exact Origin logout",
+      "passed": true
+    },
+    {
+      "scenario": "memory CSRF logout",
+      "passed": true
+    },
+    {
+      "scenario": "memory real login",
+      "passed": true
+    },
+    {
+      "scenario": "memory cookie security",
+      "passed": true
+    },
+    {
+      "scenario": "memory self and spoof denial",
+      "passed": true
+    },
+    {
+      "scenario": "memory fixation rotation",
+      "passed": true
+    },
+    {
+      "scenario": "memory previous session revoked",
+      "passed": true
+    },
+    {
+      "scenario": "memory body and method bounds",
+      "passed": true
+    },
+    {
+      "scenario": "memory actual HTTP expiry via injected Clock",
+      "passed": true
+    },
+    {
+      "scenario": "memory actual logout",
+      "passed": true
+    },
+    {
+      "scenario": "owned process terminated 37300",
+      "passed": true
+    },
+    {
+      "scenario": "persistent throttle admitted",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql unauthenticated me denied",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql invalid login sanitized",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql exact Origin login",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql CSRF login",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql exact Origin logout",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql CSRF logout",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql real login",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql cookie security",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql self and spoof denial",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql fixation rotation",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql previous session revoked",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql body and method bounds",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql actual HTTP expired session denied",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql actual HTTP disabled account denied",
+      "passed": true
+    },
+    {
+      "scenario": "owned process terminated 39632",
+      "passed": true
+    },
+    {
+      "scenario": "application PID changed",
+      "passed": true
+    },
+    {
+      "scenario": "session restored across application restart",
+      "passed": true
+    },
+    {
+      "scenario": "revocation survives application restart",
+      "passed": true
+    },
+    {
+      "scenario": "credentials authenticate after application restart",
+      "passed": true
+    },
+    {
+      "scenario": "throttle survives application restart",
+      "passed": true
+    },
+    {
+      "scenario": "database outage liveness preserved",
+      "passed": true
+    },
+    {
+      "scenario": "database outage readiness denied",
+      "passed": true
+    },
+    {
+      "scenario": "database outage no Memory fallback",
+      "passed": true
+    },
+    {
+      "scenario": "owned process terminated 21292",
+      "passed": true
+    },
+    {
+      "scenario": "session restored across PostgreSQL restart",
+      "passed": true
+    },
+    {
+      "scenario": "revocation survives PostgreSQL restart",
+      "passed": true
+    },
+    {
+      "scenario": "identity and credentials survive PostgreSQL restart",
+      "passed": true
+    },
+    {
+      "scenario": "canonical Audit survives both restarts",
+      "passed": true
+    },
+    {
+      "scenario": "throttle survives PostgreSQL restart",
+      "passed": true
+    },
+    {
+      "scenario": "no plaintext credential storage",
+      "passed": true
+    },
+    {
+      "scenario": "bootstrap remains closed after restarts",
+      "passed": true
+    },
+    {
+      "scenario": "actual persistent logout and cookie deletion",
+      "passed": true
+    },
+    {
+      "scenario": "durable Audit prefix binding",
+      "passed": true,
+      "records": 276,
+      "sha256": "181acebc2d42d2b9cc418219d0bd49bd775be1af5897b8888fead7c75846dd10"
+    },
+    {
+      "scenario": "owned process terminated 26048",
+      "passed": true
+    }
+  ]
+}

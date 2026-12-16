@@ -33,7 +33,7 @@ class IdentityPostgresTransaction(IdentityTransaction):
         if self.used:
             raise InvariantViolation("Identity transaction cannot be reused")
         self.used = True
-        verify_target(self.engine, "eaag_s03_identity")
+        self.verify_target()
         try:
             self.connection = database_call(self.engine.connect)
             self.connection.begin()
@@ -42,6 +42,10 @@ class IdentityPostgresTransaction(IdentityTransaction):
             self.__exit__(None, None, None)
             raise
         return self
+
+    def verify_target(self) -> None:
+        """Historical default is unchanged; dedicated compositions override explicitly."""
+        verify_target(self.engine, "eaag_s03_identity")
 
     def run(self, sql: str, values: dict[str, Any] | None = None) -> Any:
         if self.connection is None or self.finished or not self.connection.in_transaction():

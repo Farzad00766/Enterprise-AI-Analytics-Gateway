@@ -1,5 +1,15 @@
 # Technical Spike Register
 
+FP004-D01 dual profiles are implemented and formally Owner engineering accepted:
+[record](fp-004-owner-engineering-acceptance.md). Publication pending; no new
+spike/VAL closure. Retained capacity/security/dependency obligations stay with
+the owning teams in the issue register.
+
+FP-004 records narrow Owner-authorized FP004-DEP-01 (existing Argon2 wheel graph)
+and FP004-SEC-01 (controlled principal-self policy / process-local atomic profile).
+See [integration assessment](fp-004-identity-integration-assessment.md).
+These do not select a production persistence/audit backend or close global VAL gates.
+
 Current TS-002 completion authority includes Owner-approved D01/D02/D03/D04.
 The [FP-003 Component Studio record](fp-003-component-studio.md) records the
 complete 27-component collection, exact isolated Node 26.15.0/npm 11.21.3,

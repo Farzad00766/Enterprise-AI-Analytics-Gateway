@@ -1,0 +1,302 @@
+{
+  "scope": "shared Memory/PostgreSQL contract scenarios plus real HTTP",
+  "passed": true,
+  "actualRun": {
+    "log": "resume-final-tests-03.txt",
+    "tests": 81,
+    "exitCode": 0,
+    "testIds": [
+      "test_no_database_or_http_credentials_bootstrap_on_import (test_boundaries.Boundaries.test_no_database_or_http_credentials_bootstrap_on_import)",
+      "test_only_explicit_controlled_identity_host_can_compose (test_boundaries.Boundaries.test_only_explicit_controlled_identity_host_can_compose)",
+      "test_ambiguous_cookie_denied_and_policy_unavailable_fails_closed (test_identity_session.HTTP.test_ambiguous_cookie_denied_and_policy_unavailable_fails_closed)",
+      "test_audit_outage_not_ready_and_no_session (test_identity_session.HTTP.test_audit_outage_not_ready_and_no_session)",
+      "test_cookie_me_logout_and_reuse_denied (test_identity_session.HTTP.test_cookie_me_logout_and_reuse_denied)",
+      "test_csrf_requires_exact_origin_and_custom_header (test_identity_session.HTTP.test_csrf_requires_exact_origin_and_custom_header)",
+      "test_global_admission_is_shared_with_health_and_released (test_identity_session.HTTP.test_global_admission_is_shared_with_health_and_released)",
+      "test_health_remains_bodyless_and_public (test_identity_session.HTTP.test_health_remains_bodyless_and_public)",
+      "test_host_spoofing_and_forwarded_identity_denied (test_identity_session.HTTP.test_host_spoofing_and_forwarded_identity_denied)",
+      "test_http_expiration_revocation_and_disabled_account (test_identity_session.HTTP.test_http_expiration_revocation_and_disabled_account)",
+      "test_identity_body_deadline_never_issues_session_cookie (test_identity_session.HTTP.test_identity_body_deadline_never_issues_session_cookie)",
+      "test_json_duplicate_fields_malformed_unsupported_type_and_size (test_identity_session.HTTP.test_json_duplicate_fields_malformed_unsupported_type_and_size)",
+      "test_login_csrf_negative_cases_do_not_issue_sessions (test_identity_session.HTTP.test_login_csrf_negative_cases_do_not_issue_sessions)",
+      "test_login_rotates_existing_cookie_and_rejects_previous_session (test_identity_session.HTTP.test_login_rotates_existing_cookie_and_rejects_previous_session)",
+      "test_method_encoded_path_and_unknown_path_denied (test_identity_session.HTTP.test_method_encoded_path_and_unknown_path_denied)",
+      "test_unauthenticated_denied_server_correlation_no_secrets (test_identity_session.HTTP.test_unauthenticated_denied_server_correlation_no_secrets)",
+      "test_audit_failure_rolls_back_revocation (test_identity_session.Services.test_audit_failure_rolls_back_revocation)",
+      "test_audit_is_canonical_secret_free_ordered (test_identity_session.Services.test_audit_is_canonical_secret_free_ordered)",
+      "test_bootstrap_audit_failure_publishes_neither_account_nor_grant (test_identity_session.Services.test_bootstrap_audit_failure_publishes_neither_account_nor_grant)",
+      "test_bootstrap_permanent_within_installation_no_rearm (test_identity_session.Services.test_bootstrap_permanent_within_installation_no_rearm)",
+      "test_bootstrap_subject_cannot_be_disabled_or_session_invalidated_by_bypass (test_identity_session.Services.test_bootstrap_subject_cannot_be_disabled_or_session_invalidated_by_bypass)",
+      "test_concurrent_bootstrap_single_winner_and_rollback (test_identity_session.Services.test_concurrent_bootstrap_single_winner_and_rollback)",
+      "test_concurrent_throttle_reservations_cannot_exceed_limit (test_identity_session.Services.test_concurrent_throttle_reservations_cannot_exceed_limit)",
+      "test_credential_version_mismatch_and_foreign_session_binding_deny (test_identity_session.Services.test_credential_version_mismatch_and_foreign_session_binding_deny)",
+      "test_current_account_policy_and_audit_share_one_transaction (test_identity_session.Services.test_current_account_policy_and_audit_share_one_transaction)",
+      "test_current_account_uses_only_store_port_and_denies_policy_failure (test_identity_session.Services.test_current_account_uses_only_store_port_and_denies_policy_failure)",
+      "test_disable_revokes_all_sessions (test_identity_session.Services.test_disable_revokes_all_sessions)",
+      "test_expiration_exact_idle_and_absolute (test_identity_session.Services.test_expiration_exact_idle_and_absolute)",
+      "test_fixed_throttle_window_boundary_matches_persistent_contract (test_identity_session.Services.test_fixed_throttle_window_boundary_matches_persistent_contract)",
+      "test_logout_revocation_and_repeat (test_identity_session.Services.test_logout_revocation_and_repeat)",
+      "test_password_change_invalidates_prior_sessions_without_disabling_bootstrap (test_identity_session.Services.test_password_change_invalidates_prior_sessions_without_disabling_bootstrap)",
+      "test_principal_self_default_denial_cross_principal_action_and_production (test_identity_session.Services.test_principal_self_default_denial_cross_principal_action_and_production)",
+      "test_real_login_unique_opaque_sessions_and_digest_storage (test_identity_session.Services.test_real_login_unique_opaque_sessions_and_digest_storage)",
+      "test_throttle_cannot_be_evaded_by_changing_origins (test_identity_session.Services.test_throttle_cannot_be_evaded_by_changing_origins)",
+      "test_unarmed_operator_denied (test_identity_session.Services.test_unarmed_operator_denied)",
+      "test_unknown_and_wrong_password_uniform_denial (test_identity_session.Services.test_unknown_and_wrong_password_uniform_denial)",
+      "test_absolute_and_idle_expiry (test_persistence_contract.MemoryContracts.test_absolute_and_idle_expiry)",
+      "test_authentication_self_logout_and_old_session_denial (test_persistence_contract.MemoryContracts.test_authentication_self_logout_and_old_session_denial)",
+      "test_bootstrap_unique_with_no_rearming (test_persistence_contract.MemoryContracts.test_bootstrap_unique_with_no_rearming)",
+      "test_concurrent_throttle_cannot_exceed_fixed_limit (test_persistence_contract.MemoryContracts.test_concurrent_throttle_cannot_exceed_fixed_limit)",
+      "test_credential_change_revokes_all_prior_sessions (test_persistence_contract.MemoryContracts.test_credential_change_revokes_all_prior_sessions)",
+      "test_fixed_window_boundary_and_no_reset_on_success (test_persistence_contract.MemoryContracts.test_fixed_window_boundary_and_no_reset_on_success)",
+      "test_invalid_unknown_and_throttled_are_denied (test_persistence_contract.MemoryContracts.test_invalid_unknown_and_throttled_are_denied)",
+      "test_ordinary_disable_and_bootstrap_subject_protection (test_persistence_contract.MemoryContracts.test_ordinary_disable_and_bootstrap_subject_protection)",
+      "test_required_audit_failure_cannot_commit_revocation (test_persistence_contract.MemoryContracts.test_required_audit_failure_cannot_commit_revocation)",
+      "test_required_audit_failure_cannot_publish_new_session (test_persistence_contract.MemoryContracts.test_required_audit_failure_cannot_publish_new_session)",
+      "test_absolute_and_idle_expiry (test_persistence_contract.PostgreSQLContracts.test_absolute_and_idle_expiry)",
+      "test_actual_organization_audit_and_rls_remain_separate_from_platform (test_persistence_contract.PostgreSQLContracts.test_actual_organization_audit_and_rls_remain_separate_from_platform)",
+      "test_actual_target_wrong_role_marker_and_revision_are_rejected (test_persistence_contract.PostgreSQLContracts.test_actual_target_wrong_role_marker_and_revision_are_rejected)",
+      "test_authentication_self_logout_and_old_session_denial (test_persistence_contract.PostgreSQLContracts.test_authentication_self_logout_and_old_session_denial)",
+      "test_bootstrap_unique_with_no_rearming (test_persistence_contract.PostgreSQLContracts.test_bootstrap_unique_with_no_rearming)",
+      "test_canonical_platform_history_integrity_and_direct_table_denial (test_persistence_contract.PostgreSQLContracts.test_canonical_platform_history_integrity_and_direct_table_denial)",
+      "test_concurrent_session_revocation_is_fail_closed (test_persistence_contract.PostgreSQLContracts.test_concurrent_session_revocation_is_fail_closed)",
+      "test_concurrent_throttle_cannot_exceed_fixed_limit (test_persistence_contract.PostgreSQLContracts.test_concurrent_throttle_cannot_exceed_fixed_limit)",
+      "test_credential_change_revokes_all_prior_sessions (test_persistence_contract.PostgreSQLContracts.test_credential_change_revokes_all_prior_sessions)",
+      "test_fixed_window_boundary_and_no_reset_on_success (test_persistence_contract.PostgreSQLContracts.test_fixed_window_boundary_and_no_reset_on_success)",
+      "test_invalid_unknown_and_throttled_are_denied (test_persistence_contract.PostgreSQLContracts.test_invalid_unknown_and_throttled_are_denied)",
+      "test_missing_platform_outbox_fails_closed_in_rollback_only_fault (test_persistence_contract.PostgreSQLContracts.test_missing_platform_outbox_fails_closed_in_rollback_only_fault)",
+      "test_ordinary_disable_and_bootstrap_subject_protection (test_persistence_contract.PostgreSQLContracts.test_ordinary_disable_and_bootstrap_subject_protection)",
+      "test_organization_runtime_cannot_use_platform_capabilities (test_persistence_contract.PostgreSQLContracts.test_organization_runtime_cannot_use_platform_capabilities)",
+      "test_platform_capability_rejects_mismatched_event_and_forbidden_action (test_persistence_contract.PostgreSQLContracts.test_platform_capability_rejects_mismatched_event_and_forbidden_action)",
+      "test_real_database_audit_failure_rolls_back_session_and_revocation (test_persistence_contract.PostgreSQLContracts.test_real_database_audit_failure_rolls_back_session_and_revocation)",
+      "test_real_session_write_failure_rolls_back_insert (test_persistence_contract.PostgreSQLContracts.test_real_session_write_failure_rolls_back_insert)",
+      "test_required_audit_failure_cannot_commit_revocation (test_persistence_contract.PostgreSQLContracts.test_required_audit_failure_cannot_commit_revocation)",
+      "test_required_audit_failure_cannot_publish_new_session (test_persistence_contract.PostgreSQLContracts.test_required_audit_failure_cannot_publish_new_session)",
+      "test_historical_target_and_privileged_role_rejected (test_profiles.Profiles.test_historical_target_and_privileged_role_rejected)",
+      "test_invalid_profile_rejected_before_memory_composition (test_profiles.Profiles.test_invalid_profile_rejected_before_memory_composition)",
+      "test_memory_composition_imports_no_persistence_driver (test_profiles.Profiles.test_memory_composition_imports_no_persistence_driver)",
+      "test_memory_rejects_accidental_database_configuration (test_profiles.Profiles.test_memory_rejects_accidental_database_configuration)",
+      "test_memory_requires_no_database_configuration (test_profiles.Profiles.test_memory_requires_no_database_configuration)",
+      "test_no_false_readiness_when_postgresql_unavailable (test_profiles.Profiles.test_no_false_readiness_when_postgresql_unavailable)",
+      "test_postgresql_requires_explicit_configuration (test_profiles.Profiles.test_postgresql_requires_explicit_configuration)",
+      "test_postgresql_security_gap_has_no_memory_fallback_or_resources (test_profiles.Profiles.test_postgresql_security_gap_has_no_memory_fallback_or_resources)",
+      "test_production_denied_for_both_profiles (test_profiles.Profiles.test_production_denied_for_both_profiles)",
+      "test_secret_like_invalid_profile_not_reflected (test_profiles.Profiles.test_secret_like_invalid_profile_not_reflected)",
+      "test_driver_error_is_sanitized (test_target_verifier.TargetVerifier.test_driver_error_is_sanitized)",
+      "test_endpoint_exact_numeric_loopback_restricted_role (test_target_verifier.TargetVerifier.test_endpoint_exact_numeric_loopback_restricted_role)",
+      "test_exact_base_identity_and_capabilities (test_target_verifier.TargetVerifier.test_exact_base_identity_and_capabilities)",
+      "test_unsafe_role_and_missing_capability_denied (test_target_verifier.TargetVerifier.test_unsafe_role_and_missing_capability_denied)",
+      "test_wrong_database_marker_role_version_stop_before_ledger_query (test_target_verifier.TargetVerifier.test_wrong_database_marker_role_version_stop_before_ledger_query)",
+      "test_wrong_or_multiple_revisions_denied (test_target_verifier.TargetVerifier.test_wrong_or_multiple_revisions_denied)"
+    ],
+    "sha256": "af0d0b2f50da20c0bbf9687ea2c293b04527ca5bd71b2cbc928845ba79da9925"
+  },
+  "httpChecks": [
+    {
+      "scenario": "memory unauthenticated me denied",
+      "passed": true
+    },
+    {
+      "scenario": "memory invalid login sanitized",
+      "passed": true
+    },
+    {
+      "scenario": "memory exact Origin login",
+      "passed": true
+    },
+    {
+      "scenario": "memory CSRF login",
+      "passed": true
+    },
+    {
+      "scenario": "memory exact Origin logout",
+      "passed": true
+    },
+    {
+      "scenario": "memory CSRF logout",
+      "passed": true
+    },
+    {
+      "scenario": "memory real login",
+      "passed": true
+    },
+    {
+      "scenario": "memory cookie security",
+      "passed": true
+    },
+    {
+      "scenario": "memory self and spoof denial",
+      "passed": true
+    },
+    {
+      "scenario": "memory fixation rotation",
+      "passed": true
+    },
+    {
+      "scenario": "memory previous session revoked",
+      "passed": true
+    },
+    {
+      "scenario": "memory body and method bounds",
+      "passed": true
+    },
+    {
+      "scenario": "memory actual HTTP expiry via injected Clock",
+      "passed": true
+    },
+    {
+      "scenario": "memory actual logout",
+      "passed": true
+    },
+    {
+      "scenario": "owned process terminated 37300",
+      "passed": true
+    },
+    {
+      "scenario": "persistent throttle admitted",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql unauthenticated me denied",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql invalid login sanitized",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql exact Origin login",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql CSRF login",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql exact Origin logout",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql CSRF logout",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql real login",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql cookie security",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql self and spoof denial",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql fixation rotation",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql previous session revoked",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql body and method bounds",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql actual HTTP expired session denied",
+      "passed": true
+    },
+    {
+      "scenario": "postgresql actual HTTP disabled account denied",
+      "passed": true
+    },
+    {
+      "scenario": "owned process terminated 39632",
+      "passed": true
+    },
+    {
+      "scenario": "application PID changed",
+      "passed": true
+    },
+    {
+      "scenario": "session restored across application restart",
+      "passed": true
+    },
+    {
+      "scenario": "revocation survives application restart",
+      "passed": true
+    },
+    {
+      "scenario": "credentials authenticate after application restart",
+      "passed": true
+    },
+    {
+      "scenario": "throttle survives application restart",
+      "passed": true
+    },
+    {
+      "scenario": "database outage liveness preserved",
+      "passed": true
+    },
+    {
+      "scenario": "database outage readiness denied",
+      "passed": true
+    },
+    {
+      "scenario": "database outage no Memory fallback",
+      "passed": true
+    },
+    {
+      "scenario": "owned process terminated 21292",
+      "passed": true
+    },
+    {
+      "scenario": "session restored across PostgreSQL restart",
+      "passed": true
+    },
+    {
+      "scenario": "revocation survives PostgreSQL restart",
+      "passed": true
+    },
+    {
+      "scenario": "identity and credentials survive PostgreSQL restart",
+      "passed": true
+    },
+    {
+      "scenario": "canonical Audit survives both restarts",
+      "passed": true
+    },
+    {
+      "scenario": "throttle survives PostgreSQL restart",
+      "passed": true
+    },
+    {
+      "scenario": "no plaintext credential storage",
+      "passed": true
+    },
+    {
+      "scenario": "bootstrap remains closed after restarts",
+      "passed": true
+    },
+    {
+      "scenario": "actual persistent logout and cookie deletion",
+      "passed": true
+    },
+    {
+      "scenario": "durable Audit prefix binding",
+      "passed": true,
+      "records": 276,
+      "sha256": "181acebc2d42d2b9cc418219d0bd49bd775be1af5897b8888fead7c75846dd10"
+    },
+    {
+      "scenario": "owned process terminated 26048",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "controlled only; no production readiness",
+    "libpq 16.4 bundled dependency advisory limitation documented",
+    "no new browser/visual review"
+  ]
+}

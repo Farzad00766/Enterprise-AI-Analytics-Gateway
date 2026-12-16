@@ -2,6 +2,10 @@
 
 Status: draft engineering specification; no production implementation exists.
 
+> **Brand (BRAND-001):** user-facing product brand is **ORACLE NEXUS**
+> (short **NEXUS**). EAAG semantic tokens remain internal engineering identifiers;
+> only user-facing copy uses the new brand.
+
 FP-003's controlled-development frontend foundation is now explicitly
 [Owner engineering-accepted](../13-development/fp-003-owner-engineering-acceptance.md).
 Component Studio and shared-ui catalogue inspection/reuse are mandatory before

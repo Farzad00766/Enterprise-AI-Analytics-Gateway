@@ -153,7 +153,7 @@ def create_app(runtime: ApplicationRuntime) -> "FastAPI":
             yield
 
     app = FastAPI(
-        title="EAAG Control Plane",
+        title="ORACLE NEXUS Control Plane",
         version="1.0.0",
         lifespan=lifespan,
         docs_url=None,

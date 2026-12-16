@@ -1,0 +1,197 @@
+openapi: 3.1.0
+info:
+  title: ORACLE NEXUS FP-004 controlled-development browser identity binding
+  version: 0.1.0
+  description: >-
+    Controlled numeric-loopback HTTP only; not production. Canonical me naming and
+    Principal DTO are reused. FP-002 health/error/correlation transport is preserved.
+    No organization, workspace or management authority follows authentication.
+servers:
+  - url: http://127.0.0.1:8765
+paths:
+  /api/v1/auth/login:
+    post:
+      operationId: controlledLocalLogin
+      summary: Authenticate a controlled local principal
+      security: []
+      x-authorization: controlled-local-credential-verification
+      x-tenant-scope: no-tenant-authority
+      x-audit: {eventType: authentication, required: true}
+      x-validation: [Exact Origin and CSRF header, Duplicate-free bounded JSON, Real password verification and admission]
+      description: >-
+        Origin and X-EAAG-CSRF required. Exact duplicate-free JSON, maximum 4096 bytes.
+        Global/account/origin throttling precedes Argon2 verification. Generic 401
+        does not distinguish unknown, wrong-password, disabled or throttled users.
+      parameters:
+        - $ref: '#/components/parameters/Origin'
+        - $ref: '#/components/parameters/CSRF'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example: {principalId: synthetic-example, password: REDACTED}
+            schema:
+              type: object
+              additionalProperties: false
+              required: [principalId, password]
+              properties:
+                principalId:
+                  type: string
+                  minLength: 1
+                  maxLength: 128
+                password:
+                  type: string
+                  minLength: 1
+                  maxLength: 1024
+                  writeOnly: true
+                  description: Maximum 1024 UTF-8 bytes; exact Unicode, no normalization.
+      responses:
+        '200':
+          description: Fresh server session established; no session secret in body.
+          headers:
+            Set-Cookie:
+              schema: {type: string}
+              description: >-
+                eaag_controlled_session; HttpOnly; SameSite=Strict; host-only;
+                Path=/api/v1/auth; Max-Age=3600. Secure omitted only for this
+                explicitly controlled numeric-loopback HTTP profile.
+            X-Request-ID:
+              $ref: '#/components/headers/RequestID'
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+          content:
+            application/json:
+              schema:
+                $ref: '../../../schemas/platform/foundation.schema.json#/$defs/Principal'
+              example: {principalId: synthetic-example, principalType: human-user, displayName: Synthetic Example, status: active, version: 1}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '405': {$ref: '#/components/responses/Error'}
+        '413': {$ref: '#/components/responses/Error'}
+        '415': {$ref: '#/components/responses/Error'}
+        '500': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+        '504': {$ref: '#/components/responses/Error'}
+  /api/v1/auth/me:
+    get:
+      operationId: getCurrentPrincipal
+      summary: Read the current validated principal only
+      security: [{controlledCookie: []}]
+      x-authorization: identity.read-self
+      x-tenant-scope: verified-principal-self
+      x-audit: {eventType: resource-read, required: true}
+      x-validation: [Current session and account lifecycle, Exact principal-self Policy, No client tenant or identity authority]
+      description: >-
+        Validated active server session and identity.read-self policy required;
+        no query/body/tenant selectors. Canonical Principal shape, no session ID,
+        credential, privilege or fabricated organization membership. The bearer
+        binding in the general draft is not enabled by this controlled profile.
+      responses:
+        '200':
+          description: Current server-validated principal.
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestID'}
+            Cache-Control: {$ref: '#/components/headers/NoStore'}
+          content:
+            application/json:
+              schema: {$ref: '../../../schemas/platform/foundation.schema.json#/$defs/Principal'}
+              example: {principalId: synthetic-example, principalType: human-user, displayName: Synthetic Example, status: active, version: 1}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '405': {$ref: '#/components/responses/Error'}
+        '413': {$ref: '#/components/responses/Error'}
+        '500': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+        '504': {$ref: '#/components/responses/Error'}
+  /api/v1/auth/logout:
+    post:
+      operationId: controlledLogout
+      summary: Revoke the presented controlled server session
+      security: [{controlledCookie: []}]
+      x-authorization: bound-session-revocation
+      x-tenant-scope: verified-principal-self
+      x-audit: {eventType: authentication, required: true}
+      x-validation: [Exact Origin and CSRF header, No request body or query, Atomic revocation and mandatory audit]
+      requestBody:
+        description: No request content is permitted.
+        required: false
+        content: {}
+      description: >-
+        Bodyless. Exact Origin and CSRF header required. Revoke the presented
+        server session and expire cookie with matching path. Repeating a retained
+        credential is idempotent; an absent/unknown credential returns 401.
+      parameters:
+        - $ref: '#/components/parameters/Origin'
+        - $ref: '#/components/parameters/CSRF'
+      responses:
+        '200':
+          description: Server revocation committed with required canonical audit.
+          headers:
+            Set-Cookie:
+              schema: {type: string}
+              description: Same cookie scope and attributes, Max-Age=0.
+            X-Request-ID: {$ref: '#/components/headers/RequestID'}
+            Cache-Control: {$ref: '#/components/headers/NoStore'}
+          content:
+            application/json:
+              example: {loggedOut: true}
+              schema:
+                type: object
+                additionalProperties: false
+                required: [loggedOut]
+                properties:
+                  loggedOut: {const: true}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '405': {$ref: '#/components/responses/Error'}
+        '413': {$ref: '#/components/responses/Error'}
+        '500': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+        '504': {$ref: '#/components/responses/Error'}
+components:
+  securitySchemes:
+    controlledCookie:
+      type: apiKey
+      in: cookie
+      name: eaag_controlled_session
+  parameters:
+    Origin:
+      name: Origin
+      in: header
+      required: true
+      schema:
+        type: string
+        enum: [http://127.0.0.1:5173, http://127.0.0.1:8765]
+    CSRF:
+      name: X-EAAG-CSRF
+      in: header
+      required: true
+      schema: {type: string, const: '1'}
+  headers:
+    RequestID:
+      schema: {type: string, format: uuid}
+      description: Newly generated UUIDv4, never reflected caller identity.
+    NoStore:
+      schema: {type: string, const: no-store}
+  responses:
+    Error:
+      description: Sanitized non-disclosing error; dependencies fail closed.
+      headers:
+        X-Request-ID: {$ref: '#/components/headers/RequestID'}
+        Cache-Control: {$ref: '#/components/headers/NoStore'}
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [error]
+            properties:
+              error:
+                type: object
+                additionalProperties: false
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}

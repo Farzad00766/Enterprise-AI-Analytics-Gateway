@@ -1,5 +1,7 @@
 # Shared Ui
 
+> User-facing product brand: **ORACLE NEXUS** (short **NEXUS**); EAAG remains the internal engineering identifier (BRAND-001). Central brand constants live in `src/brand.ts`; the `Brand`/`BrandMark` components are exported from this package.
+
 ## Purpose and responsibilities
 
 Accessible presentational components and design tokens. The owner must validate inputs, maintain scoped identity and expose only reviewed public interfaces.
