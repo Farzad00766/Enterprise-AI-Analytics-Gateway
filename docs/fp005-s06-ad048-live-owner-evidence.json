@@ -1,0 +1,17 @@
+{
+  "provenance": "Owner-reported AD-048 Live Validation evidence; full external Stage A JSON was not attached",
+  "candidateSha256": "9af559e44254b2e8f81b3ae8cb7c159cb8d294001f08cc65fce3317f5c28d0ee",
+  "clusterId": "7720300443366457382",
+  "databaseLedger": ["fp005_007"],
+  "sourceHeads": ["fp004_002", "fp005_007"],
+  "focusedSourceAndContractTests": {"passed": 116},
+  "postgresqlCapabilityTests": {
+    "passed": 18,
+    "failed": 2,
+    "teardownErrors": 14
+  },
+  "stageA": "OWNER_EXECUTION_FAILED_STOP",
+  "stageC": "SKIPPED_PREREQUISITE",
+  "productionAllowed": false,
+  "agentExecuted": false
+}

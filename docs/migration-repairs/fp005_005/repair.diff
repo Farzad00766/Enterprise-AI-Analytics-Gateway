@@ -1,0 +1,16 @@
+--- original.sql
++++ infrastructure/database/migrations/versions/fp005_005_management_audit.sql
+@@ audit.fp005_append_management
+-  CASE WHEN p_resolution='unresolved' THEN 'authentication' ELSE 'authorization-denied' END
++  (CASE WHEN p_resolution='unresolved' THEN 'authentication' ELSE 'authorization-denied' END)
+@@
+-  CASE WHEN p_action='identity.http.denial' THEN 'authentication'
++  (CASE WHEN p_action='identity.http.denial' THEN 'authentication'
+        WHEN p_action LIKE 'organization.%' THEN 'organization-change'
+-       ELSE 'workspace-change' END THEN
++       ELSE 'workspace-change' END) THEN
+--- original-wrapper.py.txt
++++ infrastructure/database/migrations/versions/fp005_005_management_audit.py
+@@ SQL_SHA256
+-SQL_SHA256 = "1cf62e89a37e46ea792fb7c518ece5b0ff9d61c75d117a14faaeee7bbe8dfb1f"
++SQL_SHA256 = "9d54c7afd67552fa8c8bbe48f874e123737bc21e1ff73aa9c0b8f53803efbfa2"

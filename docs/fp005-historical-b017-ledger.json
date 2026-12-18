@@ -1,0 +1,47 @@
+{
+  "authorization": "R05-OWNER-AUTH-002",
+  "status": "HISTORICAL_TECHNICAL_DEBT_PENDING_OWNER_RUFF_EVIDENCE",
+  "source": "tests/fp004/test_persistence_contract.py",
+  "historicalGitBlob": "754d66e06bf971cde42f1fec33adf2e21c4a1977",
+  "beforeFormattingSha256": "b7909f457d7efdabc52cb4af0a0fa793c4dfa32d364d4ba854712c3257e0cabd",
+  "sourceSha256": "5a070c72a807b111a5684e08c8fee02d97761ab70aa33138bf78f4f11dd908b3",
+  "ruffConfigSha256": "4f2d40ea4fe16d229e1de95f86d1d9051ee34932d8a3f01979c917e23eda6085",
+  "ruffVersion": "ruff 0.12.0",
+  "exceptions": [
+    {
+      "debtId": "R05-B017-01",
+      "rule": "B017",
+      "class": "PostgreSQLContracts",
+      "method": "test_canonical_platform_history_integrity_and_direct_table_denial",
+      "assertionSource": "with self.assertRaises(Exception), self.store.begin() as tx:\n    tx.run(statement)\n"
+    },
+    {
+      "debtId": "R05-B017-02",
+      "rule": "B017",
+      "class": "PostgreSQLContracts",
+      "method": "test_real_database_audit_failure_rolls_back_session_and_revocation",
+      "assertionSource": "with self.assertRaises(Exception):\n    self.service.login(key, password)\n"
+    },
+    {
+      "debtId": "R05-B017-03",
+      "rule": "B017",
+      "class": "PostgreSQLContracts",
+      "method": "test_real_database_audit_failure_rolls_back_session_and_revocation",
+      "assertionSource": "with self.assertRaises(Exception):\n    self.service.logout(issued.token)\n"
+    },
+    {
+      "debtId": "R05-B017-04",
+      "rule": "B017",
+      "class": "PostgreSQLContracts",
+      "method": "test_platform_capability_rejects_mismatched_event_and_forbidden_action",
+      "assertionSource": "with self.assertRaises(Exception), self.store.begin() as tx:\n    tx.run(\"SELECT * FROM audit.fp004_append_identity(\" \":id,'resource-read',:now,NULL,NULL,:action,'denied',\" \"'controlled-identity','req-negative','req-negative','unresolved',NULL,:digest)\", {\"id\": OpaqueTokens().identifier(), \"now\": self.clock.now(), \"action\": action, \"digest\": \"0\" * 64})\n"
+    },
+    {
+      "debtId": "R05-B017-05",
+      "rule": "B017",
+      "class": "PostgreSQLContracts",
+      "method": "test_real_session_write_failure_rolls_back_insert",
+      "assertionSource": "with self.assertRaises(Exception):\n    self.service.login(key, password)\n"
+    }
+  ]
+}

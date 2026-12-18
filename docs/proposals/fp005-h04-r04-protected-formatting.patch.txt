@@ -1,0 +1,79 @@
+PROPOSAL ONLY — NOT APPLIED — OWNER AUTHORIZATION REQUIRED.
+Target: tests/fp004/test_persistence_contract.py
+Required before SHA256: b7909f457d7efdabc52cb4af0a0fa793c4dfa32d364d4ba854712c3257e0cabd
+Scope: five import blocks and six overlong lines only; no B017 suppression.
+This is a review diff, not executed or lint-validated by the agent.
+
+--- a/tests/fp004/test_persistence_contract.py
++++ b/tests/fp004/test_persistence_contract.py
+@@ -4,7 +4,7 @@
+ import os
+ import sys
+ import unittest
++from concurrent.futures import ThreadPoolExecutor
+ from datetime import UTC, datetime, timedelta
+ from pathlib import Path
+ from unittest.mock import patch
+-from concurrent.futures import ThreadPoolExecutor
+@@ -38,5 +38,6 @@
+         password = OpaqueTokens().new()
+         with operator_channel():
+             self.service.create_local(Principal(
+-                PrincipalReference(key, PrincipalType.HUMAN_USER), ResourceName("Synthetic Contract"),
++                PrincipalReference(key, PrincipalType.HUMAN_USER),
++                ResourceName("Synthetic Contract"),
+                 AccountStatus.ACTIVE, ConcurrencyVersion(1),
+@@ -173,7 +174,8 @@
+         if FP004_FINAL_PROFILE:
+-            from fp004_final_lab import load_state, private_directory
+             from eaag_persistence.fp004_final_configuration import acquire_final_store
++            from fp004_final_lab import load_state, private_directory
++
+             acquire_store = acquire_final_store
+         else:
+-            from fp004_postgresql import load_state, private_directory
+             from eaag_persistence.fp004_configuration import acquire_store
++            from fp004_postgresql import load_state, private_directory
+@@ -201,3 +203,4 @@
+                             service.bootstrap(
+-                                proof, "synthetic-fp004-bootstrap", ResourceName("Synthetic Bootstrap"),
++                                proof, "synthetic-fp004-bootstrap",
++                                ResourceName("Synthetic Bootstrap"),
+                                 password,
+@@ -207,4 +210,9 @@
+                         else:
+-                            raise AssertionError("Bootstrap committed despite failed mandatory Audit")
++                            raise AssertionError(
++                                "Bootstrap committed despite failed mandatory Audit"
++                            )
+                     with store.begin() as tx:
+-                        if tx.initialized() or tx.principal("synthetic-fp004-bootstrap") is not None:
++                        if (
++                            tx.initialized()
++                            or tx.principal("synthetic-fp004-bootstrap") is not None
++                        ):
+@@ -317,1 +325,4 @@
+-        org_a, org_b = OrganizationId(OpaqueTokens().identifier()), OrganizationId(OpaqueTokens().identifier())
++        org_a, org_b = (
++            OrganizationId(OpaqueTokens().identifier()),
++            OrganizationId(OpaqueTokens().identifier()),
++        )
+@@ -346,1 +357,2 @@
+-                    text("SELECT set_config('eaag.organization_id',:org,true)"), {"org": org_a.value},
++                    text("SELECT set_config('eaag.organization_id',:org,true)"),
++                    {"org": org_a.value},
+@@ -432,10 +444,12 @@
+         if FP004_FINAL_PROFILE:
+-            from fp004_final_lab import check_admin, engine_for
+             from eaag_persistence.fp004_final_target import (
+                 FP004FinalTargetVerifier as TargetVerifier,
+             )
++            from fp004_final_lab import check_admin, engine_for
++
+             marker_target = "eaag_persistence.fp004_final_target.MARKER"
+         else:
+-            from fp004_postgresql import check_admin, engine_for
+             from eaag_persistence.fp004_target import FP004TargetVerifier as TargetVerifier
++            from fp004_postgresql import check_admin, engine_for
++
+             marker_target = "eaag_persistence.fp004_target.MARKER"

@@ -94,6 +94,9 @@ class Transaction:
     def principal(self, key):
         return self.state.principals.get(key)
 
+    def initial_platform_assignment(self):
+        return self.state.initial_assignment
+
     def external(self, _):
         return None  # External identities are not enrolled in this profile.
 
@@ -204,12 +207,13 @@ class Transaction:
     def commit_isolated(self):
         if not self.active or self.finished or not self.store.audit_available:
             raise DependencyUnavailable("Security transaction unavailable")
-        # LocalIdentityService stages at most one mandatory event per transaction.
-        # Audit failure occurs before state publication; no yield between audit/state.
+        # Identity stages one event; coordinated management stages a bounded batch.
+        # The canonical writer publishes the whole chain or nothing at saturation.
         if len(self.events) > 1:
-            raise DependencyUnavailable("Unsupported audit batch")
-        for event in self.events:
-            self.store.audit_service.append_intent(event)
+            self.store.audit.append_atomic_intents(tuple(self.events))
+        else:
+            for event in self.events:
+                self.store.audit_service.append_intent(event)
         self.store.state = self.state
         self.finished = True
 
@@ -229,6 +233,7 @@ class SecurityParticipant:
         return OPERATOR.get() is True and action in {
             "identity.bootstrap.arm", "identity.coordinated.bootstrap",
             "identity.disable", "identity.create",
+            "organization.initial-administration",
         }
 
     def stage(self, tx, action, outcome, principal_id):

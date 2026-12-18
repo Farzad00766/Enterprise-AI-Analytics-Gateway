@@ -74,6 +74,16 @@ PERMISSIONS = (
         "workspace.edit",
         "Organization Management",
     ),
+    *(
+        Permission(f"{kind}.{action}", f"{action} {kind}", scope, f"{kind}.{action}",
+                   "Organization Management")
+        for kind, scope, actions in (
+            ("organization", "organization", ("list", "read", "update", "suspend", "reactivate")),
+            ("workspace", "organization", ("list",)),
+            ("workspace", "workspace", ("read", "update", "suspend", "reactivate")),
+        )
+        for action in actions
+    ),
 )
 
 # Isolated evaluator vocabulary only. Do not feed these entries into the durable

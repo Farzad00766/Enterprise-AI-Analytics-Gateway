@@ -1,0 +1,20 @@
+{
+  "provenance": "Owner-reported execution evidence supplied for H02-R02 follow-up; full external Stage A/C JSON was not attached",
+  "candidateSha256": "432eb32d32c6a1ff6e0d1aaa50125e8eb2ca6f66b640f4604c3f6fbd01505a38",
+  "clusterId": "7720300443366457382",
+  "migrationRevision": "fp005_006",
+  "migration": "PASS",
+  "startingLedger": ["fp005_005"],
+  "resultLedger": ["fp005_006"],
+  "sourceAndWrapperTests": {"passed": 67},
+  "postgresqlIntegration": {
+    "passed": 22,
+    "failed": 7,
+    "failuresAreDistinctFromPasses": true
+  },
+  "stageA": "OWNER_EXECUTION_FAILED_STOP",
+  "stageC": "NOT_EXECUTED",
+  "failureCategory": "CAPABILITY_INTEGRATION_AND_FIXTURE_FAILURE_NOT_MIGRATION_CREATION",
+  "productionAllowed": false,
+  "agentExecuted": false
+}

@@ -113,6 +113,28 @@ class CreationService:
     def create_organization(
         self, actor: PrincipalReference, scope: PlatformScope, command: CreateOrganization
     ) -> Organization:
+        return self._create_organization(actor, scope, command, with_default=False)[0]
+
+    def create_organization_with_default(
+        self, actor: PrincipalReference, scope: PlatformScope, command: CreateOrganization
+    ) -> tuple[Organization, Workspace]:
+        """FP005 atomic create; authority/admin facts remain mandatory owning ports.
+
+        This entrypoint does not itself mint memberships or roles. The explicit
+        SEC-01 coordinator must supply authoritative initial administrator
+        participation before this use case can be exposed through HTTP.
+        """
+        organization, workspace = self._create_organization(
+            actor, scope, command, with_default=True,
+        )
+        if workspace is None:
+            raise DependencyUnavailable("Default Workspace participation missing")
+        return organization, workspace
+
+    def _create_organization(
+        self, actor: PrincipalReference, scope: PlatformScope, command: CreateOrganization,
+        *, with_default: bool,
+    ) -> tuple[Organization, Workspace | None]:
         if not isinstance(scope, PlatformScope):
             raise ScopeMismatch("Explicit platform scope is required")
         self._authorize(actor, "organization.create", scope)
@@ -138,11 +160,33 @@ class CreationService:
         with required(lambda: self._units.begin(OrganizationScope(organization_id))) as unit:
             unit.organizations.add(organization)
             unit.register_initial_administrator(admin)
+            workspace = None
+            if with_default:
+                # This is aggregate creation, not an implicit authorization grant.
+                # Preserve the accepted generator/global repository identity model.
+                # "Default Workspace" is a name, not a reused global workspace ID.
+                workspace_id = required(self._identifiers.workspace_id)
+                settings = WorkspaceSettings()
+                compatibility = required(
+                    lambda: self._policy.workspace_compatibility(
+                        organization, workspace_id, settings,
+                    )
+                )
+                if not isinstance(compatibility, WorkspacePolicyCompatibility):
+                    raise DependencyUnavailable("Invalid Default Workspace compatibility")
+                workspace = Workspace.create(
+                    workspace_id, organization, ResourceName("Default Workspace"),
+                    command.owner, settings, organization.created_at, compatibility,
+                )
+                unit.workspaces.add(workspace)
+                unit.register_audit_intent(AuditIntent(
+                    actor, organization_id, "workspace.create", workspace_id.value,
+                ))
             unit.register_audit_intent(
                 AuditIntent(actor, organization_id, "organization.create", organization_id.value)
             )
             required(unit.commit)
-        return organization
+        return organization, workspace
 
     def create_workspace(
         self, actor: PrincipalReference, scope: OrganizationScope, command: CreateWorkspace

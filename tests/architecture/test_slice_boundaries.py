@@ -150,15 +150,17 @@ class ImportBoundaryTests(unittest.TestCase):
 
     def test_all_implemented_modules_import_without_network_initialization(self):
         graph, _ = CHECKER.inspect_graph()
+        bootstrap = str(ROOT / "tests/architecture/isolated_workspace.py")
         code = (
+            f"import runpy; workspace=runpy.run_path({bootstrap!r}); "
+            "workspace['bootstrap'](); "
             "import importlib,json,socket,sys; from unittest.mock import patch; "
-            "sys.path.insert(0,sys.argv[2]); "
             "guard=patch.object(socket,'socket',"
             "side_effect=AssertionError('No network on import')); "
             "guard.start(); [importlib.import_module(name) for name in json.loads(sys.argv[1])]; "
             "blocked={'fastapi','sqlalchemy','openai','mcp','duckdb','polars','oracle_ai'}; "
             "assert not blocked & set(sys.modules); "
-            "guard.stop()"
+            "guard.stop(); workspace['verify_origins']()"
         )
         result = subprocess.run(
             [
@@ -182,7 +184,6 @@ class ImportBoundaryTests(unittest.TestCase):
                         and not name.startswith("eaag_identity_adapters")
                     ]
                 ),
-                str(ROOT / "packages/policy-engine/src"),
             ],
             capture_output=True,
             text=True,

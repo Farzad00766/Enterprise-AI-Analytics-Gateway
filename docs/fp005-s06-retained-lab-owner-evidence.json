@@ -1,0 +1,48 @@
+{
+  "provenance": "Owner-reported Retained PostgreSQL Lab Compatibility and Full Regression evidence; full external JSON was not attached",
+  "candidateSha256": "61f499528f7e0c4a69c3f6d303b8cb67c90240a7afb0f56aa2fe8e5b334db39c",
+  "clusterId": "7720300443366457382",
+  "ledger": "fp005_007",
+  "constraintCatalog": "PASS",
+  "existingFixtureManifestRecovery": {
+    "status": "PASS",
+    "registeredApprovals": 32,
+    "registeredIntents": 32,
+    "registeredOrganizations": 14,
+    "registeredPrincipals": 2,
+    "registeredRowsAbsentAfterRecovery": true,
+    "recoveryCommitted": true,
+    "manifestRemoved": true
+  },
+  "capRepeatability": {
+    "run1": {"passed": 22},
+    "run2": {"passed": 22},
+    "teardownErrors": 0,
+    "remainingManifests": 0
+  },
+  "stageA": {
+    "focusedSourcePassed": 137,
+    "focusedPostgresqlCapabilityPassed": 22,
+    "fullEngineeringLabPassed": 36,
+    "fullEngineeringLabFailed": 5,
+    "outstandingFailures": [
+      "tests/eng_lab/test_fp005_lab_security.py::test_LAB_05_actual_identity_history_definer_without_identity_substitution",
+      "tests/eng_lab/test_fp005_lab_security.py::test_LAB_11_actual_union_alias_root_cause_without_historical_rewrite",
+      "tests/eng_lab/test_fp005_lab_security.py::test_R02_actual_case_branches_and_canonical_audit_record[success]",
+      "tests/eng_lab/test_fp005_lab_security.py::test_R02_actual_case_branches_and_canonical_audit_record[denied]",
+      "tests/eng_lab/test_fp005_lab_security.py::test_R02_actual_case_branches_and_canonical_audit_record[unresolved]"
+    ]
+  },
+  "stageC": "NOT_EXECUTED_FOR_THIS_CANDIDATE",
+  "retainedLabObservations": {
+    "existingPlatformAuditHistoryRecords": 303,
+    "existingMembershipUnionRows": 28
+  },
+  "productionAllowed": false,
+  "gateA": "BLOCKED",
+  "s07": "NOT_STARTED",
+  "s08": "NOT_STARTED",
+  "fp006": "NOT_STARTED",
+  "ownerReported": true,
+  "agentExecuted": false
+}

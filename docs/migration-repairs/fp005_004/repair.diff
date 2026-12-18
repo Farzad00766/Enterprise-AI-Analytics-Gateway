@@ -1,0 +1,10 @@
+--- original.sql
++++ infrastructure/database/migrations/versions/fp005_004_management_context.sql
+@@ organization.fp005_context_candidates
+- SELECT m.organization_id,NULL::varchar
++ SELECT m.organization_id,NULL::varchar AS workspace_id
+--- original-wrapper.py.txt
++++ infrastructure/database/migrations/versions/fp005_004_management_context.py
+@@ SQL_SHA256
+-SQL_SHA256 = "f6f50faede1b9f913081e86964fbe88c9b1558870f3191be9affcec4d2c1ab23"
++SQL_SHA256 = "18441c382a00b9e3f99735984adbcdf48913699d3736bf299af9beb39f6f1fbb"

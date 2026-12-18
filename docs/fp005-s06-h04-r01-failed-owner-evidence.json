@@ -1,0 +1,36 @@
+{
+  "provenance": "Owner-reported in FP005-S06-H04-R02 task; not agent execution",
+  "candidateSha256": "3772c73b147238ad2d929ac40cea21b4a386a97779d39602b97e227453ff1a75",
+  "candidateIntegrity": "PASS",
+  "interpreterValidation": "PASS",
+  "interpreterPinned": true,
+  "pythonVersion": "3.12.10",
+  "subprocessInterpreterConsistency": true,
+  "bootstrapPreflight": "FAIL",
+  "nativeExitCode": 1,
+  "retainedMigrationPreflight": "NOT_EXECUTED",
+  "fp005008Migration": "NOT_EXECUTED",
+  "databaseDockerMigrationOperationPerformed": false,
+  "independentSuccessMessageIsEvidence": false,
+  "originalFailure": {
+    "status": "H04_BOOTSTRAP_PREFLIGHT_FAILED",
+    "classification": "BOOTSTRAP_PREFLIGHT_FAILURE",
+    "reasonCode": "TypeError",
+    "failedModule": null,
+    "authorizedSourceRoots": [],
+    "requiredPackageOrigins": {},
+    "validationModuleOrigins": {},
+    "checks": {
+      "interpreterPinned": true,
+      "repositoryRootResolved": false,
+      "authorizedRootsPresent": false,
+      "noShadowSources": false,
+      "externalDependenciesPresent": false,
+      "internalOriginsAuthorized": false,
+      "entryPointsReady": false,
+      "dynamicCapabilityLoad": false,
+      "bootstrapReady": false
+    },
+    "exitCode": 1
+  }
+}

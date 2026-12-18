@@ -51,11 +51,14 @@ class CoordinationBoundaries(unittest.TestCase):
             )
 
     def test_import_starts_no_services_or_migrations(self):
+        bootstrap = str(ROOT / "tests/architecture/isolated_workspace.py")
         code = (
+            f"import runpy; workspace=runpy.run_path({bootstrap!r}); "
+            "workspace['bootstrap'](); "
             "import socket; from unittest.mock import patch; "
             "guard=patch.object(socket,'socket',side_effect=AssertionError('network on import')); "
             "guard.start(); import eaag_control_plane.coordination_test; import sys; "
-            "assert 'alembic.context' not in sys.modules"
+            "assert 'alembic.context' not in sys.modules; workspace['verify_origins']()"
         )
         result = subprocess.run(
             [sys.executable, "-I", "-c", code],

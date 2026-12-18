@@ -1,8 +1,11 @@
 """Product-owned PAP/PIP/PDP/PEP contracts; no concrete evaluator or infrastructure handles."""
 
+from dataclasses import dataclass
 from datetime import datetime
 from typing import Protocol
 
+from eaag_domain.governance import Scope
+from eaag_domain.identity import AuthenticatedIdentity
 from eaag_domain.policy import (
     Decision,
     Evaluation,
@@ -14,6 +17,18 @@ from eaag_domain.policy import (
     ResourceFacts,
 )
 from eaag_domain.values import PrincipalReference, ResourceReference
+
+from eaag_application.governance.ports import CandidatePermissions
+
+
+@dataclass(frozen=True)
+class ManagementFacts:
+    identity: AuthenticatedIdentity
+    scope: Scope
+    candidates: CandidatePermissions
+    organization_active: bool
+    workspace_active: bool
+    memberships_active: bool
 
 
 class ContextInformation(Protocol):

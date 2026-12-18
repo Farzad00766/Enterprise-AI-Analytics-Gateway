@@ -1,0 +1,19 @@
+{
+  "provenance": "Owner-reported AD-048 Source Validation Repair evidence; full external Stage A/C JSON was not attached",
+  "candidateSha256": "a00e2b55f92413b2e0d9953d8cd055a2a5d4faaf6faae05b1c397dcbd9c0787a",
+  "clusterId": "7720300443366457382",
+  "migrationRevision": "fp005_007",
+  "migration": "PASS",
+  "startingLedger": ["fp005_006"],
+  "resultLedger": ["fp005_007"],
+  "focusedSourceTests": {
+    "passed": 89,
+    "failed": 1,
+    "failedTest": "test_AD048_no_runtime_table_grants_to_management_or_operator",
+    "failureCategory": "SOURCE_VALIDATOR_FALSE_POSITIVE_NOT_MIGRATION_OR_PRIVILEGE_FAILURE"
+  },
+  "capPostgresqlTests": "NOT_RUN",
+  "stageC": "NOT_RUN",
+  "productionAllowed": false,
+  "agentExecuted": false
+}

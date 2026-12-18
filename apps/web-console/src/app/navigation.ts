@@ -44,7 +44,7 @@ export const environments: NavEnvironment[] = [
       ...((import.meta.env.DEV || __EAAG_STUDIO_BUILD__) ? [
         { key: "designSystem", labelKey: "nav.componentStudio", route: "/__dev/components", available: true, icon: Palette },
       ] : []),
-      { key: "organizations", labelKey: "nav.items.organizations", route: "/organizations", available: false, icon: Building2 },
+      { key: "organizations", labelKey: "nav.items.organizations", route: "/organizations", available: true, icon: Building2 },
       { key: "users", labelKey: "nav.items.users", route: "/users", available: false, icon: Users },
       { key: "governance", labelKey: "nav.items.governance", route: "/governance", available: false, icon: ShieldCheck },
     ],

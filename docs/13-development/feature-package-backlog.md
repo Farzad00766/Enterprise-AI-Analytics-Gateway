@@ -1,5 +1,28 @@
 # Feature Package backlog
 
+## Current FP005 bounded checkpoint
+
+**FP005-S06-H04-R05_OWNER_VALIDATION_ACCEPTED**;
+**FP005-S06-H04_BOUNDED_ENGINEERING_ACCEPTED**;
+**FP005-S06_BOUNDED_ENGINEERING_ACCEPTED**.
+[Explicit Owner acceptance and publication scope](fp-005-s06-h04-owner-engineering-acceptance.md)
+supersede the historical S06-not-started/no-acceptance statements below only for
+this bounded scope. FP005 overall remains IN_PROGRESS, PENDING_OWNER_PUBLICATION;
+Gate A BLOCKED; Production DISABLED; S07/S08/FP006 NOT_STARTED.
+A01–A55 are not blanket accepted. Independent final validation obligations remain.
+
+## Historical backlog checkpoints
+
+FP005 S05-H01: [bounded reconciliation/security review](fp-005-s05-h01-review.md)
+and separate H01 evidence supersede the historical incomplete validation only
+when all new mandatory checks pass. S06 still requires Owner review and separate
+authorization; S08 remains Owner-managed live validation.
+
+FP005 S05 source checkpoint adds bounded diagnostic runtime obligations to S06
+and transaction-failure/durability obligations to S08:
+[detailed handoff](fp-005-s05-canonical-audit.md).
+S05 mandatory offline validation remains incomplete; S06/FP006 NOT_STARTED.
+
 This is the authoritative inventory of the 54 original Feature Packages. IDs remain stable when work is split, merged or resequenced. The [roadmap](product-delivery-roadmap.md) defines milestone scope. [Reconciliation](roadmap-backlog-reconciliation.md) maps existing requirements and gates, [spikes](technical-spike-register.md) track unapproved technology decisions and the [workflow](rapid-feature-development.md) defines validation and authority.
 
 Dependencies below are hard where specified as prerequisites for an effect or decision. References to the PostgreSQL path describe sequencing unless a package consumes that particular connector. Unstarted packages reuse accepted artifacts to the extent verified by their owners. Isolated shells, mocks and fake ports remain subject to authorization, default denial and the constraints in the reconciliation.
@@ -10,7 +33,7 @@ Dependencies below are hard where specified as prerequisites for an effect or de
 | FP-002 — [Application Runtime](fp-002-application-runtime.md) | M1 | Deliver an extensible application host with config, lifecycle and health | TS-001-D01 approves FastAPI/Uvicorn for controlled development | Control-plane composition conventions and existing application contracts | Reject production mode and public bindings, no protected effects without Gate A | Start, report readiness accurately and stop cleanly in authorized mode. Targeted development and affected deny-path checks. | Implemented and validated on loopback, pending Owner acceptance |
 | FP-003 — [Frontend Foundation](fp-003-frontend-foundation.md) | M1 | React shell, EAAG tokens, bilingual responsive navigation, 27 Velora components and development-only Studio | TS-002-D01–D04 finally OWNER_APPROVED within controlled development; no protected enablement | Component Studio and shared-ui catalogue mandatory for future frontend reuse | Browser untrusted; health-only proxy; reduced motion; product/Studio isolation; Gate A BLOCKED, Production DISABLED | Preserved coherent evidence: 107 tests / 8 files, builds, audit, architecture and Foundation. [Bounded Owner acceptance](fp-003-owner-engineering-acceptance.md) | EAAG-FP-003_FRONTEND_FOUNDATION_ENGINEERING_ACCEPTED; publication preparation only |
 | FP-004 — [Identity & Session](fp-004-identity-session.md) | M1 | Bootstrap/Login/session/self/logout, dual controlled profiles | Approved DEP-01/SEC-01/D01; protected new target only | Shared Identity/Argon2/Policy, accepted SQL adapters and canonical Audit | No fallback; bounded capabilities; same transaction; Origin/CSRF/Host | 81 FP004 + 19 runtime tests; actual SQL/HTTP/restarts; [formal Owner acceptance](fp-004-owner-engineering-acceptance.md) | Owner engineering accepted; PENDING_OWNER_PUBLICATION; Gate A BLOCKED, Production DISABLED |
-| FP-005 — Organization & Workspace | M1 | Manage scoped organizations and workspaces | FP-002/004, applied policy and audit prerequisites | Organization and Workspace use cases, repositories and Context resolver | Authoritative tenant context, RBAC, audit intent | Cross-tenant IDs, writes and enumeration deny. Targeted development and affected deny-path checks. | Planned, not started |
+| FP-005 — [Organization & Workspace](fp-005-organization-workspace.md) | M1 | Integrated multi-org/workspace/context, atomic default and lifecycle | Approved D01–D10/SEC01; new SQL target execution permission outstanding | Existing domain/creation/Context/Policy/Audit/UoW | No admin bypass; independent workspace grants; mandatory atomic Audit | Owner A01–A55; isolated source/port tests are not runtime/SQL PASS | EAAG-FP-005_IN_PROGRESS; no acceptance; FP006 NOT_STARTED |
 | FP-006 — Users, Roles & Permissions | M1 | Manage memberships, users and roles | FP-004/005 and protected-operation prerequisites | Identity, membership and governance services | No self-escalation or last-admin bypass, revocation and audit | Role grants, revocation and denied escalation verified. Targeted development and affected deny-path checks. | Planned, not started |
 | FP-007 — Governance Integration | M1 | Integrate shared governance across management surfaces | FP-002 and relevant protected paths | Reference Policy service, Audit ports and Secret Broker | Enforce Policy, isolation and audit from the first protected effect | All covered paths fail closed on denial or unavailable audit. Targeted development and affected deny-path checks. | Planned, not started |
 | FP-008 — Runnable Platform Acceptance | M1 | Accept controlled integrated management journey | FP-002–007 | Phase 1 acceptance criteria and isolated evidence | Gate A still governs protected enablement | Demonstrate scoped management and record gaps and review. Milestone review and protected evidence where applicable. | Planned, not started |

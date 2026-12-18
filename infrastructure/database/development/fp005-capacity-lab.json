@@ -1,0 +1,15 @@
+{
+  "package": "ENG-LAB-001-CAPACITY",
+  "purpose": "disposable-synthetic-capacity-validation-only",
+  "container": "eaag-capacity-fp005-20261217",
+  "volume": "eaag-capacity-fp005-20261217-data",
+  "ownerLabel": "eaag.capacity.fp005.20261217",
+  "image": "postgres:17.7-bookworm",
+  "host": "127.0.0.1",
+  "port": 55488,
+  "database": "eaag_fp005_capacity_controlled",
+  "marker": "eaag-fp005-capacity-controlled-synthetic-only-v1",
+  "provisioner": "fp005_capacity_provisioner",
+  "serverVersion": 170007,
+  "productionAllowed": false
+}

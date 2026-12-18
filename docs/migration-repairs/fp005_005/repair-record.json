@@ -1,0 +1,34 @@
+{
+  "status": "H02_R02_SOURCE_REPAIRED_PENDING_OWNER_EXECUTION",
+  "authorization": "Owner Migration Creation Defect Repair H02-R02; unpublished candidate syntax repairs delegated",
+  "classification": "UNPUBLISHED_DEVELOPMENT_CANDIDATE",
+  "classificationEvidence": [
+    "git ls-files and git log --all -- path contain no fp005_005 SQL baseline",
+    "Current publication manifest lists this file as untracked proposed candidate",
+    "S05/H01 acceptance explicitly source/offline bounded, not released/production compatibility baseline",
+    "Owner reports actual CREATE failure at fp005_005 and rollback to fp005_003",
+    "Gate A BLOCKED, Production DISABLED"
+  ],
+  "sqlPath": "infrastructure/database/migrations/versions/fp005_005_management_audit.sql",
+  "sqlBeforeSha256": "1cf62e89a37e46ea792fb7c518ece5b0ff9d61c75d117a14faaeee7bbe8dfb1f",
+  "sqlAfterSha256": "9d54c7afd67552fa8c8bbe48f874e123737bc21e1ff73aa9c0b8f53803efbfa2",
+  "wrapperBeforeSha256": "14468cbb4d7044782d878e5d16a74d878588d55f2c2b9fd7c391f7c6b29f8dad",
+  "wrapperAfterSha256": "6b114ac47e9a88f93ffb359aeb3633302c9a8b01b0bef7caa3d460629b1854f1",
+  "originalSql": "docs/migration-repairs/fp005_005/original.sql",
+  "originalWrapper": "docs/migration-repairs/fp005_005/original-wrapper.py.txt",
+  "exactDiff": "docs/migration-repairs/fp005_005/repair.diff",
+  "startingCandidate": "docs/migration-repairs/fp005_005/starting-candidate.json",
+  "rootCause": "Likely PL/pgSQL IF expression reader terminating at the unparenthesized CASE's THEN in second condition; expression parentheses remove ambiguity",
+  "confidence": "High source-level hypothesis; repair not compiled or executed by agent",
+  "reportedPositionMapping": {
+    "fullOriginalFileCharacter1856": "line 30, second CASE region",
+    "functionBodyRelativeCharacter1856": "body-relative line 35",
+    "limitation": "Exact submitted statement/internal query not supplied; these are source coordinate hypotheses only"
+  },
+  "semantics": "Parenthesization only; no predicate, isolation, privilege, resource, digest, canonical chain or graph change",
+  "otherCandidateStaticReview": "fp005_002..005 SQL CASE/IF sites reviewed; remaining fp005_004 CASE is a SQL-language SELECT expression, not PL/pgSQL IF; no additional confirmed syntax defect",
+  "newTestsExecuted": false,
+  "newPostgresqlExecution": false,
+  "releasedMigrationModified": false,
+  "fp005004AliasRepairPreserved": true
+}

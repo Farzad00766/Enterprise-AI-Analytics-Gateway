@@ -88,6 +88,41 @@ class MemoryAuditStore(
         event.__post_init__()
         return self._append(event)
 
+    def append_atomic_intents(self, events: tuple[AuditEvent, ...]) -> tuple[AuditRecord, ...]:
+        """Bounded same-transaction Memory batch; publish no prefix on failure."""
+        if not isinstance(events, tuple) or not 1 <= len(events) <= 16:
+            raise InvalidValue("invalid-audit-batch")
+        with self._lock:
+            committed, delivery = dict(self._committed), dict(self._delivery)
+            sequence, digest = self._sequence, self._last_digest
+            records = []
+            pending = sum(
+                d.entry.delivery_state is not DeliveryState.ACKED
+                for d in delivery.values()
+            )
+            for event in events:
+                if not isinstance(event, AuditEvent):
+                    raise InvalidValue("typed-audit-event-required")
+                event.__post_init__()
+                existing = committed.get(event.audit_event_id)
+                if existing is not None:
+                    if existing.event != event:
+                        raise InvariantViolation("Conflicting audit event identity")
+                    records.append(existing)
+                    continue
+                if pending >= self.max_pending:
+                    raise DependencyUnavailable("Audit durable intent capacity exhausted")
+                sequence += 1
+                pending += 1
+                record = chain_record(event, sequence, digest)
+                committed[event.audit_event_id] = record
+                delivery[event.audit_event_id] = _Delivery(outbox_entry(record))
+                digest = record.integrity_digest
+                records.append(record)
+            self._committed, self._delivery = committed, delivery
+            self._sequence, self._last_digest = sequence, digest
+            return tuple(records)
+
     def append_versioned_intent(self, event: VersionedAuditEvent) -> AuditRecord:
         event.__post_init__()
         if isinstance(event, DualActorAuditEvent):

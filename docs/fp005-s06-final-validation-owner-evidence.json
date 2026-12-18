@@ -1,0 +1,44 @@
+{
+  "provenance": "Owner-reported Final Validation Harness Closure evidence; full external stage JSON files were not attached",
+  "candidateSha256": "5a10fc9f02955eca2dbb07ff691b7754e04172b33c381c455a59692c2a85e41f",
+  "clusterId": "7720300443366457382",
+  "ledger": "fp005_007",
+  "security": {
+    "focusedSecurityPassed": 20,
+    "fullLabRepeat1Passed": 42,
+    "fullLabRepeat2Passed": 42,
+    "status": "OWNER_SECURITY_AND_RETAINED_LAB_REPEATABILITY_PASSED"
+  },
+  "stageA": {
+    "focusedSourceAndContractPassed": 137,
+    "postgresqlCapabilityPassed": 22,
+    "fullEngineeringLabPassed": 42,
+    "status": "OWNER_STAGE_A_PASSED"
+  },
+  "stageC": {
+    "offlineRegression": {
+      "passed": 950,
+      "skipped": 19,
+      "warnings": 2
+    },
+    "actualPostgresqlLabPassed": 42,
+    "ruff": "ALL_CHECKS_PASSED",
+    "architectureModules": 132,
+    "architectureViolations": 0,
+    "foundation": {
+      "exitCode": 2,
+      "error": "validate_foundation.py: error: Preserve historical evidence; output must be a non-historical repository path",
+      "cause": "Owner harness passed external evidence directory as repository-local --output"
+    },
+    "subsequentQualityGatesExecuted": false
+  },
+  "auditOutboxBaselinesPreserved": true,
+  "fixtureManifestsAbsent": true,
+  "productionAllowed": false,
+  "gateA": "BLOCKED",
+  "s07": "NOT_STARTED",
+  "s08": "NOT_STARTED",
+  "fp006": "NOT_STARTED",
+  "ownerReported": true,
+  "agentExecuted": false
+}

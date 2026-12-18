@@ -1,0 +1,144 @@
+{
+  "sliceStatus": "FP005-S04_OFFLINE_VALIDATED",
+  "overallStatus": "EAAG-FP-005_IN_PROGRESS",
+  "startingCandidateSha256": "b4f42cbde027e8f548ceb6d644626a7d3a6b428facd2487b0e1f2f499d4a9fa0",
+  "toolchain": {
+    "python": "3.12.10",
+    "pytest": "8.4.2",
+    "ruff": "0.12.0",
+    "SQLAlchemy": "2.0.41",
+    "psycopg": "3.2.9",
+    "psycopg-binary": "3.2.9",
+    "alembic": "1.16.2",
+    "pipCheck": "No broken requirements found"
+  },
+  "command": "python -B -m pytest -p no:cacheprovider tests/fp005 tests/parity/test_organization_workspace_contracts.py tests/context/test_context_resolution.py tests/context/test_context_migration.py tests/context/test_scope_aware_continuity.py tests/policy tests/fp004 -q",
+  "results": {
+    "combined": {
+      "PASS": 437,
+      "FAIL": 0,
+      "SKIP": 19,
+      "BLOCKED": 0
+    },
+    "s04TargetedIncluded": 58,
+    "fp005Included": 195,
+    "parityIncluded": 4,
+    "contextAndPolicyIncluded": 176,
+    "fp004Included": {
+      "PASS": 62,
+      "SKIP": 19
+    },
+    "doNotAddSubsetsToCombined": true
+  },
+  "requirementToTestMap": {
+    "WP-S04-01 Policy decisions": [
+      "explicit allow",
+      "explicit deny",
+      "missing policy (no-applicable-policy)",
+      "missing required facts",
+      "policy scope mismatch",
+      "unsupported obligation",
+      "partially satisfied obligation",
+      "malformed result",
+      "unknown/unsupported action",
+      "evaluator exception -> DependencyUnavailable",
+      "scope separation (platform cannot satisfy organization.read)"
+    ],
+    "WP-S04-02 Session lifecycle": [
+      "valid active",
+      "missing",
+      "expired absolute",
+      "expired idle",
+      "revoked",
+      "disabled principal",
+      "credential-version mismatch",
+      "missing principal/credential reference",
+      "invalid digest/unbound input",
+      "suspended org",
+      "suspended ws",
+      "suspended parent + active ws recovery",
+      "reactivated org + suspended ws recovery"
+    ],
+    "WP-S04-03 Stale revalidation": [
+      "session revoked after projection",
+      "membership removed",
+      "stale clock window",
+      "deadlock/serialization -> ConcurrencyConflict",
+      "invalid transaction state",
+      "rollback-only propagation after failure",
+      "dependency failure poisoned latch"
+    ],
+    "WP-S04-04 Discovery": [
+      "two unrelated orgs only authorized",
+      "multiple workspaces independent grants",
+      "candidate without grant excluded",
+      "empty results",
+      "cross-org enumeration denied",
+      "no names/counts/offset exposed",
+      "bound overflow fails not truncates"
+    ]
+  },
+  "architecture": {
+    "modules": 121,
+    "violations": []
+  },
+  "ruff": "All checks passed!",
+  "foundation": {
+    "passed": true,
+    "report": "docs/fp005-s04-foundation-results.json"
+  },
+  "logs": [
+    {
+      "path": ".tools/fp005/s04-targeted-3.txt",
+      "sha256": "5af849031df4e45d6c06e3e44831defda6e2dd37b44eead63d043ce8fda65157"
+    },
+    {
+      "path": ".tools/fp005/s04-ruff-3.txt",
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0"
+    },
+    {
+      "path": ".tools/fp005/s04-ruff-final-2.txt",
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0"
+    },
+    {
+      "path": ".tools/fp005/s04-architecture-2.txt",
+      "sha256": "16a384411af892f05e6476610c37c2ceb2cf5c2e0ffcafe6daf6b8cdd6950e7a"
+    },
+    {
+      "path": ".tools/fp005/s04-foundation-2.txt",
+      "sha256": "fddcb3560149d7d7fe143ae1b8d9a1161c2f4c8b4a40034cedcd4ae09d8f7562"
+    },
+    {
+      "path": ".tools/fp005/s04-final-tests-3.txt",
+      "sha256": "b74da3f77e88c8569a50808987f773247a792ea7b3b690a055d07df663df1b31"
+    }
+  ],
+  "skippedGroup": {
+    "file": "tests/fp004/test_persistence_contract.py",
+    "class": "PostgreSQLContracts",
+    "count": 19,
+    "reason": "Dedicated FP004 opt-in absent; no historical target access permitted"
+  },
+  "excluded": [
+    "tests/integration/context",
+    "tests/integration/policy",
+    "tests/context/test_workspace_fixture_isolation.py",
+    "tests/context/test_context_diagnostics.py"
+  ],
+  "operationalCommitEnabled": false,
+  "actualPostgreSQLExecuted": false,
+  "offlineVsPostgresqlDistinction": "All S04 tests use synthetic SQL projection doubles and the real canonical Policy engine. No actual RLS, privilege, transaction isolation, concurrency, durability or SQL syntax was exercised. Offline validation does not imply PostgreSQL validation.",
+  "remainingPostgresqlOnly": [
+    "Actual SQL function syntax/ownership/search_path validation",
+    "Actual RLS and capability privilege verification",
+    "Real concurrent revocation/suspension race validation",
+    "Deadlock and serialization retry semantics on the dedicated target",
+    "S05 canonical Audit and S06 capability/runtime integration"
+  ],
+  "remainingSourceLimitations": [
+    "Workspace/Organization ownership is enforced through immutable identity plus exact-scope membership/role Policy, not an owner-only grant (per canonical contracts); ownership mismatch is covered by cross-organization and workspace-pair mismatch tests.",
+    "Lock design is coarse SHARE locking; concurrent management writers that upgrade to write locks may deadlock and fail with full rollback, never a silent retry or allow."
+  ],
+  "formalAcceptanceMatrixChanged": false,
+  "acceptanceMatrix": "4 PASS / 51 BLOCKED / 0 FAIL / 0 N/A unchanged"
+}

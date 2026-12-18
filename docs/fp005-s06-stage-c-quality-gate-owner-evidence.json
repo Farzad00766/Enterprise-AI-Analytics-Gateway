@@ -1,0 +1,53 @@
+{
+  "provenance": "Owner-reported Final Regression Quality Gate evidence; full external Stage C JSON was not attached",
+  "candidateSha256": "cb6423d0959042650ce8cb987fb2f040c5b0bb3ea9d36744a2b9579a8832b22e",
+  "clusterId": "7720300443366457382",
+  "ledger": "fp005_007",
+  "stageC": {
+    "offlineRegression": {
+      "passed": 950,
+      "skipped": 19,
+      "warnings": 2
+    },
+    "actualPostgresqlEngineeringLab": {
+      "passed": 42
+    },
+    "ruff": {
+      "errors": 3,
+      "i001": [
+        "packages/persistence/src/eaag_persistence/fp005_management_composition.py:8",
+        "packages/persistence/src/eaag_persistence/fp005_management_runtime.py:9"
+      ],
+      "b017": [
+        "tests/fp005/test_s06_management_runtime.py:126"
+      ]
+    },
+    "canonicalAuditBaselinePreservedExactly": true,
+    "canonicalOutboxBaselinePreservedExactly": true,
+    "auditEventsCount": 507,
+    "outboxRecordsCount": 507,
+    "fixtureManifestBefore": false,
+    "fixtureManifestAfter": false,
+    "stoppedAt": "RUFF",
+    "subsequentValidatorsExecuted": false
+  },
+  "warningsAndSkips": {
+    "pytestCollectionWarnings": [
+      "packages/persistence/src/eaag_persistence/configuration.py:28 TestDatabase imported by tests/audit/test_audit_capabilities.py",
+      "packages/persistence/src/eaag_persistence/configuration.py:28 TestDatabase imported by tests/architecture/test_coordination_boundaries.py"
+    ],
+    "skippedTests": {
+      "count": 19,
+      "source": "tests/fp004/test_persistence_contract.py::PostgreSQLContracts",
+      "reason": "EAAG_FP004_RUN_POSTGRESQL opt-in absent",
+      "scope": "10 inherited Contract tests plus 9 PostgreSQL-specific tests; dedicated FP004 disposable PostgreSQL validation only"
+    }
+  },
+  "productionAllowed": false,
+  "gateA": "BLOCKED",
+  "s07": "NOT_STARTED",
+  "s08": "NOT_STARTED",
+  "fp006": "NOT_STARTED",
+  "ownerReported": true,
+  "agentExecuted": false
+}

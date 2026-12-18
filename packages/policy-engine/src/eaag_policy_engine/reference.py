@@ -23,6 +23,43 @@ from eaag_domain.values import PrincipalReference, PrincipalType
 
 
 class ReferenceEvaluator:
+    def evaluate_initial_administration(
+        self, actor_facts, organization_candidates, workspace_candidates, now,
+    ) -> Evaluation:
+        """SEC01 staged grants; never fabricate the selected subject's session."""
+        actor = self.evaluate_management(actor_facts, "organization.create", now)
+        allowed = (
+            actor.effect is Effect.ALLOW and not actor.obligations
+            and organization_candidates.scope.kind == "organization"
+            and workspace_candidates.scope.kind == "workspace"
+            and organization_candidates.scope.organization_id
+            == workspace_candidates.scope.organization_id
+            and organization_candidates.principal == workspace_candidates.principal
+            and organization_candidates.evaluated_at == workspace_candidates.evaluated_at == now
+            and "organization.read" in organization_candidates.permissions
+            and "workspace.read" in workspace_candidates.permissions
+            and bool(organization_candidates.memberships) and bool(workspace_candidates.memberships)
+        )
+        return Evaluation(
+            Effect.ALLOW if allowed else Effect.DENY,
+            "isolated-scoped-permit" if allowed else "no-scoped-permit",
+        )
+
+    def evaluate_management(self, facts, action, now, recovery=False) -> Evaluation:
+        from eaag_policy_engine.management import evaluate_management
+
+        return evaluate_management(facts, action, now, recovery)
+
+    def evaluate_organization_settings(self, organization, settings) -> Evaluation:
+        from eaag_policy_engine.management import evaluate_organization_settings
+
+        return evaluate_organization_settings(organization, settings)
+
+    def evaluate_workspace_settings(self, organization, workspace_id, settings):
+        from eaag_policy_engine.management import evaluate_workspace_settings
+
+        return evaluate_workspace_settings(organization, workspace_id, settings)
+
     def evaluate_current_principal(self, identity, now) -> Evaluation:
         """Identity-owned principal-self port, never arbitrary caller context."""
         from eaag_policy_engine.identity_self import PrincipalSelfContext

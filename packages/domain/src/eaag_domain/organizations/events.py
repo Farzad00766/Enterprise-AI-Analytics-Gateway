@@ -12,6 +12,11 @@ class EventType(StrEnum):
     ORGANIZATION_CREATED = "OrganizationCreated"
     ORGANIZATION_SETTINGS_CHANGED = "OrganizationSettingsChanged"
     ORGANIZATION_SUSPENDED = "OrganizationSuspended"
+    ORGANIZATION_REACTIVATED = "OrganizationReactivated"
+    WORKSPACE_SUSPENDED = "WorkspaceSuspended"
+    WORKSPACE_REACTIVATED = "WorkspaceReactivated"
+    ORGANIZATION_RENAMED = "OrganizationRenamed"
+    WORKSPACE_RENAMED = "WorkspaceRenamed"
     WORKSPACE_CREATED = "WorkspaceCreated"
     WORKSPACE_SETTINGS_CHANGED = "WorkspaceSettingsChanged"
 
@@ -32,6 +37,9 @@ class OrganizationEvent:
         workspace_event = self.event_type in {
             EventType.WORKSPACE_CREATED,
             EventType.WORKSPACE_SETTINGS_CHANGED,
+            EventType.WORKSPACE_SUSPENDED,
+            EventType.WORKSPACE_REACTIVATED,
+            EventType.WORKSPACE_RENAMED,
         }
         if workspace_event != isinstance(self.workspace_id, WorkspaceId):
             raise InvalidValue("Event workspace scope does not match the transition")

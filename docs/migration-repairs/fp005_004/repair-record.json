@@ -1,0 +1,31 @@
+{
+  "status": "SOURCE_REPAIRED_PENDING_OWNER_EXECUTION",
+  "authorization": "Owner Candidate Migration Repair and S06 Implementation Continuation",
+  "classification": "UNPUBLISHED_DEVELOPMENT_CANDIDATE",
+  "classificationEvidence": [
+    "git ls-files and git log --all -- path return no tracked or committed fp005_004",
+    "Current publication manifest lists this file as untracked proposed candidate",
+    "S04 report explicitly validates offline only and defers real syntax/RLS",
+    "eng-lab-001 evidence records actual creation failure and rollback to fp005_003",
+    "No repository release/acceptance evidence authorizes production; Gate A BLOCKED and Production DISABLED"
+  ],
+  "classificationLimit": "Repository/Owner-authoritative evidence; not an external deployment audit",
+  "sqlPath": "infrastructure/database/migrations/versions/fp005_004_management_context.sql",
+  "sqlBeforeSha256": "f6f50faede1b9f913081e86964fbe88c9b1558870f3191be9affcec4d2c1ab23",
+  "sqlAfterSha256": "18441c382a00b9e3f99735984adbcdf48913699d3736bf299af9beb39f6f1fbb",
+  "wrapperBeforeSha256": "3eaff5324394dff13178832a39225ba37ae838fc85ea19d3bda23ba30afd3469",
+  "wrapperAfterSha256": "b0be56078d54a073387dd119c6fabacf73593c4ea5d815b8445799510ea78a1d",
+  "originalSql": "docs/migration-repairs/fp005_004/original.sql",
+  "originalWrapper": "docs/migration-repairs/fp005_004/original-wrapper.py.txt",
+  "startingCandidate": "docs/migration-repairs/fp005_004/starting-candidate.json",
+  "exactDiff": "docs/migration-repairs/fp005_004/repair.diff",
+  "compatibility": "Names the first UNION arm's null workspace column consistently with RETURNS TABLE and second arm; values, row filtering, ordering keys, bounds, privileges and transaction behavior unchanged",
+  "revision": "fp005_004",
+  "downRevision": "fp005_003",
+  "topologyChanged": false,
+  "functionValidationDisabled": false,
+  "manualStampUsed": false,
+  "newExecutionPerformed": false,
+  "historicalEvidenceOverwritten": false,
+  "nextGate": "Owner Stage A verifies owned lab identity/ledger, repaired creation, fp005_005 and fresh reconstruction before further DB-dependent S06 integration"
+}

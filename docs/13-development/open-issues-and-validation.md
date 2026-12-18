@@ -1,5 +1,341 @@
 # Open Issues And Validation
 
+## Current S06/H04 bounded Owner acceptance
+
+**FP005-S06-H04-R05_OWNER_VALIDATION_ACCEPTED**;
+**FP005-S06-H04_BOUNDED_ENGINEERING_ACCEPTED**;
+**FP005-S06_BOUNDED_ENGINEERING_ACCEPTED**.
+[Acceptance register](fp-005-s06-h04-owner-engineering-acceptance.md) binds actual
+Owner SECURITY/A/C evidence to immutable candidate `15bbf0f0cc680dfd32ca4c82cac998d7a5c3ae822e0d52e845c94b0de490e57f`.
+1528 successful executions (not unique), zero failures, 19 skips, two existing
+warnings. R05-B017-01..05 remain OPEN authorized historical debts: five raw
+findings / five accepted / zero unexpected; rawRuffClean=false.
+Fresh reconstruction, independent final FP005/FP004/capacity obligations,
+separate current reconciliation artifact availability, durable external evidence
+archival and validation of the documentation overlay remain explicit limitations.
+PENDING_OWNER_PUBLICATION; Gate A BLOCKED; Production DISABLED;
+S07/S08/FP006 NOT_STARTED. The older checkpoints below are preserved history,
+not current acceptance classifications.
+
+## H04-R05 authorized protected static-quality source closure
+
+**FP005-S06-H04-R05_SOURCE_COMPLETE_PENDING_OWNER_VALIDATION**.
+R05-OWNER-AUTH-001 applied only the five import/six wrapping repairs; protected
+assertions and all 19 FP004 identities unchanged. R05-OWNER-AUTH-002 implements
+an exact five-site historical B017 ledger and actual-Owner-Ruff verifier, not
+ignore/exclusion. Raw Ruff output is retained; exceptions remain pending actual
+evidence, never zero raw violations. R04 semantic repairs preserved.
+Full SECURITY→A→C required, no stage reuse/skips. See
+`fp-005-s06-h04-r05-static-quality-closure.md`.
+Gate A BLOCKED; Production DISABLED; S07/S08/FP006 NOT_STARTED;
+Engineering Acceptance NOT_GRANTED. Historical R04 blockage below is superseded
+only by these explicit authorizations, not rewritten.
+
+## H04-R04 blocked protected formatting and historical lint decision
+
+**FP005-S06-H04-R04_BLOCKED_OWNER_PROTECTED_SOURCE_AND_LINT_POLICY_DECISION**.
+Owner candidate a3ffda97... passed functional tests (SECURITY 20/42/42,
+A 225/22/42, C offline 1039 passed/19 skipped/2 warnings and live 42) but
+Stage C failed Ruff (29 findings); later gates NOT_EXECUTED.
+13 unprotected findings addressed in source, not lint-executed. Protected FP004
+file remains byte-identical; its 16 findings (14 inherited, 2 H04 import blocks,
+all newly exposed by R03 lint binding) require Owner formatting/lint decisions.
+Exact diff and five-site B017 proposal are review-only. Product-source syntax/
+compatibility edits remain RED under existing policy: FULL_SECURITY_A_C_REQUIRED;
+no partial Stage C reuse authority or policy relaxation is implemented.
+See `fp-005-s06-h04-r04-static-quality-closure.md`.
+Gate A BLOCKED; Production DISABLED; S07/S08/FP006 NOT_STARTED.
+
+## H04-R03 validation contracts and snapshot reconciliation
+
+**FP005-S06-H04-R03_SOURCE_COMPLETE_PENDING_OWNER_VALIDATION**.
+Owner candidate `63a273d8...` migrated retained cluster 7720300443366457382 to
+fp005_008 successfully; SECURITY 20 and Lab repeats 42/42 passed; Stage A source
+210 passed / 3 failed; remaining A and C NOT_EXECUTED.
+Fixture aliasing, COUNT/ROW_COUNT false positive and class-split inventory
+defects repaired in source only. SECURITY auditAfter was historical prefix,
+not full current snapshot; exact 102-event attribution remains unverified.
+Independent full/prefix evidence and read-only Owner reconciliation prepared.
+SECURITY reuse denied because interpretation/acquisition changed; full SECURITY
+→ A → C required. No migration reapplication. Details:
+`fp-005-s06-h04-r03-validation-reconciliation.md`.
+`FULL_SECURITY_A_C_REQUIRED`; Gate A BLOCKED; Production DISABLED;
+S07/S08/FP006 NOT_STARTED; no engineering acceptance.
+
+## H04-R02 bootstrap contract and diagnostic closure
+
+**FP005-S06-H04-R02_SOURCE_COMPLETE_PENDING_OWNER_VALIDATION**.
+Owner candidate `3772c73b...`: integrity/interpreter PASS; bootstrap TypeError
+FAIL exit 1; retained preflight/migration NOT_EXECUTED. Static cause: bootstrap
+report dictionary passed as Path to authorized_paths / _validate_root.
+Source repair, per-step diagnostics, reporting fallbacks and ordered Owner
+preflight script prepared; tests authored, not executed. Failed evidence is
+preserved in `docs/fp005-s06-h04-r01-failed-owner-evidence.json`.
+Details: `fp-005-s06-h04-r02-bootstrap-closure.md`.
+`FULL_SECURITY_A_C_REQUIRED`; Gate A BLOCKED; Production DISABLED;
+S07/S08/FP006 NOT_STARTED; no engineering acceptance or fp005_009.
+
+## H04-R01 bootstrap hardening - source complete pending Owner validation
+
+Status: **FP005-S06-H04-R01_SOURCE_COMPLETE_PENDING_OWNER_VALIDATION**.
+Original Owner attempt on candidate `57c1092a...` remains historical failed
+prerequisite evidence: `CandidatePreflight`/candidate integrity PASS;
+`RetainedMigrationPreflight` FAILED exit `1` (`ModuleNotFoundError: No module
+named 'eaag_domain'` in `fp005_capacity_support.py` via
+`fp005_retained_migration.py`); `fp005_008` not reached. Pre-R01 snapshot:
+`docs/fp005-s06-h04-r01-starting-candidate.json` (SHA256 `57c1092a...`).
+Centralized inert bootstrap `scripts/fp005_bootstrap.py`, hardened PowerShell
+orchestrator (explicit `.venv-fp005/Scripts/python.exe`, interpreter/root
+checks, env sanitization, native exit preservation, sanitized diagnostics),
+non-operational preflight `scripts/fp005_h04_bootstrap_preflight.py`
+(candidate-bound evidence; internal resolution failure vs external dependency
+classified separately) and tests `tests/fp005/test_fp005_h04_bootstrap.py` are
+source-prepared, not executed. `FULL_SECURITY_A_C_REQUIRED` remains mandatory;
+no resume skip, no product/migration/privilege/RLS/Audit change, no
+`fp005_009`. Gate A BLOCKED, Production DISABLED, S07/S08/FP006 NOT_STARTED.
+Details: `fp-005-s06-h04-r01-bootstrap-hardening.md`.
+
+## fp005_008 source prepared - H04 pending Owner validation
+
+S06-AD-058 through S06-AD-065 registered. Option D scalable platform Audit
+(`fp005_008_platform_audit_capacity`), bounded history/incremental verification,
+authoritative chain state, verified FP005/FP004 target adapters, independent
+final FP005/FP004 harnesses, isolated capacity phases and H04 acceptance matrix
+are source-prepared, not executed. H04 product/migration delta requires full
+`FULL_SECURITY_A_C_REQUIRED`; historical evidence is not relabeled. Retained lab
+must not be advanced/reset except explicit Owner token; capacity/exhaustion and
+cleanup are separate explicit phases on isolated targets. Organization 1024
+backlog semantics: maximum 1024 undelivered accepted, 1025th rejected `53000`
+(H03 1023-boundary test expectation corrected). Platform outbox has no new
+claim/ack/recovery lifecycle; storage growth/archival deferred S06-AD-063.
+Unresolved: all operational validation gates, retained migration evidence,
+independent final FP005 clean-install/tests, FP004 19-test preservation,
+historical/post capacity and organization validation, and final Owner
+acceptance. Gate A BLOCKED, Production DISABLED, S07/S08/FP006 NOT_STARTED.
+Docs: `fp-005-s06-aud-cap-matrix.md`, `fp-005-s06-migration-adapter-equivalence.md`,
+`fp-005-s06-independent-final-lab-plan.md`, H04 orchestration script
+`scripts/fp005_h04_owner_validation.ps1`.
+
+## fp005_007 applied - H03 source prepared pending Owner validation and architecture decision
+
+S06-AD-053 through S06-AD-057 registered. Owner-controlled resume stage,
+independent FP005 final-lab profile/harness, CAP-19 isolated test/harness,
+FP004 preservation plan, platform capacity architecture report and phased
+PowerShell orchestration are source-prepared, not executed. Two explicit Owner
+decisions remain: (1) historical FP005 migration wrappers pin retained
+endpoint/database/provisioner/marker while unique final target identity and
+`fp005_007` hash preservation conflict; additive target-profile migration
+adapter or non-unique profile exception must be authorized; (2) protected FP004
+tests/wrappers pin historical port/database/marker and require authorization for
+a separate target adapter/decision before running all 19 tests. Platform audit
+capacity architecture requires approval before any future forward migration.
+Historical Owner evidence remains immutable and unexecuted tests are not PASS.
+Gate A BLOCKED, Production DISABLED, S07/S08/FP006 NOT_STARTED.
+
+## fp005_007 applied - Foundation harness repair and final lab package pending Owner
+
+Owner-reported candidate `5a10fc9f...`: SECURITY focused 20 PASS, full lab
+42/42 PASS; Stage A focused source 137 PASS, PG capability 22 PASS, full lab 42
+PASS; Stage C offline 950 PASS / 19 SKIP / 2 warnings, actual PG lab 42 PASS,
+Ruff PASS, architecture 132 modules/0 violations, Foundation exit 2 due external
+`--output` path; later gates unexecuted. Source now uses unique repository-local
+temp Foundation output with boundary checks, evidence copy, cleanup and source
+integrity before/after; proposed resume planner/contract and independent
+clean-install/CAP-19/FP004-Final plan are prepared but not executed/approved.
+Raw Owner evidence:
+`docs/fp005-s06-final-validation-owner-evidence.json`; plan:
+`docs/13-development/fp-005-s06-independent-final-lab-plan.md`; resume contract:
+`docs/13-development/fp-005-s06-evidence-bound-resume-contract.md`. No migration,
+privilege, lab reset or acceptance occurred.
+
+## fp005_007 applied - Stage C quality-gate lint repair pending Owner
+
+Owner-reported candidate `cb6423d0...`, cluster `7720300443366457382`, ledger
+`fp005_007`: Stage C offline regression `950 passed / 19 skipped / 2 warnings`;
+actual PostgreSQL Engineering Lab `42 passed`; canonical Audit/Outbox baselines
+preserved exactly (`507/507`); manifest absent before/after; Ruff reported 3
+errors and Stage C stopped before subsequent validators. Source repairs:
+import-section ordering only in `fp005_management_composition.py` and
+`fp005_management_runtime.py` (I001), and exact `InvariantViolation` assertion
+with no-operation/no-invalidate/close assertions in
+`tests/fp005/test_s06_management_runtime.py` (B017). No runtime, privilege,
+migration, RLS/trigger/Audit or skip changes. Raw Owner evidence copy:
+`docs/fp005-s06-stage-c-quality-gate-owner-evidence.json`. Use the existing
+SECURITY → A → C workflow in the
+[management execution handoff](fp-005-s06-management-execution-handoff.md).
+
+## fp005_007 applied - LAB-05 outbox privilege-boundary repair pending Owner
+
+Owner-reported candidate `d7e77e8d...`, cluster `7720300443366457382`, ledger
+`fp005_007`: security preflight PASS; focused security `19 passed / 1 failed`
+(LAB-05 direct `SELECT audit.outbox` as `eaag_s03_identity` correctly rejected
+with SQLSTATE `42501`); LAB-11 and all three R02 branches PASS; manifest absent
+before/after; Audit/outbox baseline preserved (303/303); full lab, Stage A and
+Stage C not executed. Source moves direct outbox access to explicit
+savepoint-scoped negative assertions, preserves Events denial and all positive
+Identity definer/field/chain/rollback checks, and maps outbox coverage to the
+authorized `audit.fp004_platform_history()` fail-closed outbox-integrity
+validation. No privilege/migration change; use the same SECURITY → A → C
+workflow in the
+[management execution handoff](fp-005-s06-management-execution-handoff.md).
+Raw Owner evidence copy:
+`docs/fp005-s06-lab05-privilege-boundary-owner-evidence.json`.
+
+## fp005_007 applied - retained-lab security/full-suite compatibility pending Owner
+
+Owner-reported candidate `61f499528f7e0c4a69c3f6d303b8cb67c90240a7afb0f56aa2fe8e5b334db39c`,
+cluster `7720300443366457382`, ledger `fp005_007`: catalog and transactional
+manifest recovery PASS (32 approvals, 32 intents, 14 organizations, 2
+principals; rows absent, manifest removed); CAP repeatability 22/22 PASS with no
+teardown errors/manifests; Stage A focused source 137 PASS, focused PostgreSQL
+capability 22 PASS; full Engineering Lab 36 PASS / 5 FAIL; Stage C
+NOT_EXECUTED. Failures are retained-lab test assumptions only: LAB-05 expected
+empty platform Audit history (303 existing records), LAB-11 expected empty
+membership tables (28 existing rows), and R02 built genesis-head/fixed-ID events
+against existing canonical history (stale head SQLSTATE 40001). Source repairs
+make LAB-05/LAB-11/R02 baseline-relative and rollback-only, retain invalid
+predicate coverage, add explicit stale/incorrect-head rejection, and add the
+SECURITY Owner stage for candidate/lab/catalog verification, focused security,
+two independent full-lab runs, manifest absence and Audit/outbox preservation.
+No migration change/fp005_008; see the
+[management execution handoff](fp-005-s06-management-execution-handoff.md).
+Raw Owner evidence copy: `docs/fp005-s06-retained-lab-owner-evidence.json`.
+
+## fp005_007 applied - final fixture cleanup and constraint preflight pending Owner
+
+Owner-reported CAP run 1 at candidate `43550137...`, cluster
+`7720300443366457382`, ledger `fp005_007`: 20 passed, 0 test-body failures,
+15 teardown errors from unqualified `SET CONSTRAINTS` names; manifest present
+after. Source now runs schema-qualified pg_constraint preflight before cleanup,
+uses `governance.fp005_approval_intent_fk` / `governance.fp005_intent_approval_fk`,
+and recovers/persists exact verified manifests transactionally. No migration
+change; use PREFLIGHT then CAP repeatability then Stage A/C from the
+[management execution handoff](fp-005-s06-management-execution-handoff.md).
+
+## fp005_007 applied - AD-048 live validation remediation pending Owner
+
+Owner-reported candidate `9af559e4...` at cluster `7720300443366457382`, ledger
+`fp005_007`: focused source 116 PASS; PostgreSQL capability 18 PASS / 2 FAIL /
+14 teardown errors; Stage A failed; Stage C skipped. Source-only remediation:
+manifest-backed exact fixture cleanup (no prefix ownership deletion),
+catalog-OID privilege probes with operator denied SQLSTATE assertion, and
+CAP-11b independent-workspace-authority fixture correction. No forward migration
+is required; applied `fp005_007` SQL/wrapper unchanged. Use the two-step CAP
+repeatability then Stage A/C workflow in the
+[management execution handoff](fp-005-s06-management-execution-handoff.md).
+
+## fp005_007 applied - AD-048 source test repair pending Owner
+
+Owner-reported fp005_007 migration PASS (ledger fp005_007, focused source
+89 PASS / 1 FAIL, CAP and Stage C NOT_RUN). Source-only AD-048 grant validator
+repair and negative controls are prepared; SQL/wrapper unchanged; resume Owner
+workflow from ledger fp005_007 without reapplying migration. See
+[management execution handoff](fp-005-s06-management-execution-handoff.md).
+
+## fp005_007 Capability Integration Repair - source ready
+
+Owner-reported fp005_006 migration PASS (ledger fp005_006, 22 live PASS / 7 FAIL,
+Stage A failed, Stage C not executed). Forward `fp005_007_management_execution`
+source and CAP-01..20 tests are prepared; Owner Stage A/C execution pending.
+See [management execution handoff](fp-005-s06-management-execution-handoff.md).
+No live execution by agent; Gate A BLOCKED, Production DISABLED, S07/S08/FP006 NOT_STARTED.
+
+## fp005_004 / fp005_005 unpublished candidate repairs - Owner execution pending
+
+The Owner authorized candidate-only creation-time syntax repairs. Two are now
+prepared with preserved original bytes/hashes and exact diffs:
+
+- `docs/migration-repairs/fp005_004/`: workspace_id alias (42703).
+- `docs/migration-repairs/fp005_005/`: CASE parenthesization (42601, H02-R02).
+
+SQL bodies and wrapper hash guards are updated; migration graph unchanged.
+[Current Owner Stage A/C handoff](fp-005-candidate-migration-repair-handoff.md).
+The agent did not execute Docker/SQL/migrations/tests/validators under the new
+responsibility boundary. Prior 42703/42601 reports remain immutable history.
+Sanitized migration diagnostics (`scripts/fp005_migration_diagnostics.py`) and
+explicit Stage C prerequisite handling were added; they are source-only.
+
+## ENG-GOV-001 / ENG-LAB-001 actual integration checkpoint
+
+The Owner resolved H02 profile/approval authority and delegated bounded internal
+implementation evolution; [governance policy](engineering-governance-evolution.md).
+A new owned PostgreSQL17.7 lab now executes real migrations/security tests.
+Actual fp005_004 creation fails SQLSTATE42703 in context_candidates ORDER BY;
+fp005_003 remains committed after rollback. [Exact evidence/repair boundary](postgresql-development-integration-lab.md).
+This is an immutable historical-migration repair decision, not a repeat request
+for profile/approval or fp005_006 authorization. No production/formal phase acceptance.
+
+## FP005 S06-H02 Option D feasibility
+
+S06-AD-026–038 now approves dedicated coordinated management SERIALIZABLE execution
+while ordinary Identity remains unchanged. The old isolation direction is not
+re-requested. [H02 contract](fp-005-s06-h02-coordinated-management-execution.md)
+records a remaining dedicated login/profile authority and independently verifiable
+approval-binding prerequisite: existing FP005 coordination is NOLOGIN and the
+operator port is process-local bool-only. No role, credential issuer, approval
+ledger or permissive capability proof is invented. Feasibility is blocked pending
+the narrowly specified additional decisions; source/static is not SQL execution.
+
+## FP005 S06 capability envelope — coordinated-writer contract conflict
+
+The Owner accepted interoperability and authorized fp005_006, verifier and exact
+graph updates; those permissions are not being re-requested. Before SQL,
+[capability contract preflight](fp-005-s06-capability-preflight.md) identified
+the retained coordinated-writer guard rejecting the fixed Identity login for
+real subjects, while its coordination path requires SERIALIZABLE rather than
+the accepted READ COMMITTED profile. A bounded security-contract resolution is
+required; no guard bypass, new migration, privilege or activation was implemented.
+
+## FP005 S06 interoperability correction / capability migration authorization
+
+S06-AD-001–010 authorizes the bounded Identity reader correction. A shared
+canonical reader and actual-writer offline regressions now address the original
+interoperability defect. [Resumption review](fp-005-s06-resumption-review.md)
+records the new source-discovered capability migration authorization boundary:
+no definition for the required management capability, private INVOKER primitives,
+and explicit preservation of current migration heads under Owner §15.
+No new migration candidate, graph change or operational activation occurred.
+Historical discovery below remains evidence of the original failure.
+
+## FP005 S06 protected Identity/Audit integration stop
+
+S05/H01 now have explicit bounded Owner engineering acceptance. S06 discovery
+reproduced a source interoperability defect: the protected Identity platform
+history reader rejects valid accepted management events with resource references.
+[Exact source references, reproduction and bounded authorization required](fp-005-s06-discovery.md).
+The protected source is unchanged; no operational activation or global VAL closure.
+
+## FP005 S05 offline validation remains incomplete
+
+H01 follow-up: Owner authorized exact protected-test reconciliation and final
+source review, recorded in [H01 review](fp-005-s05-h01-review.md).
+The following six-failure checkpoint is historical; H01 execution evidence is
+separate and does not erase it. No global VAL closure is authorized.
+
+Both architectural blockers are Owner-resolved in the
+[S05 decision register](fp-005-s05-audit-decisions.md). The expanded offline
+run has six unresolved failures: historical fixed migration-head assertion
+and five `-I` subprocess import-environment failures. Protected tests are not
+modified or skipped. [Exact evidence, minimum resolution and S08 gaps](fp-005-s05-canonical-audit.md).
+No global VAL closure, S05 acceptance or runtime activation is claimed.
+
+## FP005 resumed implementation — unresolved, no global VAL closure
+
+- SQL capability/migration/target-verifier/composition source is incomplete,
+  separately from the missing new-target protected execution authority.
+  Do not classify this as implemented-pending-protected-validation.
+- Complete authoritative A01–A55 wording is registered in
+  `fp-005-acceptance-criteria.md` and verified by
+  `tests/fp005/test_acceptance_register.py`. Requirements remain separate from
+  execution evidence; PostgreSQL/capability/runtime and protected validation
+  still block acceptance.
+- Name and typed organization/workspace settings editing exists in Memory/HTTP/
+  frontend with revision and Policy compatibility checks; SQL persistence and
+  the remaining SQL capability/runtime work below remain incomplete.
+- Memory canonical 4096 capacity boundary is tested, but SQL platform consumption,
+  validation budget, actual restarts and durability remain unexecuted.
+- See [resumed evidence and limitations](fp-005-resumed-engineering.md).
+
 ## FP004 accepted controlled limitations
 
 Formal [Owner acceptance](fp-004-owner-engineering-acceptance.md) retains the

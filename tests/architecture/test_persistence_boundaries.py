@@ -30,11 +30,14 @@ class PersistenceBoundaries(unittest.TestCase):
             self.assertTrue(CHECKER.violations("eaag_persistence.repositories", {target}))
 
     def test_new_composition_import_does_not_connect_or_migrate(self):
+        bootstrap = str(ROOT / "tests/architecture/isolated_workspace.py")
         code = (
+            f"import runpy; workspace=runpy.run_path({bootstrap!r}); "
+            "workspace['bootstrap'](); "
             "from unittest.mock import patch; import socket; "
             "guard=patch.object(socket,'socket',side_effect=AssertionError('network on import')); "
             "guard.start(); import eaag_control_plane.postgresql_test; import sys; "
-            "assert 'alembic.context' not in sys.modules"
+            "assert 'alembic.context' not in sys.modules; workspace['verify_origins']()"
         )
         result = subprocess.run(
             [sys.executable, "-I", "-c", code],

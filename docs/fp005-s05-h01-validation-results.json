@@ -1,0 +1,1013 @@
+{
+  "status": "FP005-S05-H01_OFFLINE_VALIDATED",
+  "s05Status": "FP005-S05_OFFLINE_VALIDATED",
+  "ownerAcceptance": false,
+  "startingCandidateSha256": "7069a0aaf4e3b0a3226b29c4cb5fdaa9ce6a087479e71d8d3b5632ce7ce4cf7f",
+  "startingSnapshot": "docs/fp005-s05-h01-starting-candidate.json",
+  "versions": {
+    "pytest": "8.4.2",
+    "ruff": "0.12.0",
+    "SQLAlchemy": "2.0.41",
+    "psycopg": "3.2.9",
+    "psycopg-binary": "3.2.9",
+    "alembic": "1.16.2"
+  },
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "runs": [
+    {
+      "label": "tests/audit/test_audit_lease_hardening.py::AuditLeaseOfflineContracts::test_incremental_graph_single_head_and_exact_predecessor",
+      "command": [
+        "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "tests/audit/test_audit_lease_hardening.py::AuditLeaseOfflineContracts::test_incremental_graph_single_head_and_exact_predecessor",
+        "-q"
+      ],
+      "cwd": "E:\\Enterprise AI Gateway",
+      "exitCode": 0,
+      "stdout": ".                                                                        [100%]\n1 passed in 0.79s\n",
+      "stderr": ""
+    },
+    {
+      "label": "tests/architecture/test_access_boundaries.py::AccessBoundaries::test_import_has_no_network_or_migrations",
+      "command": [
+        "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "tests/architecture/test_access_boundaries.py::AccessBoundaries::test_import_has_no_network_or_migrations",
+        "-q"
+      ],
+      "cwd": "E:\\Enterprise AI Gateway",
+      "exitCode": 0,
+      "stdout": ".                                                                        [100%]\n1 passed in 1.02s\n",
+      "stderr": ""
+    },
+    {
+      "label": "tests/architecture/test_coordination_boundaries.py::CoordinationBoundaries::test_import_starts_no_services_or_migrations",
+      "command": [
+        "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "tests/architecture/test_coordination_boundaries.py::CoordinationBoundaries::test_import_starts_no_services_or_migrations",
+        "-q"
+      ],
+      "cwd": "E:\\Enterprise AI Gateway",
+      "exitCode": 0,
+      "stdout": ".                                                                        [100%]\n1 passed in 1.76s\n",
+      "stderr": ""
+    },
+    {
+      "label": "tests/architecture/test_identity_boundaries.py::IdentityBoundaries::test_identity_imports_start_no_network_or_migration",
+      "command": [
+        "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "tests/architecture/test_identity_boundaries.py::IdentityBoundaries::test_identity_imports_start_no_network_or_migration",
+        "-q"
+      ],
+      "cwd": "E:\\Enterprise AI Gateway",
+      "exitCode": 0,
+      "stdout": ".                                                                        [100%]\n1 passed in 1.07s\n",
+      "stderr": ""
+    },
+    {
+      "label": "tests/architecture/test_persistence_boundaries.py::PersistenceBoundaries::test_new_composition_import_does_not_connect_or_migrate",
+      "command": [
+        "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "tests/architecture/test_persistence_boundaries.py::PersistenceBoundaries::test_new_composition_import_does_not_connect_or_migrate",
+        "-q"
+      ],
+      "cwd": "E:\\Enterprise AI Gateway",
+      "exitCode": 0,
+      "stdout": ".                                                                        [100%]\n1 passed in 0.71s\n",
+      "stderr": ""
+    },
+    {
+      "label": "tests/architecture/test_slice_boundaries.py::ImportBoundaryTests::test_all_implemented_modules_import_without_network_initialization",
+      "command": [
+        "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "tests/architecture/test_slice_boundaries.py::ImportBoundaryTests::test_all_implemented_modules_import_without_network_initialization",
+        "-q"
+      ],
+      "cwd": "E:\\Enterprise AI Gateway",
+      "exitCode": 0,
+      "stdout": ".                                                                        [100%]\n1 passed in 0.96s\n",
+      "stderr": ""
+    },
+    {
+      "label": "six-combined",
+      "command": [
+        "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "tests/audit/test_audit_lease_hardening.py::AuditLeaseOfflineContracts::test_incremental_graph_single_head_and_exact_predecessor",
+        "tests/architecture/test_access_boundaries.py::AccessBoundaries::test_import_has_no_network_or_migrations",
+        "tests/architecture/test_coordination_boundaries.py::CoordinationBoundaries::test_import_starts_no_services_or_migrations",
+        "tests/architecture/test_identity_boundaries.py::IdentityBoundaries::test_identity_imports_start_no_network_or_migration",
+        "tests/architecture/test_persistence_boundaries.py::PersistenceBoundaries::test_new_composition_import_does_not_connect_or_migrate",
+        "tests/architecture/test_slice_boundaries.py::ImportBoundaryTests::test_all_implemented_modules_import_without_network_initialization",
+        "-q"
+      ],
+      "cwd": "E:\\Enterprise AI Gateway",
+      "exitCode": 0,
+      "stdout": "......                                                                   [100%]\n6 passed in 5.62s\n",
+      "stderr": ""
+    },
+    {
+      "label": "s05-targeted",
+      "command": [
+        "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "tests/fp005/test_s05_audit_operation.py",
+        "tests/fp005/test_s05_audit_persistence.py",
+        "tests/fp005/test_s05_h01_bootstrap.py",
+        "-q"
+      ],
+      "cwd": "E:\\Enterprise AI Gateway",
+      "exitCode": 0,
+      "stdout": "................................................................         [100%]\n64 passed in 2.16s\n",
+      "stderr": ""
+    },
+    {
+      "label": "full-combined",
+      "command": [
+        "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "tests/fp005",
+        "tests/parity/test_organization_workspace_contracts.py",
+        "tests/context/test_context_resolution.py",
+        "tests/context/test_context_migration.py",
+        "tests/context/test_scope_aware_continuity.py",
+        "tests/policy",
+        "tests/fp004",
+        "tests/audit",
+        "tests/architecture",
+        "-q"
+      ],
+      "cwd": "E:\\Enterprise AI Gateway",
+      "exitCode": 0,
+      "stdout": "........................................................................ [  8%]\n........................................................................ [ 17%]\n........................................................................ [ 26%]\n........................................................................ [ 35%]\n........................................................................ [ 43%]\n........................................................................ [ 52%]\n.....................................................sssssssssssssssssss [ 61%]\n........................................................................ [ 70%]\n........................................................................ [ 78%]\n........................................................................ [ 87%]\n........................................................................ [ 96%]\n..............................                                           [100%]\n============================== warnings summary ===============================\npackages\\persistence\\src\\eaag_persistence\\configuration.py:28\n  E:\\Enterprise AI Gateway\\packages\\persistence\\src\\eaag_persistence\\configuration.py:28: PytestCollectionWarning: cannot collect test class 'TestDatabase' because it has a __init__ constructor (from: tests/audit/test_audit_capabilities.py)\n    @dataclass(frozen=True)\n\npackages\\persistence\\src\\eaag_persistence\\configuration.py:28\n  E:\\Enterprise AI Gateway\\packages\\persistence\\src\\eaag_persistence\\configuration.py:28: PytestCollectionWarning: cannot collect test class 'TestDatabase' because it has a __init__ constructor (from: tests/architecture/test_coordination_boundaries.py)\n    @dataclass(frozen=True)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n803 passed, 19 skipped, 2 warnings in 28.03s\n",
+      "stderr": ""
+    },
+    {
+      "label": "ruff-all-candidate-python",
+      "command": [
+        "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "ruff",
+        "check",
+        "apps/control-plane/src/eaag_control_plane/identity_runtime.py",
+        "apps/control-plane/src/eaag_control_plane/organization_runtime.py",
+        "infrastructure/database/migrations/versions/fp005_000_platform_baseline.py",
+        "infrastructure/database/migrations/versions/fp005_001_workspace_lifecycle.py",
+        "infrastructure/database/migrations/versions/fp005_002_resource_primitives.py",
+        "infrastructure/database/migrations/versions/fp005_003_initial_administration.py",
+        "infrastructure/database/migrations/versions/fp005_004_management_context.py",
+        "infrastructure/database/migrations/versions/fp005_005_management_audit.py",
+        "packages/application/src/eaag_application/audit/operation_ports.py",
+        "packages/application/src/eaag_application/context/management_context.py",
+        "packages/application/src/eaag_application/context/service.py",
+        "packages/application/src/eaag_application/coordination/audit_operation.py",
+        "packages/application/src/eaag_application/coordination/initial_administration.py",
+        "packages/application/src/eaag_application/coordination/initial_administration_staging.py",
+        "packages/application/src/eaag_application/coordination/organization_management.py",
+        "packages/application/src/eaag_application/identity/service.py",
+        "packages/application/src/eaag_application/organizations/creation.py",
+        "packages/application/src/eaag_application/policy/ports.py",
+        "packages/application/src/eaag_application/testing/audit.py",
+        "packages/domain/src/eaag_domain/governance/__init__.py",
+        "packages/domain/src/eaag_domain/organizations/events.py",
+        "packages/domain/src/eaag_domain/organizations/model.py",
+        "packages/identity-adapters/src/eaag_identity_adapters/controlled.py",
+        "packages/persistence/src/eaag_persistence/fp005_audit.py",
+        "packages/persistence/src/eaag_persistence/fp005_audit_roots.py",
+        "packages/persistence/src/eaag_persistence/fp005_initial_administration.py",
+        "packages/persistence/src/eaag_persistence/fp005_initial_audit.py",
+        "packages/persistence/src/eaag_persistence/fp005_management_context.py",
+        "packages/persistence/src/eaag_persistence/fp005_resources.py",
+        "packages/persistence/src/eaag_persistence/fp005_target.py",
+        "packages/persistence/src/eaag_persistence/fp005_unit_of_work.py",
+        "packages/persistence/src/eaag_persistence/memory_management.py",
+        "packages/persistence/src/eaag_persistence/operational_diagnostics.py",
+        "packages/policy-engine/src/eaag_policy_engine/management.py",
+        "packages/policy-engine/src/eaag_policy_engine/reference.py",
+        "scripts/check_import_boundaries.py",
+        "scripts/fp005_postgresql.py",
+        "scripts/fp005_s05_h01_validation.py",
+        "scripts/fp005_s05_inventory.py",
+        "tests/architecture/isolated_workspace.py",
+        "tests/architecture/test_access_boundaries.py",
+        "tests/architecture/test_coordination_boundaries.py",
+        "tests/architecture/test_identity_boundaries.py",
+        "tests/architecture/test_persistence_boundaries.py",
+        "tests/architecture/test_slice_boundaries.py",
+        "tests/audit/test_audit_lease_hardening.py",
+        "tests/fp005/test_acceptance_register.py",
+        "tests/fp005/test_atomic_creation.py",
+        "tests/fp005/test_http_management.py",
+        "tests/fp005/test_initial_administration_sql.py",
+        "tests/fp005/test_lifecycle.py",
+        "tests/fp005/test_management_context_sql.py",
+        "tests/fp005/test_memory_integration.py",
+        "tests/fp005/test_migration_source.py",
+        "tests/fp005/test_owner_harness.py",
+        "tests/fp005/test_provisioning.py",
+        "tests/fp005/test_resource_primitives.py",
+        "tests/fp005/test_resource_unit_of_work.py",
+        "tests/fp005/test_s05_audit_operation.py",
+        "tests/fp005/test_s05_audit_persistence.py",
+        "tests/fp005/test_s05_h01_bootstrap.py",
+        "tests/fp005/test_wire_management.py"
+      ],
+      "cwd": "E:\\Enterprise AI Gateway",
+      "exitCode": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "label": "import-boundaries",
+      "command": [
+        "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+        "-B",
+        "scripts/check_import_boundaries.py"
+      ],
+      "cwd": "E:\\Enterprise AI Gateway",
+      "exitCode": 0,
+      "stdout": "{\n  \"modules\": 127,\n  \"violations\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "foundation",
+      "command": [
+        "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+        "-B",
+        "scripts/validate_foundation.py",
+        "--require-jsonschema",
+        "--require-openapi",
+        "--output",
+        "docs/fp005-s05-h01-foundation-results.json"
+      ],
+      "cwd": "E:\\Enterprise AI Gateway",
+      "exitCode": 0,
+      "stdout": "{\n  \"scope\": \"engineering foundation only; no production behavior tested\",\n  \"command\": \"python scripts/validate_foundation.py --require-jsonschema --require-openapi\",\n  \"passed\": true,\n  \"counts\": {\n    \"relativeMarkdownLinks\": 3576,\n    \"markdownFiles\": 553,\n    \"adrs\": 60,\n    \"requirementAndAcceptanceDefinitions\": 295,\n    \"requiredDocumentationPages\": 203,\n    \"schemas\": 26,\n    \"mappedExamples\": 114,\n    \"positiveExamplesValidated\": 91,\n    \"negativeStructuralMutationsRejected\": 619,\n    \"inventoriedContracts\": 60,\n    \"jsonFilesParsed\": 3393,\n    \"yamlFiles\": 7,\n    \"openapiOperations\": 55,\n    \"openapiExamplesValidated\": 362,\n    \"validationIssuesCovered\": 19,\n    \"priorityAssertions\": 11,\n    \"phaseOneBacklogTasksValidated\": 18\n  },\n  \"validationDependencyVersions\": {\n    \"jsonschema\": \"4.26.0\",\n    \"referencing\": \"0.36.2\",\n    \"jsonschema-specifications\": \"2025.9.1\",\n    \"attrs\": \"26.1.0\",\n    \"rpds-py\": \"2026.9.1\",\n    \"typing-extensions\": \"4.16.0\",\n    \"PyYAML\": \"6.0.3\",\n    \"openapi-spec-validator\": \"0.7.2\"\n  },\n  \"validationEnvironment\": {\n    \"python\": \"3.12.10\",\n    \"platform\": \"win32\",\n    \"machine\": \"AMD64\",\n    \"dependencyScope\": \"isolated development-only venv; not production stack\"\n  },\n  \"errors\": [],\n  \"warnings\": [],\n  \"notValidated\": [\n    \"production functionality/security\",\n    \"technology licensing\",\n    \"dependency compatibility\",\n    \"MCP/BI/SQL integration\",\n    \"deployment/air-gap/recovery\",\n    \"performance/SLO\",\n    \"Mermaid rendering\",\n    \"semantic authorization/referential integrity by JSON Schema\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "pip-check",
+      "command": [
+        "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "cwd": "E:\\Enterprise AI Gateway",
+      "exitCode": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": ""
+    }
+  ],
+  "uniqueCombinedCounts": {
+    "PASS": 803,
+    "FAIL": 0,
+    "SKIP": 19,
+    "BLOCKED": 0
+  },
+  "countDelta": "811 historical + 11 H01 regression/negative tests = 822; targeted included",
+  "independentReproductionBeforeEdits": {
+    "individual": "Six runs, each 1 FAIL / exit 1",
+    "combined": "6 FAIL / exit 1",
+    "auditOutput": "['fp004_002','fp005_005'] != ['s072_001']",
+    "architectureOutput": "Four eaag_control_plane and one eaag_domain ModuleNotFoundError",
+    "baselineRelationship": "Verified source/snapshot inference, not historical checkout execution"
+  },
+  "review": "docs/13-development/fp-005-s05-h01-review.md",
+  "previousExecutions": [
+    {
+      "status": "FP005-S05-H01_INCOMPLETE",
+      "runs": [
+        {
+          "label": "tests/audit/test_audit_lease_hardening.py::AuditLeaseOfflineContracts::test_incremental_graph_single_head_and_exact_predecessor",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "tests/audit/test_audit_lease_hardening.py::AuditLeaseOfflineContracts::test_incremental_graph_single_head_and_exact_predecessor",
+            "-q"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 0,
+          "stdout": ".                                                                        [100%]\n1 passed in 0.95s\n",
+          "stderr": ""
+        },
+        {
+          "label": "tests/architecture/test_access_boundaries.py::AccessBoundaries::test_import_has_no_network_or_migrations",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "tests/architecture/test_access_boundaries.py::AccessBoundaries::test_import_has_no_network_or_migrations",
+            "-q"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 0,
+          "stdout": ".                                                                        [100%]\n1 passed in 1.08s\n",
+          "stderr": ""
+        },
+        {
+          "label": "tests/architecture/test_coordination_boundaries.py::CoordinationBoundaries::test_import_starts_no_services_or_migrations",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "tests/architecture/test_coordination_boundaries.py::CoordinationBoundaries::test_import_starts_no_services_or_migrations",
+            "-q"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 0,
+          "stdout": ".                                                                        [100%]\n1 passed in 1.64s\n",
+          "stderr": ""
+        },
+        {
+          "label": "tests/architecture/test_identity_boundaries.py::IdentityBoundaries::test_identity_imports_start_no_network_or_migration",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "tests/architecture/test_identity_boundaries.py::IdentityBoundaries::test_identity_imports_start_no_network_or_migration",
+            "-q"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 0,
+          "stdout": ".                                                                        [100%]\n1 passed in 0.88s\n",
+          "stderr": ""
+        },
+        {
+          "label": "tests/architecture/test_persistence_boundaries.py::PersistenceBoundaries::test_new_composition_import_does_not_connect_or_migrate",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "tests/architecture/test_persistence_boundaries.py::PersistenceBoundaries::test_new_composition_import_does_not_connect_or_migrate",
+            "-q"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 0,
+          "stdout": ".                                                                        [100%]\n1 passed in 0.75s\n",
+          "stderr": ""
+        },
+        {
+          "label": "tests/architecture/test_slice_boundaries.py::ImportBoundaryTests::test_all_implemented_modules_import_without_network_initialization",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "tests/architecture/test_slice_boundaries.py::ImportBoundaryTests::test_all_implemented_modules_import_without_network_initialization",
+            "-q"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 0,
+          "stdout": ".                                                                        [100%]\n1 passed in 0.93s\n",
+          "stderr": ""
+        },
+        {
+          "label": "six-combined",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "tests/audit/test_audit_lease_hardening.py::AuditLeaseOfflineContracts::test_incremental_graph_single_head_and_exact_predecessor",
+            "tests/architecture/test_access_boundaries.py::AccessBoundaries::test_import_has_no_network_or_migrations",
+            "tests/architecture/test_coordination_boundaries.py::CoordinationBoundaries::test_import_starts_no_services_or_migrations",
+            "tests/architecture/test_identity_boundaries.py::IdentityBoundaries::test_identity_imports_start_no_network_or_migration",
+            "tests/architecture/test_persistence_boundaries.py::PersistenceBoundaries::test_new_composition_import_does_not_connect_or_migrate",
+            "tests/architecture/test_slice_boundaries.py::ImportBoundaryTests::test_all_implemented_modules_import_without_network_initialization",
+            "-q"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 0,
+          "stdout": "......                                                                   [100%]\n6 passed in 4.67s\n",
+          "stderr": ""
+        },
+        {
+          "label": "s05-targeted",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "tests/fp005/test_s05_audit_operation.py",
+            "tests/fp005/test_s05_audit_persistence.py",
+            "tests/fp005/test_s05_h01_bootstrap.py",
+            "-q"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 0,
+          "stdout": "................................................................         [100%]\n64 passed in 2.09s\n",
+          "stderr": ""
+        },
+        {
+          "label": "full-combined",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "tests/fp005",
+            "tests/parity/test_organization_workspace_contracts.py",
+            "tests/context/test_context_resolution.py",
+            "tests/context/test_context_migration.py",
+            "tests/context/test_scope_aware_continuity.py",
+            "tests/policy",
+            "tests/fp004",
+            "tests/audit",
+            "tests/architecture",
+            "-q"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 0,
+          "stdout": "........................................................................ [  8%]\n........................................................................ [ 17%]\n........................................................................ [ 26%]\n........................................................................ [ 35%]\n........................................................................ [ 43%]\n........................................................................ [ 52%]\n.....................................................sssssssssssssssssss [ 61%]\n........................................................................ [ 70%]\n........................................................................ [ 78%]\n........................................................................ [ 87%]\n........................................................................ [ 96%]\n..............................                                           [100%]\n============================== warnings summary ===============================\npackages\\persistence\\src\\eaag_persistence\\configuration.py:28\n  E:\\Enterprise AI Gateway\\packages\\persistence\\src\\eaag_persistence\\configuration.py:28: PytestCollectionWarning: cannot collect test class 'TestDatabase' because it has a __init__ constructor (from: tests/audit/test_audit_capabilities.py)\n    @dataclass(frozen=True)\n\npackages\\persistence\\src\\eaag_persistence\\configuration.py:28\n  E:\\Enterprise AI Gateway\\packages\\persistence\\src\\eaag_persistence\\configuration.py:28: PytestCollectionWarning: cannot collect test class 'TestDatabase' because it has a __init__ constructor (from: tests/architecture/test_coordination_boundaries.py)\n    @dataclass(frozen=True)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n803 passed, 19 skipped, 2 warnings in 29.46s\n",
+          "stderr": ""
+        },
+        {
+          "label": "ruff-all-candidate-python",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "ruff",
+            "check",
+            "apps/control-plane/src/eaag_control_plane/identity_runtime.py",
+            "apps/control-plane/src/eaag_control_plane/organization_runtime.py",
+            "infrastructure/database/migrations/versions/fp005_000_platform_baseline.py",
+            "infrastructure/database/migrations/versions/fp005_001_workspace_lifecycle.py",
+            "infrastructure/database/migrations/versions/fp005_002_resource_primitives.py",
+            "infrastructure/database/migrations/versions/fp005_003_initial_administration.py",
+            "infrastructure/database/migrations/versions/fp005_004_management_context.py",
+            "infrastructure/database/migrations/versions/fp005_005_management_audit.py",
+            "packages/application/src/eaag_application/audit/operation_ports.py",
+            "packages/application/src/eaag_application/context/management_context.py",
+            "packages/application/src/eaag_application/context/service.py",
+            "packages/application/src/eaag_application/coordination/audit_operation.py",
+            "packages/application/src/eaag_application/coordination/initial_administration.py",
+            "packages/application/src/eaag_application/coordination/initial_administration_staging.py",
+            "packages/application/src/eaag_application/coordination/organization_management.py",
+            "packages/application/src/eaag_application/identity/service.py",
+            "packages/application/src/eaag_application/organizations/creation.py",
+            "packages/application/src/eaag_application/policy/ports.py",
+            "packages/application/src/eaag_application/testing/audit.py",
+            "packages/domain/src/eaag_domain/governance/__init__.py",
+            "packages/domain/src/eaag_domain/organizations/events.py",
+            "packages/domain/src/eaag_domain/organizations/model.py",
+            "packages/identity-adapters/src/eaag_identity_adapters/controlled.py",
+            "packages/persistence/src/eaag_persistence/fp005_audit.py",
+            "packages/persistence/src/eaag_persistence/fp005_audit_roots.py",
+            "packages/persistence/src/eaag_persistence/fp005_initial_administration.py",
+            "packages/persistence/src/eaag_persistence/fp005_initial_audit.py",
+            "packages/persistence/src/eaag_persistence/fp005_management_context.py",
+            "packages/persistence/src/eaag_persistence/fp005_resources.py",
+            "packages/persistence/src/eaag_persistence/fp005_target.py",
+            "packages/persistence/src/eaag_persistence/fp005_unit_of_work.py",
+            "packages/persistence/src/eaag_persistence/memory_management.py",
+            "packages/persistence/src/eaag_persistence/operational_diagnostics.py",
+            "packages/policy-engine/src/eaag_policy_engine/management.py",
+            "packages/policy-engine/src/eaag_policy_engine/reference.py",
+            "scripts/check_import_boundaries.py",
+            "scripts/fp005_postgresql.py",
+            "scripts/fp005_s05_h01_validation.py",
+            "scripts/fp005_s05_inventory.py",
+            "tests/architecture/isolated_workspace.py",
+            "tests/architecture/test_access_boundaries.py",
+            "tests/architecture/test_coordination_boundaries.py",
+            "tests/architecture/test_identity_boundaries.py",
+            "tests/architecture/test_persistence_boundaries.py",
+            "tests/architecture/test_slice_boundaries.py",
+            "tests/audit/test_audit_lease_hardening.py",
+            "tests/fp005/test_acceptance_register.py",
+            "tests/fp005/test_atomic_creation.py",
+            "tests/fp005/test_http_management.py",
+            "tests/fp005/test_initial_administration_sql.py",
+            "tests/fp005/test_lifecycle.py",
+            "tests/fp005/test_management_context_sql.py",
+            "tests/fp005/test_memory_integration.py",
+            "tests/fp005/test_migration_source.py",
+            "tests/fp005/test_owner_harness.py",
+            "tests/fp005/test_provisioning.py",
+            "tests/fp005/test_resource_primitives.py",
+            "tests/fp005/test_resource_unit_of_work.py",
+            "tests/fp005/test_s05_audit_operation.py",
+            "tests/fp005/test_s05_audit_persistence.py",
+            "tests/fp005/test_s05_h01_bootstrap.py",
+            "tests/fp005/test_wire_management.py"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 1,
+          "stdout": "scripts\\fp005_s05_h01_validation.py:142:101: E501 Line too long (105 > 100)\n    |\n140 |             \"authorization\": \"Owner S05-H01 S05-AD-021/022/026/028\",\n141 |             \"rationale\": \"Exact approved graph assertions\" if path == TESTS[0]\n142 |             else \"Preserve -I and no-side-effect/forbidden-dependency assertions with validated origins\",\n    |                                                                                                     ^^^^^ E501\n143 |             \"finalSha256\": sha(path), \"finalClassification\": \"authorized modified direct binding\",\n144 |             \"evidence\": EVIDENCE,\n    |\n\nscripts\\fp005_s05_h01_validation.py:168:101: E501 Line too long (108 > 100)\n    |\n166 |             \"auditOutput\": \"['fp004_002','fp005_005'] != ['s072_001']\",\n167 |             \"architectureOutput\": \"Four eaag_control_plane and one eaag_domain ModuleNotFoundError\",\n168 |             \"baselineRelationship\": \"Verified source/snapshot inference, not historical checkout execution\",\n    |                                                                                                     ^^^^^^^^ E501\n169 |         },\n170 |         \"review\": \"docs/13-development/fp-005-s05-h01-review.md\",\n    |\n\nFound 2 errors.\n",
+          "stderr": ""
+        },
+        {
+          "label": "import-boundaries",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "scripts/check_import_boundaries.py"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 0,
+          "stdout": "{\n  \"modules\": 127,\n  \"violations\": []\n}\n",
+          "stderr": ""
+        },
+        {
+          "label": "foundation",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "scripts/validate_foundation.py",
+            "--require-jsonschema",
+            "--require-openapi",
+            "--output",
+            "docs/fp005-s05-h01-foundation-results.json"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 0,
+          "stdout": "{\n  \"scope\": \"engineering foundation only; no production behavior tested\",\n  \"command\": \"python scripts/validate_foundation.py --require-jsonschema --require-openapi\",\n  \"passed\": true,\n  \"counts\": {\n    \"relativeMarkdownLinks\": 3576,\n    \"markdownFiles\": 553,\n    \"adrs\": 60,\n    \"requirementAndAcceptanceDefinitions\": 295,\n    \"requiredDocumentationPages\": 203,\n    \"schemas\": 26,\n    \"mappedExamples\": 114,\n    \"positiveExamplesValidated\": 91,\n    \"negativeStructuralMutationsRejected\": 619,\n    \"inventoriedContracts\": 60,\n    \"jsonFilesParsed\": 3392,\n    \"yamlFiles\": 7,\n    \"openapiOperations\": 55,\n    \"openapiExamplesValidated\": 362,\n    \"validationIssuesCovered\": 19,\n    \"priorityAssertions\": 11,\n    \"phaseOneBacklogTasksValidated\": 18\n  },\n  \"validationDependencyVersions\": {\n    \"jsonschema\": \"4.26.0\",\n    \"referencing\": \"0.36.2\",\n    \"jsonschema-specifications\": \"2025.9.1\",\n    \"attrs\": \"26.1.0\",\n    \"rpds-py\": \"2026.9.1\",\n    \"typing-extensions\": \"4.16.0\",\n    \"PyYAML\": \"6.0.3\",\n    \"openapi-spec-validator\": \"0.7.2\"\n  },\n  \"validationEnvironment\": {\n    \"python\": \"3.12.10\",\n    \"platform\": \"win32\",\n    \"machine\": \"AMD64\",\n    \"dependencyScope\": \"isolated development-only venv; not production stack\"\n  },\n  \"errors\": [],\n  \"warnings\": [],\n  \"notValidated\": [\n    \"production functionality/security\",\n    \"technology licensing\",\n    \"dependency compatibility\",\n    \"MCP/BI/SQL integration\",\n    \"deployment/air-gap/recovery\",\n    \"performance/SLO\",\n    \"Mermaid rendering\",\n    \"semantic authorization/referential integrity by JSON Schema\"\n  ]\n}\n",
+          "stderr": ""
+        },
+        {
+          "label": "pip-check",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pip",
+            "check"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 0,
+          "stdout": "No broken requirements found.\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "status": "FP005-S05-H01_INCOMPLETE",
+      "runs": [
+        {
+          "label": "tests/audit/test_audit_lease_hardening.py::AuditLeaseOfflineContracts::test_incremental_graph_single_head_and_exact_predecessor",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "tests/audit/test_audit_lease_hardening.py::AuditLeaseOfflineContracts::test_incremental_graph_single_head_and_exact_predecessor",
+            "-q"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 0,
+          "stdout": ".                                                                        [100%]\n1 passed in 0.88s\n",
+          "stderr": ""
+        },
+        {
+          "label": "tests/architecture/test_access_boundaries.py::AccessBoundaries::test_import_has_no_network_or_migrations",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "tests/architecture/test_access_boundaries.py::AccessBoundaries::test_import_has_no_network_or_migrations",
+            "-q"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 0,
+          "stdout": ".                                                                        [100%]\n1 passed in 0.95s\n",
+          "stderr": ""
+        },
+        {
+          "label": "tests/architecture/test_coordination_boundaries.py::CoordinationBoundaries::test_import_starts_no_services_or_migrations",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "tests/architecture/test_coordination_boundaries.py::CoordinationBoundaries::test_import_starts_no_services_or_migrations",
+            "-q"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 0,
+          "stdout": ".                                                                        [100%]\n1 passed in 1.45s\n",
+          "stderr": ""
+        },
+        {
+          "label": "tests/architecture/test_identity_boundaries.py::IdentityBoundaries::test_identity_imports_start_no_network_or_migration",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "tests/architecture/test_identity_boundaries.py::IdentityBoundaries::test_identity_imports_start_no_network_or_migration",
+            "-q"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 0,
+          "stdout": ".                                                                        [100%]\n1 passed in 0.83s\n",
+          "stderr": ""
+        },
+        {
+          "label": "tests/architecture/test_persistence_boundaries.py::PersistenceBoundaries::test_new_composition_import_does_not_connect_or_migrate",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "tests/architecture/test_persistence_boundaries.py::PersistenceBoundaries::test_new_composition_import_does_not_connect_or_migrate",
+            "-q"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 0,
+          "stdout": ".                                                                        [100%]\n1 passed in 0.71s\n",
+          "stderr": ""
+        },
+        {
+          "label": "tests/architecture/test_slice_boundaries.py::ImportBoundaryTests::test_all_implemented_modules_import_without_network_initialization",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "tests/architecture/test_slice_boundaries.py::ImportBoundaryTests::test_all_implemented_modules_import_without_network_initialization",
+            "-q"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 0,
+          "stdout": ".                                                                        [100%]\n1 passed in 1.00s\n",
+          "stderr": ""
+        },
+        {
+          "label": "six-combined",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "tests/audit/test_audit_lease_hardening.py::AuditLeaseOfflineContracts::test_incremental_graph_single_head_and_exact_predecessor",
+            "tests/architecture/test_access_boundaries.py::AccessBoundaries::test_import_has_no_network_or_migrations",
+            "tests/architecture/test_coordination_boundaries.py::CoordinationBoundaries::test_import_starts_no_services_or_migrations",
+            "tests/architecture/test_identity_boundaries.py::IdentityBoundaries::test_identity_imports_start_no_network_or_migration",
+            "tests/architecture/test_persistence_boundaries.py::PersistenceBoundaries::test_new_composition_import_does_not_connect_or_migrate",
+            "tests/architecture/test_slice_boundaries.py::ImportBoundaryTests::test_all_implemented_modules_import_without_network_initialization",
+            "-q"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 0,
+          "stdout": "......                                                                   [100%]\n6 passed in 4.81s\n",
+          "stderr": ""
+        },
+        {
+          "label": "s05-targeted",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "tests/fp005/test_s05_audit_operation.py",
+            "tests/fp005/test_s05_audit_persistence.py",
+            "tests/fp005/test_s05_h01_bootstrap.py",
+            "-q"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 1,
+          "stdout": "................................F...............................         [100%]\n================================== FAILURES ===================================\n___________ test_invalid_event_metadata_rejected_before_root_begin ____________\n\noperation = (<eaag_application.coordination.audit_operation.AuditedOperation object at 0x000002AB0DAC0F80>, <test_s05_audit_operat...'>, <Mock id='2933692042992'>, ['business.poison', 'business.rollback', 'audit.begin', 'audit.append', 'audit.commit'])\n\n    def test_invalid_event_metadata_rejected_before_root_begin(operation):\n        owner, _, _, roots, _, _ = operation\n>       with pytest.raises(InvalidValue):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE <class 'eaag_domain.errors.InvalidValue'>\n\ntests\\fp005\\test_s05_audit_operation.py:355: Failed\n=========================== short test summary info ===========================\nFAILED tests/fp005/test_s05_audit_operation.py::test_invalid_event_metadata_rejected_before_root_begin\n1 failed, 63 passed in 2.23s\n",
+          "stderr": ""
+        },
+        {
+          "label": "full-combined",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "tests/fp005",
+            "tests/parity/test_organization_workspace_contracts.py",
+            "tests/context/test_context_resolution.py",
+            "tests/context/test_context_migration.py",
+            "tests/context/test_scope_aware_continuity.py",
+            "tests/policy",
+            "tests/fp004",
+            "tests/audit",
+            "tests/architecture",
+            "-q"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 1,
+          "stdout": "........................................................................ [  8%]\n........................................................................ [ 17%]\n........................................................................ [ 26%]\n..........F............................................................. [ 35%]\n........................................................................ [ 43%]\n........................................................................ [ 52%]\n.....................................................sssssssssssssssssss [ 61%]\n........................................................................ [ 70%]\n........................................................................ [ 78%]\n........................................................................ [ 87%]\n........................................................................ [ 96%]\n..............................                                           [100%]\n================================== FAILURES ===================================\n___________ test_invalid_event_metadata_rejected_before_root_begin ____________\n\noperation = (<eaag_application.coordination.audit_operation.AuditedOperation object at 0x000001B3B7ABF8C0>, <test_s05_audit_operat...'>, <Mock id='1871392269920'>, ['business.poison', 'business.rollback', 'audit.begin', 'audit.append', 'audit.commit'])\n\n    def test_invalid_event_metadata_rejected_before_root_begin(operation):\n        owner, _, _, roots, _, _ = operation\n>       with pytest.raises(InvalidValue):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE <class 'eaag_domain.errors.InvalidValue'>\n\ntests\\fp005\\test_s05_audit_operation.py:355: Failed\n============================== warnings summary ===============================\npackages\\persistence\\src\\eaag_persistence\\configuration.py:28\n  E:\\Enterprise AI Gateway\\packages\\persistence\\src\\eaag_persistence\\configuration.py:28: PytestCollectionWarning: cannot collect test class 'TestDatabase' because it has a __init__ constructor (from: tests/audit/test_audit_capabilities.py)\n    @dataclass(frozen=True)\n\npackages\\persistence\\src\\eaag_persistence\\configuration.py:28\n  E:\\Enterprise AI Gateway\\packages\\persistence\\src\\eaag_persistence\\configuration.py:28: PytestCollectionWarning: cannot collect test class 'TestDatabase' because it has a __init__ constructor (from: tests/architecture/test_coordination_boundaries.py)\n    @dataclass(frozen=True)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ===========================\nFAILED tests/fp005/test_s05_audit_operation.py::test_invalid_event_metadata_rejected_before_root_begin\n1 failed, 802 passed, 19 skipped, 2 warnings in 30.34s\n",
+          "stderr": ""
+        },
+        {
+          "label": "ruff-all-candidate-python",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "ruff",
+            "check",
+            "apps/control-plane/src/eaag_control_plane/identity_runtime.py",
+            "apps/control-plane/src/eaag_control_plane/organization_runtime.py",
+            "infrastructure/database/migrations/versions/fp005_000_platform_baseline.py",
+            "infrastructure/database/migrations/versions/fp005_001_workspace_lifecycle.py",
+            "infrastructure/database/migrations/versions/fp005_002_resource_primitives.py",
+            "infrastructure/database/migrations/versions/fp005_003_initial_administration.py",
+            "infrastructure/database/migrations/versions/fp005_004_management_context.py",
+            "infrastructure/database/migrations/versions/fp005_005_management_audit.py",
+            "packages/application/src/eaag_application/audit/operation_ports.py",
+            "packages/application/src/eaag_application/context/management_context.py",
+            "packages/application/src/eaag_application/context/service.py",
+            "packages/application/src/eaag_application/coordination/audit_operation.py",
+            "packages/application/src/eaag_application/coordination/initial_administration.py",
+            "packages/application/src/eaag_application/coordination/initial_administration_staging.py",
+            "packages/application/src/eaag_application/coordination/organization_management.py",
+            "packages/application/src/eaag_application/identity/service.py",
+            "packages/application/src/eaag_application/organizations/creation.py",
+            "packages/application/src/eaag_application/policy/ports.py",
+            "packages/application/src/eaag_application/testing/audit.py",
+            "packages/domain/src/eaag_domain/governance/__init__.py",
+            "packages/domain/src/eaag_domain/organizations/events.py",
+            "packages/domain/src/eaag_domain/organizations/model.py",
+            "packages/identity-adapters/src/eaag_identity_adapters/controlled.py",
+            "packages/persistence/src/eaag_persistence/fp005_audit.py",
+            "packages/persistence/src/eaag_persistence/fp005_audit_roots.py",
+            "packages/persistence/src/eaag_persistence/fp005_initial_administration.py",
+            "packages/persistence/src/eaag_persistence/fp005_initial_audit.py",
+            "packages/persistence/src/eaag_persistence/fp005_management_context.py",
+            "packages/persistence/src/eaag_persistence/fp005_resources.py",
+            "packages/persistence/src/eaag_persistence/fp005_target.py",
+            "packages/persistence/src/eaag_persistence/fp005_unit_of_work.py",
+            "packages/persistence/src/eaag_persistence/memory_management.py",
+            "packages/persistence/src/eaag_persistence/operational_diagnostics.py",
+            "packages/policy-engine/src/eaag_policy_engine/management.py",
+            "packages/policy-engine/src/eaag_policy_engine/reference.py",
+            "scripts/check_import_boundaries.py",
+            "scripts/fp005_postgresql.py",
+            "scripts/fp005_s05_h01_validation.py",
+            "scripts/fp005_s05_inventory.py",
+            "tests/architecture/isolated_workspace.py",
+            "tests/architecture/test_access_boundaries.py",
+            "tests/architecture/test_coordination_boundaries.py",
+            "tests/architecture/test_identity_boundaries.py",
+            "tests/architecture/test_persistence_boundaries.py",
+            "tests/architecture/test_slice_boundaries.py",
+            "tests/audit/test_audit_lease_hardening.py",
+            "tests/fp005/test_acceptance_register.py",
+            "tests/fp005/test_atomic_creation.py",
+            "tests/fp005/test_http_management.py",
+            "tests/fp005/test_initial_administration_sql.py",
+            "tests/fp005/test_lifecycle.py",
+            "tests/fp005/test_management_context_sql.py",
+            "tests/fp005/test_memory_integration.py",
+            "tests/fp005/test_migration_source.py",
+            "tests/fp005/test_owner_harness.py",
+            "tests/fp005/test_provisioning.py",
+            "tests/fp005/test_resource_primitives.py",
+            "tests/fp005/test_resource_unit_of_work.py",
+            "tests/fp005/test_s05_audit_operation.py",
+            "tests/fp005/test_s05_audit_persistence.py",
+            "tests/fp005/test_s05_h01_bootstrap.py",
+            "tests/fp005/test_wire_management.py"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 0,
+          "stdout": "All checks passed!\n",
+          "stderr": ""
+        },
+        {
+          "label": "import-boundaries",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "scripts/check_import_boundaries.py"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 0,
+          "stdout": "{\n  \"modules\": 127,\n  \"violations\": []\n}\n",
+          "stderr": ""
+        },
+        {
+          "label": "foundation",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "scripts/validate_foundation.py",
+            "--require-jsonschema",
+            "--require-openapi",
+            "--output",
+            "docs/fp005-s05-h01-foundation-results.json"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 0,
+          "stdout": "{\n  \"scope\": \"engineering foundation only; no production behavior tested\",\n  \"command\": \"python scripts/validate_foundation.py --require-jsonschema --require-openapi\",\n  \"passed\": true,\n  \"counts\": {\n    \"relativeMarkdownLinks\": 3576,\n    \"markdownFiles\": 553,\n    \"adrs\": 60,\n    \"requirementAndAcceptanceDefinitions\": 295,\n    \"requiredDocumentationPages\": 203,\n    \"schemas\": 26,\n    \"mappedExamples\": 114,\n    \"positiveExamplesValidated\": 91,\n    \"negativeStructuralMutationsRejected\": 619,\n    \"inventoriedContracts\": 60,\n    \"jsonFilesParsed\": 3393,\n    \"yamlFiles\": 7,\n    \"openapiOperations\": 55,\n    \"openapiExamplesValidated\": 362,\n    \"validationIssuesCovered\": 19,\n    \"priorityAssertions\": 11,\n    \"phaseOneBacklogTasksValidated\": 18\n  },\n  \"validationDependencyVersions\": {\n    \"jsonschema\": \"4.26.0\",\n    \"referencing\": \"0.36.2\",\n    \"jsonschema-specifications\": \"2025.9.1\",\n    \"attrs\": \"26.1.0\",\n    \"rpds-py\": \"2026.9.1\",\n    \"typing-extensions\": \"4.16.0\",\n    \"PyYAML\": \"6.0.3\",\n    \"openapi-spec-validator\": \"0.7.2\"\n  },\n  \"validationEnvironment\": {\n    \"python\": \"3.12.10\",\n    \"platform\": \"win32\",\n    \"machine\": \"AMD64\",\n    \"dependencyScope\": \"isolated development-only venv; not production stack\"\n  },\n  \"errors\": [],\n  \"warnings\": [],\n  \"notValidated\": [\n    \"production functionality/security\",\n    \"technology licensing\",\n    \"dependency compatibility\",\n    \"MCP/BI/SQL integration\",\n    \"deployment/air-gap/recovery\",\n    \"performance/SLO\",\n    \"Mermaid rendering\",\n    \"semantic authorization/referential integrity by JSON Schema\"\n  ]\n}\n",
+          "stderr": ""
+        },
+        {
+          "label": "pip-check",
+          "command": [
+            "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pip",
+            "check"
+          ],
+          "cwd": "E:\\Enterprise AI Gateway",
+          "exitCode": 0,
+          "stdout": "No broken requirements found.\n",
+          "stderr": ""
+        }
+      ]
+    }
+  ],
+  "protectedReclassification": [
+    {
+      "path": "tests/audit/test_audit_lease_hardening.py",
+      "originalClassification": "protected",
+      "originalSha256": "ef3db0d72dac2d657e8fd0191588f13773236c9028611eacce2f24f025b8ec2f",
+      "originalBinding": {
+        "path": "tests/audit/test_audit_lease_hardening.py",
+        "gitBlob": "99932ac314e74cdcf28d842aa8a50952a447f814",
+        "workingSha256": "ef3db0d72dac2d657e8fd0191588f13773236c9028611eacce2f24f025b8ec2f"
+      },
+      "authorization": "Owner S05-H01 S05-AD-021/022/026/028",
+      "rationale": "Exact approved graph assertions",
+      "finalSha256": "6237409f47eddaf97c578da9966e2b7544d6df902acfd8a4c44d3d6b2b7c1399",
+      "finalClassification": "authorized modified direct binding",
+      "evidence": "docs/fp005-s05-h01-validation-results.json"
+    },
+    {
+      "path": "tests/architecture/test_access_boundaries.py",
+      "originalClassification": "protected",
+      "originalSha256": "79d814e869424fe7845a5c420938101d09fa25f105826c981395453e97620a42",
+      "originalBinding": {
+        "path": "tests/architecture/test_access_boundaries.py",
+        "gitBlob": "942fc8449b05db2184020e1d84336e66dfc600bb",
+        "workingSha256": "79d814e869424fe7845a5c420938101d09fa25f105826c981395453e97620a42"
+      },
+      "authorization": "Owner S05-H01 S05-AD-021/022/026/028",
+      "rationale": "Preserve -I, no-side-effects and forbidden dependencies; validate origins",
+      "finalSha256": "17e180c49824ecc839528b1f09dc87b6ee3b3a25f90d107cb36ca502eeffe5a8",
+      "finalClassification": "authorized modified direct binding",
+      "evidence": "docs/fp005-s05-h01-validation-results.json"
+    },
+    {
+      "path": "tests/architecture/test_coordination_boundaries.py",
+      "originalClassification": "protected",
+      "originalSha256": "776971121dffebb62f0130c8906e33a6318eabb6f3234ec706da2edeeb1d22db",
+      "originalBinding": {
+        "path": "tests/architecture/test_coordination_boundaries.py",
+        "gitBlob": "a70f1990b1e1eb1d50c564a67fb2d5fa3514449d",
+        "workingSha256": "776971121dffebb62f0130c8906e33a6318eabb6f3234ec706da2edeeb1d22db"
+      },
+      "authorization": "Owner S05-H01 S05-AD-021/022/026/028",
+      "rationale": "Preserve -I, no-side-effects and forbidden dependencies; validate origins",
+      "finalSha256": "234b28ea92f9774f3fba1c0a0edde5cd7953a23862129baf45be64089c0ff856",
+      "finalClassification": "authorized modified direct binding",
+      "evidence": "docs/fp005-s05-h01-validation-results.json"
+    },
+    {
+      "path": "tests/architecture/test_identity_boundaries.py",
+      "originalClassification": "protected",
+      "originalSha256": "ef9f594c103b6433be2cc1edfcf2d2ce4863f57e172b42a16c6351d5c8fcd227",
+      "originalBinding": {
+        "path": "tests/architecture/test_identity_boundaries.py",
+        "gitBlob": "739f47d9951525d99435e353e5102eb27bb8db0d",
+        "workingSha256": "ef9f594c103b6433be2cc1edfcf2d2ce4863f57e172b42a16c6351d5c8fcd227"
+      },
+      "authorization": "Owner S05-H01 S05-AD-021/022/026/028",
+      "rationale": "Preserve -I, no-side-effects and forbidden dependencies; validate origins",
+      "finalSha256": "306183be35441164acc9aa2ddf1c06991058bff70a196a8ece81ab8840b4adb4",
+      "finalClassification": "authorized modified direct binding",
+      "evidence": "docs/fp005-s05-h01-validation-results.json"
+    },
+    {
+      "path": "tests/architecture/test_persistence_boundaries.py",
+      "originalClassification": "protected",
+      "originalSha256": "cce3284c6b752488d8485e1452d701b753d967c149c839afa217785daeda6023",
+      "originalBinding": {
+        "path": "tests/architecture/test_persistence_boundaries.py",
+        "gitBlob": "ae928bd16d9477d1c08b7e4f070b105972a074ec",
+        "workingSha256": "cce3284c6b752488d8485e1452d701b753d967c149c839afa217785daeda6023"
+      },
+      "authorization": "Owner S05-H01 S05-AD-021/022/026/028",
+      "rationale": "Preserve -I, no-side-effects and forbidden dependencies; validate origins",
+      "finalSha256": "75322e6b9e08aa8798b3649c94fd8c794070597fee68f2e88028645ba022ac80",
+      "finalClassification": "authorized modified direct binding",
+      "evidence": "docs/fp005-s05-h01-validation-results.json"
+    },
+    {
+      "path": "tests/architecture/test_slice_boundaries.py",
+      "originalClassification": "protected",
+      "originalSha256": "1528edf1e523ec194a73e4772a5b9840f842505973413f2af524466a0a330977",
+      "originalBinding": {
+        "path": "tests/architecture/test_slice_boundaries.py",
+        "gitBlob": "a8589b32a1267d817e299ca014e5cd0905be59cf",
+        "workingSha256": "1528edf1e523ec194a73e4772a5b9840f842505973413f2af524466a0a330977"
+      },
+      "authorization": "Owner S05-H01 S05-AD-021/022/026/028",
+      "rationale": "Preserve -I, no-side-effects and forbidden dependencies; validate origins",
+      "finalSha256": "b4a1e30e5c53b36dd08e3c4b95777d7c84b8c89b90d8ea2d4619fc9fea04c7aa",
+      "finalClassification": "authorized modified direct binding",
+      "evidence": "docs/fp005-s05-h01-validation-results.json"
+    }
+  ],
+  "skipReason": "19 FP004 opt-in PostgreSQLContracts; live opt-in disabled",
+  "formalAcceptance": {
+    "PASS": 4,
+    "BLOCKED": 51,
+    "FAIL": 0,
+    "NA": 0
+  },
+  "release": {
+    "overall": "EAAG-FP-005_IN_PROGRESS",
+    "GateA": "BLOCKED",
+    "Production": "DISABLED",
+    "S06": "NOT_STARTED",
+    "FP006": "NOT_STARTED"
+  },
+  "liveDatabaseExecuted": false,
+  "migrationExecuted": false,
+  "runtimeActivated": false,
+  "diagnosticDeliveryConfirmed": false
+}

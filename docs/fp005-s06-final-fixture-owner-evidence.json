@@ -1,0 +1,27 @@
+{
+  "provenance": "Owner-reported Final Fixture Cleanup and Constraint Resolution evidence; full external CAP JSON was not attached",
+  "candidateSha256": "43550137122702a17a95fd95fd56a2b03f22f047f72b4fff14fe6ae216fcd211",
+  "clusterId": "7720300443366457382",
+  "ledgerBefore": ["fp005_007"],
+  "ledgerAfter": ["fp005_007"],
+  "capRepeatability": {
+    "run1": {
+      "passed": 20,
+      "testBodyFailures": 0,
+      "teardownErrors": 15,
+      "exitCode": 1,
+      "durationSeconds": 16.17
+    }
+  },
+  "fixtureManifestBefore": false,
+  "fixtureManifestAfter": true,
+  "reportedError": {
+    "type": "UndefinedObject",
+    "message": "constraint \"fp005_approval_intent_fk\" does not exist",
+    "source": "scripts/fp005_capability_fixture.py:86",
+    "failingSql": "SET CONSTRAINTS fp005_approval_intent_fk, fp005_intent_approval_fk DEFERRED"
+  },
+  "cap02AndCap11bTestBodyFailuresResolved": true,
+  "productionAllowed": false,
+  "agentExecuted": false
+}

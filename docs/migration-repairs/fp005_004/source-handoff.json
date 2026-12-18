@@ -1,0 +1,39 @@
+{
+  "status": "SOURCE_PREPARED_PENDING_OWNER_STAGE_A",
+  "agentExecutionBoundary": "Source/Git/checksum inspection and source edits only",
+  "startingCandidateSha256": "b63917c2fd2c21300e5ce9baaa1163a2a0e12e5545bff8381f1bf8c477ed845a",
+  "newUnitTestsExecuted": false,
+  "newIntegrationTestsExecuted": false,
+  "newRegressionExecuted": false,
+  "newQualityChecksExecuted": false,
+  "dockerExecuted": false,
+  "databaseConnected": false,
+  "migrationExecuted": false,
+  "repairTestsPrepared": "tests/fp005/test_candidate_migration_repair.py",
+  "liveRepairTestsPrepared": "tests/eng_lab/test_fp005_lab_security.py",
+  "ownerDriver": "scripts/fp005_owner_validation.py",
+  "stageA": "Owned identity/ledger verification, resume 004/005, source/graph/DB tests; optional explicitly confirmed guarded clean reconstruction",
+  "stageB": "NOT_READY_H02_S06_SOURCE_INCOMPLETE; no CAP success claimed",
+  "stageC": "Offline/live baseline regression, Ruff/architecture/Foundation/pip/graph/integrity after Stage A",
+  "expectedCurrentLab": {
+    "clusterId": "7720300443366457382",
+    "ledger": "fp005_003",
+    "source": "historical ENG-LAB-001 evidence, NOT newly verified"
+  },
+  "ownerEvidenceDirectory": "%LOCALAPPDATA%/Temp/opencode/fp005-owner-repair-evidence",
+  "remainingS06Source": [
+    "fp005_006 and exact closed privilege envelope",
+    "management profile provisioning source and protected approval issue/verify/consume",
+    "runtime/Context/SEC01/diagnostic/lifecycle/activation integration",
+    "CAP-01 through CAP-20 and execution negative/concurrency/recovery tests"
+  ],
+  "nextGate": "Review actual Owner repaired-baseline creation before DB-dependent capability integration; not a new architecture approval request",
+  "formalAcceptance": {"PASS": 4, "BLOCKED": 51, "FAIL": 0, "NA": 0},
+  "release": {
+    "GateA": "BLOCKED",
+    "Production": "DISABLED",
+    "S07": "NOT_STARTED",
+    "S08": "NOT_STARTED",
+    "FP006": "NOT_STARTED"
+  }
+}

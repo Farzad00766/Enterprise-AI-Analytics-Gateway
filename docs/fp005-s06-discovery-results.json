@@ -1,0 +1,140 @@
+{
+  "status": "FP005-S06_BLOCKED_PROTECTED_IDENTITY_AUDIT_INTEGRATION",
+  "startingInventorySha256": "7d48631791c65d985d854a5e744ef6197338f39924c5c66229f4311d778963bf",
+  "startingSnapshot": "docs/fp005-s06-starting-candidate.json",
+  "ownerDecisions": [
+    "S05-OWNER-ACCEPT-001",
+    "S05-H01-OWNER-ACCEPT-001",
+    "S06-OWNER-AUTH-001"
+  ],
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "cwd": "E:\\Enterprise AI Gateway",
+  "versions": {
+    "pytest": "8.4.2",
+    "ruff": "0.12.0",
+    "SQLAlchemy": "2.0.41"
+  },
+  "reproduction": {
+    "command": ".venv-fp005/Scripts/python.exe -B scripts/fp005_s06_discovery.py",
+    "S05Reader": "Accepted canonical resource-bearing event and verified digest",
+    "IdentityReader": "Unsupported platform Audit representation",
+    "protectedPath": "packages/persistence/src/eaag_persistence/fp004_identity.py",
+    "protectedSha256": "0900ef9241a39a564fb575f484f494871d787325265f500732b3a409361abce4",
+    "protectedSourceChanged": false,
+    "liveSQLExecuted": false,
+    "conclusion": "Confirmed source incompatibility, not live failure"
+  },
+  "runs": [
+    {
+      "label": "ruff-discovery",
+      "command": [
+        "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "ruff",
+        "check",
+        "scripts/fp005_s06_discovery.py"
+      ],
+      "exitCode": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "label": "architecture",
+      "command": [
+        "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+        "-B",
+        "scripts/check_import_boundaries.py"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"modules\": 127,\n  \"violations\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "pip-check",
+      "command": [
+        "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exitCode": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": ""
+    },
+    {
+      "label": "foundation",
+      "command": [
+        "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+        "-B",
+        "scripts/validate_foundation.py",
+        "--require-jsonschema",
+        "--require-openapi",
+        "--output",
+        "docs/fp005-s06-foundation-results.json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"scope\": \"engineering foundation only; no production behavior tested\",\n  \"command\": \"python scripts/validate_foundation.py --require-jsonschema --require-openapi\",\n  \"passed\": true,\n  \"counts\": {\n    \"relativeMarkdownLinks\": 3580,\n    \"markdownFiles\": 555,\n    \"adrs\": 60,\n    \"requirementAndAcceptanceDefinitions\": 295,\n    \"requiredDocumentationPages\": 203,\n    \"schemas\": 26,\n    \"mappedExamples\": 114,\n    \"positiveExamplesValidated\": 91,\n    \"negativeStructuralMutationsRejected\": 619,\n    \"inventoriedContracts\": 60,\n    \"jsonFilesParsed\": 3396,\n    \"yamlFiles\": 7,\n    \"openapiOperations\": 55,\n    \"openapiExamplesValidated\": 362,\n    \"validationIssuesCovered\": 19,\n    \"priorityAssertions\": 11,\n    \"phaseOneBacklogTasksValidated\": 18\n  },\n  \"validationDependencyVersions\": {\n    \"jsonschema\": \"4.26.0\",\n    \"referencing\": \"0.36.2\",\n    \"jsonschema-specifications\": \"2025.9.1\",\n    \"attrs\": \"26.1.0\",\n    \"rpds-py\": \"2026.9.1\",\n    \"typing-extensions\": \"4.16.0\",\n    \"PyYAML\": \"6.0.3\",\n    \"openapi-spec-validator\": \"0.7.2\"\n  },\n  \"validationEnvironment\": {\n    \"python\": \"3.12.10\",\n    \"platform\": \"win32\",\n    \"machine\": \"AMD64\",\n    \"dependencyScope\": \"isolated development-only venv; not production stack\"\n  },\n  \"errors\": [],\n  \"warnings\": [],\n  \"notValidated\": [\n    \"production functionality/security\",\n    \"technology licensing\",\n    \"dependency compatibility\",\n    \"MCP/BI/SQL integration\",\n    \"deployment/air-gap/recovery\",\n    \"performance/SLO\",\n    \"Mermaid rendering\",\n    \"semantic authorization/referential integrity by JSON Schema\"\n  ]\n}\n",
+      "stderr": ""
+    }
+  ],
+  "previousExecutions": [
+    [
+      {
+        "label": "ruff-discovery",
+        "command": [
+          "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+          "-B",
+          "-m",
+          "ruff",
+          "check",
+          "scripts/fp005_s06_discovery.py"
+        ],
+        "exitCode": 1,
+        "stdout": "scripts\\fp005_s06_discovery.py:52:5: I001 [*] Import block is un-sorted or un-formatted\n   |\n50 |       # Explicit offline source paths, never a production bootstrap.\n51 |       sys.path[:0] = [str(p) for p in sorted((ROOT / \"packages\").glob(\"*/src\"))]\n52 | /     from eaag_domain.audit import (\n53 | |         ActorResolution, AuditEvent, AuditResource, EventType, Outcome, chain_record,\n54 | |     )\n55 | |     from eaag_domain.errors import DependencyUnavailable\n56 | |     from eaag_domain.governance import Scope\n57 | |     from eaag_domain.values import PrincipalReference, PrincipalType\n58 | |     from eaag_persistence.fp004_identity import reconstruct_platform\n59 | |     from eaag_persistence.fp005_audit import reconstruct_management_platform\n   | |____________________________________________________________________________^ I001\n60 |\n61 |       event = AuditEvent(\n   |\n   = help: Organize imports\n\nscripts\\fp005_s06_discovery.py:126:101: E501 Line too long (105 > 100)\n    |\n124 |             \"IdentityReader\": rejected, \"protectedPath\": PROTECTED,\n125 |             \"protectedSha256\": digest(PROTECTED), \"protectedSourceChanged\": False,\n126 |             \"liveSQLExecuted\": False, \"conclusion\": \"Confirmed source incompatibility, not live failure\",\n    |                                                                                                     ^^^^^ E501\n127 |         },\n128 |         \"runs\": runs, \"previousExecutions\": history,\n    |\n\nFound 2 errors.\n[*] 1 fixable with the `--fix` option.\n",
+        "stderr": ""
+      },
+      {
+        "label": "foundation",
+        "command": [
+          "E:\\Enterprise AI Gateway\\.venv-fp005\\Scripts\\python.exe",
+          "-B",
+          "scripts/validate_foundation.py",
+          "--require-jsonschema",
+          "--require-openapi",
+          "--output",
+          "docs/fp005-s06-foundation-results.json"
+        ],
+        "exitCode": 0,
+        "stdout": "{\n  \"scope\": \"engineering foundation only; no production behavior tested\",\n  \"command\": \"python scripts/validate_foundation.py --require-jsonschema --require-openapi\",\n  \"passed\": true,\n  \"counts\": {\n    \"relativeMarkdownLinks\": 3580,\n    \"markdownFiles\": 555,\n    \"adrs\": 60,\n    \"requirementAndAcceptanceDefinitions\": 295,\n    \"requiredDocumentationPages\": 203,\n    \"schemas\": 26,\n    \"mappedExamples\": 114,\n    \"positiveExamplesValidated\": 91,\n    \"negativeStructuralMutationsRejected\": 619,\n    \"inventoriedContracts\": 60,\n    \"jsonFilesParsed\": 3395,\n    \"yamlFiles\": 7,\n    \"openapiOperations\": 55,\n    \"openapiExamplesValidated\": 362,\n    \"validationIssuesCovered\": 19,\n    \"priorityAssertions\": 11,\n    \"phaseOneBacklogTasksValidated\": 18\n  },\n  \"validationDependencyVersions\": {\n    \"jsonschema\": \"4.26.0\",\n    \"referencing\": \"0.36.2\",\n    \"jsonschema-specifications\": \"2025.9.1\",\n    \"attrs\": \"26.1.0\",\n    \"rpds-py\": \"2026.9.1\",\n    \"typing-extensions\": \"4.16.0\",\n    \"PyYAML\": \"6.0.3\",\n    \"openapi-spec-validator\": \"0.7.2\"\n  },\n  \"validationEnvironment\": {\n    \"python\": \"3.12.10\",\n    \"platform\": \"win32\",\n    \"machine\": \"AMD64\",\n    \"dependencyScope\": \"isolated development-only venv; not production stack\"\n  },\n  \"errors\": [],\n  \"warnings\": [],\n  \"notValidated\": [\n    \"production functionality/security\",\n    \"technology licensing\",\n    \"dependency compatibility\",\n    \"MCP/BI/SQL integration\",\n    \"deployment/air-gap/recovery\",\n    \"performance/SLO\",\n    \"Mermaid rendering\",\n    \"semantic authorization/referential integrity by JSON Schema\"\n  ]\n}\n",
+        "stderr": ""
+      }
+    ]
+  ],
+  "s06TestSuitesExecuted": false,
+  "historicalAcceptedBaseline": {
+    "PASS": 803,
+    "FAIL": 0,
+    "SKIP": 19,
+    "collected": 822
+  },
+  "formalAcceptance": {
+    "PASS": 4,
+    "BLOCKED": 51,
+    "FAIL": 0,
+    "NA": 0
+  },
+  "release": {
+    "overall": "EAAG-FP-005_IN_PROGRESS",
+    "GateA": "BLOCKED",
+    "Production": "DISABLED",
+    "S07": "NOT_STARTED",
+    "S08": "NOT_STARTED",
+    "FP006": "NOT_STARTED"
+  },
+  "runtimeActivated": false,
+  "dependencyAcquisition": false,
+  "requiredDecision": "Bounded protected reader/shared-reader hook change authorization",
+  "report": "docs/13-development/fp-005-s06-discovery.md"
+}

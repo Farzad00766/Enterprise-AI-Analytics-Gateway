@@ -1,0 +1,15 @@
+{
+  "package": "ENG-LAB-001-FP004-FINAL",
+  "purpose": "disposable-synthetic-fp004-preservation-only",
+  "container": "eaag-final-fp004-20261217",
+  "volume": "eaag-final-fp004-20261217-data",
+  "ownerLabel": "eaag.final.fp004.20261217",
+  "image": "postgres:17.7-bookworm",
+  "host": "127.0.0.1",
+  "port": 55487,
+  "database": "eaag_fp004_final_controlled",
+  "marker": "eaag-fp004-final-controlled-synthetic-only-v1",
+  "provisioner": "fp004_final_provisioner",
+  "serverVersion": 170007,
+  "productionAllowed": false
+}

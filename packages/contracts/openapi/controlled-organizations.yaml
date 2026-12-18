@@ -1,0 +1,372 @@
+openapi: 3.1.0
+info:
+  title: ORACLE NEXUS controlled FP005 organization binding
+  version: 0.1.0
+  description: >-
+    Implemented process-local Memory binding, not production or SQL acceptance.
+    Complements controlled-identity.yaml without adding parallel identity endpoints.
+    Same opaque cookie, HttpOnly, SameSite Strict, Path=/api/v1.
+    Login/logout also delete the legacy /api/v1/auth cookie.
+    Origin allowlist, numeric-loopback Host, mutation CSRF, duplicate-free JSON,
+    no forwarding/identity/role headers, no-store, generated correlation.
+    Explicit operator initial-administrator approval is local only, never HTTP.
+    Existing platform grant stays organization.create. Authentication alone grants nothing.
+servers:
+  - url: http://127.0.0.1:8765
+security:
+  - Session: []
+paths:
+  /api/v1/organizations:
+    get:
+      operationId: controlledDiscoverOrganizations
+      summary: Discover authorized organizations
+      security: [{Session: []}]
+      x-authorization: exact-scope-organization-read-policy
+      x-tenant-scope: per-row-organization
+      x-audit: {required: false, note: no-mutation-or-protected-content}
+      x-validation: [Current Identity session, Filter before count and pagination]
+      description: Exact-scope Policy filtering before search, count and pagination. No missing-scope elevation.
+      parameters:
+        - $ref: '#/components/parameters/Offset'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Search'
+      responses:
+        '200': { $ref: '#/components/responses/Page' }
+        default: { $ref: '#/components/responses/Error' }
+    post:
+      operationId: controlledCreateOrganizationWithDefault
+      summary: Create organization and Default Workspace atomically
+      security: [{Session: []}]
+      x-authorization: explicit-platform-create-and-operator-approved-initial-administration
+      x-tenant-scope: platform-and-new-organization
+      x-audit: {required: true, events: [organization.create, workspace.create, organization.initial-administration]}
+      x-validation: [Origin and CSRF, Maximum 4096 bytes, Current grants and Policy, Atomic mandatory Audit]
+      description: >-
+        Requires platform organization.create, explicitly operator-approved active
+        administrator, actual staged organization/workspace membership and scoped roles,
+        staged Policy, three canonical Audit events in the atomic transaction.
+        No automatic membership beyond this approved initial workflow.
+      parameters:
+        - $ref: '#/components/parameters/Origin'
+        - $ref: '#/components/parameters/CSRF'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example: {name: Synthetic Organization, administratorId: synthetic-admin}
+            schema:
+              type: object
+              additionalProperties: false
+              required: [name, administratorId]
+              properties:
+                name: { $ref: '#/components/schemas/Name' }
+                administratorId: { $ref: '#/components/schemas/Id' }
+      responses:
+        '201':
+          description: Organization and generated Default Workspace committed together.
+          content:
+            application/json:
+              example:
+                organization: {organizationId: synthetic-org, name: Synthetic Organization, status: active, version: 1, createdAt: '2026-12-16T00:00:00Z', updatedAt: '2026-12-16T00:00:00Z', settings: {businessTimezone: UTC, locale: en, retentionPolicyRef: null, localityPolicyRef: null}}
+                defaultWorkspace: {organizationId: synthetic-org, workspaceId: synthetic-default, name: Default Workspace, status: active, version: 1, createdAt: '2026-12-16T00:00:00Z', updatedAt: '2026-12-16T00:00:00Z', settings: {businessTimezone: null, policyRefs: []}}
+              schema:
+                type: object
+                additionalProperties: false
+                required: [organization, defaultWorkspace]
+                properties:
+                  organization: { $ref: '#/components/schemas/Resource' }
+                  defaultWorkspace: { $ref: '#/components/schemas/Resource' }
+        default: { $ref: '#/components/responses/Error' }
+  /api/v1/organizations/{organizationId}:
+    parameters:
+      - $ref: '#/components/parameters/Organization'
+    get:
+      operationId: controlledReadOrganization
+      summary: Read authorized organization details
+      security: [{Session: []}]
+      x-authorization: exact-organization-read-policy
+      x-tenant-scope: organization
+      x-audit: {required: false, note: management-metadata-read-only}
+      x-validation: [Current session and membership, Exact organization]
+      description: Current exact-scope read permission. Suspended management recovery is not an active execution context.
+      responses:
+        '200': { $ref: '#/components/responses/Resource' }
+        default: { $ref: '#/components/responses/Error' }
+    patch:
+      operationId: controlledRenameOrganization
+      summary: Update organization name
+      description: Requires active organization, current exact-scope update permission and matching revision.
+      security: [{Session: []}]
+      x-authorization: exact-organization-update-policy
+      x-tenant-scope: organization
+      x-audit: {required: true, event: organization.update}
+      x-validation: [Origin and CSRF, Current session and membership, Revision CAS, Immutable owner]
+      parameters:
+        - $ref: '#/components/parameters/Origin'
+        - $ref: '#/components/parameters/CSRF'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example: {name: Renamed Organization, version: 1}
+            schema:
+              oneOf:
+                - $ref: '#/components/schemas/RenameOrganisation'
+                - type: object
+                  additionalProperties: false
+                  required: [version, settings]
+                  properties:
+                    version: { $ref: '#/components/schemas/Revision' }
+                    settings: { $ref: '#/components/schemas/settings' }
+      responses:
+        '200': { $ref: '#/components/responses/Resource' }
+        default: { $ref: '#/components/responses/Error' }
+  /api/v1/organizations/{organizationId}/{transition}:
+    parameters:
+      - $ref: '#/components/parameters/Organization'
+      - $ref: '#/components/parameters/Transition'
+    post:
+      operationId: controlledOrganizationLifecycle
+      summary: Suspend or reactivate organization
+      description: Current exact-scope lifecycle permission. Reactivation uses management recovery only.
+      security: [{Session: []}]
+      x-authorization: exact-organization-lifecycle-policy
+      x-tenant-scope: organization
+      x-audit: {required: true, note: no-second-event-for-idempotent-no-op}
+      x-validation: [Origin and CSRF, Revision CAS, Independent stored workspace lifecycle]
+      parameters:
+        - $ref: '#/components/parameters/Origin'
+        - $ref: '#/components/parameters/CSRF'
+      requestBody: { $ref: '#/components/requestBodies/Revision' }
+      responses:
+        '200': { $ref: '#/components/responses/Resource' }
+        default: { $ref: '#/components/responses/Error' }
+  /api/v1/organizations/{organizationId}/workspaces:
+    parameters:
+      - $ref: '#/components/parameters/Organization'
+    get:
+      operationId: controlledDiscoverWorkspaces
+      summary: Discover independently authorized workspaces
+      security: [{Session: []}]
+      x-authorization: organization-list-and-exact-workspace-read-policy
+      x-tenant-scope: per-row-workspace
+      x-audit: {required: false, note: management-discovery-only}
+      x-validation: [Current session and independent memberships, Filter before pagination]
+      description: Organization list permission plus independent per-workspace read permissions before pagination.
+      parameters:
+        - $ref: '#/components/parameters/Offset'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Search'
+      responses:
+        '200': { $ref: '#/components/responses/Page' }
+        default: { $ref: '#/components/responses/Error' }
+    post:
+      operationId: controlledCreateWorkspace
+      summary: Create a workspace without implicit membership
+      security: [{Session: []}]
+      x-authorization: exact-organization-workspace-create-policy
+      x-tenant-scope: organization
+      x-audit: {required: true, event: workspace.create}
+      x-validation: [Origin and CSRF, Active owning organization, No membership inheritance]
+      description: Does not mint an implicit workspace membership or grant; ownership cannot transfer.
+      parameters:
+        - $ref: '#/components/parameters/Origin'
+        - $ref: '#/components/parameters/CSRF'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example: {name: Synthetic Workspace}
+            schema:
+              type: object
+              additionalProperties: false
+              required: [name]
+              properties:
+                name: { $ref: '#/components/schemas/Name' }
+      responses:
+        '201': { $ref: '#/components/responses/Resource' }
+        default: { $ref: '#/components/responses/Error' }
+  /api/v1/workspaces/{workspaceId}:
+    parameters:
+      - $ref: '#/components/parameters/Workspace'
+    get:
+      operationId: controlledReadWorkspace
+      summary: Read authorized workspace details
+      security: [{Session: []}]
+      x-authorization: exact-workspace-read-policy
+      x-tenant-scope: workspace-with-server-resolved-owner
+      x-audit: {required: false, note: management-metadata-read-only}
+      x-validation: [Current session, Independent memberships, Immutable ownership]
+      description: Owning organization is resolved server-side; independent membership/grants checked per request.
+      responses:
+        '200': { $ref: '#/components/responses/Resource' }
+        default: { $ref: '#/components/responses/Error' }
+    patch:
+      operationId: controlledRenameWorkspace
+      summary: Update workspace name
+      description: Effective active lifecycle, exact workspace grant and revision are mandatory.
+      security: [{Session: []}]
+      x-authorization: exact-workspace-update-policy
+      x-tenant-scope: workspace-with-server-resolved-owner
+      x-audit: {required: true, event: workspace.update}
+      x-validation: [Origin and CSRF, Independent memberships, Revision CAS]
+      parameters:
+        - $ref: '#/components/parameters/Origin'
+        - $ref: '#/components/parameters/CSRF'
+      requestBody: { $ref: '#/components/requestBodies/Rename' }
+      responses:
+        '200': { $ref: '#/components/responses/Resource' }
+        default: { $ref: '#/components/responses/Error' }
+  /api/v1/workspaces/{workspaceId}/{transition}:
+    parameters:
+      - $ref: '#/components/parameters/Workspace'
+      - $ref: '#/components/parameters/Transition'
+    post:
+      operationId: controlledWorkspaceLifecycle
+      summary: Suspend or reactivate workspace
+      description: Requires active owning organization and exact workspace lifecycle permission.
+      security: [{Session: []}]
+      x-authorization: exact-workspace-lifecycle-policy
+      x-tenant-scope: workspace-with-server-resolved-owner
+      x-audit: {required: true}
+      x-validation: [Origin and CSRF, Revision CAS, Independent lifecycle]
+      parameters:
+        - $ref: '#/components/parameters/Origin'
+        - $ref: '#/components/parameters/CSRF'
+      requestBody: { $ref: '#/components/requestBodies/Revision' }
+      responses:
+        '200': { $ref: '#/components/responses/Resource' }
+        default: { $ref: '#/components/responses/Error' }
+  /api/v1/contexts:
+    get:
+      operationId: controlledDiscoverActiveContexts
+      summary: Discover current authorized active contexts
+      security: [{Session: []}]
+      x-authorization: current-session-exact-scope-policy
+      x-tenant-scope: explicit-platform-organization-workspace
+      x-audit: {required: false, note: selector-is-not-authority}
+      x-validation: [Current session, Active effective lifecycle, Independent workspace membership]
+      description: Active authorized platform, organization and independently authorized workspace selectors. Selectors are not authority.
+      responses:
+        '200':
+          description: Current active selectors; no server-global mutable selected context.
+          content:
+            application/json:
+              example: {items: [{type: organization, organizationId: synthetic-org}]}
+              schema:
+                type: object
+                required: [items]
+                additionalProperties: false
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      required: [type]
+                      properties:
+                        type: { enum: [platform, organization, workspace] }
+                        organizationId: { $ref: '#/components/schemas/Id' }
+                        workspaceId: { $ref: '#/components/schemas/Id' }
+        default: { $ref: '#/components/responses/Error' }
+components:
+  securitySchemes:
+    Session: { type: apiKey, in: cookie, name: eaag_controlled_session }
+  parameters:
+    Organization: { name: organizationId, in: path, required: true, schema: { $ref: '#/components/schemas/Id' } }
+    Workspace: { name: workspaceId, in: path, required: true, schema: { $ref: '#/components/schemas/Id' } }
+    Transition: { name: transition, in: path, required: true, schema: { enum: [suspend, reactivate] } }
+    Origin: { name: Origin, in: header, required: true, schema: { type: string, enum: ['http://127.0.0.1:5173', 'http://127.0.0.1:8765'] } }
+    CSRF: { name: X-EAAG-CSRF, in: header, required: true, schema: { type: string, const: '1' } }
+    Offset: { name: offset, in: query, schema: { type: integer, minimum: 0, maximum: 10000, default: 0 } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 25 } }
+    Search: { name: search, in: query, schema: { type: string, maxLength: 128 } }
+  schemas:
+    Id: { type: string, pattern: '^[a-z][a-z0-9._-]{0,127}$' }
+    Name: { type: string, minLength: 1, maxLength: 256 }
+    Revision: { type: integer, minimum: 1 }
+    RenameOrganisation:
+      type: object
+      additionalProperties: false
+      required: [name, version]
+      properties:
+        name: { $ref: '#/components/schemas/Name' }
+        version: { $ref: '#/components/schemas/Revision' }
+    settings:
+      type: object
+      additionalProperties: false
+      properties:
+        businessTimezone: { type: [string, 'null'] }
+        locale: { type: string }
+        retentionPolicyRef: { type: [string, 'null'] }
+        localityPolicyRef: { type: [string, 'null'] }
+        policyRefs:
+          type: array
+          maxItems: 256
+          items:
+            type: object
+            additionalProperties: false
+            required: [resourceId, revision]
+            properties:
+              resourceId: { $ref: '#/components/schemas/Id' }
+              revision: { $ref: '#/components/schemas/Id' }
+    Resource:
+      type: object
+      additionalProperties: false
+      required: [organizationId, name, status, version, createdAt, updatedAt, settings]
+      properties:
+        organizationId: { $ref: '#/components/schemas/Id' }
+        workspaceId: { $ref: '#/components/schemas/Id' }
+        name: { $ref: '#/components/schemas/Name' }
+        status: { enum: [active, suspended, archived] }
+        version: { $ref: '#/components/schemas/Revision' }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        settings: { $ref: '#/components/schemas/settings' }
+  requestBodies:
+    Rename:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [name, version]
+            properties:
+              name: { $ref: '#/components/schemas/Name' }
+              version: { $ref: '#/components/schemas/Revision' }
+    Revision:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [version]
+            properties:
+              version: { $ref: '#/components/schemas/Revision' }
+  responses:
+    Resource:
+      description: Current management representation. Cache-Control no-store.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Resource' }
+    Page:
+      description: Policy-filtered bounded page and total. Cache-Control no-store.
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [items, total, offset, limit]
+            properties:
+              items: { type: array, maxItems: 100, items: { $ref: '#/components/schemas/Resource' } }
+              total: { type: integer, minimum: 0 }
+              offset: { type: integer, minimum: 0 }
+              limit: { type: integer, minimum: 1, maximum: 100 }
+    Error:
+      description: >-
+        Sanitized error. 400 structural/lifecycle; 401 invalid session; 403
+        Origin/CSRF/Host; 404 missing or unauthorized ID; 405 with Allow;
+        409 revision conflict; 413 bounded body; 415 content type;
+        503 dependency/Audit unavailable. No token, credentials or internals.

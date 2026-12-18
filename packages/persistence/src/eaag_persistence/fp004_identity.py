@@ -5,60 +5,20 @@ Activation still requires verified provisioning and the fp004_001 migration.
 """
 
 from eaag_domain.audit import (
-    ActorResolution,
-    AuditEvent,
-    AuditRecord,
-    EventType,
-    Outcome,
     chain_record,
     compute_digest,
 )
 from eaag_domain.errors import AuthorizationDenied, DependencyUnavailable
 from eaag_domain.governance import Scope
-from eaag_domain.values import PrincipalReference, PrincipalType
 
 from eaag_persistence.bootstrap import AtomicBootstrapTransaction
 from eaag_persistence.fp004_target import FP004TargetVerifier
 from eaag_persistence.identity import IdentityPostgresStore
-
-
-def reconstruct_platform(rows):
-    """Canonical domain reconstruction, sequence/link/digest validation before use."""
-    records = []
-    previous = None
-    sequence = 0
-    for row in rows:
-        if (
-            row["scope_type"] != "platform" or row["schema_version"] != "v1alpha1"
-            or row["organization_id"] is not None or row["workspace_id"] is not None
-            or row["changed_field_names"] != []
-            or any(row[key] is not None for key in (
-                "resource_id", "resource_kind", "resource_revision", "execution_id",
-                "policy_decision_id", "attempt_id", "destination_id",
-                "initiating_principal_id", "initiating_principal_type",
-                "executing_principal_id", "executing_principal_type",
-            ))
-        ):
-            raise DependencyUnavailable("Unsupported platform Audit representation")
-        principal = None
-        if row["principal_id"] is not None:
-            principal = PrincipalReference(
-                row["principal_id"], PrincipalType(row["principal_type"]),
-            )
-        event = AuditEvent(
-            row["audit_event_id"], EventType(row["event_type"]), row["occurred_at"],
-            Scope("platform"), row["action"], Outcome(row["outcome"]),
-            row["reason_code"], row["request_id"], row["correlation_id"],
-            row["classification"], ActorResolution(row["actor_resolution"]), principal=principal,
-        )
-        record = AuditRecord(
-            event, row["sequence"], row["previous_digest"], row["integrity_digest"],
-        )
-        if record.sequence <= sequence or record.previous_digest != previous:
-            raise DependencyUnavailable("Platform Audit chain unavailable")
-        sequence, previous = record.sequence, record.integrity_digest
-        records.append(record)
-    return records
+from eaag_persistence.platform_audit import (
+    reconstruct_platform_history as reconstruct_platform,
+)
+from eaag_persistence.platform_audit import require_identity_write
+from eaag_persistence.platform_history import verify_platform_history_with_executor
 
 
 class CanonicalIdentityTransaction(AtomicBootstrapTransaction):
@@ -82,6 +42,7 @@ class CanonicalIdentityTransaction(AtomicBootstrapTransaction):
         if not self.owner.audit_available:
             return False
         event.__post_init__()
+        require_identity_write(event)
         if (
             event.scope != Scope("platform") or event.schema_version != "v1alpha1"
             or event.resource is not None or event.classification != "internal"
@@ -91,14 +52,21 @@ class CanonicalIdentityTransaction(AtomicBootstrapTransaction):
             or event.execution_id is not None or event.policy_decision_id is not None
         ):
             raise AuthorizationDenied("Platform Identity Audit required")
-        # The same connection already holds the installation lock. Reconstruct
-        # the entire bounded immutable partition before extending the chain.
-        rows = self.run("SELECT * FROM audit.fp004_platform_history()").mappings().all()
-        try:
-            records = reconstruct_platform(rows)
-        except Exception:
-            raise DependencyUnavailable("Platform Audit integrity unavailable") from None
-        previous = records[-1].integrity_digest if records else None
+        digest = compute_digest(event)
+        contract = getattr(self.owner, "audit_contract", "fp004-legacy")
+        if contract == "fp005-bounded":
+            previous = self._bounded_previous()
+        elif contract == "fp004-legacy":
+            # The original FP004 schema keeps its historical bounded full-history
+            # contract. No FP004 compatibility path can select the FP005 API.
+            rows = self.run("SELECT * FROM audit.fp004_platform_history()").mappings().all()
+            try:
+                records = reconstruct_platform(rows)
+            except Exception:
+                raise DependencyUnavailable("Platform Audit integrity unavailable") from None
+            previous = records[-1].integrity_digest if records else None
+        else:
+            raise AuthorizationDenied("Unsupported Identity platform Audit contract")
         accepted = self.run(
             "SELECT * FROM audit.fp004_append_identity("
             ":id,:type,:occurred,:principal,:principal_type,:action,:outcome,"
@@ -111,17 +79,49 @@ class CanonicalIdentityTransaction(AtomicBootstrapTransaction):
                 "action": event.action, "outcome": event.outcome.value,
                 "reason": event.reason_code, "request": event.request_id,
                 "correlation": event.correlation_id, "resolution": event.actor_resolution.value,
-                "previous": previous, "digest": compute_digest(event),
+                "previous": previous, "digest": digest,
             },
         ).one()
         chain_record(event, accepted.accepted_sequence, accepted.accepted_previous_digest)
         return True
 
+    def _bounded_previous(self):
+        try:
+            lock = self.run(
+                "SELECT head_sequence,head_digest FROM audit.fp005_platform_chain_lock()", {},
+            ).mappings().one()
+            checkpoint = verify_platform_history_with_executor(
+                lambda statement, parameters: self.run(str(statement), parameters),
+            )
+        except (AuthorizationDenied, DependencyUnavailable):
+            raise
+        except Exception:
+            raise DependencyUnavailable("Platform Audit integrity unavailable") from None
+        if (
+            checkpoint.last_sequence != (lock["head_sequence"] or 0)
+            or checkpoint.last_digest != lock["head_digest"]
+        ):
+            raise DependencyUnavailable("Platform Audit chain unavailable")
+        return checkpoint.last_digest
+
 
 class CanonicalIdentityStore(IdentityPostgresStore):
-    def __init__(self, engine, *, port):
+    def __init__(
+        self, engine, *, port, target="fp004", verifier=None, audit_contract=None,
+    ):
         super().__init__(engine)
-        self.verifier = FP004TargetVerifier(port)
+        if target not in {"fp004", "fp005"}:
+            raise AuthorizationDenied("Unsupported canonical Identity target profile")
+        expected_contract = "fp004-legacy" if target == "fp004" else "fp005-bounded"
+        if audit_contract is not None and audit_contract != expected_contract:
+            raise AuthorizationDenied("Canonical Identity Audit contract mismatch")
+        self.target = target
+        self.audit_contract = expected_contract
+        if verifier is None:
+            if target != "fp004":
+                raise AuthorizationDenied("Explicit FP005 target verifier required")
+            verifier = FP004TargetVerifier(port)
+        self.verifier = verifier
         self.closed = False
         self.audit_available = True
 
@@ -131,7 +131,12 @@ class CanonicalIdentityStore(IdentityPostgresStore):
         self.verifier.require_endpoint(self.engine.url)
         try:
             with self.engine.connect() as connection:
-                self.verifier.verify_on(connection, require_platform_audit=True)
+                if self.audit_contract == "fp005-bounded":
+                    self.verifier.verify_on(
+                        connection, require_management_capabilities=False,
+                    )
+                else:
+                    self.verifier.verify_on(connection, require_platform_audit=True)
         except (AuthorizationDenied, DependencyUnavailable):
             raise
         except Exception:

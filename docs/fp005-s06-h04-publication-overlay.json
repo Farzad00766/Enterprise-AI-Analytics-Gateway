@@ -1,0 +1,34 @@
+{
+  "classification": "DOCUMENTATION_ONLY_PUBLICATION_OVERLAY_NOT_A_VALIDATED_CANDIDATE",
+  "publication": "PENDING_OWNER_PUBLICATION",
+  "validatedManifest": "docs/fp005-publication-candidate.json",
+  "validatedCandidateSha256": "15bbf0f0cc680dfd32ca4c82cac998d7a5c3ae822e0d52e845c94b0de490e57f",
+  "scopeRule": "Union of validated proposedPublication paths, validated selfBindingExceptions and additionalPaths; only documentationReplacements may differ from validated direct hashes",
+  "documentationReplacements": [
+    "docs/13-development/feature-package-backlog.md",
+    "docs/13-development/open-issues-and-validation.md",
+    "docs/13-development/fp-005-s06-management-execution-handoff.md",
+    "docs/13-development/fp-005-s06-h04-r05-static-quality-closure.md"
+  ],
+  "additionalPaths": [
+    "docs/13-development/fp-005-s06-h04-owner-engineering-acceptance.md",
+    "docs/fp005-s06-h04-r05-accepted-evidence.json",
+    "docs/fp005-s06-h04-publication-overlay.json"
+  ],
+  "publicationPathCount": 258,
+  "documentationBindings": [
+    {"path": "docs/13-development/feature-package-backlog.md", "sha256": "a44efcbf3009c25492d7e0320e764922af57d1000f60428df6996d8aed3d49a9"},
+    {"path": "docs/13-development/open-issues-and-validation.md", "sha256": "2d9f0bda78ef080c6f3e48e815fac720ba773caf4f9823be13e388109a25d1c9"},
+    {"path": "docs/13-development/fp-005-s06-management-execution-handoff.md", "sha256": "88104133978a075f040f7f397a13efe84de3b4ecb1f97daa096b29a7b961372f"},
+    {"path": "docs/13-development/fp-005-s06-h04-r05-static-quality-closure.md", "sha256": "405abb2ca4d53c66e15cc6491f1073b41b7d017eb9402d7fd05c60d3be5d273c"},
+    {"path": "docs/13-development/fp-005-s06-h04-owner-engineering-acceptance.md", "sha256": "e821717bf73cd2b5226731b33bcb27e141974ec36ed1d5627259e1c5d814da3a"},
+    {"path": "docs/fp005-s06-h04-r05-accepted-evidence.json", "sha256": "fc796b85fb3df73b6c802278766050a54eed15ca511c6db8d8113da27ade32c4"}
+  ],
+  "overlaySelfBindingException": "docs/fp005-s06-h04-publication-overlay.json",
+  "validated": false,
+  "gateA": "BLOCKED",
+  "production": "DISABLED",
+  "S07": "NOT_STARTED",
+  "S08": "NOT_STARTED",
+  "FP006": "NOT_STARTED"
+}

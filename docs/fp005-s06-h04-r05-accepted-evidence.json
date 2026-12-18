@@ -1,0 +1,33 @@
+{
+  "classification": "OWNER_GENERATED_EVIDENCE_READ_ONLY_INSPECTED",
+  "validatedCandidateSha256": "15bbf0f0cc680dfd32ca4c82cac998d7a5c3ae822e0d52e845c94b0de490e57f",
+  "agentExecutedValidation": false,
+  "repairEvidenceRoot": "%LOCALAPPDATA%/Temp/opencode/fp005-owner-repair-evidence",
+  "bootstrapEvidenceRoot": "%LOCALAPPDATA%/Temp/opencode/fp005-h04-evidence",
+  "files": [
+    {"root": "bootstrap", "path": "bootstrap-preflight-results.json", "sha256": "53c943a37546968d545e54afdc60ad89f037eb55ac6ea5f114327acd00f0aa1f"},
+    {"root": "repair", "path": "stage-security-results.json", "sha256": "cba7857f8ad926ff95f5069429dccfef38f6b9dad18609b1a695055dd5af2c1b"},
+    {"root": "repair", "path": "stage-a-results.json", "sha256": "404980a47dce646d7517dca340fd4e5b8edc21cec7f44dac1917a91c9d7a1ab1"},
+    {"root": "repair", "path": "stage-c-results.json", "sha256": "b7d2c6809e0633f094692fcff66130189a54fb645dc2850ef7cd59f1f46c2309"},
+    {"root": "repair", "path": "foundation-results.json", "sha256": "2ee036301055ec2eb7e50ea8c73cf31fa664cabe9de3c09a82bf65a71a3dc545"},
+    {"root": "repair", "path": "ruff-raw-5935ca900dfe41e29bc38896a68b228b/stdout.json", "sha256": "5739994fb5bee1fbe1a93557cdcfcfe44a0e414c6bf00e09f5f6a48659ae6dc5"},
+    {"root": "repair", "path": "ruff-raw-5935ca900dfe41e29bc38896a68b228b/stderr.txt", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+    {"root": "repair", "path": "ruff-raw-5935ca900dfe41e29bc38896a68b228b/verification.json", "sha256": "f911090603603d076aae9aa4b7e496472f1463fc56c2c7a3ca8ff14637beaca6"}
+  ],
+  "successfulTestExecutionsNotUnique": 1528,
+  "failedTests": 0,
+  "skips": 19,
+  "existingCollectionWarnings": 2,
+  "rawViolationCount": 5,
+  "acceptedHistoricalExceptions": 5,
+  "unexpectedViolations": 0,
+  "rawRuffClean": false,
+  "snapshotSemanticsVersion": 2,
+  "securityToAFullSnapshotEqual": true,
+  "aToCFullSnapshotEqual": true,
+  "allStageHistoricalPrefixesPreserved": true,
+  "freshReconstructionExecuted": false,
+  "separateCurrentReconciliationArtifactLocated": false,
+  "externalRawEvidenceDurablyArchivedInRepository": false,
+  "publicationOverlayValidated": false
+}

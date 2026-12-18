@@ -1,5 +1,27 @@
 # Approved product roadmap decisions
 
+## FP005 S05-AD-001–020 — OWNER_APPROVED direction
+
+The Owner resolved both S05 architectural blockers and authorized bounded source/
+offline implementation, including mandatory diagnostics. The complete mapping,
+history, outcome matrix and limits are in the
+[S05 package decision register](fp-005-s05-audit-decisions.md).
+This is not S05 acceptance, protected execution or S06/runtime authorization.
+
+## FP005-D01–D10 — OWNER_APPROVED
+
+FP005-HTTP-01 is additionally OWNER_APPROVED: in the FP005 composition only,
+the same opaque session cookie uses Path `/api/v1`, with explicit deletion of
+the legacy `/api/v1/auth` cookie on login/logout. All other browser boundaries
+remain; [decision and actual tests](fp-005-resumed-engineering.md).
+
+The explicit FP005 Owner task approves all ten choices without additional remarks.
+[Canonical decision table, semantics and SEC01 follow-up](fp-005-organization-workspace.md).
+These authorize bounded implementation, not engineering acceptance or protected
+infrastructure execution. FP004 publication is verified at the new baseline.
+No need to request D01–D10 again. SEC01 limited initial-admin coordination is
+also explicitly approved; general membership/role management remains FP006.
+
 ## FP004 formal Owner engineering acceptance
 
 Owner explicitly approved

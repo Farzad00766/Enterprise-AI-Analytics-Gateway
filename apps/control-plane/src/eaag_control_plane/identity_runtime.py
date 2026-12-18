@@ -44,6 +44,7 @@ def pairs(values):
 
 class IdentityHTTP:
     """Fixed routes, no forwarding authority or arbitrary resource selectors."""
+    cookie_path = "/api/v1/auth"
 
     def __init__(self, runtime, service, store, participant):
         self.runtime, self.service, self.store = runtime, service, store
@@ -66,7 +67,7 @@ class IdentityHTTP:
         self.active += 1
         try:
             path = scope.get("path", "")
-            if not path.startswith("/api/v1/auth"):
+            if not self.handles_path(path):
                 return await self.health(scope, receive, send)
             request_id = str(uuid4())
             token = REQUEST.set(request_id)
@@ -92,11 +93,19 @@ class IdentityHTTP:
         finally:
             self.active -= 1
 
+    def handles_path(self, path):
+        return path.startswith("/api/v1/auth")
+
     async def response(self, send, status, body, request_id, cookie=None, allow=None):
         headers = [(b"content-type", b"application/json"), (b"cache-control", b"no-store"),
                    (b"x-request-id", request_id.encode()), (b"x-content-type-options", b"nosniff")]
         if cookie is not None:
             headers.append((b"set-cookie", cookie.encode("ascii")))
+            if self.cookie_path == "/api/v1":
+                # FP005 transport decision: remove legacy narrow-path credential.
+                headers.append((b"set-cookie", (
+                    f"{COOKIE}=; HttpOnly; SameSite=Strict; Path=/api/v1/auth; Max-Age=0"
+                ).encode("ascii")))
         if allow is not None:
             headers.append((b"allow", allow.encode("ascii")))
         raw = json.dumps(body, separators=(",", ":"), ensure_ascii=True).encode()
@@ -209,7 +218,7 @@ class IdentityHTTP:
                 return await self.response(
                     send, 200, data, request_id,
                     f"{COOKIE}={issued.token.value}; HttpOnly; SameSite=Strict; "
-                    "Path=/api/v1/auth; Max-Age=3600",
+                    f"Path={self.cookie_path}; Max-Age=3600",
                 )
             if path == ME:
                 data = await asyncio.to_thread(self.current, session)
@@ -217,7 +226,7 @@ class IdentityHTTP:
             await asyncio.to_thread(self.service.logout, session)
             return await self.response(
                 send, 200, {"loggedOut": True}, request_id,
-                f"{COOKIE}=; HttpOnly; SameSite=Strict; Path=/api/v1/auth; Max-Age=0",
+                f"{COOKIE}=; HttpOnly; SameSite=Strict; Path={self.cookie_path}; Max-Age=0",
             )
         except AuthorizationDenied:
             # Denied attempts are non-disclosing; no account existence/throttle oracle.
@@ -235,7 +244,7 @@ class IdentityHTTP:
 
 def create_identity_app(
     config, *, clock=None, persistence_profile="memory", postgresql_target=None,
-    postgresql_credentials=None,
+    postgresql_credentials=None, http_type=IdentityHTTP,
 ):
     selected = require_profile(config.mode.value, persistence_profile, postgresql_target)
     if config.host != "127.0.0.1":
@@ -266,7 +275,9 @@ def create_identity_app(
             service.close()
 
     runtime = ApplicationRuntime(config, dependencies=(identity_dependency,))
-    host = IdentityHTTP(runtime, service, store, participant)
+    if not issubclass(http_type, IdentityHTTP):
+        raise ValueError("Explicit controlled HTTP composition required")
+    host = http_type(runtime, service, store, participant)
     return host
 
 

@@ -1,0 +1,40 @@
+{
+  "provenance": "Owner-reported R03 task; not agent execution or raw evidence-file attestation",
+  "candidateSha256": "63a273d8450f9b0528c67f69669f395bd2cd9a06e89897ac360982a74d1dd3c4",
+  "clusterId": "7720300443366457382",
+  "ledgerBeforeMigration": "fp005_007",
+  "ledgerAfterMigration": "fp005_008",
+  "candidateIntegrity": "PASS",
+  "bootstrapPreflight": "PASS",
+  "bootstrapStepsPassed": 11,
+  "retainedMigrationPreflight": "PASS",
+  "migration": "PASS",
+  "historicalAuditPrefixPreservation": "PASS",
+  "fullMigrationSnapshotPreservation": "PASS",
+  "platformChainStateConsistency": "PASS",
+  "focusedSecurityPassed": 20,
+  "engineeringLabRepeat1Passed": 42,
+  "engineeringLabRepeat2Passed": 42,
+  "stageAFocusedSource": {"passed": 210, "failed": 3},
+  "remainingStageAChecks": "NOT_EXECUTED",
+  "stageC": "NOT_EXECUTED",
+  "migrationSnapshot": {
+    "eventsCount": 813,
+    "outboxCount": 813,
+    "maxSequence": 866,
+    "eventsSha256": "008721c0938ae65202d697ff1e25bc98150fddfcb3ca09986c573c3f212a3d7a",
+    "outboxSha256": "e55a6ea18b51a500041ef9a0255e99e27be7285f0075be38e3a7f281f4b7603f"
+  },
+  "securityReportedSnapshots": "Same as migration snapshot; R02 repeated-run auditAfter is a historical prefix, not full current history",
+  "stageABeforeSnapshot": {
+    "eventsCount": 915,
+    "outboxCount": 915,
+    "maxSequence": 980,
+    "eventsSha256": "3d54849db15cc651b4e69b169ffc140e24c5c24c6b3ae9d6ebf199df2e046271",
+    "outboxSha256": "e8ca0cbcebf98ddd1cab52f4e56275c378b282abedb392727e15d91e5bc82cbf"
+  },
+  "exactAdditionalEventAttribution": "UNVERIFIED_PENDING_OWNER_READ_ONLY_RECONCILIATION",
+  "failedStageAReusableAsSuccess": false,
+  "engineeringAcceptance": false,
+  "productionAllowed": false
+}

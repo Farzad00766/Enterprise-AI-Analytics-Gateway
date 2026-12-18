@@ -216,6 +216,17 @@ class LocalIdentityService:
         tx.touch_session(digest, min(session.context.expires_at, now + timedelta(minutes=15)))
         return principal, session
 
+    def authenticate_on(
+        self, tx: IdentityTransaction, token: SecretText,
+    ) -> AuthenticatedIdentity:
+        """Owning Identity participant for a coordinated request transaction.
+
+        Does not commit or grant tenant authority; the outer owner must complete
+        canonical Audit and commit the same transaction or roll everything back.
+        """
+        principal, session = self._validate_on(tx, token)
+        return AuthenticatedIdentity(principal.reference, session.context)
+
     def current_account(
         self, token: SecretText, authorization: PrincipalSelfAuthorization | None
     ) -> Principal:

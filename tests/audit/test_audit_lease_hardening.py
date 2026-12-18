@@ -54,11 +54,34 @@ class AuditLeaseOfflineContracts(unittest.TestCase):
         script = ScriptDirectory.from_config(
             Config(str(ROOT / "infrastructure/database/migrations/alembic.ini"))
         )
-        # Single linear head with exact predecessors, including the new guarded candidate.
-        self.assertEqual(script.get_heads(), ["s072_001"])
+        # FP005 infrastructure handoff Stage 04 preserves the FP004 wrappers
+        # and forks an exactly guarded FP005 baseline at s072_001.
+        self.assertEqual(sorted(script.get_heads()), ["fp004_002", "fp005_008"])
         self.assertEqual(script.get_revision("s072_001").down_revision, "s064_001")
         self.assertEqual(script.get_revision("s064_001").down_revision, "s063_001")
         self.assertEqual(script.get_revision("s063_001").down_revision, "s06_001")
+        expected = {
+            "s02_001": None, "s03_001": "s02_001", "s04_001": "s03_001",
+            "s04_002": "s04_001", "s04_003": "s04_002", "s041_001": "s04_003",
+            "s041_002": "s041_001", "s041_003": "s041_002", "s051_001": "s041_003",
+            "s06_001": "s051_001", "s063_001": "s06_001", "s064_001": "s063_001",
+            "s072_001": "s064_001", "fp004_001": "s072_001", "fp004_002": "fp004_001",
+            "fp005_000": "s072_001", "fp005_001": "fp005_000", "fp005_002": "fp005_001",
+            "fp005_003": "fp005_002", "fp005_004": "fp005_003", "fp005_005": "fp005_004",
+            "fp005_006": "fp005_005", "fp005_007": "fp005_006",
+            "fp005_008": "fp005_007",
+        }
+        revisions = list(script.walk_revisions())
+        self.assertEqual(len(revisions), len(expected))
+        self.assertEqual({r.revision for r in revisions}, set(expected))
+        for revision in revisions:
+            self.assertEqual(revision.down_revision, expected[revision.revision])
+            self.assertEqual(revision.branch_labels, set())
+            self.assertIsNone(revision.dependencies)
+        self.assertEqual(script.get_bases(), ["s02_001"])
+        self.assertEqual(
+            {r.revision for r in revisions if r.is_branch_point}, {"s072_001"},
+        )
 
     def test_default_guard_denies_before_bind(self):
         value = module("infrastructure/database/migrations/versions/s063_001_audit_lease.py")

@@ -6,6 +6,7 @@ import { ProtectedRoute, SessionProvider } from "./features/identity/session";
 const AppShell = lazy(() => import("./app/AppShell").then(module => ({ default: module.AppShell })));
 const SystemHealthPage = lazy(() => import("./features/system-health/SystemHealthPage").then(module => ({ default: module.SystemHealthPage })));
 const LoginPage = lazy(() => import("./features/identity/LoginPage").then(module => ({ default: module.LoginPage })));
+const OrganizationsPage = lazy(() => import("./features/organizations/OrganizationsPage").then(module => ({ default: module.OrganizationsPage })));
 const ComponentStudio = (import.meta.env.DEV || __EAAG_STUDIO_BUILD__)
   ? lazy(() => import("./features/design-system/ComponentStudio").then((module) => ({ default: module.ComponentStudio })))
   : null;
@@ -32,6 +33,10 @@ export function App() {
         <Route element={<AppShell />}>
           <Route index element={<Navigate to="/system-health" replace />} />
           <Route path="/system-health" element={<SystemHealthPage />} />
+          <Route path="/organizations" element={<OrganizationsPage />} />
+          <Route path="/organizations/:organizationId" element={<OrganizationsPage />} />
+          <Route path="/organizations/:organizationId/workspaces" element={<OrganizationsPage />} />
+          <Route path="/organizations/:organizationId/workspaces/:workspaceId" element={<OrganizationsPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
         </Route>

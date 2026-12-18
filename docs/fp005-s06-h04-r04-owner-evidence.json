@@ -1,0 +1,39 @@
+{
+  "provenance": "Owner-reported R04 task; not agent execution or raw evidence-file attestation",
+  "candidateSha256": "a3ffda97137529e076c9b38ff02577c44872d19c855b4088f2a01b0681bffc3a",
+  "clusterId": "7720300443366457382",
+  "appliedLedger": "fp005_008",
+  "snapshotSemanticsVersion": 2,
+  "candidateIntegrity": "PASS",
+  "bootstrap": "PASS",
+  "auditReconciliation": "PASS",
+  "security": {"focusedPassed": 20, "labRepeat1Passed": 42, "labRepeat2Passed": 42},
+  "stageA": {"status": "PASS", "focusedSourcePassed": 225, "postgresqlCapabilityPassed": 22, "actualLabPassed": 42},
+  "stageC": {
+    "overall": "FAILED",
+    "offlinePreservation": {"passed": 1039, "skipped": 19, "warnings": 2},
+    "actualLabPassed": 42,
+    "ruff": {"status": "FAILED", "violations": 29, "files": 11},
+    "architecture": "NOT_EXECUTED",
+    "foundation": "NOT_EXECUTED",
+    "dependencyIntegrity": "NOT_EXECUTED",
+    "migrationGraph": "NOT_EXECUTED",
+    "candidateIntegrityAfterGates": "NOT_EXECUTED"
+  },
+  "auditEventCounts": {
+    "securityBefore": 915,
+    "securityAfter": 1017,
+    "stageABefore": 1017,
+    "stageAAfter": 1119,
+    "stageCBefore": 1119,
+    "stageCAfter": 1170
+  },
+  "historicalPrefixesPreserved": true,
+  "matchingInterStageSnapshotHashesReported": true,
+  "rawSnapshotHashValuesSuppliedInTask": false,
+  "fixtureManifestsAbsent": true,
+  "executedFunctionalTestsAllPassed": true,
+  "failedStageCIsSuccessfulStage": false,
+  "engineeringAcceptance": false,
+  "productionAllowed": false
+}

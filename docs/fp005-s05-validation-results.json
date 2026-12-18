@@ -1,0 +1,101 @@
+{
+  "sliceStatus": "FP005-S05_IN_PROGRESS_OFFLINE_VALIDATION_INCOMPLETE",
+  "overallStatus": "EAAG-FP-005_IN_PROGRESS",
+  "ownerAcceptance": false,
+  "startingCandidateSha256": "11ef8d760d581917c37a5ead8d6fc874cf8b461275b2335b8225f55057bac70c",
+  "decisions": "docs/13-development/fp-005-s05-audit-decisions.md",
+  "report": "docs/13-development/fp-005-s05-canonical-audit.md",
+  "toolchain": {
+    "python": "3.12.10",
+    "pytest": "8.4.2",
+    "ruff": "0.12.0",
+    "SQLAlchemy": "2.0.41",
+    "psycopg": "3.2.9",
+    "psycopg-binary": "3.2.9",
+    "alembic": "1.16.2"
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "EAAG_FP004_RUN_POSTGRESQL": "0",
+    "PYTHONPATH": "repository root;scripts;apps/control-plane/src;tests/context;tests/policy;tests/unit;all packages/*/src"
+  },
+  "targeted": {
+    "command": ".venv-fp005/Scripts/python.exe -B -m pytest -p no:cacheprovider tests/fp005/test_s05_audit_operation.py tests/fp005/test_s05_audit_persistence.py -q",
+    "PASS": 53,
+    "FAIL": 0,
+    "SKIP": 0,
+    "exitCode": 0,
+    "includedInExpandedCombined": true
+  },
+  "expandedCombined": {
+    "command": ".venv-fp005/Scripts/python.exe -B -m pytest -p no:cacheprovider tests/fp005 tests/parity/test_organization_workspace_contracts.py tests/context/test_context_resolution.py tests/context/test_context_migration.py tests/context/test_scope_aware_continuity.py tests/policy tests/fp004 tests/audit tests/architecture -q",
+    "PASS": 786,
+    "FAIL": 6,
+    "SKIP": 19,
+    "BLOCKED": 0,
+    "warnings": 2,
+    "exitCode": 1,
+    "skipReason": "19 FP004 PostgreSQLContracts require explicit live opt-in; EAAG_FP004_RUN_POSTGRESQL=0. No live PostgreSQL or Docker executed.",
+    "warningReason": "TestDatabase is a dataclass with constructor, not a collectable test class."
+  },
+  "failures": [
+    "tests/audit/test_audit_lease_hardening.py::AuditLeaseOfflineContracts::test_incremental_graph_single_head_and_exact_predecessor",
+    "tests/architecture/test_access_boundaries.py::AccessBoundaries::test_import_has_no_network_or_migrations",
+    "tests/architecture/test_coordination_boundaries.py::CoordinationBoundaries::test_import_starts_no_services_or_migrations",
+    "tests/architecture/test_identity_boundaries.py::IdentityBoundaries::test_identity_imports_start_no_network_or_migration",
+    "tests/architecture/test_persistence_boundaries.py::PersistenceBoundaries::test_new_composition_import_does_not_connect_or_migrate",
+    "tests/architecture/test_slice_boundaries.py::ImportBoundaryTests::test_all_implemented_modules_import_without_network_initialization"
+  ],
+  "failureAnalysis": {
+    "historicalGraphAssertion": "Expects s072_001 only; pre-S05 AST graph already had fp004_002 and fp005_004; current fp005_005 extends the accepted FP005 lineage.",
+    "isolatedImports": "Python -I ignores PYTHONPATH. Workspace modules are not installed in pinned venv. No unauthorized dependency install or protected test modification.",
+    "ownerResolution": "Bounded protected-test reconciliation and approved portable isolated-import bootstrap strategy required before completion; no assertions weakened or new skips introduced."
+  },
+  "previousRunsNotAdditive": [
+    {"scope": "initial operation tests", "PASS": 34, "FAIL": 1, "exitCode": 1, "resolution": "exc_info=None yields absent traceback rather than False field"},
+    {"scope": "restricted combined before persistence tests", "PASS": 472, "FAIL": 0, "SKIP": 19, "exitCode": 0},
+    {"scope": "initial combined S05 target", "PASS": 36, "ERROR": 13, "exitCode": 1, "resolution": "test fixture explicitly supplies Connection.engine"},
+    {"scope": "persistence target before additional tests", "PASS": 14, "FAIL": 0, "exitCode": 0}
+  ],
+  "qualityChecks": {
+    "ruff": {
+      "command": ".venv-fp005/Scripts/python.exe -B -m ruff check packages/application/src/eaag_application/audit/operation_ports.py packages/application/src/eaag_application/coordination/audit_operation.py packages/persistence/src/eaag_persistence/fp005_audit.py packages/persistence/src/eaag_persistence/fp005_audit_roots.py packages/persistence/src/eaag_persistence/fp005_initial_audit.py packages/persistence/src/eaag_persistence/operational_diagnostics.py tests/fp005/test_s05_audit_operation.py tests/fp005/test_s05_audit_persistence.py infrastructure/database/migrations/versions/fp005_005_management_audit.py scripts/check_import_boundaries.py",
+      "exitCode": 0,
+      "initialFailures": "E501/I001/E731/B008/B017 corrected without weakening assertions"
+    },
+    "architecture": {
+      "command": ".venv-fp005/Scripts/python.exe -B scripts/check_import_boundaries.py",
+      "modules": 127,
+      "violations": [],
+      "exitCode": 0,
+      "notEquivalentToFullArchitectureTestPass": true
+    },
+    "foundation": {
+      "command": ".venv-fp005/Scripts/python.exe -B scripts/validate_foundation.py --require-jsonschema --require-openapi --output docs/fp005-s05-foundation-results.json",
+      "initialFailure": "New global ADR-061 conflicted with fixed 001..060 validation; additive package decision register used instead; no validator change",
+      "lastExecutedExitCode": 0,
+      "scope": "documentation and draft contracts only"
+    },
+    "pipCheck": {
+      "command": ".venv-fp005/Scripts/python.exe -B -m pip check",
+      "exitCode": 0,
+      "result": "No broken requirements found."
+    }
+  },
+  "formalAcceptance": {"PASS": 4, "BLOCKED": 51, "FAIL": 0, "NA": 0, "changed": false},
+  "release": {"gateA": "BLOCKED", "production": "DISABLED", "S06": "NOT_STARTED", "FP006": "NOT_STARTED"},
+  "actualPostgreSQLExecuted": false,
+  "dockerExecuted": false,
+  "migrationExecuted": false,
+  "runtimeActivated": false,
+  "productionLoggingConfigured": false,
+  "diagnosticDeliveryConfirmed": false,
+  "notValidated": [
+    "S05 exhaustive completion review",
+    "all expanded offline regressions passing",
+    "actual PostgreSQL atomicity, RLS, locks, connection loss, cleanup, durability",
+    "S06 runtime DI, handlers, effective logging levels and observable output",
+    "zero-loss/crash-safe Audit or diagnostic delivery"
+  ]
+}

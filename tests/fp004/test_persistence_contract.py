@@ -4,10 +4,10 @@ import json
 import os
 import sys
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
-from concurrent.futures import ThreadPoolExecutor
 
 from eaag_domain.errors import AuthorizationDenied, DependencyUnavailable
 from eaag_domain.identity import AccountStatus, Principal
@@ -17,6 +17,11 @@ from eaag_identity_adapters.security import OpaqueTokens
 from eaag_policy_engine.reference import ReferenceEvaluator
 
 ROOT = Path(__file__).resolve().parents[2]
+FP004_FINAL_PROFILE = os.environ.get("EAAG_FP004_FINAL_PROFILE") == "fp004-final-v1"
+
+
+def _target_port():
+    return 55487 if FP004_FINAL_PROFILE else 55484
 
 
 class Clock:
@@ -33,7 +38,8 @@ class Contract:
         password = OpaqueTokens().new()
         with operator_channel():
             self.service.create_local(Principal(
-                PrincipalReference(key, PrincipalType.HUMAN_USER), ResourceName("Synthetic Contract"),
+                PrincipalReference(key, PrincipalType.HUMAN_USER),
+                ResourceName("Synthetic Contract"),
                 AccountStatus.ACTIVE, ConcurrencyVersion(1),
             ), password)
         return key, password
@@ -165,13 +171,20 @@ class PostgreSQLContracts(Contract, unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         sys.path.insert(0, str(ROOT / "scripts"))
-        from fp004_postgresql import load_state, private_directory
-        from eaag_persistence.fp004_configuration import acquire_store
+        if FP004_FINAL_PROFILE:
+            from eaag_persistence.fp004_final_configuration import acquire_final_store
+            from fp004_final_lab import load_state, private_directory
+
+            acquire_store = acquire_final_store
+        else:
+            from eaag_persistence.fp004_configuration import acquire_store
+            from fp004_postgresql import load_state, private_directory
 
         cls.state = load_state()
         cls.directory = private_directory(cls.state)
         cls.credentials = cls.directory / "synthetic.json"
-        store = acquire_store(55484, cls.directory / "runtime.json")
+        cls.port = _target_port()
+        store = acquire_store(cls.port, cls.directory / "runtime.json")
         service, _, participant = compose(store=store)
         try:
             if not cls.credentials.exists():
@@ -188,15 +201,21 @@ class PostgreSQLContracts(Contract, unittest.TestCase):
                     with patch.object(participant, "stage", side_effect=fail):
                         try:
                             service.bootstrap(
-                                proof, "synthetic-fp004-bootstrap", ResourceName("Synthetic Bootstrap"),
+                                proof, "synthetic-fp004-bootstrap",
+                                ResourceName("Synthetic Bootstrap"),
                                 password,
                             )
                         except DependencyUnavailable:
                             pass
                         else:
-                            raise AssertionError("Bootstrap committed despite failed mandatory Audit")
+                            raise AssertionError(
+                                "Bootstrap committed despite failed mandatory Audit"
+                            )
                     with store.begin() as tx:
-                        if tx.initialized() or tx.principal("synthetic-fp004-bootstrap") is not None:
+                        if (
+                            tx.initialized()
+                            or tx.principal("synthetic-fp004-bootstrap") is not None
+                        ):
                             raise AssertionError("Partial bootstrap survived rollback")
                     service.bootstrap(
                         proof, "synthetic-fp004-bootstrap", ResourceName("Synthetic Bootstrap"),
@@ -209,12 +228,16 @@ class PostgreSQLContracts(Contract, unittest.TestCase):
             service.close()
 
     def setUp(self):
-        from eaag_persistence.fp004_configuration import acquire_store
+        if FP004_FINAL_PROFILE:
+            from eaag_persistence.fp004_final_configuration import acquire_final_store
+            acquire_store = acquire_final_store
+        else:
+            from eaag_persistence.fp004_configuration import acquire_store
 
         self.clock = Clock()
         self.service, self.store, self.participant = compose(
             clock=self.clock,
-            store=acquire_store(55484, self.directory / "runtime.json"),
+            store=acquire_store(self.port, self.directory / "runtime.json"),
         )
 
     def tearDown(self):
@@ -287,7 +310,10 @@ class PostgreSQLContracts(Contract, unittest.TestCase):
 
     def test_actual_organization_audit_and_rls_remain_separate_from_platform(self):
         from sqlalchemy import text
-        from fp004_postgresql import check_admin, engine_for
+        if FP004_FINAL_PROFILE:
+            from fp004_final_lab import check_admin, engine_for
+        else:
+            from fp004_postgresql import check_admin, engine_for
         from eaag_domain.audit import ActorResolution, AuditEvent, EventType, Outcome
         from eaag_domain.governance import Scope
         from eaag_domain.values import OrganizationId
@@ -296,7 +322,10 @@ class PostgreSQLContracts(Contract, unittest.TestCase):
         # Legitimate synthetic organization Audit test scopes, never a dummy
         # organization attached to a platform event. Existing owning capability
         # contracts accept explicitly acquired scope without an organization FK.
-        org_a, org_b = OrganizationId(OpaqueTokens().identifier()), OrganizationId(OpaqueTokens().identifier())
+        org_a, org_b = (
+            OrganizationId(OpaqueTokens().identifier()),
+            OrganizationId(OpaqueTokens().identifier()),
+        )
         actor = PrincipalReference("synthetic-fp004-bootstrap", PrincipalType.HUMAN_USER)
         admin = engine_for(self.state)
         events = []
@@ -325,7 +354,8 @@ class PostgreSQLContracts(Contract, unittest.TestCase):
                 check_admin(connection, self.state)
                 connection.execute(text("SET LOCAL ROLE eaag_s06_audit_reader"))
                 connection.execute(
-                    text("SELECT set_config('eaag.organization_id',:org,true)"), {"org": org_a.value},
+                    text("SELECT set_config('eaag.organization_id',:org,true)"),
+                    {"org": org_a.value},
                 )
                 visible = connection.execute(text(
                     "SELECT audit_event_id FROM audit.events "
@@ -343,7 +373,10 @@ class PostgreSQLContracts(Contract, unittest.TestCase):
 
     def test_missing_platform_outbox_fails_closed_in_rollback_only_fault(self):
         from sqlalchemy import text
-        from fp004_postgresql import check_admin, engine_for
+        if FP004_FINAL_PROFILE:
+            from fp004_final_lab import check_admin, engine_for
+        else:
+            from fp004_postgresql import check_admin, engine_for
 
         with self.store.begin() as tx:
             event_id = tx.run(
@@ -408,15 +441,25 @@ class PostgreSQLContracts(Contract, unittest.TestCase):
             self.service.validate(issued.token)
 
     def test_actual_target_wrong_role_marker_and_revision_are_rejected(self):
-        from fp004_postgresql import check_admin, engine_for
-        from eaag_persistence.fp004_target import FP004TargetVerifier
+        if FP004_FINAL_PROFILE:
+            from eaag_persistence.fp004_final_target import (
+                FP004FinalTargetVerifier as TargetVerifier,
+            )
+            from fp004_final_lab import check_admin, engine_for
 
-        verifier = FP004TargetVerifier(55484)
+            marker_target = "eaag_persistence.fp004_final_target.MARKER"
+        else:
+            from eaag_persistence.fp004_target import FP004TargetVerifier as TargetVerifier
+            from fp004_postgresql import check_admin, engine_for
+
+            marker_target = "eaag_persistence.fp004_target.MARKER"
+
+        verifier = TargetVerifier(self.port)
         with self.store.engine.connect() as connection:
             with self.assertRaises(AuthorizationDenied):
                 # Actual final database does not satisfy the older base-only profile.
                 verifier.verify_on(connection)
-            with patch("eaag_persistence.fp004_target.MARKER", "not-the-deployment-marker"):
+            with patch(marker_target, "not-the-deployment-marker"):
                 with self.assertRaises(AuthorizationDenied):
                     verifier.verify_on(connection, require_platform_audit=True)
         admin = engine_for(self.state)

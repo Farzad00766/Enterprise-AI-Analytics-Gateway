@@ -1,0 +1,298 @@
+{
+  "status": "H02_CONTRACT_BLOCKED_ADDITIONAL_OWNER_DECISION_REQUIRED",
+  "decisions": "S06-AD-026 through S06-AD-038",
+  "document": "docs/13-development/fp-005-s06-h02-coordinated-management-execution.md",
+  "sourceInventory": {
+    "infrastructure/database/migrations/versions/fp005_002_resource_primitives.sql": "42b78296d18334b3e55da068ef793b4430dce700bc42ae02a898011f7d6d236b",
+    "packages/persistence/src/eaag_persistence/fp005_resources.py": "1ffb38b5099bbb2df773c8741e8a17739eeae6f10f67be842844dbdb7dd0ec7a",
+    "infrastructure/database/migrations/versions/fp005_003_initial_administration.sql": "a4818686484e96700f6724d7679b632a7752c8a98ef3db7d32e8ada897a03cf3",
+    "packages/persistence/src/eaag_persistence/fp005_initial_administration.py": "b30cc2dd2682118e6e6eb591382d728c5274663039ab68f8b33082f38340213c",
+    "infrastructure/database/migrations/versions/fp005_004_management_context.sql": "f6f50faede1b9f913081e86964fbe88c9b1558870f3191be9affcec4d2c1ab23",
+    "packages/persistence/src/eaag_persistence/fp005_management_context.py": "09acc45a7e4037295b89112a3d230929065f25915292f6cf22e2ca1970c2557d",
+    "infrastructure/database/migrations/versions/fp005_005_management_audit.sql": "1cf62e89a37e46ea792fb7c518ece5b0ff9d61c75d117a14faaeee7bbe8dfb1f",
+    "packages/persistence/src/eaag_persistence/fp005_audit.py": "d86219bad748fd7c65e47ec5633608d448a5f7ff762d6e4e6cffe0f42b64bc9d"
+  },
+  "privatePrimitives": [
+    {
+      "function": "organization.fp005_resource_org_get",
+      "argumentDeclarations": "p_org text",
+      "mode": "INVOKER",
+      "owner": "eaag_s02_owner",
+      "source": "infrastructure/database/migrations/versions/fp005_002_resource_primitives.sql",
+      "classification": "existing private primitive, NOT operational authorization"
+    },
+    {
+      "function": "organization.fp005_resource_ws_get",
+      "argumentDeclarations": "p_org text,p_ws text",
+      "mode": "INVOKER",
+      "owner": "eaag_s02_owner",
+      "source": "infrastructure/database/migrations/versions/fp005_002_resource_primitives.sql",
+      "classification": "existing private primitive, NOT operational authorization"
+    },
+    {
+      "function": "organization.fp005_resource_ws_selected",
+      "argumentDeclarations": "p_org text,p_ids text[]",
+      "mode": "INVOKER",
+      "owner": "eaag_s02_owner",
+      "source": "infrastructure/database/migrations/versions/fp005_002_resource_primitives.sql",
+      "classification": "existing private primitive, NOT operational authorization"
+    },
+    {
+      "function": "organization.fp005_resource_org_add",
+      "argumentDeclarations": "p_org text,p_name text,p_owner text,p_owner_type text,p_status text,p_version bigint, p_created timestamptz,p_updated timestamptz,p_timezone text,p_locale text, p_retention text,p_locality text",
+      "mode": "INVOKER",
+      "owner": "eaag_s02_owner",
+      "source": "infrastructure/database/migrations/versions/fp005_002_resource_primitives.sql",
+      "classification": "existing private primitive, NOT operational authorization"
+    },
+    {
+      "function": "organization.fp005_resource_org_save",
+      "argumentDeclarations": "p_org text,p_name text,p_owner text,p_owner_type text,p_status text,p_version bigint, p_created timestamptz,p_updated timestamptz,p_timezone text,p_locale text, p_retention text,p_locality text,p_expected bigint",
+      "mode": "INVOKER",
+      "owner": "eaag_s02_owner",
+      "source": "infrastructure/database/migrations/versions/fp005_002_resource_primitives.sql",
+      "classification": "existing private primitive, NOT operational authorization"
+    },
+    {
+      "function": "organization.fp005_resource_ws_add",
+      "argumentDeclarations": "p_org text,p_ws text,p_name text,p_owner text,p_owner_type text,p_status text,p_version bigint, p_created timestamptz,p_updated timestamptz,p_timezone text,p_refs jsonb",
+      "mode": "INVOKER",
+      "owner": "eaag_s02_owner",
+      "source": "infrastructure/database/migrations/versions/fp005_002_resource_primitives.sql",
+      "classification": "existing private primitive, NOT operational authorization"
+    },
+    {
+      "function": "organization.fp005_resource_ws_save",
+      "argumentDeclarations": "p_org text,p_ws text,p_name text,p_owner text,p_owner_type text,p_status text,p_version bigint, p_created timestamptz,p_updated timestamptz,p_timezone text,p_refs jsonb,p_expected bigint",
+      "mode": "INVOKER",
+      "owner": "eaag_s02_owner",
+      "source": "infrastructure/database/migrations/versions/fp005_002_resource_primitives.sql",
+      "classification": "existing private primitive, NOT operational authorization"
+    },
+    {
+      "function": "organization.fp005_initial_memberships",
+      "argumentDeclarations": "p_org text,p_ws text,p_subject text",
+      "mode": "INVOKER",
+      "owner": "eaag_s02_owner",
+      "source": "infrastructure/database/migrations/versions/fp005_003_initial_administration.sql",
+      "classification": "existing private primitive, NOT operational authorization"
+    },
+    {
+      "function": "organization.fp005_initial_membership_facts",
+      "argumentDeclarations": "p_org text,p_ws text,p_subject text",
+      "mode": "INVOKER",
+      "owner": "eaag_s02_owner",
+      "source": "infrastructure/database/migrations/versions/fp005_003_initial_administration.sql",
+      "classification": "existing private primitive, NOT operational authorization"
+    },
+    {
+      "function": "governance.fp005_initial_grants",
+      "argumentDeclarations": "p_org text,p_ws text,p_subject text,p_org_role text,p_ws_role text, p_org_assignment text,p_ws_assignment text",
+      "mode": "INVOKER",
+      "owner": "eaag_s02_owner",
+      "source": "infrastructure/database/migrations/versions/fp005_003_initial_administration.sql",
+      "classification": "existing private primitive, NOT operational authorization"
+    },
+    {
+      "function": "governance.fp005_initial_grant_facts",
+      "argumentDeclarations": "p_org text,p_ws text,p_subject text",
+      "mode": "INVOKER",
+      "owner": "eaag_s02_owner",
+      "source": "infrastructure/database/migrations/versions/fp005_003_initial_administration.sql",
+      "classification": "existing private primitive, NOT operational authorization"
+    },
+    {
+      "function": "identity.fp005_context_lock",
+      "argumentDeclarations": "",
+      "mode": "INVOKER",
+      "owner": "eaag_s02_owner",
+      "source": "infrastructure/database/migrations/versions/fp005_004_management_context.sql",
+      "classification": "existing private primitive, NOT operational authorization"
+    },
+    {
+      "function": "organization.fp005_context_lock",
+      "argumentDeclarations": "",
+      "mode": "INVOKER",
+      "owner": "eaag_s02_owner",
+      "source": "infrastructure/database/migrations/versions/fp005_004_management_context.sql",
+      "classification": "existing private primitive, NOT operational authorization"
+    },
+    {
+      "function": "governance.fp005_context_lock",
+      "argumentDeclarations": "",
+      "mode": "INVOKER",
+      "owner": "eaag_s02_owner",
+      "source": "infrastructure/database/migrations/versions/fp005_004_management_context.sql",
+      "classification": "existing private primitive, NOT operational authorization"
+    },
+    {
+      "function": "organization.fp005_context_membership",
+      "argumentDeclarations": "p_digest text,p_org text,p_ws text",
+      "mode": "INVOKER",
+      "owner": "eaag_s02_owner",
+      "source": "infrastructure/database/migrations/versions/fp005_004_management_context.sql",
+      "classification": "existing private primitive, NOT operational authorization"
+    },
+    {
+      "function": "governance.fp005_context_roles",
+      "argumentDeclarations": "p_digest text,p_org text,p_ws text",
+      "mode": "INVOKER",
+      "owner": "eaag_s02_owner",
+      "source": "infrastructure/database/migrations/versions/fp005_004_management_context.sql",
+      "classification": "existing private primitive, NOT operational authorization"
+    },
+    {
+      "function": "governance.fp005_context_platform",
+      "argumentDeclarations": "p_digest text",
+      "mode": "INVOKER",
+      "owner": "eaag_s02_owner",
+      "source": "infrastructure/database/migrations/versions/fp005_004_management_context.sql",
+      "classification": "existing private primitive, NOT operational authorization"
+    },
+    {
+      "function": "organization.fp005_context_candidates",
+      "argumentDeclarations": "p_digest text,p_org text",
+      "mode": "INVOKER",
+      "owner": "eaag_s02_owner",
+      "source": "infrastructure/database/migrations/versions/fp005_004_management_context.sql",
+      "classification": "existing private primitive, NOT operational authorization"
+    },
+    {
+      "function": "audit.fp005_append_management",
+      "argumentDeclarations": "p_id text,p_type text,p_occurred timestamptz,p_principal text,p_principal_type text, p_action text,p_outcome text,p_reason text,p_request text,p_correlation text, p_resolution text,p_resource text,p_kind text,p_revision text,p_previous text,p_digest text",
+      "mode": "INVOKER",
+      "owner": "eaag_s02_owner",
+      "source": "infrastructure/database/migrations/versions/fp005_005_management_audit.sql",
+      "classification": "existing private primitive, NOT operational authorization"
+    }
+  ],
+  "principalSource": "scripts/fp005_postgresql.py:360-382",
+  "approvalPort": "packages/application/src/eaag_application/identity/ports.py:82-83",
+  "operatorAdapter": "packages/identity-adapters/src/eaag_identity_adapters/controlled.py:228-268",
+  "feasibility": "No approved dedicated login profile or independent SQL approval proof",
+  "requiredDecision": "Source-only bounded management profile and authoritative approval-binding mechanism",
+  "CAPMatrix": [
+    {
+      "id": "CAP-01",
+      "status": "NOT_EXECUTED_BLOCKED",
+      "evidenceType": "No capability implementation; no simulated/live PASS claimed",
+      "blocker": "Dedicated profile and independently verified approval-binding authority"
+    },
+    {
+      "id": "CAP-02",
+      "status": "NOT_EXECUTED_BLOCKED",
+      "evidenceType": "No capability implementation; no simulated/live PASS claimed",
+      "blocker": "Dedicated profile and independently verified approval-binding authority"
+    },
+    {
+      "id": "CAP-03",
+      "status": "NOT_EXECUTED_BLOCKED",
+      "evidenceType": "No capability implementation; no simulated/live PASS claimed",
+      "blocker": "Dedicated profile and independently verified approval-binding authority"
+    },
+    {
+      "id": "CAP-04",
+      "status": "NOT_EXECUTED_BLOCKED",
+      "evidenceType": "No capability implementation; no simulated/live PASS claimed",
+      "blocker": "Dedicated profile and independently verified approval-binding authority"
+    },
+    {
+      "id": "CAP-05",
+      "status": "NOT_EXECUTED_BLOCKED",
+      "evidenceType": "No capability implementation; no simulated/live PASS claimed",
+      "blocker": "Dedicated profile and independently verified approval-binding authority"
+    },
+    {
+      "id": "CAP-06",
+      "status": "NOT_EXECUTED_BLOCKED",
+      "evidenceType": "No capability implementation; no simulated/live PASS claimed",
+      "blocker": "Dedicated profile and independently verified approval-binding authority"
+    },
+    {
+      "id": "CAP-07",
+      "status": "NOT_EXECUTED_BLOCKED",
+      "evidenceType": "No capability implementation; no simulated/live PASS claimed",
+      "blocker": "Dedicated profile and independently verified approval-binding authority"
+    },
+    {
+      "id": "CAP-08",
+      "status": "NOT_EXECUTED_BLOCKED",
+      "evidenceType": "No capability implementation; no simulated/live PASS claimed",
+      "blocker": "Dedicated profile and independently verified approval-binding authority"
+    },
+    {
+      "id": "CAP-09",
+      "status": "NOT_EXECUTED_BLOCKED",
+      "evidenceType": "No capability implementation; no simulated/live PASS claimed",
+      "blocker": "Dedicated profile and independently verified approval-binding authority"
+    },
+    {
+      "id": "CAP-10",
+      "status": "NOT_EXECUTED_BLOCKED",
+      "evidenceType": "No capability implementation; no simulated/live PASS claimed",
+      "blocker": "Dedicated profile and independently verified approval-binding authority"
+    },
+    {
+      "id": "CAP-11",
+      "status": "NOT_EXECUTED_BLOCKED",
+      "evidenceType": "No capability implementation; no simulated/live PASS claimed",
+      "blocker": "Dedicated profile and independently verified approval-binding authority"
+    },
+    {
+      "id": "CAP-12",
+      "status": "NOT_EXECUTED_BLOCKED",
+      "evidenceType": "No capability implementation; no simulated/live PASS claimed",
+      "blocker": "Dedicated profile and independently verified approval-binding authority"
+    },
+    {
+      "id": "CAP-13",
+      "status": "NOT_EXECUTED_BLOCKED",
+      "evidenceType": "No capability implementation; no simulated/live PASS claimed",
+      "blocker": "Dedicated profile and independently verified approval-binding authority"
+    },
+    {
+      "id": "CAP-14",
+      "status": "NOT_EXECUTED_BLOCKED",
+      "evidenceType": "No capability implementation; no simulated/live PASS claimed",
+      "blocker": "Dedicated profile and independently verified approval-binding authority"
+    },
+    {
+      "id": "CAP-15",
+      "status": "NOT_EXECUTED_BLOCKED",
+      "evidenceType": "No capability implementation; no simulated/live PASS claimed",
+      "blocker": "Dedicated profile and independently verified approval-binding authority"
+    },
+    {
+      "id": "CAP-16",
+      "status": "NOT_EXECUTED_BLOCKED",
+      "evidenceType": "No capability implementation; no simulated/live PASS claimed",
+      "blocker": "Dedicated profile and independently verified approval-binding authority"
+    },
+    {
+      "id": "CAP-17",
+      "status": "NOT_EXECUTED_BLOCKED",
+      "evidenceType": "No capability implementation; no simulated/live PASS claimed",
+      "blocker": "Dedicated profile and independently verified approval-binding authority"
+    },
+    {
+      "id": "CAP-18",
+      "status": "NOT_EXECUTED_BLOCKED",
+      "evidenceType": "No capability implementation; no simulated/live PASS claimed",
+      "blocker": "Dedicated profile and independently verified approval-binding authority"
+    },
+    {
+      "id": "CAP-19",
+      "status": "NOT_EXECUTED_BLOCKED",
+      "evidenceType": "No capability implementation; no simulated/live PASS claimed",
+      "blocker": "Dedicated profile and independently verified approval-binding authority"
+    },
+    {
+      "id": "CAP-20",
+      "status": "NOT_EXECUTED_BLOCKED",
+      "evidenceType": "No capability implementation; no simulated/live PASS claimed",
+      "blocker": "Dedicated profile and independently verified approval-binding authority"
+    }
+  ],
+  "executionNegativeControls": "NOT_EXECUTED",
+  "databaseDockerCredentialsMigrationActivationUsed": false
+}

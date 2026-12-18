@@ -30,6 +30,45 @@ class DenyDelegation:
 
 
 class ContextResolver:
+    @staticmethod
+    def require_management_projection(facts, now, action, *, recovery=False):
+        """FP005 bounded management extension, not a tenant execution context.
+
+        The owning transaction must acquire all facts on the same authoritative
+        snapshot. Platform never follows from missing tenant selectors.
+        Suspended resources can only enter explicit metadata/recovery operations.
+        """
+        from eaag_application.policy.ports import ManagementFacts
+
+        if not isinstance(facts, ManagementFacts):
+            raise AuthorizationDenied("Authoritative management facts required")
+        security_time(now)
+        identity, candidates, scope = facts.identity, facts.candidates, facts.scope
+        auth = identity.authentication
+        if (
+            identity.principal.principal_type is not PrincipalType.HUMAN_USER
+            or auth.subject != identity.principal.principal_id
+            or auth.methods != ("password",) or auth.strength != "single-factor"
+            or auth.issuer != "eaag-local-isolated"
+            or not auth.authenticated_at <= now < auth.expires_at
+            or candidates.principal != identity.principal or candidates.scope != scope
+            or candidates.evaluated_at != now
+            or candidates.status != "candidate-only-not-policy-allow"
+        ):
+            raise AuthorizationDenied("Invalid management context")
+        if scope.kind == "platform":
+            if not candidates.permissions:
+                raise AuthorizationDenied("Explicit platform authority required")
+            return facts
+        if not facts.memberships_active or not candidates.memberships:
+            raise AuthorizationDenied("Independent active memberships required")
+        allow_recovery = recovery and action.endswith((".read", ".list", ".reactivate"))
+        if not allow_recovery and (
+            not facts.organization_active or not facts.workspace_active
+        ):
+            raise AuthorizationDenied("Inactive effective management context")
+        return facts
+
     def __init__(
         self,
         store: ContextStore,

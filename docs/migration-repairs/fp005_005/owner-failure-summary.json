@@ -1,0 +1,16 @@
+{
+  "provenance": "Owner-provided H02-R02 prompt summary; full external Stage A/C JSON not supplied in this turn",
+  "candidateSha256": "bdd0f09b4ebf589952f1142b7d672326ae42deed62c0e2fec0fffc952bda3f79",
+  "stageA": "OWNER_EXECUTION_FAILED_STOP",
+  "sqlstate": "42601",
+  "primary": "syntax error at end of input",
+  "reportedCharacter": 1856,
+  "failedFunction": "audit.fp005_append_management",
+  "clusterId": "7720300443366457382",
+  "ledger": ["fp005_003"],
+  "labVerified": true,
+  "productionAllowed": false,
+  "stageC": "blocked by Stage A prerequisite; no tests executed",
+  "statementVsInternalPosition": "Not distinguished in supplied summary; do not infer exact outer statement mapping",
+  "newAgentExecution": false
+}
