@@ -269,6 +269,54 @@ paths:
                         organizationId: { $ref: '#/components/schemas/Id' }
                         workspaceId: { $ref: '#/components/schemas/Id' }
         default: { $ref: '#/components/responses/Error' }
+  /api/v1/management/actions:
+    get:
+      operationId: controlledManagementActionAvailability
+      summary: Current presentation-only management action availability
+      security: [{Session: []}]
+      x-authorization: current-session-exact-scope-policy
+      x-tenant-scope: explicit-platform-or-authoritative-organization-workspace-pair
+      x-audit: {required: false, note: hints-are-not-execution-authority}
+      x-validation: [Current session, Exact selector pair, No client authority, Reauthorize on mutation]
+      description: >-
+        Empty selectors mean the explicitly evaluated platform action set, not implicit
+        privilege. Workspace selector requires its owning organization selector.
+        Missing or forbidden resources return the same error. Actions are untrusted
+        presentation hints and never authorize a later operation. Membership/role
+        editing is not enabled. Dependency or Policy failure never fabricates allows.
+      parameters:
+        - name: organizationId
+          in: query
+          schema: { $ref: '#/components/schemas/Id' }
+        - name: workspaceId
+          in: query
+          schema: { $ref: '#/components/schemas/Id' }
+      responses:
+        '200':
+          description: Closed current action names; no role or permission internals.
+          content:
+            application/json:
+              example: {actions: [organization.create]}
+              schema:
+                type: object
+                additionalProperties: false
+                required: [actions]
+                properties:
+                  actions:
+                    type: array
+                    uniqueItems: true
+                    maxItems: 8
+                    items:
+                      enum:
+                        - organization.create
+                        - organization.update
+                        - organization.suspend
+                        - organization.reactivate
+                        - workspace.create
+                        - workspace.update
+                        - workspace.suspend
+                        - workspace.reactivate
+        default: { $ref: '#/components/responses/Error' }
 components:
   securitySchemes:
     Session: { type: apiKey, in: cookie, name: eaag_controlled_session }

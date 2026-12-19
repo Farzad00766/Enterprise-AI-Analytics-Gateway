@@ -1,0 +1,453 @@
+{
+  "scope": "ACC-01 / FP005-S06-H05 + ACC-01-R01 source implementation candidate",
+  "status": "ACC-01_SOURCE_COMPLETE_PENDING_OWNER_VALIDATION",
+  "authorization": "Owner ACC-01 and ACC-01-R01 implementation instructions; existing H05 scope",
+  "startingBranch": "main",
+  "startingHead": "c101786f5d94965d12e6b38eb7df6d3cc876cd09",
+  "sourceDeltaIsNotOwnerAcceptance": true,
+  "selfBindingExclusion": "docs/acc01-source-delta.json; its identity is independently reported",
+  "baselineRules": {
+    "existingOwnerChangesPreserved": true,
+    "historicalReportsModified": false,
+    "historicalMigrationsModified": false,
+    "protectedAssertionsModified": false,
+    "stagedCommittedOrPushed": false,
+    "lineEndingNormalization": "No repository-wide normalization; raw bytes recorded per changed path"
+  },
+  "changedFiles": [
+    {
+      "path": ".dockerignore",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 307,
+      "afterSha256": "d0486adaa719a6c125f2df62149e1c592551e2e502369b0da7ea52bd8381a0ec",
+      "reason": "Exclude private/history/tooling data from Docker build context"
+    },
+    {
+      "path": "apps/control-plane/src/eaag_control_plane/organization_runtime.py",
+      "beforeBytes": 17023,
+      "beforeSha256": "f9fa5e82e95c26a9c5fc0c73bcc1668a7dd013311f7bfa09c1ade43a8dd26a15",
+      "afterBytes": 18621,
+      "afterSha256": "34f1e65d185297afa01338e6cc48c25be290bdfba1e2738cf7ebd48ad083ba0b",
+      "reason": "H05 action projection and optional same-origin product asset wrapper"
+    },
+    {
+      "path": "packages/application/src/eaag_application/coordination/organization_management.py",
+      "beforeBytes": 13297,
+      "beforeSha256": "db7a37ae9953825037d466adb1102d16ab851843bdf04676b1ae0e1b64280586",
+      "afterBytes": 14798,
+      "afterSha256": "005185b801111143db3d748637692d44efe90b26918f1a13120f0ba70c2f4cf0",
+      "reason": "Current-Policy presentation-only action availability"
+    },
+    {
+      "path": "apps/web-console/dev/health-boundary.ts",
+      "beforeBytes": 2662,
+      "beforeSha256": "b825cb349a3e88ce66f4eb175cc51b8bdfd6ed98919150f8b952210c65392775",
+      "afterBytes": 3139,
+      "afterSha256": "93ec0c3c5fa5e58693b1d5a11d0e5f49b8fb2d74973278e514af7e043220f04e",
+      "reason": "Opt-in closed management development proxy transport allowlist"
+    },
+    {
+      "path": "apps/web-console/vite.config.ts",
+      "beforeBytes": 3405,
+      "beforeSha256": "e53b16cd9d1f81e401b8ba4df177036403e8583f80db5142f90aa61ae55b4157",
+      "afterBytes": 3534,
+      "afterSha256": "fd8337e6cff171cf87411a16ace44d2bf659ad77d5c3c95f3cc2090ae8ff23a4",
+      "reason": "Reviewed development management proxy routes and cookie retention"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/OrganizationsPage.tsx",
+      "beforeBytes": 13918,
+      "beforeSha256": "bd681a4442109f1dacaa7072bc468eac6d688ccc6638e55db878dad4e290799f",
+      "afterBytes": 15982,
+      "afterSha256": "496a545c25231a65061e4b7fbc65a9db50d139dc3883b707758120e48d59bee7",
+      "reason": "Server search, action-controlled mutations, stale/unavailable state clearing"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/api.ts",
+      "beforeBytes": 5830,
+      "beforeSha256": "3105c0c5ce93c7a51da94a794221150dcec5f2f648786253b03aa61ba5ee5eeb",
+      "afterBytes": 6575,
+      "afterSha256": "66b43b80999644e9104843fd22f649fed7f1d07a815fd0e5c10ebe4ebd2d8234",
+      "reason": "Strict action-response parser and exact endpoint admission"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/management.test.tsx",
+      "beforeBytes": 5043,
+      "beforeSha256": "9d2512799b67ad393a5fbb41c8dca144bb99c5b59c83833e60c4bddd9b8aeab7",
+      "afterBytes": 5338,
+      "afterSha256": "17931754765df925d73de59966ab5612e031e1e9e916732f87c5f5107772b83c",
+      "reason": "Existing mocked-network fixtures updated for action projection"
+    },
+    {
+      "path": "packages/contracts/openapi/controlled-organizations.yaml",
+      "beforeBytes": 17701,
+      "beforeSha256": "481adba6d2e9aeb973aa7bbe0dabf960419114655b9af2604544bfe1b7d1b532",
+      "afterBytes": 19881,
+      "afterSha256": "4578b51d2e7801bc57f8bdc979e69a4fb463360bd90bbc760817f27b7a30b817",
+      "reason": "Additive current action-availability contract"
+    },
+    {
+      "path": "docs/13-development/open-issues-and-validation.md",
+      "beforeBytes": 44628,
+      "beforeSha256": "2d9f0bda78ef080c6f3e48e815fac720ba773caf4f9823be13e388109a25d1c9",
+      "afterBytes": 49812,
+      "afterSha256": "a7305cf6d620d60948f8aa0057ffb423e09b03fcce02e34351d7b367c4f71ab2",
+      "reason": "Append ACC-01-R01 status, dotted-step/connection root-cause corrections, runtime fingerprint and consolidated validation gates"
+    },
+    {
+      "path": "scripts/check_import_boundaries.py",
+      "beforeBytes": 11914,
+      "beforeSha256": "4245eeb79c0cc5e0aaf79f0cb452256aab8f0acb62a83361aff35fd2a26b2070",
+      "afterBytes": 12534,
+      "afterSha256": "51ed42cdbbba0d43fec92477567e26aa675d20922a6d5ef3cea1a76ad3def686",
+      "reason": "Explicitly list ACC-01 composition-host/management-adapter modules; existing prohibitions retained"
+    },
+    {
+      "path": "apps/control-plane/src/eaag_control_plane/management_composition.py",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 5233,
+      "afterSha256": "88b24961c5bb182cebd6ec4254eaf55ab4eaa53e8c38514dd8b61b1fa42e0989",
+      "reason": "Single-Identity durable composition seam with lazy persistence imports, lifecycle and failure-preserving construction cleanup"
+    },
+    {
+      "path": "apps/control-plane/src/eaag_control_plane/console_runtime.py",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 4673,
+      "afterSha256": "32ef18562be6cc84ad53d6e94de81fafc3f50390ac050767e911cd70fceda98e",
+      "reason": "Loopback same-origin built product asset serving with closed paths/headers"
+    },
+    {
+      "path": "apps/control-plane/src/eaag_control_plane/acc01_postgresql.py",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 8009,
+      "afterSha256": "fb765b06557c1f254f63d9b75b7b33820424f1119ac6f0ad15442aae675394d5",
+      "reason": "Concrete ACC-01 PostgreSQL composition root; raw DBAPI advisory-lock acquisition before SERIALIZABLE, bounded diagnostics and failure-preserving disposal"
+    },
+    {
+      "path": "apps/control-plane/src/eaag_control_plane/acc01_runtime.py",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 17931,
+      "afterSha256": "a165c139d5bcbef76581dcd9839e65d568218740b0a1e568c7920ed2e2604f63",
+      "reason": "Interactive durable bootstrap/serve CLI; typed issuer Principal, preserved primary/cleanup failure diagnostics and safe partial recovery"
+    },
+    {
+      "path": "apps/web-console/dev/management-boundary.ts",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 1445,
+      "afterSha256": "1a26f5813f491c6556df7c725dd46fb597ba191c6e10f3dca051c42269b5fdfc",
+      "reason": "Exact closed development management route/method/query surface"
+    },
+    {
+      "path": "apps/web-console/dev/management-boundary.test.ts",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 1496,
+      "afterSha256": "88ffc1e722a95f8d02fa535896a7cc0bedbc8913fca85c2b908e32ea63b2fb98",
+      "reason": "Positive/negative transport allowlist tests"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/acc01-management.test.tsx",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 3771,
+      "afterSha256": "58f70769a3661306b471b4dd88af8abe561543b4436997b20ec688b8c05ba36e",
+      "reason": [
+        "Existing mocked-network fixtures updated for action projection",
+        "Mocked-network action visibility/search/unavailable tests"
+      ]
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/acc01_management.py",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 25972,
+      "afterSha256": "b8abb74d35d6e92a8de56c680b8d8a31cb176358c9a814e4126881dd4615eb26",
+      "reason": "Concrete SQL ManagementStore, trusted issuer binding, atomic executor operation context and sanitized failure diagnostics"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/acc01_target.py",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 3212,
+      "afterSha256": "70243decb5ac9b1ee55e1febeb9e173deff3b56b5a9f42fff4bff23b63500747",
+      "reason": "Task-owned demo target verifier, URL helper and attestation constants"
+    },
+    {
+      "path": "deployments/local/acc01/Dockerfile",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 3169,
+      "afterSha256": "3a31c91627c496952c71cb43a8221840b673f5e0add92bea01a4b7c7b5869dae",
+      "reason": "Linux console/runtime/migrator stages; inject runtime-input fingerprint build arg/label into runtime image"
+    },
+    {
+      "path": "deployments/local/acc01/compose.yaml",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 6083,
+      "afterSha256": "d53e65a6f26742fafb25497a3b7002f51a26d98cc117edcd7e750ccec65be341",
+      "reason": "Durable default PostgreSQL/app topology; pass deterministic runtime fingerprint build arg for app/bootstrap profile only"
+    },
+    {
+      "path": "deployments/local/acc01/demo.env.example",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 1337,
+      "afterSha256": "c737df5f29f5a5307880b645bcdc5f33dfd66c43239d628ef8b11f50e9e9323a",
+      "reason": "Secret-free external Owner configuration template"
+    },
+    {
+      "path": "deployments/local/acc01/README.md",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 16488,
+      "afterSha256": "073dfafa6bc55564a19ff9cc411aac9ff341bd57d05c9216dc40998dab7e5e81",
+      "reason": "Owner install, continuation, SourceContracts report verification, runtime fingerprint rebuild/recreate policy, sanitized diagnostics and outage recovery instructions"
+    },
+    {
+      "path": "deployments/local/acc01/migration-sources.json",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 4730,
+      "afterSha256": "6f3efcdb09f45601f2f8bdc1dc5926a688a2248e2907398aafff8cfe4231dc98",
+      "reason": "Pinned base migration and ACC-01 SQL source manifest"
+    },
+    {
+      "path": "deployments/local/acc01/migrations/acc01_001_runtime_reads.sql",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 7352,
+      "afterSha256": "f35da44b2399558cbec0498bf67391644d6f8a39f159d1da012bc7e5e9e06a3f",
+      "reason": "Additive narrow read/lock SQL capabilities and grants"
+    },
+    {
+      "path": "tooling/requirements-acc01-linux.lock",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 2516,
+      "afterSha256": "2ab9893d871c8a3f5e7618b51ce9f33c8848e3e50cef9a6ad825e843c2f5da7e",
+      "reason": "Hash-pinned Linux CPython 3.12 runtime wheels"
+    },
+    {
+      "path": "tooling/requirements-acc01-migrations-linux.lock",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 398,
+      "afterSha256": "06a3301932148ee3ab0613ed2065f4d161e57c76918d8f8f68ed39273e9f48c7",
+      "reason": "Hash-pinned Linux migration-tool wheels"
+    },
+    {
+      "path": "scripts/acc01-owner-validation.ps1",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 58423,
+      "afterSha256": "ce2e9cfc20744f2051a4f842fcc7791f98c9fe2695c428eb6f9df4099f87fe91",
+      "reason": "Consolidated Owner workflow: SourceContracts JUnit/Foundation/candidate verification, runtime image/container fingerprint verification, app-only rebuild/recreate and resumable DurableHTTP/Restart/outage evidence checks"
+    },
+    {
+      "path": "scripts/acc01_migrate.py",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 17145,
+      "afterSha256": "53308a026e391743d27c6781593a07aab1c580f8464610ba3e4869daca829983",
+      "reason": "Fresh all-or-nothing guarded demo installer using historical SQL inventory"
+    },
+    {
+      "path": "scripts/acc01_attest_target.py",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 5324,
+      "afterSha256": "e60299c509cd4666c8aa14cd3eb6d763ca9e48027e545db1af6fa485757a79a0",
+      "reason": "Read-only Docker/volume/image/cluster attestation generator"
+    },
+    {
+      "path": "scripts/acc01_durable_probe.py",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 64088,
+      "afterSha256": "b28b9cbb81dba3dc79a65ab902f3aa676ba861aa03d93712d5870cdf81e07e43",
+      "reason": "Durable probe with CRLF-safe input, canonical login/cookie contract, dotted-step-safe sanitized diagnostics, resumable partial-journey reconciliation, checkpoint guards and outage checks"
+    },
+    {
+      "path": "tests/fp005/test_acc01_composition.py",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 4084,
+      "afterSha256": "92b2de44c64459b565a8c443f6b00840c76cc17636bbfaaea3dfb7ce4a6a16f3",
+      "reason": "Composition guard and fake-port lifecycle tests"
+    },
+    {
+      "path": "tests/fp005/test_acc01_console.py",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 3503,
+      "afterSha256": "26f3a90c15f6c195764e0162dcb2b7f25238d94d5ea1d60cfc212b314db8dcc7",
+      "reason": "Loopback asset/path/authority denial tests"
+    },
+    {
+      "path": "tests/fp005/test_acc01_management_http.py",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 6049,
+      "afterSha256": "fda716c7805d11baf3f154a4186b7e1d7b0da9d123793766b4dd16e5983bb1a7",
+      "reason": "Memory ASGI action, scope, revocation and owner-pair tests"
+    },
+    {
+      "path": "tests/fp005/test_acc01_deployment.py",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 11974,
+      "afterSha256": "c827bd2999f2853cec60250dc6313e57efb7f9c5ccf9baae92875d768f51d74a",
+      "reason": "Static packaging, SQL grant, target, workflow and typed-Principal bootstrap guards"
+    },
+    {
+      "path": "docs/13-development/acc01-implementation-handoff.md",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 28869,
+      "afterSha256": "3e66dfd847dbc5807eb064f48617ae85b46173ca95950f8d4185d32b21e983f7",
+      "reason": "ACC-01-R01 implementation, root-cause corrections, runtime fingerprint and sanitized diagnostics contracts, and Owner handoff"
+    },
+    {
+      "path": "tests/fp005/test_s06_audit_interoperability.py",
+      "beforeBytes": 13082,
+      "beforeSha256": "4d4a0dab5d6ddfd42922958e02a34b409da3ea431cf031e992594ff0ae48b591",
+      "afterBytes": 14296,
+      "afterSha256": "317635b018a6ec776460dbd3edc237988c82efd942e1b920931d8c320f4c755a",
+      "reason": "Bind INT-15 historical replay to immutable accepted FP004 commit; preserve accepted S06/H04 baseline and original security failure assertion"
+    },
+    {
+      "path": "tests/fp005/test_acc01_owner_validation_environment.py",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 9910,
+      "afterSha256": "1fb29e3721f201237cf447d881c5a059af7a28760964a6ed0cd9bf8717c9edca",
+      "reason": "Regression source for Owner config precedence, derived cluster ID, stale Compose controls and environment restoration"
+    },
+    {
+      "path": "tests/fp005/test_acc01_bootstrap_diagnostics.py",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 25517,
+      "afterSha256": "8f66f57687116be8d2d481364a40cc280c87335807ad35264ab622577fabb6c4",
+      "reason": "Full bootstrap lifecycle, primary/secondary cleanup failure, partial-state rejection/recovery and secret non-disclosure regression source"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/identity.py",
+      "beforeBytes": 12248,
+      "beforeSha256": "147ed89a14d2b5f83e46a9765d9661f28f32de58308bdd5793ecaa4c138fc591",
+      "afterBytes": 12833,
+      "afterSha256": "962ed9b94f7a4ec4e004bfb95102d289510ad9223c7fb455009b2b15fa192957",
+      "reason": "Preserve primary Identity transaction failures while still closing connections on cleanup errors"
+    },
+    {
+      "path": "tests/fp005/test_acc01_durable_probe.py",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 30819,
+      "afterSha256": "822f2c019ee75b3323d9518ba0fde4095c323c1847966011649e2669a77b0652",
+      "reason": "Regression source for probe login/cookie contract, CRLF input, HTTP failure classification, expected denials, sanitized diagnostics, partial journey reconciliation, checkpoint guards and restart/outage orchestration"
+    },
+    {
+      "path": "apps/control-plane/src/eaag_control_plane/identity_runtime.py",
+      "beforeBytes": 15508,
+      "beforeSha256": "a1db4629713b4b3c2818f9ce97d4a15debb232f519bac99524d4632317bb5d4d",
+      "afterBytes": 16145,
+      "afterSha256": "4b2d15e9482f95ce2714e0059b08dd83e275e0d5dcd7ee671f33474fa65b469b",
+      "reason": "Propagate request correlation into HTTP dispatch and emit sanitized unhandled-exception diagnostics while preserving canonical fail-closed HTTP errors"
+    },
+    {
+      "path": "packages/application/src/eaag_application/audit/operation_ports.py",
+      "beforeBytes": 3288,
+      "beforeSha256": "91d98689f803609e8d75ae8b4b9c17534988ca8d0dda336ee23fa059355aee3b",
+      "afterBytes": 4363,
+      "afterSha256": "190fd9a81e332cd30144f2d9ddaaab6be2825608728e40c86e2cc1587cc91c6a",
+      "reason": "Bounded request-correlation and management-operation context tokens for sanitized runtime diagnostics"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/acc01_diagnostics.py",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 6378,
+      "afterSha256": "f4ab3feab23caee37c8a2ed44b588ba17176aaf3ac66d1078d9256e8409e3fb3",
+      "reason": "Allowlisted sanitized persistence/coordination diagnostics with safe SQLSTATE and cleanup classification; never logs raw causes or secrets"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/fp005_management_composition.py",
+      "beforeBytes": 4133,
+      "beforeSha256": "9fcc629404cadce8091b272c87d367aeb15fe89016abf2177e246410a7ac1c74",
+      "afterBytes": 10260,
+      "afterSha256": "5eb88759a5cc9a17c8600b0b34e671b1aeebb4b70b5b0ccdb6eb57159eb4b79e",
+      "reason": "Operator issuance failure preservation, sanitized stage/category diagnostics, safe invalidation and cleanup failure classification"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/fp005_management_runtime.py",
+      "beforeBytes": 6851,
+      "beforeSha256": "a96d754b11d954d59ea40cf3e6e0ed9315ca4c807648ea443a862e9373720e07",
+      "afterBytes": 14465,
+      "afterSha256": "899e6875aacb3d39f63968224393971b038917b6d34b54047c858c2b4bbbdd87",
+      "reason": "Executor connection acquisition boundary, transaction/cleanup diagnostics, safe invalidation and preserved primary failures"
+    },
+    {
+      "path": "scripts/acc01_runtime_fingerprint.py",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 4114,
+      "afterSha256": "aa9105dce5750219fddcea7411c1e80461f3b3ce9b1d9e42f71a2beb776834d0",
+      "reason": "Deterministic application-image runtime-input fingerprint excluding probe scripts, tests, documentation, evidence and candidate manifest"
+    },
+    {
+      "path": "tests/fp005/test_acc01_runtime_integrity.py",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "afterBytes": 23790,
+      "afterSha256": "00fe8dff43af49964e2263d50a135757bd4da3961f482ce5bf3cde8e12b8f1f8",
+      "reason": "Regression source for runtime fingerprint input selection, raw-DBAPI advisory-lock/isolation ordering, sanitized diagnostics, cleanup preservation and workflow guards"
+    },
+    {
+      "path": "deployments/local/acc01/migrations/acc01_002_membership_execute.sql",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "reason": "Exact additive EXECUTE grant for the session-bound owning membership projection; no historical migration rewrite",
+      "afterBytes": 171,
+      "afterSha256": "77f4aa4144c335d4dd66408929c9ea2bc79b1a131dd6e35320e5f28964402486"
+    },
+    {
+      "path": "tests/fp005/test_acc01_membership_upgrade.py",
+      "beforeBytes": null,
+      "beforeSha256": null,
+      "reason": "Owner-run source and fake-port upgrade/ACL/SQLSTATE regression coverage",
+      "afterBytes": 3230,
+      "afterSha256": "bffee206d24b67fc3136e84c1ac5808b67ff6c6051aeb0676660d38e733d76a0"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/repositories.py",
+      "beforeBytes": 7266,
+      "beforeSha256": "60f3b63a5b4ee3aa968e42759d06a883f2e9244311a714b9c50a2306dc7b389d",
+      "reason": "Preserve sanitized 42501 SQLSTATE during existing authorization-denial translation",
+      "afterBytes": 7348,
+      "afterSha256": "09411d6c809360cd3b85cb865bd691e679f997b52d72f91672972e8d5e7e43da"
+    }
+  ],
+  "execution": {
+    "testsExecuted": false,
+    "validationScriptsExecuted": false,
+    "buildsExecuted": false,
+    "dependenciesInstalled": false,
+    "applicationExecuted": false,
+    "dockerExecuted": false,
+    "databaseConnected": false,
+    "migrationsExecuted": false,
+    "gitHistoryModified": false
+  },
+  "remainingBlockers": [
+    "Owner execution of guarded acc01_002 upgrade and remaining durable reconciliation/Restart/outage validation pending; ACL root cause confirmed by Owner."
+  ],
+  "requiredOwnerEvidence": "Original A01-A55 remain authoritative; Owner must execute scripts/acc01-owner-validation.ps1 -Stage All on a fresh task or -Stage Continue for the existing task and reconcile evidence; no criteria accepted by this source delta"
+}

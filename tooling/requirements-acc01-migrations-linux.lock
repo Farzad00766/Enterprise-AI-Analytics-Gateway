@@ -1,0 +1,5 @@
+# Additive migration-tool image only; same Linux/CPython restriction as runtime.
+-r requirements-acc01-linux.lock
+alembic==1.15.2 --hash=sha256:2e76bd916d547f6900ec4bb5a90aeac1485d2c92536923d0b138c02b126edc53
+Mako==1.3.10 --hash=sha256:baef24a52fc4fc514a0887ac600f9f1cff3d82c61d4d700a1fa84d597b88db59
+MarkupSafe==3.0.2 --hash=sha256:e17c96c14e19278594aa4841ec148115f9c7615a47382ecb6b82bd8fea3ab0c8

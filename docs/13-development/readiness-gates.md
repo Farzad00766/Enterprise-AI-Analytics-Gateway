@@ -1,5 +1,13 @@
 # Phase-based architecture readiness gates
 
+## ACC-01 bounded acceptance overlay — 2026-12-19
+
+[ACC-01 acceptance](acc01-owner-engineering-acceptance.md) validates only its
+controlled durable integration and membership upgrade. It closes no production,
+full FP005, enterprise-hardening or existing VAL gate. Gate A remains BLOCKED;
+production remains DISABLED. ACC-01-UI_NOT_STARTED. Earlier readiness criteria
+below remain in force; publication of ACC-01 is not execution enablement.
+
 ## Current readiness assessment
 
 The current baseline is the [accepted Slice 07.2.7 Candidate02 engineering closeout](slice-07-2-final-engineering-acceptance.md), including accepted canonical revision `s072_001` and 1,049 historically validated combined tests. This is bounded engineering acceptance. P1-011 and P1-012 remain partial, VAL-013 and VAL-017 remain open, and INT-R03 remains unresolved for production. This assessment closes no validation issue or readiness gate.

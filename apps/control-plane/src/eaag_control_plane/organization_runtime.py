@@ -42,6 +42,7 @@ from eaag_control_plane.identity_runtime import COOKIE, IdentityHTTP, create_ide
 ROOT = "/api/v1/organizations"
 CONTEXTS = "/api/v1/contexts"
 WORKSPACES = "/api/v1/workspaces"
+ACTIONS = "/api/v1/management/actions"
 IDENTIFIER = r"[a-z][a-z0-9._-]{0,127}"
 ROUTE = re.compile(
     rf"^{ROOT}(?:/({IDENTIFIER})(?:/(workspaces))?"
@@ -128,6 +129,7 @@ class OrganizationHTTP(IdentityHTTP):
         return (
             super().handles_path(path) or path.startswith(ROOT)
             or path.startswith(CONTEXTS) or path.startswith(WORKSPACES)
+            or path.startswith("/api/v1/management")
         )
 
     async def identity(self, scope, receive, send, request_id):
@@ -165,7 +167,7 @@ class OrganizationHTTP(IdentityHTTP):
                 return await self.error(send, 404, "not_found", request_id)
             match = ROUTE.fullmatch(path)
             ws_match = WORKSPACE_ROUTE.fullmatch(path)
-            if path != CONTEXTS and match is None and ws_match is None:
+            if path not in {CONTEXTS, ACTIONS} and match is None and ws_match is None:
                 return await self.error(send, 404, "not_found", request_id)
             org, collection, transition = match.groups() if match else (None,) * 3
             workspace = None
@@ -175,7 +177,7 @@ class OrganizationHTTP(IdentityHTTP):
                 return await self.error(send, 404, "not_found", request_id)
             listing = path == ROOT or (collection and workspace is None and transition is None)
             allowed = (
-                ("GET",) if path == CONTEXTS else ("POST",) if transition
+                ("GET",) if path in {CONTEXTS, ACTIONS} else ("POST",) if transition
                 else ("GET", "POST") if listing else ("GET", "PATCH")
             )
             if method not in allowed:
@@ -185,8 +187,11 @@ class OrganizationHTTP(IdentityHTTP):
             query = parse_qs(scope.get("query_string", b"").decode("ascii"), keep_blank_values=True)
             if (
                 any(len(v) != 1 for v in query.values())
-                or set(query) - {"offset", "limit", "search"}
-                or (query and (not listing or method != "GET"))
+                or set(query) - (
+                    {"organizationId", "workspaceId"} if path == ACTIONS
+                    else {"offset", "limit", "search"}
+                )
+                or (query and path != ACTIONS and (not listing or method != "GET"))
             ):
                 return await self.error(send, 400, "invalid_request", request_id)
             body = bytearray()
@@ -251,6 +256,24 @@ class OrganizationHTTP(IdentityHTTP):
         # business use case; this precheck only maps invalid sessions consistently.
         if path == CONTEXTS:
             return {"items": [scope_representation(s) for s in service.contexts(token)]}
+        if path == ACTIONS:
+            selected_org = query.get("organizationId", [None])[0]
+            selected_ws = query.get("workspaceId", [None])[0]
+            if selected_ws is not None and selected_org is None:
+                raise ValueError()
+            selected = Scope(
+                "workspace" if selected_ws is not None else
+                "organization" if selected_org is not None else "platform",
+                OrganizationId(selected_org) if selected_org is not None else None,
+                WorkspaceId(selected_ws) if selected_ws is not None else None,
+            )
+            # Exact owner pair is checked by the owning transaction, not a header
+            # or a cached workspace-only selector.
+            if selected_ws is not None:
+                actual = service.workspace_scope(token, WorkspaceId(selected_ws))
+                if actual != selected:
+                    raise MissingReference("Scoped resource unavailable")
+            return {"actions": list(service.available_actions(token, selected))}
         target = Scope("platform") if org is None else Scope(
             "workspace" if workspace else "organization", OrganizationId(org),
             WorkspaceId(workspace) if workspace else None,
@@ -334,6 +357,7 @@ def main():
     parser.add_argument("--bootstrap", action="store_true")
     parser.add_argument("--initial-admin", required=True)
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--console-directory", help="Explicit built product assets; never Studio")
     args = parser.parse_args()
     if args.persistence_profile != "memory":
         parser.error("FP005 PostgreSQL composition is not implemented; no Memory fallback")
@@ -360,8 +384,13 @@ def main():
         parser.error("Operator initialization denied; no secret details emitted")
     finally:
         password = confirmation = ""
+    served_app = app
+    if args.console_directory:
+        from eaag_control_plane.console_runtime import ProductConsole
+
+        served_app = ProductConsole(app, args.console_directory)
     uvicorn.run(
-        app, host="127.0.0.1", port=args.port, loop="asyncio", http="h11", ws="none",
+        served_app, host="127.0.0.1", port=args.port, loop="asyncio", http="h11", ws="none",
         lifespan="on", workers=1, proxy_headers=False, server_header=False,
         access_log=False, limit_concurrency=32, timeout_keep_alive=5,
         timeout_graceful_shutdown=10, h11_max_incomplete_event_size=16384,

@@ -72,13 +72,13 @@ def violations(module: str, imports: set[str]) -> list[str]:
         },
         "eaag_policy_engine": {"eaag_policy_engine", "eaag_domain", "eaag_application"},
     }[layer]
-    if module == "eaag_control_plane.postgresql_test":
+    if module in {"eaag_control_plane.postgresql_test", "eaag_control_plane.acc01_postgresql"}:
         allowed = allowed | {"sqlalchemy"}
     if module == "eaag_control_plane.http":
         allowed = allowed | {"fastapi", "pydantic", "starlette"}
     if module in {
         "eaag_control_plane.__main__", "eaag_control_plane.identity_runtime",
-        "eaag_control_plane.organization_runtime",
+        "eaag_control_plane.organization_runtime", "eaag_control_plane.acc01_runtime",
     }:
         allowed = allowed | {"uvicorn"}
     failures: list[str] = []
@@ -116,7 +116,7 @@ def violations(module: str, imports: set[str]) -> list[str]:
         }:
             failures.append(f"{module} -> {target}: reference policy side-effect boundary")
         if layer == "eaag_persistence" and target.startswith("eaag_application."):
-            if target not in {
+            persistence_ports = {
                 "eaag_application.organizations.ports",
                 "eaag_application.policy.ports",
                 "eaag_application.identity.ports",
@@ -128,10 +128,14 @@ def violations(module: str, imports: set[str]) -> list[str]:
                 "eaag_application.audit.ports",
                 "eaag_application.audit.operation_ports",
                 "eaag_application.audit.approval_binding",
-            } and not (
+            }
+            if module == "eaag_persistence.acc01_management":
+                persistence_ports = persistence_ports | {"eaag_application.context.service"}
+            if target not in persistence_ports and not (
                 module in {
                     "eaag_persistence.context_governance",
                     "eaag_persistence.fp005_management_context",
+                    "eaag_persistence.acc01_management",
                 }
                 and target == "eaag_application.governance"
             ) and not (
@@ -153,6 +157,9 @@ def violations(module: str, imports: set[str]) -> list[str]:
                 "eaag_control_plane.context_test",
                 "eaag_control_plane.identity_runtime",
                 "eaag_control_plane.organization_runtime",
+                "eaag_control_plane.management_composition",
+                "eaag_control_plane.acc01_postgresql",
+                "eaag_control_plane.acc01_runtime",
             }:
                 failures.append(f"{module} -> {target}: persistence outside explicit test host")
         if (
@@ -161,6 +168,8 @@ def violations(module: str, imports: set[str]) -> list[str]:
             and module not in {
                 "eaag_control_plane.identity_test", "eaag_control_plane.identity_runtime",
                 "eaag_control_plane.organization_runtime",
+                "eaag_control_plane.management_composition",
+                "eaag_control_plane.acc01_runtime",
             }
         ):
             failures.append(f"{module} -> {target}: identity adapters outside explicit test host")

@@ -1,5 +1,95 @@
 # Open Issues And Validation
 
+## Current ACC-01 bounded closure — 2026-12-19
+
+**ACC-01_ENGINEERING_ACCEPTED; ACC-01_OWNER_RUNTIME_VALIDATED;
+ACC-01_MEMBERSHIP_UPGRADE_VALIDATED; ACC-01_PENDING_GIT_PUBLICATION;
+ACC-01-UI_NOT_STARTED.**
+[Acceptance record](acc01-owner-engineering-acceptance.md) reconciles candidate
+`6ac3da9064f4916c73393ba716cf3a85b9b7ca02c4645618e6d044975d25a1d9`:
+358 source tests, Foundation zero errors/warnings, acc01_002 ACL evidence,
+291 matching runtime inputs, and 38/10/3/10 passed journey/restart/outage/recovery
+steps. ACC01-DB-001, ACC01-DEPLOY-001 and the membership discovery blocker are
+closed within this tested scope. Earlier open/pending entries below are history.
+Full FP005/A01-A55, fresh-install proof, UI and enterprise-hardening obligations
+remain separate. No VAL gate or production authority is advanced.
+
+## ACC-01 / H05 R01 implementation candidate
+
+**Membership ACL source correction prepared:** subsequent Owner ACL inspection
+confirmed the precise missing `eaag_s03_identity` EXECUTE privilege. Additive
+acc01_002, explicit `Continue -UpgradeMembership`, fresh-install integration,
+readiness and diagnostic corrections are prepared. Original migrations and
+install evidence remain preserved. Deployed upgrade and remaining durable
+journey proof are pending Owner execution; the older investigation below is
+historical context, not a claim that the ACL cause remains unidentified.
+
+**Durable discovery blocker OPEN:** Owner confirmed 352 source passes, Foundation
+success, matching 291 runtime inputs and two organization-create HTTP 201 responses
+for candidate `40e9b5a9441da84e6a72f887a7ca1fd6d2455516d024b5f7115534aa896aa951`.
+Post-create discovery returned canonical 404; the precise live origin is not
+established. Correlated allowlisted projection-stage diagnostics, typed absent-
+membership candidates and consistent probe step counts are prepared for Owner
+Continue. Preserve both organizations and all existing target/evidence state.
+See the handoff's durable discovery investigation; no migration/privilege change
+or UI work is authorized by this source correction.
+
+**ACC-01_SOURCE_COMPLETE_PENDING_OWNER_VALIDATION** (source only; **NOT_EXECUTED**).
+Owner authorized ACC-01-R01 resolution of ACC01-DB-001 and ACC01-DEPLOY-001.
+Both blockers are **RESOLVED AT SOURCE LEVEL**; runtime, build, dependency,
+Docker, database, migration and test execution remain exclusively Owner work.
+See [exact implementation, security contracts and Owner handoff](acc01-implementation-handoff.md)
+and [changed-file delta](../acc01-source-delta.json).
+
+- **ACC01-DB-001 RESOLVED IN SOURCE:** additive owning read capabilities
+  (`deployments/local/acc01/migrations/acc01_001_runtime_reads.sql`), concrete
+  `PostgreSQLManagementStore`, trusted operator-host issuer integration over the
+  existing bound SERIALIZABLE execution Audit path, additive task-owned demo
+  target attestation and same-origin durable CLI. Historical migrations,
+  verifiers, private primitives and rollback-only UoW are unchanged and not
+  granted to runtime roles.
+- **ACC01-DEPLOY-001 RESOLVED IN SOURCE:** Linux CPython 3.12 dependency locks,
+  multi-stage Dockerfile, durable default Compose topology (PostgreSQL + app),
+  guarded fresh `migrate` and interactive `bootstrap` profiles, persistent
+  task-owned volume, external secret files, nonroot/read-only containers,
+  Linux host-network loopback guards, Docker/volume/cluster attestation script
+  and consolidated Owner validation script. Default demo uses PostgreSQL, not
+  Memory plus an unused database.
+- **Exact Owner validation command:**
+  `.\scripts\acc01-owner-validation.ps1 -OwnerRun -Stage All -ConfigFile '<external Owner config>' -Python '<Owner interpreter>'`
+  after preparing fresh external task config/secrets/image digests. Recovery
+  stages: `SourceContracts`, `MemoryHTTP`, `Console`, `Fresh`, `DurableHTTP`,
+  `Restart`, `Continue`.
+- **Durable probe/continuation correction (source only):** probe interactive
+  password CR/LF normalization, canonical login/cookie contract validation,
+  dotted-step-safe sanitized evidence tokens, resumable task-bound partial-journey
+  reconciliation with checkpoint/conflict guards, and outage-failure restoration
+  of the verified task-owned PostgreSQL container are implemented.
+- **Remaining Owner blocker source corrections (source only):** the durable
+  organization-create HTTP 500 root cause was the SQLAlchemy autobegin triggered
+  by `exec_driver_sql` advisory-lock acquisition before switching the management
+  connection to SERIALIZABLE; the lock now uses a raw DBAPI cursor while
+  AUTOCOMMIT before SERIALIZABLE configuration, preserving cleanup/error
+  boundaries and existing migrations/privileges. Backend diagnostics are limited
+  to request correlation ID, stable operation/stage IDs, allowlisted category,
+  safe SQLSTATE, transaction outcome and cleanup classification via
+  `acc01_diagnostics.py`. Deterministic runtime-input fingerprinting is wired into
+  Docker image labels, `Continue` verifies SourceContracts report/JUnit/Foundation
+  status and candidate identity plus image/container runtime identity, rebuilds or
+  recreates only the app when runtime inputs change, and resumes
+  DurableHTTP/Restart/outage with sanitized probe evidence status checks. Owner
+  execution of `SourceContracts` and bounded `Continue` remains pending.
+
+Owner execution and evidence reconciliation remain pending: source/static
+checks, dependency lock installation, Docker build/start, fresh guarded
+migration, bootstrap, durable HTTP journey, isolation/revocation/stale denial,
+mandatory Audit rollback coverage, app/PostgreSQL restart durability, outage
+fail-closed/no-fallback, console build and A01–A55 acceptance are not PASS.
+Existing A01–A55, mandatory security, FP004 independent tests, capacity
+obligations and historical evidence remain authoritative. Gate A BLOCKED;
+Production DISABLED; no staging/commit/push performed. Prior sections below
+remain preserved historical records.
+
 ## Current S06/H04 bounded Owner acceptance
 
 **FP005-S06-H04-R05_OWNER_VALIDATION_ACCEPTED**;

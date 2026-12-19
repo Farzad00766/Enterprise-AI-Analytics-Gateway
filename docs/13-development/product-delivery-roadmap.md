@@ -1,5 +1,16 @@
 # Product delivery roadmap
 
+## ACC-01 delivery update — 2026-12-19
+
+[ACC-01 bounded engineering acceptance](acc01-owner-engineering-acceptance.md):
+Owner runtime and acc01_002 membership upgrade validated; Git publication pending.
+This supersedes ACC-01/H05-subscope NOT_STARTED descriptions only for the delivered
+ACC-01 integration. It does not complete all H05, FP005 or M1 objectives.
+FP005 IN_PROGRESS; overall acceptance NOT_GRANTED; ACC-01-UI_NOT_STARTED.
+S07/S08 and later packages retain their separate authorization/acceptance gates.
+Gate A BLOCKED; Production DISABLED. Other roadmap scope and historical evidence
+remain unchanged.
+
 Current: FP001/002/003 accepted and published; **FP004 formally Owner engineering
 accepted, PENDING_OWNER_PUBLICATION**; FP005 NOT_STARTED.
 [Authority](fp-004-owner-engineering-acceptance.md). M1/First Release not complete.

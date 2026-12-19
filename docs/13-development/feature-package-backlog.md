@@ -1,5 +1,15 @@
 # Feature Package backlog
 
+## ACC-01 bounded development status — 2026-12-19
+
+ACC-01_ENGINEERING_ACCEPTED; ACC-01_OWNER_RUNTIME_VALIDATED;
+ACC-01_MEMBERSHIP_UPGRADE_VALIDATED; ACC-01_PENDING_GIT_PUBLICATION.
+[Evidence and limitations](acc01-owner-engineering-acceptance.md).
+The ACC-01/H05 integration subscope is no longer NOT_STARTED; remaining H05 and
+full FP005 obligations are not accepted by this update. FP005 remains IN_PROGRESS,
+overall acceptance NOT_GRANTED. ACC-01-UI_NOT_STARTED; no next-package work starts
+from this publication preparation. Gate A BLOCKED; Production DISABLED.
+
 ## Current FP005 bounded checkpoint
 
 **FP005-S06-H04-R05_OWNER_VALIDATION_ACCEPTED**;

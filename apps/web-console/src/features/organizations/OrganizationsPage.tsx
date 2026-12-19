@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { Button, Card, CardContent } from "@eaag/shared-ui";
 import { DataGrid, type ColumnDef } from "@eaag/shared-ui/velora-catalogue";
 import { useSession } from "../identity/session";
-import { managementRequest, ManagementFailure, resource, tenantScope, type ManagedResource, type TenantScope } from "./api";
+import { availableActions, managementRequest, ManagementFailure, resource, tenantScope, type ManagedResource, type ManagementAction, type TenantScope } from "./api";
 
 /** Route/session key remounts every scoped view, discarding forms, rows and requests. */
 export function OrganizationsPage() {
@@ -35,6 +35,9 @@ function ManagementView() {
   const [pending, setPending] = useState(false);
   const [offset, setOffset] = useState(0);
   const [total, setTotal] = useState(0);
+  const [search, setSearch] = useState("");
+  const [searchInput, setSearchInput] = useState("");
+  const [actions, setActions] = useState<ManagementAction[]>([]);
   const generation = useRef(0);
   const operation = useRef<AbortController | null>(null);
   const listing = pathname === "/organizations" || pathname.endsWith("/workspaces");
@@ -42,19 +45,29 @@ function ManagementView() {
   useEffect(() => {
     const controller = new AbortController();
     const current = ++generation.current;
-    setRows([]); setDetail(null); setContexts([]); setPhase("loading");
+    setRows([]); setDetail(null); setContexts([]); setActions([]); setPhase("loading");
+    const selector = new URLSearchParams();
+    if (organizationId) selector.set("organizationId", organizationId);
+    if (workspaceId) selector.set("workspaceId", workspaceId);
     void Promise.all([
-      managementRequest(base + (listing ? `?offset=${offset}&limit=25` : ""), controller.signal),
+      managementRequest(base + (listing ? `?offset=${offset}&limit=25&search=${encodeURIComponent(search)}` : ""), controller.signal),
       managementRequest("/api/v1/contexts", controller.signal),
-    ]).then(([body, available]) => {
+      managementRequest("/api/v1/management/actions" + (selector.size ? `?${selector}` : ""), controller.signal),
+    ]).then(([body, available, permitted]) => {
       if (current !== generation.current) return;
       const contextItems = (available as { items?: unknown }).items;
       if (!Array.isArray(contextItems)) throw new ManagementFailure("invalid");
-      setContexts(contextItems.map(tenantScope));
+      const validatedContexts = contextItems.map(tenantScope);
+      setContexts(validatedContexts);
+      setActions(availableActions(permitted));
       if (listing) {
         const page = body as { items?: unknown; total?: unknown };
         if (!Array.isArray(page.items) || !Number.isSafeInteger(page.total) || Number(page.total) < 0) throw new ManagementFailure("invalid");
-        setRows(page.items.map(resource)); setTotal(Number(page.total));
+        const resources = page.items.map(resource);
+        if (resources.some(row => organizationId
+          ? row.organizationId !== organizationId || !row.workspaceId
+          : row.workspaceId !== undefined)) throw new ManagementFailure("invalid");
+        setRows(resources); setTotal(Number(page.total));
       } else {
         const row = resource(body);
         if (row.organizationId !== organizationId || row.workspaceId !== workspaceId) throw new ManagementFailure("invalid");
@@ -71,12 +84,12 @@ function ManagementView() {
       setPhase("ready");
     }).catch(error => {
       if (controller.signal.aborted || current !== generation.current) return;
-      setRows([]); setDetail(null); setContexts([]);
+      setRows([]); setDetail(null); setContexts([]); setActions([]);
       setPhase(error instanceof ManagementFailure ? error.kind : "unavailable");
       if (error instanceof ManagementFailure && error.kind === "expired") void restore();
     });
     return () => { ++generation.current; controller.abort(); operation.current?.abort(); };
-  }, [base, listing, offset, version, organizationId, workspaceId, restore]);
+  }, [base, listing, offset, search, version, organizationId, workspaceId, restore]);
   const mutate = async (path: string, method: string, body: object) => {
     if (pending) return;
     const controller = new AbortController();
@@ -89,6 +102,7 @@ function ManagementView() {
       setName(""); setAdministratorId(""); setVersion(v => v + 1);
     } catch (error) {
       if (controller.signal.aborted || current !== generation.current) return;
+      setActions([]);
       setPhase(error instanceof ManagementFailure ? error.kind : "unavailable");
       if (error instanceof ManagementFailure && error.kind === "expired") void restore();
     } finally { if (current === generation.current) setPending(false); }
@@ -106,6 +120,9 @@ function ManagementView() {
   ];
   const organizations = contexts.filter(s => s.type === "organization");
   const workspaces = contexts.filter(s => s.type === "workspace" && s.organizationId === organizationId);
+  const can = (action: ManagementAction) => actions.includes(action);
+  const canUpdate = can(workspaceId ? "workspace.update" : "organization.update");
+  const canCreate = can(organizationId ? "workspace.create" : "organization.create");
   return <section className="space-y-4" aria-busy={pending || phase === "loading"}>
     <h1 className="text-2xl font-bold">{workspaceId ? text("Workspace details", "جزئیات فضای کاری") : organizationId ? text("Organization", "سازمان") : text("Organizations", "سازمان‌ها")}</h1>
     <nav className="flex flex-wrap gap-3" aria-label={text("Current context", "زمینهٔ جاری")}>
@@ -126,6 +143,14 @@ function ManagementView() {
     </div>}
     {phase === "ready" && <>
       {listing ? <>
+        <form className="flex items-end gap-2" onSubmit={event => {
+          event.preventDefault(); setOffset(0); setSearch(searchInput);
+        }}>
+          <label>{text("Search permitted resources", "جست‌وجوی منابع مجاز")}
+            <input className="block rounded-control border border-border bg-panel p-2" maxLength={128} value={searchInput} onChange={(event: ChangeEvent<HTMLInputElement>) => setSearchInput(event.target.value)} />
+          </label>
+          <Button type="submit" disabled={pending}>{text("Search", "جست‌وجو")}</Button>
+        </form>
         <DataGrid data={rows} columns={columns} searchable={false} locale={fa ? "fa-IR" : "en-US"} getRowId={row => row.workspaceId ?? row.organizationId}
           messages={fa ? {
             filterBy: "فیلتر بر اساس {title}", selected: "{count} انتخاب‌شده", clearFilter: "پاک‌کردن فیلتر",
@@ -139,9 +164,12 @@ function ManagementView() {
       </> : detail && <Card><CardContent className="space-y-3 pt-4">
         <h2 className="text-xl">{detail.name}</h2><p>{detail.status === "active" ? text("Active", "فعال") : text("Suspended context; management recovery only.", "زمینه تعلیق شده؛ فقط بازیابی مدیریتی مجاز است.")}</p>
         {!workspaceId && <Link to={`/organizations/${organizationId}/workspaces`}>{text("Workspaces", "فضاهای کاری")}</Link>}
-        <Button disabled={pending || detail.status === "archived"} onClick={() => void mutate(base + (detail.status === "active" ? "/suspend" : "/reactivate"), "POST", { version: detail.version })}>{detail.status === "active" ? text("Suspend", "تعلیق") : text("Reactivate", "فعال‌سازی مجدد")}</Button>
+        {can(detail.workspaceId
+          ? detail.status === "active" ? "workspace.suspend" : "workspace.reactivate"
+          : detail.status === "active" ? "organization.suspend" : "organization.reactivate") &&
+          <Button disabled={pending || detail.status === "archived"} onClick={() => void mutate(base + (detail.status === "active" ? "/suspend" : "/reactivate"), "POST", { version: detail.version })}>{detail.status === "active" ? text("Suspend", "تعلیق") : text("Reactivate", "فعال‌سازی مجدد")}</Button>}
       </CardContent></Card>}
-      {!listing && detail && detail.status === "active" && <form className="flex flex-wrap items-end gap-3" onSubmit={event => {
+      {!listing && detail && canUpdate && detail.status === "active" && <form className="flex flex-wrap items-end gap-3" onSubmit={event => {
         event.preventDefault();
         let parsed: unknown;
         try { parsed = detailsSettings(); } catch { setPhase("invalid"); return; }
@@ -155,14 +183,14 @@ function ManagementView() {
         </>}
         <Button type="submit" disabled={pending}>{text("Save settings", "ذخیرهٔ تنظیمات")}</Button>
       </form>}
-      <form className="flex flex-wrap items-end gap-3" onSubmit={event => {
+      {(listing ? canCreate : canUpdate) && <form className="flex flex-wrap items-end gap-3" onSubmit={event => {
         event.preventDefault();
         void mutate(base, listing ? "POST" : "PATCH", listing ? { name, ...(!organizationId ? { administratorId } : {}) } : { name, version: detail?.version });
       }}>
         <label>{text("Name", "نام")}<input className="block rounded-control border border-border bg-panel p-2" required maxLength={256} value={name} onChange={event => setName(event.target.value)} /></label>
         {listing && !organizationId && <label>{text("Operator-approved administrator ID", "شناسهٔ مدیر تأییدشده توسط اپراتور")}<input className="block rounded-control border border-border bg-panel p-2" required pattern="[a-z][a-z0-9._-]{0,127}" value={administratorId} onChange={event => setAdministratorId(event.target.value)} /></label>}
         <Button type="submit" disabled={pending || !name.trim() || (!!detail && detail.status !== "active")}>{listing ? text("Create", "ایجاد") : text("Save name", "ذخیرهٔ نام")}</Button>
-      </form>
+      </form>}
     </>}
   </section>;
 }

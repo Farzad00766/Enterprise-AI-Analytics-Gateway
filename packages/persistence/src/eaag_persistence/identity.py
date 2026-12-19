@@ -38,8 +38,8 @@ class IdentityPostgresTransaction(IdentityTransaction):
             self.connection = database_call(self.engine.connect)
             self.connection.begin()
             self.run("SELECT pg_advisory_xact_lock(310016)")
-        except BaseException:
-            self.__exit__(None, None, None)
+        except BaseException as error:
+            self.__exit__(type(error), error, error.__traceback__)
             raise
         return self
 
@@ -56,7 +56,12 @@ class IdentityPostgresTransaction(IdentityTransaction):
             )
         except BaseException:
             self.finished = True
-            self.connection.rollback()
+            try:
+                self.connection.rollback()
+            except BaseException:
+                # Preserve the original database/domain failure; __exit__ closes
+                # the physical connection on every path.
+                pass
             raise
 
     def connection_required(self) -> Connection:
@@ -70,12 +75,22 @@ class IdentityPostgresTransaction(IdentityTransaction):
         error: BaseException | None,
         traceback: TracebackType | None,
     ) -> None:
-        if self.connection is not None:
-            try:
-                self.connection.rollback()
-            finally:
-                self.connection.close()
-                self.connection = None
+        connection = self.connection
+        if connection is None:
+            return
+        cleanup_error = None
+        try:
+            connection.rollback()
+        except BaseException as failure:
+            cleanup_error = failure
+        try:
+            connection.close()
+        except BaseException as failure:
+            if cleanup_error is None:
+                cleanup_error = failure
+        self.connection = None
+        if kind is None and error is None and cleanup_error is not None:
+            raise cleanup_error
 
     def commit_isolated(self) -> None:
         if self.finished:

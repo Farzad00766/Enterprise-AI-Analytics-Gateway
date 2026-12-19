@@ -5,6 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { developmentBoundary, identityMethods, isAPIRequest, proxyFailureBody } from "./dev/health-boundary.ts";
+import { managementMethod } from "./dev/management-boundary.ts";
 
 export default defineConfig(({ mode }) => ({
   define: { __EAAG_STUDIO_BUILD__: JSON.stringify(mode === "studio") },
@@ -13,7 +14,7 @@ export default defineConfig(({ mode }) => ({
     {
       name: "eaag-loopback-health-boundary",
       configureServer(server) {
-        server.middlewares.use(developmentBoundary(5173, true, true));
+        server.middlewares.use(developmentBoundary(5173, true, true, true));
         server.httpServer?.prependListener("upgrade", (request, socket) => {
           if (request.headers.host !== "127.0.0.1:5173" || isAPIRequest(request.url ?? "")) socket.destroy();
         });
@@ -57,7 +58,7 @@ export default defineConfig(({ mode }) => ({
         configure(proxy) {
           proxy.on("proxyReq", (request, incoming) => {
             for (const header of ["authorization", "forwarded", "x-forwarded-host", "x-forwarded-proto", "x-forwarded-for"]) request.removeHeader(header);
-            if (!identityMethods.has(incoming.url ?? "")) request.removeHeader("cookie");
+            if (!identityMethods.has(incoming.url ?? "") && !managementMethod(incoming.url ?? "", incoming.method)) request.removeHeader("cookie");
           });
           // Deterministic, sanitized development-proxy error for an unreachable
           // backend, distinct from an invalid application response. No

@@ -10,6 +10,10 @@ from http.cookies import SimpleCookie
 from ipaddress import ip_address
 from uuid import uuid4
 
+from eaag_application.audit.operation_ports import (
+    reset_request_correlation,
+    set_request_correlation,
+)
 from eaag_application.identity.mapping import principal_to_contract
 from eaag_domain.errors import AuthorizationDenied, DependencyUnavailable, InvalidValue
 from eaag_domain.identity import SecretText
@@ -71,6 +75,7 @@ class IdentityHTTP:
                 return await self.health(scope, receive, send)
             request_id = str(uuid4())
             token = REQUEST.set(request_id)
+            correlation_token = set_request_correlation(request_id)
             started = False
 
             async def tracked_send(message):
@@ -85,10 +90,19 @@ class IdentityHTTP:
             except TimeoutError:
                 if not started:
                     await self.error(send, 504, "request_timeout", request_id)
-            except Exception:
+            except Exception as error:
+                try:
+                    from eaag_persistence.acc01_diagnostics import report_failure
+                    report_failure(
+                        operation="http_dispatch", stage="unhandled_request_exception",
+                        error=error, transaction_outcome="not_established",
+                    )
+                except Exception:
+                    pass
                 if not started:
                     await self.error(send, 500, "internal_error", request_id)
             finally:
+                reset_request_correlation(correlation_token)
                 REQUEST.reset(token)
         finally:
             self.active -= 1

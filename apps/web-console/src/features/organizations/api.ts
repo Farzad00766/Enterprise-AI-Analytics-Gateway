@@ -14,6 +14,19 @@ export type ManagedResource = {
   settings: OrganizationSettings | WorkspaceSettingsView;
 };
 export type TenantScope = { type: "platform" | "organization" | "workspace"; organizationId?: string; workspaceId?: string };
+const managementActions = [
+  "organization.create", "organization.update", "organization.suspend",
+  "organization.reactivate", "workspace.create", "workspace.update",
+  "workspace.suspend", "workspace.reactivate",
+] as const;
+export type ManagementAction = typeof managementActions[number];
+export function availableActions(value: unknown): ManagementAction[] {
+  if (!value || typeof value !== "object" || Object.keys(value).length !== 1
+    || !("actions" in value) || !Array.isArray(value.actions)
+    || value.actions.some(action => !managementActions.includes(action))
+    || new Set(value.actions).size !== value.actions.length) throw new ManagementFailure("invalid");
+  return value.actions as ManagementAction[];
+}
 export class ManagementFailure extends Error {
   constructor(public kind: "expired" | "forbidden" | "conflict" | "invalid" | "unavailable") { super(kind); }
 }
@@ -67,7 +80,7 @@ export function tenantScope(value: unknown): TenantScope {
   return row as TenantScope;
 }
 export async function managementRequest(path: string, signal: AbortSignal, method = "GET", data?: object): Promise<unknown> {
-  if (!/^\/api\/v1\/(?:organizations(?:\/[a-z0-9._/-]+)?|workspaces\/[a-z0-9._/-]+|contexts)$/.test(path.split("?")[0])) throw new ManagementFailure("invalid");
+  if (!/^\/api\/v1\/(?:organizations(?:\/[a-z0-9._/-]+)?|workspaces\/[a-z0-9._/-]+|contexts|management\/actions)$/.test(path.split("?")[0])) throw new ManagementFailure("invalid");
   const controller = new AbortController();
   const abort = () => controller.abort();
   signal.addEventListener("abort", abort, { once: true });

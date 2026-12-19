@@ -127,6 +127,39 @@ class ManagementService:
         with self.store.begin(authentication) as tx:
             return tx.contexts()
 
+    def available_actions(self, authentication: SecretText, scope: Scope) -> tuple[str, ...]:
+        """Current presentation hints, never permits for a later mutation.
+
+        Uses the same owning transaction/Policy facts as mutations. A fresh use
+        must still reauthorize; no permission claims are accepted from browsers.
+        No denied hint is published as a failed business operation or committed.
+        """
+        if not isinstance(scope, Scope):
+            raise AuthorizationDenied("Explicit management scope required")
+        actions = {
+            "platform": ("organization.create",),
+            "organization": (
+                "organization.update", "organization.suspend",
+                "organization.reactivate", "workspace.create",
+            ),
+            "workspace": ("workspace.update", "workspace.suspend", "workspace.reactivate"),
+        }
+        with self.store.begin(authentication) as tx:
+            if scope.kind != "platform":
+                self.authorize(tx, scope.kind + ".read", scope, recovery=True)
+            return tuple(
+                action for action in actions[scope.kind]
+                if self._available(tx, action, scope)
+            )
+
+    @staticmethod
+    def _available(tx, action, scope):
+        decision = tx.decide(action, scope, recovery=action.endswith(".reactivate"))
+        return (
+            isinstance(decision, Evaluation) and decision.effect is Effect.ALLOW
+            and not decision.obligations
+        )
+
     def workspace_scope(self, authentication: SecretText, workspace_id: WorkspaceId):
         """Internal route binding only; every operation still enforces current Policy."""
         with self.store.begin(authentication) as tx:

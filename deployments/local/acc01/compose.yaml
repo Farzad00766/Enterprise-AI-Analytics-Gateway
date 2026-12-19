@@ -1,0 +1,156 @@
+# ACC-01 durable development/demo profile. Owner-operated only; production disabled.
+# Linux host networking preserves the numeric-loopback guards (127.0.0.1).
+# No migration, bootstrap, reset, production mode or secret is automatic.
+name: ${NEXUS_DEMO_TASK_ID:?Set a fresh task-owned acc01-<32 hex> identifier}
+
+services:
+  postgres:
+    image: ${NEXUS_POSTGRES_IMAGE:?Set a reviewed postgres@sha256:<digest>}
+    network_mode: host
+    restart: "no"
+    command: ["postgres", "-p", "55489", "-c", "listen_addresses=127.0.0.1"]
+    environment:
+      POSTGRES_USER: acc01_provisioner
+      POSTGRES_DB: eaag_acc01_demo
+      POSTGRES_PASSWORD_FILE: /run/secrets/provisioner_password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    secrets: [provisioner_password]
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    labels:
+      eaag.scope: acc01-durable-postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-p", "55489", "-U", "acc01_provisioner", "-d", "eaag_acc01_demo"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+
+  migrate:
+    profiles: [migrate]
+    image: ${NEXUS_DEMO_MIGRATOR_IMAGE:?Set the reviewed locally built ACC-01 migrator image}
+    build:
+      context: ../../..
+      dockerfile: deployments/local/acc01/Dockerfile
+      target: migrator
+      args:
+        NEXUS_NODE_IMAGE: ${NEXUS_NODE_IMAGE:?Owner-approved node image@sha256 required}
+        NEXUS_PYTHON_IMAGE: ${NEXUS_PYTHON_IMAGE:?Owner-approved python image@sha256 required}
+    network_mode: host
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    secrets: [provisioner_password, identity_password, management_password, operator_password]
+    volumes:
+      - type: bind
+        source: ${NEXUS_ACC01_CONFIG_DIR:?Set the external Owner attestation directory}
+        target: /run/acc01
+        read_only: true
+      - type: bind
+        source: ${NEXUS_ACC01_EVIDENCE_DIR:?Set an external evidence directory}
+        target: /evidence
+    command:
+      - --confirm
+      - INSTALL-FRESH-ACC01-TASK-OWNED-DEMO
+      - --attestation
+      - /run/acc01/attestation.json
+      - --secrets
+      - /run/secrets
+      - --output
+      - /evidence/install.json
+    labels:
+      eaag.scope: acc01-fresh-demo-migrator
+
+  bootstrap:
+    profiles: [bootstrap]
+    image: ${NEXUS_DEMO_APP_IMAGE:?Set the reviewed locally built ACC-01 runtime image}
+    build:
+      context: ../../..
+      dockerfile: deployments/local/acc01/Dockerfile
+      target: runtime
+      args:
+        NEXUS_NODE_IMAGE: ${NEXUS_NODE_IMAGE:?Owner-approved node image@sha256 required}
+        NEXUS_PYTHON_IMAGE: ${NEXUS_PYTHON_IMAGE:?Owner-approved python image@sha256 required}
+        NEXUS_RUNTIME_FINGERPRINT: ${NEXUS_RUNTIME_FINGERPRINT:-unverified}
+    network_mode: host
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    stdin_open: true
+    tty: true
+    init: true
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    secrets: [identity_password, management_password, operator_password]
+    environment:
+      NEXUS_DEMO_TASK_ID: ${NEXUS_DEMO_TASK_ID:?Set a fresh task-owned acc01-<32 hex> identifier}
+      NEXUS_DEMO_CLUSTER_ID: ${NEXUS_DEMO_CLUSTER_ID:?Set the cluster ID bound by the attestation}
+      NEXUS_DEMO_INITIAL_ADMIN: ${NEXUS_DEMO_INITIAL_ADMIN:?Set one synthetic administrator ID}
+      NEXUS_DEMO_OPERATOR: ${NEXUS_DEMO_OPERATOR:?Set a distinct synthetic issuer principal ID}
+      NEXUS_DEMO_SECRET_DIR: /run/secrets
+    command: ["bootstrap"]
+    labels:
+      eaag.scope: acc01-durable-demo-bootstrap
+
+  app:
+    image: ${NEXUS_DEMO_APP_IMAGE:?Set the reviewed locally built ACC-01 runtime image}
+    build:
+      context: ../../..
+      dockerfile: deployments/local/acc01/Dockerfile
+      target: runtime
+      args:
+        NEXUS_NODE_IMAGE: ${NEXUS_NODE_IMAGE:?Owner-approved node image@sha256 required}
+        NEXUS_PYTHON_IMAGE: ${NEXUS_PYTHON_IMAGE:?Owner-approved python image@sha256 required}
+        NEXUS_RUNTIME_FINGERPRINT: ${NEXUS_RUNTIME_FINGERPRINT:-unverified}
+    network_mode: host
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    init: true
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    secrets: [identity_password, management_password, operator_password]
+    environment:
+      NEXUS_DEMO_TASK_ID: ${NEXUS_DEMO_TASK_ID:?Set a fresh task-owned acc01-<32 hex> identifier}
+      NEXUS_DEMO_CLUSTER_ID: ${NEXUS_DEMO_CLUSTER_ID:?Set the cluster ID bound by the attestation}
+      NEXUS_DEMO_INITIAL_ADMIN: ${NEXUS_DEMO_INITIAL_ADMIN:?Set one synthetic administrator ID}
+      NEXUS_DEMO_OPERATOR: ${NEXUS_DEMO_OPERATOR:?Set a distinct synthetic issuer principal ID}
+      NEXUS_DEMO_SECRET_DIR: /run/secrets
+    command: ["serve", "--console-directory", "/opt/nexus/console"]
+    healthcheck:
+      test: ["CMD", "python", "-B", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/v1/health/ready',timeout=2).close()"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 5s
+    labels:
+      eaag.scope: acc01-durable-demo-application
+
+volumes:
+  postgres_data:
+    labels:
+      eaag.scope: acc01-durable-postgresql
+
+secrets:
+  provisioner_password:
+    file: ${NEXUS_ACC01_SECRETS_DIR:?Set the external Owner-protected secrets directory}/provisioner_password
+  identity_password:
+    file: ${NEXUS_ACC01_SECRETS_DIR:?Set the external Owner-protected secrets directory}/identity_password
+  management_password:
+    file: ${NEXUS_ACC01_SECRETS_DIR:?Set the external Owner-protected secrets directory}/management_password
+  operator_password:
+    file: ${NEXUS_ACC01_SECRETS_DIR:?Set the external Owner-protected secrets directory}/operator_password

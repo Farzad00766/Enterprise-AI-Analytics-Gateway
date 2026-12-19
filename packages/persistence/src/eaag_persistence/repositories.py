@@ -50,7 +50,9 @@ def database_call[T](operation: Callable[[], T], *, capability: str = "owned-per
                 "Transaction concurrency conflict; no automatic retry"
             ) from None
         if getattr(error.orig, "sqlstate", None) == "42501":
-            raise AuthorizationDenied("Database operation denied") from None
+            denied = AuthorizationDenied("Database operation denied")
+            denied.diagnostic = {"sqlstate": "42501"}
+            raise denied from None
         raise DependencyUnavailable("Persistence operation failed") from None
     except SQLAlchemyError:
         raise DependencyUnavailable("Persistence operation failed") from None

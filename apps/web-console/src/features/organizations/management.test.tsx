@@ -10,6 +10,7 @@ const fetchMock = vi.fn();
 const account = { principalId: "synthetic-owner", principalType: "human-user", displayName: "Owner", status: "active", version: 1 };
 const org = { organizationId: "org-a", name: "Synthetic Org", status: "active", version: 1, createdAt: "2026-12-16T00:00:00Z", updatedAt: "2026-12-16T00:00:00Z", settings: { businessTimezone: "UTC", locale: "en", retentionPolicyRef: null, localityPolicyRef: null } };
 const response = (body: unknown, status = 200) => ({ ok: status < 400, status, headers: new Headers(), json: async () => body });
+const actions = { actions: ["organization.create", "organization.update", "organization.suspend", "workspace.create"] };
 beforeEach(async () => { fetchMock.mockReset(); vi.stubGlobal("fetch", fetchMock); await i18n.changeLanguage("en"); });
 function view(path = "/organizations") {
   return render(<MemoryRouter initialEntries={[path]}><SessionProvider><Routes>
@@ -42,7 +43,7 @@ describe("FP005 browser components — mocked network, not HTTP runtime evidence
     }
   });
   it("renders only actual supplied rows with shared grid and explicit operator subject input", async () => {
-    fetchMock.mockImplementation(async (path: string) => response(path.endsWith("/me") ? account : path.endsWith("/contexts") ? { items: [] } : { items: [org], total: 1 }));
+    fetchMock.mockImplementation(async (path: string) => response(path.endsWith("/me") ? account : path.startsWith("/api/v1/management/actions") ? actions : path.endsWith("/contexts") ? { items: [] } : { items: [org], total: 1 }));
     view();
     expect(await screen.findByText("Synthetic Org")).toBeInTheDocument();
     expect(screen.getByLabelText("Operator-approved administrator ID")).toBeRequired();
@@ -55,13 +56,13 @@ describe("FP005 browser components — mocked network, not HTTP runtime evidence
     expect(screen.queryByText("Synthetic Org")).not.toBeInTheDocument();
   });
   it("does not display detail for mismatched owning organization", async () => {
-    fetchMock.mockImplementation(async (path: string) => response(path.endsWith("/me") ? account : path.endsWith("/contexts") ? { items: [] } : { ...org, organizationId: "org-b" }));
+    fetchMock.mockImplementation(async (path: string) => response(path.endsWith("/me") ? account : path.startsWith("/api/v1/management/actions") ? actions : path.endsWith("/contexts") ? { items: [] } : { ...org, organizationId: "org-b" }));
     view("/organizations/org-a");
     expect(await screen.findByRole("alert")).toHaveTextContent("Validation failed");
     expect(screen.queryByText("Synthetic Org")).not.toBeInTheDocument();
   });
   it("clears previous route rows during context switch", async () => {
-    fetchMock.mockImplementation(async (path: string) => response(path.endsWith("/me") ? account : path.endsWith("/contexts") ? { items: [] } : path.includes("?") ? { items: [org], total: 1 } : org));
+    fetchMock.mockImplementation(async (path: string) => response(path.endsWith("/me") ? account : path.startsWith("/api/v1/management/actions") ? actions : path.endsWith("/contexts") ? { items: [] } : path.includes("?") ? { items: [org], total: 1 } : org));
     view();
     fireEvent.click(await screen.findByText("Synthetic Org"));
     await waitFor(() => expect(screen.getByRole("button", { name: "Save name" })).toBeInTheDocument());

@@ -1,5 +1,7 @@
 """Bounded S05 orchestration contracts; not public API or a second Audit model."""
 
+import re
+from contextvars import ContextVar
 from dataclasses import dataclass
 from enum import StrEnum
 from typing import Protocol
@@ -7,6 +9,42 @@ from typing import Protocol
 from eaag_domain.audit import AuditEvent
 from eaag_domain.errors import DomainError, InvalidValue
 from eaag_domain.values import identifier
+
+_SAFE_CONTEXT_TOKEN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$")
+_REQUEST_CORRELATION: ContextVar[str | None] = ContextVar(
+    "eaag_request_correlation", default=None,
+)
+_MANAGEMENT_OPERATION: ContextVar[str | None] = ContextVar(
+    "eaag_management_operation", default=None,
+)
+
+
+def _safe_context_token(value: str | None) -> str | None:
+    return value if isinstance(value, str) and _SAFE_CONTEXT_TOKEN.fullmatch(value) else None
+
+
+def set_request_correlation(value: str):
+    return _REQUEST_CORRELATION.set(_safe_context_token(value))
+
+
+def reset_request_correlation(token) -> None:
+    _REQUEST_CORRELATION.reset(token)
+
+
+def current_request_correlation() -> str:
+    return _REQUEST_CORRELATION.get() or "unavailable"
+
+
+def set_management_operation(value: str):
+    return _MANAGEMENT_OPERATION.set(_safe_context_token(value))
+
+
+def reset_management_operation(token) -> None:
+    _MANAGEMENT_OPERATION.reset(token)
+
+
+def current_management_operation() -> str:
+    return _MANAGEMENT_OPERATION.get() or "unknown"
 
 
 class OperationalDiagnosticCode(StrEnum):

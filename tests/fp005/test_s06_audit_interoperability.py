@@ -4,6 +4,7 @@ import hashlib
 import subprocess
 from dataclasses import replace
 from datetime import UTC, datetime
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
 
@@ -27,6 +28,13 @@ from sqlalchemy.exc import SQLAlchemyError
 
 NOW = datetime(2026, 12, 17, tzinfo=UTC)
 ACTOR = PrincipalReference("actor-s06", PrincipalType.HUMAN_USER)
+FP004_IDENTITY_PATH = "packages/persistence/src/eaag_persistence/fp004_identity.py"
+# INT-15 proves the original FP004 source/failure, not the evolving HEAD.
+# c6b2561 is the accepted FP004 baseline; c101786 is the accepted S06/H04 baseline.
+HISTORICAL_FP004_COMMIT = "c6b2561f1adb30ed80b343beecd31d7f393eeef4"
+ACCEPTED_S06_H04_COMMIT = "c101786f5d94965d12e6b38eb7df6d3cc876cd09"
+HISTORICAL_FP004_DIGEST = "0900ef9241a39a564fb575f484f494871d787325265f500732b3a409361abce4"
+ACCEPTED_S06_H04_DIGEST = "b0441e68e62192b6b639ea6d3e513f9bbc21df510fd8f898a31a352a14ff3df8"
 
 
 def event(kind, suffix="one"):
@@ -212,12 +220,20 @@ def test_INT_14_missing_middle_breaks_link_but_suffix_detection_not_claimed():
 
 
 def test_INT_15_historical_fp004_digest_and_original_failure():
+    # Historical replay is bound to the immutable accepted FP004 commit, never
+    # to the moving HEAD (S06/H04 later authorized fp004_identity changes).
     source = subprocess.check_output([
-        "git", "show", "HEAD:packages/persistence/src/eaag_persistence/fp004_identity.py",
+        "git", "show", f"{HISTORICAL_FP004_COMMIT}:{FP004_IDENTITY_PATH}",
     ])
-    assert hashlib.sha256(source).hexdigest() == (
-        "0900ef9241a39a564fb575f484f494871d787325265f500732b3a409361abce4"
-    )
+    assert hashlib.sha256(source).hexdigest() == HISTORICAL_FP004_DIGEST
+    # Preserve verification of the accepted S06/H04 baseline and ensure the
+    # current worktree still has that authorized source rather than a revert.
+    accepted_source = subprocess.check_output([
+        "git", "show", f"{ACCEPTED_S06_H04_COMMIT}:{FP004_IDENTITY_PATH}",
+    ])
+    assert hashlib.sha256(accepted_source).hexdigest() == ACCEPTED_S06_H04_DIGEST
+    worktree_source = (Path(__file__).resolve().parents[2] / FP004_IDENTITY_PATH).read_bytes()
+    assert hashlib.sha256(worktree_source).hexdigest() == ACCEPTED_S06_H04_DIGEST
     namespace = {"__name__": "verified_historical_identity"}
     exec(compile(source, "verified-historical-fp004-identity", "exec"), namespace)
     rows = history(["identity"])

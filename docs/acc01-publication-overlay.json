@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "acc01-publication-overlay-v1",
+  "status": "ACC-01_PENDING_GIT_PUBLICATION",
+  "validatedCandidateManifest": "docs/acc01-source-delta.json",
+  "validatedCandidateSha256": "6ac3da9064f4916c73393ba716cf3a85b9b7ca02c4645618e6d044975d25a1d9",
+  "validatedCandidateFileRows": 52,
+  "validatedManifestUnmodified": true,
+  "runtimeSourceModifiedByPublicationPreparation": false,
+  "exactPublicationInventory": {
+    "rule": "Union of the 52 changedFiles[].path entries in the bound validated manifest and the following six paths; no directory-wide or wildcard additions",
+    "additionalPaths": [
+      "docs/acc01-source-delta.json",
+      "docs/acc01-publication-overlay.json",
+      "docs/13-development/acc01-owner-engineering-acceptance.md",
+      "docs/13-development/product-delivery-roadmap.md",
+      "docs/13-development/feature-package-backlog.md",
+      "docs/13-development/readiness-gates.md"
+    ],
+    "totalUniquePaths": 58
+  },
+  "documentationOnlyOverlayPaths": [
+    "docs/13-development/acc01-implementation-handoff.md",
+    "docs/13-development/open-issues-and-validation.md",
+    "docs/13-development/product-delivery-roadmap.md",
+    "docs/13-development/feature-package-backlog.md",
+    "docs/13-development/readiness-gates.md",
+    "docs/13-development/acc01-owner-engineering-acceptance.md",
+    "docs/acc01-publication-overlay.json"
+  ],
+  "sharedFilesRequiringOwnerDiffReview": [
+    "docs/13-development/product-delivery-roadmap.md",
+    "docs/13-development/feature-package-backlog.md"
+  ],
+  "evidenceLocation": "C:\\Users\\user\\AppData\\Local\\Temp\\opencode\\acc01-validation-e077c086d07345c481180ddf2edd7cfd",
+  "externalEvidenceAndComposeEnvExcludedFromGit": true,
+  "proposedCommitMessage": "feat(acc01): publish Owner-validated durable management integration",
+  "fullFP005AcceptanceGranted": false,
+  "productionAllowed": false,
+  "acc01UIStatus": "NOT_STARTED",
+  "testsOrFoundationExecutedForDocumentationOverlay": false,
+  "gitPublicationExecuted": false
+}
