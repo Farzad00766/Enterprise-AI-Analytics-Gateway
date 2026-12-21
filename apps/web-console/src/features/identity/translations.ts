@@ -1,6 +1,6 @@
 import i18n from "../../app/i18n";
 const en = {
-  title: "Welcome to ORACLE NEXUS", subtitle: "Your governed analytics workspace",
+  title: "Welcome to ORACLE NEXUS", subtitle: "Your governed enterprise data access workspace",
   description: "Sign in with your controlled-development identity. Access is verified by the server.",
   identifier: "Principal ID", password: "Password", show: "Show password", hide: "Hide password",
   login: "Sign in", signedIn: "Session established", failed: "Sign-in failed",
@@ -15,7 +15,7 @@ const en = {
   reduce: "Reduce motion",
 };
 const fa: typeof en = {
-  title: "به ORACLE NEXUS خوش آمدید", subtitle: "فضای تحلیل تحت حاکمیت شما",
+  title: "به ORACLE NEXUS خوش آمدید", subtitle: "فضای کاری دسترسی تحت حاکمیت به داده‌های سازمانی شما",
   description: "با هویت توسعهٔ کنترل‌شده وارد شوید. دسترسی توسط سرور بررسی می‌شود.",
   identifier: "شناسهٔ Principal", password: "گذرواژه", show: "نمایش گذرواژه", hide: "پنهان کردن گذرواژه",
   login: "ورود", signedIn: "نشست برقرار شد", failed: "ورود ناموفق",

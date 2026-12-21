@@ -120,6 +120,8 @@ export interface DataGridProps<TData, TValue> {
   pageSize?: number;
   /** Options in the rows-per-page menu @default [10, 20, 50] */
   pageSizes?: number[];
+  /** Show client pagination footer; disable for owning server-side pagination. @default true */
+  pagination?: boolean;
   /** Initial sort, e.g. `[{ id: "date", desc: true }]` */
   defaultSort?: SortingState;
   /** Show skeleton rows instead of data @default false */
@@ -275,6 +277,7 @@ function DataGridContent<TData, TValue>({
   columnToggle = true,
   pageSize = 10,
   pageSizes = [10, 20, 50],
+  pagination = true,
   defaultSort = [],
   loading = false,
   error,
@@ -558,7 +561,7 @@ function DataGridContent<TData, TValue>({
         </Table>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
+      {pagination ? <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
         <p aria-live="polite" className="tabular-nums">
           {loading
             ? text("loading")
@@ -636,7 +639,7 @@ function DataGridContent<TData, TValue>({
             ))}
           </div>
         </div>
-      </div>
+      </div> : null}
     </div>
   );
 }

@@ -41,15 +41,16 @@ interface HealthRowProps {
   route: string;
   result: HealthResult | null;
   checking: boolean;
+  stale: boolean;
 }
 
-function HealthRow({ title, route, result, checking }: HealthRowProps) {
+function HealthRow({ title, route, result, checking, stale }: HealthRowProps) {
   const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
 
   if (checking && result === null) {
     return (
-      <Card>
+      <SpotlightCard>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             {title}
@@ -59,7 +60,7 @@ function HealthRow({ title, route, result, checking }: HealthRowProps) {
         <CardContent>
           <Skeleton className="h-4 w-full" />
         </CardContent>
-      </Card>
+      </SpotlightCard>
     );
   }
 
@@ -69,9 +70,10 @@ function HealthRow({ title, route, result, checking }: HealthRowProps) {
   return (
     <SpotlightCard>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+        <CardTitle className="flex flex-wrap items-center gap-2">
           {title}
           {meta ? <Badge variant={meta.variant}>{t(meta.labelKey)}</Badge> : <Badge variant="neutral">{t("health.states.idle")}</Badge>}
+          {stale ? <Badge variant="warning">{t("health.staleBadge")}</Badge> : null}
         </CardTitle>
         <code className="font-mono text-xs text-muted-foreground" dir="ltr">
           {route}
@@ -108,7 +110,7 @@ function HealthRow({ title, route, result, checking }: HealthRowProps) {
 
 export function SystemHealthPage() {
   const { t, i18n } = useTranslation();
-  const { live, ready, checking, checkedAt, refresh } = useSystemHealth();
+  const { live, ready, checking, stale, checkedAt, refresh } = useSystemHealth();
   const containerRef = useRef<HTMLDivElement>(null);
   const fromRef = useRef<HTMLDivElement>(null);
   const toRef = useRef<HTMLDivElement>(null);
@@ -127,7 +129,7 @@ export function SystemHealthPage() {
         <div>
           <h1 className="text-2xl font-bold">{t("health.title")}</h1>
           <p className="text-sm text-muted-foreground">
-            {t("health.lastChecked")}
+            {t(stale ? "health.lastVerified" : "health.lastChecked")}
             {checkedAt
               ? " · " + new Intl.DateTimeFormat(i18n.resolvedLanguage === "fa" ? "fa-IR" : "en-US", { dateStyle: "medium", timeStyle: "medium" }).format(checkedAt)
               : " · —"}
@@ -161,20 +163,26 @@ export function SystemHealthPage() {
         </SpotlightCard>
       </BlurFade>
       {backendUnavailable ? (
-        <Card>
+        <SpotlightCard>
           <CardContent className="flex flex-col gap-2 pt-5">
             <div className="flex items-center gap-2 text-error">
-              <TriangleAlert />
+              <TriangleAlert aria-hidden />
               <span className="font-semibold">{t("health.states.unreachable")}</span>
             </div>
             <p className="text-sm text-muted-foreground">{t("health.description.unreachable")}</p>
           </CardContent>
-        </Card>
+        </SpotlightCard>
+      ) : null}
+
+      {stale ? (
+        <p role="status" className="rounded-control border border-warning bg-warning-bg p-3 text-sm text-warning">
+          {t("health.staleWarning")}
+        </p>
       ) : null}
 
       <div className="grid gap-5 lg:grid-cols-2" aria-busy={checking}>
-        <HealthRow title={t("health.liveness")} route={t("health.livenessRoute")} result={live} checking={checking} />
-        <HealthRow title={t("health.readiness")} route={t("health.readinessRoute")} result={ready} checking={checking} />
+        <HealthRow title={t("health.liveness")} route={t("health.livenessRoute")} result={live} checking={checking} stale={stale} />
+        <HealthRow title={t("health.readiness")} route={t("health.readinessRoute")} result={ready} checking={checking} stale={stale} />
       </div>
 
       <Card>

@@ -138,6 +138,27 @@ describe("FP004 browser contract (mocked network, not real runtime evidence)", (
     await act(async () => { finish(response(account)); });
     expect(screen.queryByText("Synthetic Owner")).not.toBeInTheDocument();
   });
+  it("silently revalidates an authenticated session and fails closed on denial", async () => {
+    let finish!: (value: unknown) => void;
+    fetchMock
+      .mockResolvedValueOnce(response(account))
+      .mockImplementationOnce(() => new Promise((resolve) => { finish = resolve; }))
+      .mockResolvedValueOnce(response({}, 401));
+    render(<MemoryRouter><SessionProvider><Controls /></SessionProvider></MemoryRouter>);
+    expect(await screen.findByText("authenticated")).toBeInTheDocument();
+    expect(screen.getByText("Synthetic Owner")).toBeInTheDocument();
+    await act(async () => { await Promise.resolve(); });
+    await act(async () => { window.dispatchEvent(new Event("focus")); });
+    expect(screen.getByText("authenticated")).toBeInTheDocument();
+    expect(screen.getByText("Synthetic Owner")).toBeInTheDocument();
+    expect(screen.queryByText("initializing")).not.toBeInTheDocument();
+    await act(async () => { finish(response(account)); await Promise.resolve(); });
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    await act(async () => { await Promise.resolve(); });
+    await act(async () => { window.dispatchEvent(new Event("focus")); });
+    expect(await screen.findByText("expired")).toBeInTheDocument();
+    expect(screen.queryByText("Synthetic Owner")).not.toBeInTheDocument();
+  });
   it("renders Persian RTL and synchronized theme controls", async () => {
     await i18n.changeLanguage("fa");
     fetchMock.mockResolvedValue(response({}, 401));

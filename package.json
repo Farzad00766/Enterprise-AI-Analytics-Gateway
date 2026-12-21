@@ -2,7 +2,7 @@
   "name": "eaag",
   "version": "0.1.0",
   "private": true,
-  "description": "Enterprise AI Analytics Gateway — frontend foundation (FP-003).",
+  "description": "Oracle Nexus — Enterprise AI Data Access & Security Gateway.",
   "workspaces": [
     "apps/web-console",
     "packages/shared-ui"

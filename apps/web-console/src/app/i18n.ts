@@ -9,12 +9,18 @@ export type AppLocale = "en" | "fa";
 const LOCALE_STORAGE_KEY = "eaag.locale";
 
 export function storedLocale(): AppLocale {
-  const value = localStorage.getItem(LOCALE_STORAGE_KEY);
-  return value === "fa" ? "fa" : "en";
+  try {
+    const value = localStorage.getItem(LOCALE_STORAGE_KEY);
+    return value === "fa" ? "fa" : "en";
+  } catch {
+    return "en";
+  }
 }
 
 export function persistLocale(locale: AppLocale): void {
-  localStorage.setItem(LOCALE_STORAGE_KEY, locale);
+  try {
+    localStorage.setItem(LOCALE_STORAGE_KEY, locale);
+  } catch { /* Locale preference remains process-local when storage is unavailable. */ }
 }
 
 void i18n.use(initReactI18next).init({

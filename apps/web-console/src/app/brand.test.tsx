@@ -8,7 +8,7 @@ describe("ORACLE NEXUS product brand (BRAND-001)", () => {
   it("uses the canonical product identity constants", () => {
     expect(PRODUCT_NAME).toBe("ORACLE NEXUS");
     expect(PRODUCT_SHORT_NAME).toBe("NEXUS");
-    expect(PRODUCT_DESCRIPTION).toBe("Enterprise AI Analytics Gateway");
+    expect(PRODUCT_DESCRIPTION).toBe("Enterprise AI Data Access & Security Gateway");
   });
 
   it("renders the full wordmark emphasizing NEXUS and stays Latin-ordered", () => {

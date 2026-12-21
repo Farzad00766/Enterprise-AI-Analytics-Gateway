@@ -6,4 +6,4 @@
  */
 export const PRODUCT_NAME = "ORACLE NEXUS";
 export const PRODUCT_SHORT_NAME = "NEXUS";
-export const PRODUCT_DESCRIPTION = "Enterprise AI Analytics Gateway";
+export const PRODUCT_DESCRIPTION = "Enterprise AI Data Access & Security Gateway";
