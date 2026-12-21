@@ -1,0 +1,11 @@
+{
+  "scope": "ACC-01-ORG-UX-R02",
+  "predecessor": "acc01_004",
+  "revision": "acc01_005",
+  "migration": {
+    "path": "deployments/local/acc01/migrations/acc01_005_principal_discovery.sql",
+    "sha256": "dfdd012e1865268636c2f039c3db3ec811c1a91ddb44ead2bac0281812ce776d"
+  },
+  "executionStatus": "NOT_EXECUTED",
+  "productionAllowed": false
+}

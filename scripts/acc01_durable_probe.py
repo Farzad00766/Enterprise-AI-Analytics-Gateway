@@ -410,14 +410,42 @@ def _validate_timestamp(value):
 def validate_resource(value, *, workspace):
     if not isinstance(value, dict):
         _contract_failure()
-    allowed = {
+    required = {
         "organizationId", "name", "status", "version",
         "createdAt", "updatedAt", "settings",
     }
     if workspace:
-        allowed = allowed | {"workspaceId"}
-    if set(value) != allowed:
+        required = required | {"workspaceId"}
+    optional = {"effectiveStatus", "blockingReason"}
+    if workspace:
+        optional = optional | {"parentId", "path", "pathRestricted"}
+    if not required <= set(value) or set(value) - required - optional:
         _contract_failure()
+    if "effectiveStatus" in value and value["effectiveStatus"] not in {"active", "blocked"}:
+        _contract_failure()
+    if "blockingReason" in value and value["blockingReason"] not in {
+        None, "organization_suspended", "workspace_suspended", "workspace_archived",
+        "ancestor_suspended", "ancestor_archived", "hierarchy_invalid",
+    }:
+        _contract_failure()
+    if workspace and "parentId" in value and value["parentId"] is not None:
+        if not _require_identifier(value["parentId"]):
+            _contract_failure()
+    if workspace and "pathRestricted" in value and type(value["pathRestricted"]) is not bool:
+        _contract_failure()
+    if workspace and "path" in value:
+        path_items = value["path"]
+        if not isinstance(path_items, list) or not 1 <= len(path_items) <= 8:
+            _contract_failure()
+        for entry in path_items:
+            if (
+                not isinstance(entry, dict)
+                or set(entry) != {"workspaceId", "name"}
+                or not _require_identifier(entry.get("workspaceId"))
+                or not isinstance(entry.get("name"), str)
+                or not 1 <= len(entry["name"]) <= 512
+            ):
+                _contract_failure()
     if not _require_identifier(value.get("organizationId")):
         _contract_failure()
     if workspace and not _require_identifier(value.get("workspaceId")):
@@ -635,6 +663,24 @@ def actions(token, organization=None, workspace=None, *,
         return set(body["actions"])
 
 
+def validate_creation_receipt(body):
+    if not isinstance(body, dict) or set(body) != {"organization", "defaultWorkspace"}:
+        _contract_failure()
+    organization, workspace = body["organization"], body["defaultWorkspace"]
+    if (
+        not isinstance(organization, dict) or set(organization) != {"organizationId", "name"}
+        or not isinstance(workspace, dict) or set(workspace) != {"organizationId", "workspaceId"}
+        or not isinstance(organization["organizationId"], str)
+        or IDENTIFIER.fullmatch(organization["organizationId"]) is None
+        or not isinstance(organization["name"], str) or not 1 <= len(organization["name"]) <= 512
+        or workspace["organizationId"] != organization["organizationId"]
+        or not isinstance(workspace["workspaceId"], str)
+        or IDENTIFIER.fullmatch(workspace["workspaceId"]) is None
+    ):
+        _contract_failure()
+    return organization, workspace
+
+
 def create_organization(token, name, administrator_id, *,
                         step_id="organization.create", operation="create_organization"):
     with probe_step(step_id, operation, "POST", "/api/v1/organizations", 201):
@@ -643,18 +689,24 @@ def create_organization(token, name, administrator_id, *,
             body={"name": name, "administratorId": administrator_id},
         )
         expect(status, 201, "create organization")
-        if not isinstance(body, dict) or set(body) != {"organization", "defaultWorkspace"}:
+        org_receipt, ws_receipt = validate_creation_receipt(body)
+        if org_receipt["name"] != name:
             _contract_failure()
-        organization = validate_resource(body["organization"], workspace=False)
-        default_workspace = validate_resource(body["defaultWorkspace"], workspace=True)
-        if (
-            organization["version"] != 1
-            or default_workspace["version"] != 1
-            or default_workspace["organizationId"] != organization["organizationId"]
-            or default_workspace["name"] != DEFAULT_WORKSPACE
-        ):
-            _contract_failure()
-        return organization, default_workspace
+    # These are separate authorized reads for this self-administrator journey,
+    # never response hydration or proof that arbitrary creators can read.
+    organization = read_organization(
+        token, org_receipt["organizationId"], step_id=step_id + ".read-org",
+        operation="read_created_organization",
+    )
+    default_workspace = read_workspace(
+        token, ws_receipt["workspaceId"], step_id=step_id + ".read-workspace",
+        operation="read_created_workspace",
+    )
+    if (organization["version"] != 1 or default_workspace["version"] != 1
+        or default_workspace["organizationId"] != organization["organizationId"]
+        or default_workspace["name"] != DEFAULT_WORKSPACE):
+        _contract_failure()
+    return organization, default_workspace
 
 
 def rename_organization(token, organization_id, name, version, *,

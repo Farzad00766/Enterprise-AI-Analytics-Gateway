@@ -66,6 +66,16 @@ _WS_SAVE = text(
     ":organization_id,:workspace_id,:name,:owner_id,:owner_type,:status,:version,"
     ":created_at,:updated_at,:business_timezone,:policy_refs,:expected)"
 ).bindparams(bindparam("policy_refs", type_=JSONB()))
+_WS_ADD_HIERARCHY = text(
+    "SELECT organization.acc01_resource_ws_add("
+    ":organization_id,:workspace_id,:parent_workspace_id,:name,:owner_id,:owner_type,:status,:version,"
+    ":created_at,:updated_at,:business_timezone,:policy_refs)"
+).bindparams(bindparam("policy_refs", type_=JSONB()))
+_WS_SAVE_HIERARCHY = text(
+    "SELECT organization.acc01_resource_ws_save("
+    ":organization_id,:workspace_id,:parent_workspace_id,:name,:owner_id,:owner_type,:status,:version,"
+    ":created_at,:updated_at,:business_timezone,:policy_refs,:expected)"
+).bindparams(bindparam("policy_refs", type_=JSONB()))
 
 
 class BorrowedResourceTransaction:
@@ -241,7 +251,13 @@ class FP005WorkspaceRepository(_ScopedRepository, WorkspaceRepository):
                 raise InvalidValue("Typed workspace required")
             self._check_scope(workspace)
             self._check_new(workspace)
-            self._write(_WS_ADD, workspace_record(workspace), updating=False)
+            record = workspace_record(workspace)
+            if workspace.parent_workspace_id is None:
+                # Historical fp005_008 targets keep their exact root-workspace primitive.
+                record = {key: value for key, value in record.items() if key != "parent_workspace_id"}
+                self._write(_WS_ADD, record, updating=False)
+            else:
+                self._write(_WS_ADD_HIERARCHY, record, updating=False)
 
         self._transaction.perform(write)
 
@@ -254,6 +270,10 @@ class FP005WorkspaceRepository(_ScopedRepository, WorkspaceRepository):
             if workspace.status not in (WorkspaceStatus.ACTIVE, WorkspaceStatus.SUSPENDED):
                 raise InvariantViolation("Unsupported workspace status")
             record = workspace_record(workspace) | {"expected": expected.value}
-            self._write(_WS_SAVE, record, updating=True)
+            if workspace.parent_workspace_id is None:
+                record = {key: value for key, value in record.items() if key != "parent_workspace_id"}
+                self._write(_WS_SAVE, record, updating=True)
+            else:
+                self._write(_WS_SAVE_HIERARCHY, record, updating=True)
 
         self._transaction.perform(write)

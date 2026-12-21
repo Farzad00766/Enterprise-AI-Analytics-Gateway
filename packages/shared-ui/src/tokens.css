@@ -1,4 +1,21 @@
 /* EAAG semantic tokens from the owner-designated Pencil reference. */
+.eaag-searchable-options {
+  z-index: 100;
+  box-sizing: border-box;
+  width: min(var(--eaag-select-width), calc(100vw - 16px));
+  max-height: min(14rem, var(--radix-dropdown-menu-content-available-height));
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-control) transparent;
+}
+.eaag-searchable-options::-webkit-scrollbar { width: 6px; height: 6px; }
+.eaag-searchable-options::-webkit-scrollbar-thumb {
+  background: var(--border-control);
+  border-radius: var(--eaag-radius-control);
+}
+.eaag-searchable-options::-webkit-scrollbar-track { background: transparent; }
 :root {
   --eaag-surface-canvas: #F8FAFC;
   --eaag-surface-panel: #FFFFFF;

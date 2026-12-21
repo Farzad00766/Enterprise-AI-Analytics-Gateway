@@ -1,5 +1,117 @@
 # Open Issues And Validation
 
+## Runtime guard H01-R01 — full-context readiness pending Owner execution
+
+[Bounded handoff](acc01-org-runtime-guard-h01-r01.md). Owner verified actual
+readiness helpers independently pass; the full-stage shape rejection remains
+unconfirmed. Success previously left a stale readiness-shape operation, and
+multiple distinct contracts shared it. Separate attributable codes/bounded
+metadata and a read-only full DurableHTTP-context entry point are authored.
+No image/runtime-input change, rebuild, migration, isolated rerun or reset.
+Historical evidence preserved; new source/readiness/remaining acceptance are
+Owner-only. Gate A BLOCKED; Production DISABLED.
+
+## ACC-01-ORG-RUNTIME-GUARD-H01 — specific guard diagnostics pending Owner validation
+
+[Handoff and evidence continuity](acc01-org-runtime-guard-h01.md).
+Owner reports 704 successful backend executions, Console, isolated parity and
+cleanup, retained migration/verification and runtime deployment completed.
+DurableHTTP's generic runtime-app-inspect rejection remains unexplained despite
+independently valid Docker/readiness facts. Split condition/readiness diagnostics,
+strict helper output contracts and cached environment parity are authored;
+no original root cause is asserted. No runtime fingerprint inputs changed;
+preserve the existing image/container and historical candidate-bound evidence.
+Focused/new source and remaining DurableHTTP/Restart/Browser validation are
+Owner-only. Gate A BLOCKED; Production DISABLED.
+
+## H02-R02 — isolated predecessor installer compatibility and diagnostics
+
+[Comprehensive R02 handoff](acc01-org-ux-r02-r05-h02-r02.md).
+Confirmed eleven-column postcondition versus twelve expected values and missing
+validation-writer CHECK helper EXECUTE grants corrected without changing frozen
+SQL or product identities. Actual reported predecessor-install cause is not
+confirmed. Granular primary-preserving transaction diagnostics and independent
+empty/initialized catalog observation replace reliance on schemaInstalled for
+cleanup. Owner's 612/612 backend executions, Console and successful target
+attestation are historical baseline evidence; new source/tests remain unexecuted.
+No repeat of legacy recovery, topology redesign or retained modification.
+Gate A BLOCKED; Production DISABLED.
+
+## ACC-01-ORG-UX-R02-R05-H02-R01 — Docker connectivity pending Owner validation
+
+Owner reports H02 source checks passed but internal-bridge PostgreSQL had empty
+effective loopback publication. [R01 correction](acc01-org-ux-r02-r05-h02-r01.md)
+uses a dedicated non-internal bridge (outbound NAT is possible; not an egress
+sandbox), strict effective publication/topology checks and separate cleanup-only
+container-local read-only SCRAM attestation for the exact failed H02 run/candidate.
+No old label/candidate adoption into a new run. Ambiguous ownership stays cleanup
+pending. Source/tests authored; no Docker, SQL, tests or cleanup executed by the
+assistant. Gate A BLOCKED; Production DISABLED.
+
+## ACC-01-ORG-UX-R02-R05-H02 — isolated validation pending Owner execution
+
+`ORG-R05-H02-OWNER-AUTH-001` approves
+[VAL-AD-001](../adr/VAL-AD-001-isolated-integration-validation.md), superseding
+the single rollback-only transaction requirement in the historical H01 entry.
+[H02 source and Owner workflow](acc01-org-ux-r02-r05-h02.md) separate disposable
+committed fixtures/independent runtime probes from retained structural migration.
+Source is pending Owner validation; Docker connectivity/ACLs, migration,
+behavioral assertions, failure recovery and guarded disposal have not been
+executed by the assistant. Unproven resource ownership remains cleanup pending;
+never prune or reset to bypass it. Historical H01 trigger findings still apply
+to the retained target; no fixture writes there are authorized.
+Gate A BLOCKED; Production DISABLED; no engineering acceptance or future-package
+implementation is implied.
+
+## ACC-01-ORG-UX-R02-R05-H01 — blocked authorized fixture execution
+
+`ACC-01-ORG-UX-R02-R05-H01_BLOCKED_AUTHORIZED_FIXTURE_EXECUTION`.
+[Source-backed assessment and Owner stop/recovery guidance](acc01-org-ux-r02-r05-h01.md).
+The effective `coordinated_writer_guard` checks authenticated `session_user`,
+rejecting direct provisioner membership writes for actual principals. Existing
+ACC-01 Identity and management profiles do not supply one legitimate physical
+rollback-only fixture transaction with all required writes plus exact runtime
+read-role probes. Migration visibility on a second connection does not make
+uncommitted fixtures visible. No credential/grant/trigger/RLS alteration or
+fixture commit is authorized as a workaround. No partial separated harness is
+claimed implemented. Owner reports retained revision `acc01_004`; no database
+operation was performed by the assistant. Gate A BLOCKED; Production DISABLED.
+
+## ACC-01-ORG-UX-R02-R03 — ORG-R03-OWNER-AUTH-001
+
+Bounded Organization creation response correction: minimal committed mutation
+receipt, no protected post-commit resource read, no implicit creator access.
+See [R03 handoff](acc01-org-ux-r02.md) and proposed ORG-AD-008.
+Tests, TypeScript, contract checks and runtime confirmation remain Owner-only
+and unexecuted for this candidate. No migration or migration replay is required.
+
+Related findings, **not corrected by this authorization**:
+
+- **R03-RESP-001:** Workspace rename/settings/lifecycle responses still call
+  `workspace_result` after commit. A later authorization revocation or dependency
+  failure can therefore fail response hydration after the mutation committed.
+  Workspace creation already uses its authoritative mutation view instead.
+  A broader response-contract correction requires separate Owner authorization.
+- **R03-CLIENT-001:** The existing management client URL allowlist does not include
+  `/api/v1/reference-data/timezones`, although the R02 catalogue client requests
+  that path. This unrelated R02 client boundary mismatch was found by static
+  review, not runtime execution. It is reported without silently extending this
+  Organization mutation-response correction.
+
+## ACC-01-ORG-UX-R02 source candidate — 2026-12-20
+
+`ACC-01-ORG-UX-R02_SOURCE_COMPLETE_PENDING_OWNER_VALIDATION`.
+[Source architecture, acceptance mapping, complete inventory and Owner sequence](acc01-org-ux-r02.md).
+Timezone/reference metadata, searchable selectors, policy JSON assistance,
+minimal authorized principal discovery, bounded expansion and inline creation
+have source/test deliverables. New additive `acc01_005` is separately guarded;
+the validated `acc01_003`/`acc01_004` identities and historical evidence are
+unchanged. PostgreSQL/Memory parity and date-specific offset checks are authored
+as rollback-only fixtures. All executable/visual/runtime results remain pending
+Owner execution; supported timezone-rule environment parity is unverified.
+No production authority, acceptance claim, general management capability,
+new dependency acquisition or Git publication follows from source completion.
+
 ## Current ACC-01 bounded closure — 2026-12-19
 
 **ACC-01_ENGINEERING_ACCEPTED; ACC-01_OWNER_RUNTIME_VALIDATED;
@@ -702,3 +814,196 @@ Contract review follow-up: canonical identifier regex uses `$`, which may accept
 newline in JSON Schema validation; domain uses strict full-string matching and rejects it.
 Schemas were not changed. Decide whether to tighten the canonical grammar in a separately
 reviewed contract change. No new architecture decision or approval is inferred.
+
+# ACC-01-ORG validation register entries (source authoring only)
+
+## Pencil page presentation adoption — Owner validation pending
+
+The Owner requested Organizations & Workspaces implementation against the shared
+`oracle-nexus-admin.pen` design. Directory, overview, workspace master/detail,
+creation/confirmation presentation and keyboard behavior reuse existing controls,
+tokens and APIs. Cross-tenant/denied preview and read-only selection
+tests are authored, not executed. No backend, migration, dependency or ORG-AD
+decision changed. Source/Console and full theme/RTL/responsive/accessibility
+visual acceptance remain open. Unsupported reference proposals are documented
+without simulation in the [Pencil UI handoff](acc01-org-pencil-ui-handoff.md).
+Historical R09 Upgrade evidence and R10 source/tooling records stay preserved.
+
+## R10 confirmed orchestration correction — pending Owner Runtime validation
+
+**ACC-01-ORG-H01-R10_SOURCE_COMPLETE_PENDING_OWNER_RUNTIME_VALIDATION**.
+Owner R09 Upgrade passed on the unchanged task target through `acc01_004`,
+including live PostgreSQL typing and before/after preservation checks. Do not
+reopen/replay its migrations. Successful evidence
+`acc01-org-validation-29fece3545b647499512c1738969efff` remains preserved.
+The subsequent Runtime report records successful fingerprint generation but
+lost the pre-native exception. Owner's isolated reproduction confirms cold-path
+success-stream contamination (`PropertyNotFoundStrict` before compose writer);
+the cached path returns five arguments successfully.
+
+R10 changes only validator tooling, executable isolated PowerShell regression,
+candidate integrity inventory and documentation. Recorded progress now uses the
+Information stream, cold/cached return shapes fail closed, and structured
+allowlisted operation/category/error/action/native-exit/evidence context survives
+the outer catch. Runtime checks the existing upgraded ledger before deployment.
+No security/architecture decision or frozen migration identity changed.
+SourceContracts includes executable cold/cached, stream, shape, malformed,
+pre-native and native-exit regressions; they have not been executed by the agent.
+ORG-VAL-001 migration upgrade/typing/preservation is supported by Owner R09
+evidence; remaining hierarchy/provisioning/runtime aspects of ORG-VAL-001/002/009
+still require Runtime → DurableHTTP → Restart. No broader security/concurrency,
+engineering acceptance or production claim is made. See the current
+[handoff](acc01-org-handoff.md); prior R09 pending/Upgrade commands below are
+historical, not the next execution sequence.
+
+## R09 authorized migration correction — pending Owner validation
+
+**ACC-01-ORG-H01-R09_SOURCE_COMPLETE_PENDING_OWNER_VALIDATION** under
+`ORG-R09-OWNER-AUTH-001`. Owner confirms both candidate migrations unpublished
+and unapplied elsewhere, and independently verified rollback to `acc01_002`
+on the original task/cluster with no additive objects and counts `2/2/2/2/4/4`.
+Exactly eight transient recursive array anchors were normalized to `varchar[]`;
+no stored type, guard, signature, ACL, policy or approved ORG-AD decision changed.
+Original/corrected identities and exact SQL diff are recorded in
+[R09 authorization](../migration-repairs/acc01-org-r09/authorization.json) and
+[handoff](acc01-org-handoff.md).
+
+ORG-VAL-001/002/009 remain open pending actual Owner PostgreSQL upgrade,
+preservation, hierarchy/initial-administration and restart evidence. Upgrade now
+requires live original-42804/corrected-multistep checks, read-only before/after
+row/security digests and both normal guarded additive migrations; DurableHTTP
+adds multilevel/ancestor/denied/tenant checks and read-only provisioning/Audit
+verification. Static/fake tests are not SQL compatibility evidence. No live
+Audit-failure injection, concurrency proof or acceptance is claimed. Historical
+R08 candidate/failure evidence and accepted ACC-01 artifacts remain preserved.
+The entries below describe prior source-authoring checkpoints; R09 supersedes
+their statements that candidate `acc01_003` must remain byte-identical.
+
+These entries record unresolved validation and product-boundary questions for the
+ACC-01-ORG source package. They do not close any historical VAL item or grant Owner
+acceptance. See the [ACC-01-ORG handoff](acc01-org-handoff.md) and
+[architecture decisions](../03-architecture/acc01-org-decisions.md).
+
+- **ORG-VAL-001 — Owner PostgreSQL migration execution**: `acc01_003` and the
+  additive H01 successor `acc01_004` DDL/functions, triggers, projections,
+  approval-bound workspace creation (including fixed initial Workspace
+  administrator provisioning) and effective lifecycle execution require actual
+  Owner execution on a newly attested task target. Source static checks are not
+  SQL validation; `acc01_003` bytes are preserved unchanged.
+- **ORG-VAL-002 — Owner upgrade and restart evidence**: the guarded additive
+  upgrade from `acc01_002` or `acc01_003` to `acc01_004`, existing data
+  preservation (including persisted initial-admin membership/fixed self role),
+  durable hierarchical journey and restart/outage recovery require fresh Owner
+  evidence. No test/build/runtime operation was executed by the agent.
+- **ORG-VAL-003 — Browser acceptance**: visual/UX acceptance for the redesigned
+  Organizations & Workspaces, dialogs, explorer, switcher, RTL/LTR, light/dark,
+  hard reload and accessibility remains Owner browser work.
+- **ORG-VAL-004 — Membership provisioning gap**: H01 addresses the bounded
+  journey failure in source by allowing an explicitly authorized Workspace
+  creation request to name an initial Workspace administrator (`administratorId`)
+  and atomically provision only that Workspace membership plus a fixed
+  self-scoped Workspace administrator role/assignment. Legacy creation without
+  an initial administrator remains unprovisioned, the creator is not granted
+  access unconditionally, and this is not a general membership/role
+  administration subsystem. Owner validation of the H01 path (see ORG-VAL-009)
+  is still required; broader membership-management UI/API product priority
+  remains deferred.
+- **ORG-VAL-005 — Velora dependency approval**: suitable installed Velora
+  Dialog/Sheet/AlertDialog, Tree View, searchable Combobox/Popover, Tabs,
+  Breadcrumb, Toast and Empty State components are not present in the reviewed
+  shared-ui catalogue. The refreshed
+  [ACC-01-ORG Velora adoption](acc01-org-velora-adoption.md) records verified
+  Velora and official shadcn registry availability, dependencies/licensing and
+  exact Owner-only commands where applicable. No dependency was installed and no
+  package-manager/registry command was executed; source-owned accessible shells
+  remain in use pending approval.
+- **ORG-VAL-006 — Operational context activation**: the approved context model is
+  authoritative per-request selection; no server-global mutable selected-context
+  endpoint exists in the ACC-01 runtime. The header switcher is management
+  inspection navigation only. Decide in ACC-02+ how operational context selection
+  is surfaced without weakening per-request authority.
+- **ORG-VAL-007 — Deferred Policy/resource inheritance engines**: ORG-AD-004 and
+  ORG-AD-006 are documented future enforcement/integration contracts only. The full
+  hierarchical Policy Resolution Engine and automatic resource-inheritance engine
+  are deferred until their owning feature packages and actual resources exist.
+- **ORG-VAL-008 — Per-resource inheritance opt-out**: documented open product
+  decision; not implemented or exposed in ACC-01-ORG.
+- **ORG-VAL-009 — H01 Workspace initial-administration validation**: authorized
+  root/child creation and immediate discovery/management, fixed self-only
+  Workspace role, unauthorized assignment and escalation rejection, cross-Org
+  rejection, atomic rollback on provisioning/Audit failure, preservation of
+  direct/inherited semantics, Memory/SQL parity, `acc01_004` fresh/upgrade and
+  durable probe/restart evidence, and explicit-initial-administrator browser
+  navigation/acceptance are authored in source but not executed by the agent.
+  Owner execution of `scripts/acc01-org-owner-validation.ps1` against a newly
+  created, positively verified task-owned target remains required.
+- **ORG-VAL-010 — H01-R01 source remediation revalidation**: Owner SourceContracts
+  execution reported 11 failures (41 total, 30 passed) with shared Memory
+  membership-key inconsistency, plus three fixture/assertion corrections. R01
+  canonically stores/looks up Memory memberships by `principal_id: str`,
+  corrects the affected fixtures without weakening authorization assertions,
+  improves validator diagnostics/JUnit evidence and refreshes the source
+  manifest. Owner SourceContracts, MemoryHTTP, Console, upgrade/fresh/runtime,
+  durable probe, restart and browser stages are all still pending re-execution;
+  no runtime resolution is claimed.
+- **ORG-VAL-011 — H01-R02 parent discovery concealment reconciliation**: R01
+  SourceContracts passed 40/41 tests; the remaining failure was a test requiring
+  only `AuthorizationDenied` where discovery's missing-parent path raises the
+  designated concealment exception `MissingReference`. R02 corrects that narrow
+  test expectation, adds public HTTP regression coverage for authorized,
+  unauthorized, missing, cross-Organization and structurally invalid parent
+  filters, and preserves the established indistinguishable 404 concealment
+  contract. Owner re-execution of all validation stages remains pending.
+- **ORG-VAL-012 — H01-R03 Console asset MIME reconciliation**: R02
+  SourceContracts passed 426 combined tests with only the ProductConsole asset
+  content-type assertion failing (`text/javascript` vs intentional
+  `text/javascript; charset=utf-8`). R03 corrects the test to validate exact
+  media types and narrow permitted parameters, preserves font/asset/security/
+  fallback checks, and leaves production MIME mappings unchanged. Owner
+  re-execution of SourceContracts, MemoryHTTP, Console and remaining stages
+  remains pending.
+- **ORG-VAL-013 — H01-R04 Frontend state/type remediation**: R03 SourceContracts,
+  domain/backend, regression, foundation and MemoryHTTP stages passed 487
+  combined Python tests; Console typecheck failed on an unreachable DataGrid
+  loading comparison in the ready branch and an incomplete Workspace Explorer
+  expired-error union. R04 removes the unreachable prop while preserving
+  explicit initial loading, mirrors the authoritative `ResourcePhase`/session
+  restore contract for expired errors, adds focused frontend regressions and
+  refreshes the manifest. Owner Console typecheck/tests/build and subsequent
+  validation stages remain pending.
+- **ORG-VAL-014 — H01-R05 Frontend functional remediation and Console diagnostics**:
+  R04 TypeScript typecheck passed; Vitest failed 5 of 187 test cases in 3 of 21
+  files. R05 corrects the ambiguous context-switcher query, protects management
+  test interaction behind the authoritative `ProtectedRoute` session boundary,
+  updates outdated review-step and i18n-direction assertions without weakening
+  authorization/server-search coverage, and adds dependency-free Vitest JSON
+  reporting/ANSI-safe failure diagnostics to the Owner workflow. Owner Console
+  test/build and subsequent validation stages remain pending.
+- **ORG-VAL-015 — H01-R06 unused import correction**: R05 Owner Console typecheck
+  reported only `waitFor` unused in `org-management.test.tsx`. R06 removes that
+  import after static review of all three R05-modified frontend test files;
+  assertions, mocks, Vitest diagnostics, production source and backend/migration
+  artifacts are preserved. Owner Console typecheck/tests/build remain pending.
+- **ORG-VAL-016 — H01-R07 source-contract assertion correction**: R06 focused
+  Console validation passed manifest integrity, typecheck, tests and build.
+  Final consolidated SourceContracts failed one of 42 domain/backend tests
+  because the R05 source-contract test searched the wrapper for invocation token
+  `-TestJsonReport` instead of its valid parameter declaration
+  `[string]$TestJsonReport`. R07 updates only that test to distinguish wrapper
+  declaration, caller invocation, Vitest JSON-output forwarding, native exit
+  code and fail-closed assertions; scripts and production sources are unchanged.
+  Owner re-execution of SourceContracts and subsequent stages remains pending.
+- **ORG-VAL-017 — H01-R08 additive upgrade failure investigation**: R07 final
+  SourceContracts/MemoryHTTP/Console validation passed, but Owner
+  `Upgrade/acc01-org-additive-upgrade` exited 1 in ~1.2s with empty stdout and
+  only the generic fail-closed stderr line; no upgrade/verification JSON was
+  written. Because the previous top-level exception handler discarded the
+  exception, exact operation, exception classification, SQLSTATE, transaction
+  outcome and current target revision remain unconfirmed; target preservation
+  beyond "no success evidence/no migration output" is not claimed. R08 adds
+  bounded allowlisted upgrade diagnostics (operation/category/SQLSTATE/
+  transaction outcome) while preserving generic fail-closed exit 1, single
+  transaction and all migration guards, plus regression coverage; no migration
+  SQL/production source changed. Next Owner action is the consolidated read-only
+  diagnostic command before any retry; Upgrade/Runtime/DurableHTTP/Restart
+  remain pending.

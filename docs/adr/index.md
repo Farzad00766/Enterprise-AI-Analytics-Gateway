@@ -4,6 +4,7 @@ Accepted denotes direction explicitly requested by the project brief, not tested
 
 | ID | Decision | Status |
 |---|---|---|
+| [VAL-AD-001](VAL-AD-001-isolated-integration-validation.md) | Isolated Integration Validation Environment | Accepted direction; Owner execution pending |
 | [ADR-001](ADR-001-standalone-product.md) | Standalone Product | Accepted |
 | [ADR-002](ADR-002-oracle-ai-interoperability.md) | Oracle AI Interoperability | Accepted |
 | [ADR-003](ADR-003-hybrid-ai-architecture.md) | Hybrid AI Architecture | Accepted |

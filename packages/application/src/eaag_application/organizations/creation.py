@@ -11,6 +11,7 @@ from eaag_domain.errors import (
     ScopeMismatch,
 )
 from eaag_domain.organizations import (
+    MAX_WORKSPACE_DEPTH,
     AdministratorFact,
     Organization,
     OrganizationSettings,
@@ -18,8 +19,9 @@ from eaag_domain.organizations import (
     WorkspacePolicyCompatibility,
     WorkspaceSettings,
     require_administrator_continuity,
+    require_new_workspace_parent,
 )
-from eaag_domain.values import OrganizationId, PrincipalReference, ResourceName
+from eaag_domain.values import OrganizationId, PrincipalReference, ResourceName, WorkspaceId
 
 from eaag_application.organizations.ports import (
     AuditIntent,
@@ -60,6 +62,7 @@ class CreateWorkspace:
     name: ResourceName
     owner: PrincipalReference
     settings: WorkspaceSettings
+    parent_workspace_id: WorkspaceId | None = None
 
 
 class CreationService:
@@ -205,6 +208,26 @@ class CreationService:
             if organization is None:
                 raise MissingReference("Owning resource is unavailable")
             workspace_id = required(self._identifiers.workspace_id)
+            parent_id = command.parent_workspace_id
+            if parent_id is not None:
+                catalog = {}
+                cursor = parent_id
+                while cursor is not None:
+                    if not isinstance(cursor, WorkspaceId) or cursor in catalog:
+                        raise MissingReference("Parent workspace is unavailable")
+                    parent = required(lambda cursor=cursor: unit.workspaces.get(cursor))
+                    if (
+                        not isinstance(parent, Workspace)
+                        or parent.organization_id != scope.organization_id
+                    ):
+                        raise MissingReference("Parent workspace is unavailable")
+                    catalog[cursor] = parent
+                    if len(catalog) > MAX_WORKSPACE_DEPTH:
+                        raise MissingReference("Parent workspace is unavailable")
+                    cursor = parent.parent_workspace_id
+                require_new_workspace_parent(
+                    organization, workspace_id, parent_id, catalog,
+                )
             compatibility = required(
                 lambda: self._policy.workspace_compatibility(
                     organization, workspace_id, command.settings
@@ -220,6 +243,7 @@ class CreationService:
                 command.settings,
                 required(self._clock.now),
                 compatibility,
+                parent_workspace_id=parent_id,
             )
             unit.workspaces.add(workspace)
             unit.register_audit_intent(

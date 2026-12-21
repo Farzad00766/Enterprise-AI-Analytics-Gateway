@@ -1,21 +1,134 @@
 openapi: 3.1.0
 info:
   title: ORACLE NEXUS controlled FP005 organization binding
-  version: 0.1.0
+  version: 0.2.0
   description: >-
-    Implemented process-local Memory binding, not production or SQL acceptance.
-    Complements controlled-identity.yaml without adding parallel identity endpoints.
-    Same opaque cookie, HttpOnly, SameSite Strict, Path=/api/v1.
-    Login/logout also delete the legacy /api/v1/auth cookie.
-    Origin allowlist, numeric-loopback Host, mutation CSRF, duplicate-free JSON,
-    no forwarding/identity/role headers, no-store, generated correlation.
-    Explicit operator initial-administrator approval is local only, never HTTP.
-    Existing platform grant stays organization.create. Authentication alone grants nothing.
+    Implemented process-local Memory binding and the bounded ACC-01 durable
+    profile, not production or SQL acceptance. Complements controlled-identity.yaml
+    without adding parallel identity endpoints. Same opaque cookie, HttpOnly,
+    SameSite Strict, Path=/api/v1. Login/logout also delete the legacy
+    /api/v1/auth cookie. Origin allowlist, numeric-loopback Host, mutation CSRF,
+    duplicate-free JSON, no forwarding/identity/role headers, no-store, generated
+    correlation. Explicit operator initial-administrator approval is local only,
+    never HTTP. Existing platform grant stays organization.create. Authentication
+    alone grants nothing. ACC-01-ORG adds bounded hierarchical workspaces, stored
+    versus effective lifecycle presentation, explicit assignment inheritance scope
+    (SELF default) and hierarchy-synchronized discovery. Workspace reparenting,
+    drag-and-drop restructuring, permanent deletion and archival are not exposed.
 servers:
   - url: http://127.0.0.1:8765
 security:
   - Session: []
 paths:
+  /api/v1/reference-data/timezones:
+    get:
+      operationId: controlledReferenceTimezones
+      summary: Read versioned IANA timezone identifiers and date-specific offsets
+      security: [{Session: []}]
+      x-authorization: current-identity-session-reference-metadata-only
+      x-tenant-scope: none-non-sensitive-reference-data
+      x-audit: {required: false, note: no-mutation-or-protected-content}
+      x-validation: [Current Identity session, Bounded aware instant, Backend timezone support]
+      description: >-
+        Shared non-transactional IANA zone1970 2025b catalogue plus UTC.
+        No database catalogue. Offsets use installed backend rules at the requested
+        instant, or the server clock if omitted. Missing required rules fail closed.
+        A stored alias outside this selection is preserved and is not rewritten.
+      parameters:
+        - in: query
+          name: at
+          schema: {type: string, format: date-time, maxLength: 40}
+          description: A timezone-aware instant whose year is between 1900 and 2100.
+      responses:
+        '200':
+          description: Supported identifiers sorted by identifier, with current runtime offsets.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [dataset, version, at, items]
+                properties:
+                  dataset: {const: timezones}
+                  version: {const: iana-zone1970-2025b+UTC-v1}
+                  at: {type: string, format: date-time}
+                  items:
+                    type: array
+                    maxItems: 600
+                    items:
+                      type: object
+                      additionalProperties: false
+                      required: [id, offsetSeconds]
+                      properties:
+                        id: {type: string, minLength: 1, maxLength: 128}
+                        offsetSeconds: {type: integer, minimum: -86400, maximum: 86400}
+              example:
+                dataset: timezones
+                version: iana-zone1970-2025b+UTC-v1
+                at: '2026-01-15T12:00:00Z'
+                items:
+                  - id: Asia/Tehran
+                    offsetSeconds: 12600
+                  - id: UTC
+                    offsetSeconds: 0
+        default: { $ref: '#/components/responses/Error' }
+  /api/v1/organizations/{organizationId}/principals:
+    parameters:
+      - $ref: '#/components/parameters/Organization'
+    get:
+      operationId: controlledDiscoverOrganizationAdministratorCandidates
+      summary: Search active human members for explicit initial workspace administrator selection
+      security: [{Session: []}]
+      x-authorization: exact-organization-workspace-create-policy
+      x-tenant-scope: organization
+      x-audit: {required: false, note: read-only-minimal-member-projection}
+      x-validation: [Current session, Active same-organization membership, Explicit workspace.create, Bounded query]
+      description: >-
+        Read-only minimal principalId/displayName projection, active human principals
+        with active membership of this organization only. ASCII case-insensitive
+        literal substring search; stable principalId ordering before pagination.
+        No approval metadata or eligibility assertion. Existing atomic creation
+        independently revalidates approval, memberships, delegation and Policy.
+        Missing and unauthorized organizations fail without returning candidates.
+      parameters:
+        - $ref: '#/components/parameters/Offset'
+        - $ref: '#/components/parameters/Search'
+        - in: query
+          name: limit
+          schema: {type: integer, minimum: 1, maximum: 25, default: 25}
+      responses:
+        '200':
+          description: Minimal bounded same-organization member page.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [organizationId, items, total, offset, limit]
+                properties:
+                  organizationId: { $ref: '#/components/schemas/Id' }
+                  offset: {type: integer, minimum: 0, maximum: 10000}
+                  limit: {type: integer, minimum: 1, maximum: 25}
+                  total: {type: integer, minimum: 0}
+                  items:
+                    type: array
+                    maxItems: 25
+                    items:
+                      type: object
+                      additionalProperties: false
+                      required: [principalId, displayName]
+                      properties:
+                        principalId: { $ref: '#/components/schemas/Id' }
+                        displayName: { $ref: '#/components/schemas/Name' }
+              example:
+                organizationId: org-example
+                offset: 0
+                limit: 25
+                total: 1
+                items:
+                  - principalId: user-example
+                    displayName: Example Administrator
+        default: { $ref: '#/components/responses/Error' }
   /api/v1/organizations:
     get:
       operationId: controlledDiscoverOrganizations
@@ -30,6 +143,7 @@ paths:
         - $ref: '#/components/parameters/Offset'
         - $ref: '#/components/parameters/Limit'
         - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/Status'
       responses:
         '200': { $ref: '#/components/responses/Page' }
         default: { $ref: '#/components/responses/Error' }
@@ -46,6 +160,10 @@ paths:
         administrator, actual staged organization/workspace membership and scoped roles,
         staged Policy, three canonical Audit events in the atomic transaction.
         No automatic membership beyond this approved initial workflow.
+        ORG-R03-OWNER-AUTH-001 separates the committed creation receipt from
+        subsequent resource reads. A 201 receipt grants no read or administration
+        authority. This controlled 0.2 contract replaces full resource snapshots
+        in this operation only; clients must independently GET any details.
       parameters:
         - $ref: '#/components/parameters/Origin'
         - $ref: '#/components/parameters/CSRF'
@@ -63,19 +181,31 @@ paths:
                 administratorId: { $ref: '#/components/schemas/Id' }
       responses:
         '201':
-          description: Organization and generated Default Workspace committed together.
+          description: Minimal receipt for committed Organization and Default Workspace; no resource-read promise or retry-idempotency guarantee.
           content:
             application/json:
               example:
-                organization: {organizationId: synthetic-org, name: Synthetic Organization, status: active, version: 1, createdAt: '2026-12-16T00:00:00Z', updatedAt: '2026-12-16T00:00:00Z', settings: {businessTimezone: UTC, locale: en, retentionPolicyRef: null, localityPolicyRef: null}}
-                defaultWorkspace: {organizationId: synthetic-org, workspaceId: synthetic-default, name: Default Workspace, status: active, version: 1, createdAt: '2026-12-16T00:00:00Z', updatedAt: '2026-12-16T00:00:00Z', settings: {businessTimezone: null, policyRefs: []}}
+                organization: {organizationId: synthetic-org, name: Synthetic Organization}
+                defaultWorkspace: {organizationId: synthetic-org, workspaceId: synthetic-default}
               schema:
                 type: object
                 additionalProperties: false
                 required: [organization, defaultWorkspace]
                 properties:
-                  organization: { $ref: '#/components/schemas/Resource' }
-                  defaultWorkspace: { $ref: '#/components/schemas/Resource' }
+                  organization:
+                    type: object
+                    additionalProperties: false
+                    required: [organizationId, name]
+                    properties:
+                      organizationId: { $ref: '#/components/schemas/Id' }
+                      name: { $ref: '#/components/schemas/Name' }
+                  defaultWorkspace:
+                    type: object
+                    additionalProperties: false
+                    required: [organizationId, workspaceId]
+                    properties:
+                      organizationId: { $ref: '#/components/schemas/Id' }
+                      workspaceId: { $ref: '#/components/schemas/Id' }
         default: { $ref: '#/components/responses/Error' }
   /api/v1/organizations/{organizationId}:
     parameters:
@@ -151,24 +281,41 @@ paths:
       x-authorization: organization-list-and-exact-workspace-read-policy
       x-tenant-scope: per-row-workspace
       x-audit: {required: false, note: management-discovery-only}
-      x-validation: [Current session and independent memberships, Filter before pagination]
-      description: Organization list permission plus independent per-workspace read permissions before pagination.
+      x-validation: [Current session and independent memberships, Effective read policy, Filter before pagination, Optional root or direct-parent filter]
+      description: >-
+        Organization list permission plus independent per-workspace read permissions
+        before pagination. Optional parentId=root returns authorized root workspaces;
+        parentId=<workspaceId> returns authorized direct children of an authorized
+        readable parent. Each item exposes only authorized path/ancestry information,
+        stored lifecycle status, effectiveStatus and a safe blockingReason. Unauthorized
+        ancestors are omitted and flagged with pathRestricted rather than fabricated.
       parameters:
         - $ref: '#/components/parameters/Offset'
         - $ref: '#/components/parameters/Limit'
         - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/Status'
+        - $ref: '#/components/parameters/Parent'
       responses:
         '200': { $ref: '#/components/responses/Page' }
         default: { $ref: '#/components/responses/Error' }
     post:
       operationId: controlledCreateWorkspace
-      summary: Create a workspace without implicit membership
+      summary: Create a root or child workspace without implicit membership
       security: [{Session: []}]
-      x-authorization: exact-organization-workspace-create-policy
+      x-authorization: exact-organization-workspace-create-policy-and-readable-parent
       x-tenant-scope: organization
-      x-audit: {required: true, event: workspace.create}
-      x-validation: [Origin and CSRF, Active owning organization, No membership inheritance]
-      description: Does not mint an implicit workspace membership or grant; ownership cannot transfer.
+      x-audit: {required: true, events: [workspace.create, workspace.initial-administration], binds-parent-and-initial-administrator-in-approval-payload}
+      x-validation: [Origin and CSRF, Active owning organization, Effective-active same-organization parent, Bounded depth/cycle trigger, No membership inheritance, Parent immutable, Operator-bound approval, Active organization-member initial administrator, Fixed self-scoped initial Workspace role, Atomic Audit]
+      description: >-
+        Creates a root workspace when parentId is omitted/null or a child under a
+        readable effective-active same-organization parent within the documented
+        eight-level bound. When administratorId is explicitly supplied, the same
+        operator-bound approval transaction atomically creates only that
+        Workspace membership and a fixed self-scoped Workspace administrator role
+        for an active human organization member; no organization role, ancestor,
+        sibling or descendant inheritance is granted. Omitting administratorId
+        preserves legacy unprovisioned creation. Ownership cannot transfer and
+        reparenting is not exposed.
       parameters:
         - $ref: '#/components/parameters/Origin'
         - $ref: '#/components/parameters/CSRF'
@@ -176,13 +323,8 @@ paths:
         required: true
         content:
           application/json:
-            example: {name: Synthetic Workspace}
-            schema:
-              type: object
-              additionalProperties: false
-              required: [name]
-              properties:
-                name: { $ref: '#/components/schemas/Name' }
+            example: {name: Synthetic Child Workspace, parentId: synthetic-parent, administratorId: synthetic-admin}
+            schema: { $ref: '#/components/schemas/WorkspaceCreate' }
       responses:
         '201': { $ref: '#/components/responses/Resource' }
         default: { $ref: '#/components/responses/Error' }
@@ -196,15 +338,19 @@ paths:
       x-authorization: exact-workspace-read-policy
       x-tenant-scope: workspace-with-server-resolved-owner
       x-audit: {required: false, note: management-metadata-read-only}
-      x-validation: [Current session, Independent memberships, Immutable ownership]
-      description: Owning organization is resolved server-side; independent membership/grants checked per request.
+      x-validation: [Current session, Independent memberships, Immutable ownership and hierarchy, Authorized ancestor projection]
+      description: >-
+        Owning organization is resolved server-side; independent membership/grants
+        checked per request. Response includes stored status, effectiveStatus, safe
+        blockingReason and only authorized parent/path entries. Invalid hierarchy
+        fails closed as blocked with hierarchy_invalid and no fabricated ancestry.
       responses:
         '200': { $ref: '#/components/responses/Resource' }
         default: { $ref: '#/components/responses/Error' }
     patch:
       operationId: controlledRenameWorkspace
       summary: Update workspace name
-      description: Effective active lifecycle, exact workspace grant and revision are mandatory.
+      description: Effective active lifecycle (including all ancestors), exact workspace grant or explicit inherited scope and revision are mandatory.
       security: [{Session: []}]
       x-authorization: exact-workspace-update-policy
       x-tenant-scope: workspace-with-server-resolved-owner
@@ -329,6 +475,19 @@ components:
     Offset: { name: offset, in: query, schema: { type: integer, minimum: 0, maximum: 10000, default: 0 } }
     Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 25 } }
     Search: { name: search, in: query, schema: { type: string, maxLength: 128 } }
+    Status:
+      name: status
+      in: query
+      description: Optional stored lifecycle filter applied before pagination.
+      schema: { enum: [active, suspended, archived] }
+    Parent:
+      name: parentId
+      in: query
+      description: >-
+        Workspace listing only. Use root for root workspaces or an authorized readable
+        parent workspace identifier for direct children. Omit for all authorized
+        workspaces in the organization.
+      schema: { type: string, pattern: '^(?:root|[a-z][a-z0-9._-]{0,127})$' }
   schemas:
     Id: { type: string, pattern: '^[a-z][a-z0-9._-]{0,127}$' }
     Name: { type: string, minLength: 1, maxLength: 256 }
@@ -358,19 +517,72 @@ components:
             properties:
               resourceId: { $ref: '#/components/schemas/Id' }
               revision: { $ref: '#/components/schemas/Id' }
+    WorkspacePathEntry:
+      type: object
+      additionalProperties: false
+      required: [workspaceId, name]
+      properties:
+        workspaceId: { $ref: '#/components/schemas/Id' }
+        name: { $ref: '#/components/schemas/Name' }
     Resource:
       type: object
       additionalProperties: false
-      required: [organizationId, name, status, version, createdAt, updatedAt, settings]
+      required: [organizationId, name, status, effectiveStatus, blockingReason, version, createdAt, updatedAt, settings]
       properties:
         organizationId: { $ref: '#/components/schemas/Id' }
         workspaceId: { $ref: '#/components/schemas/Id' }
+        parentId:
+          description: Present on workspace resources; null at root or when parent ancestry is not readable.
+          oneOf:
+            - { $ref: '#/components/schemas/Id' }
+            - { type: 'null' }
         name: { $ref: '#/components/schemas/Name' }
-        status: { enum: [active, suspended, archived] }
+        status:
+          description: Stored lifecycle state; independent of ancestor/Organization effective blocking.
+          enum: [active, suspended, archived]
+        effectiveStatus:
+          description: Derived operational state; active only when Organization, self and every ancestor are active and hierarchy is valid.
+          enum: [active, blocked]
+        blockingReason:
+          description: Safe reason without unauthorized ancestor identifiers or names.
+          enum: [organization_suspended, workspace_suspended, workspace_archived, ancestor_suspended, ancestor_archived, hierarchy_invalid, null]
+          type: [string, 'null']
+        path:
+          description: Visible hierarchy path including self; unauthorized ancestors are omitted and pathRestricted is true.
+          type: array
+          maxItems: 8
+          items: { $ref: '#/components/schemas/WorkspacePathEntry' }
+        pathRestricted:
+          description: True when at least one ancestor is not readable in current authority or hierarchy is invalid.
+          type: boolean
         version: { $ref: '#/components/schemas/Revision' }
         createdAt: { type: string, format: date-time }
         updatedAt: { type: string, format: date-time }
         settings: { $ref: '#/components/schemas/settings' }
+    WorkspaceCreate:
+      type: object
+      additionalProperties: false
+      required: [name]
+      properties:
+        name: { $ref: '#/components/schemas/Name' }
+        parentId:
+          description: >-
+            Existing readable, effective-active workspace identifier. The list-only
+            sentinel root is not accepted for creation; omit or null for a root.
+          oneOf:
+            - { $ref: '#/components/schemas/Id' }
+            - { type: 'null' }
+        administratorId:
+          description: >-
+            Optional explicit active human organization-member principal to
+            provision as this Workspace's initial administrator. Requires local
+            operator-bound approval and atomically adds only this Workspace
+            membership plus a fixed self-scoped Workspace role. Omit or null for
+            legacy unprovisioned creation; no implicit creator grant or principal
+            discovery is performed.
+          oneOf:
+            - { $ref: '#/components/schemas/Id' }
+            - { type: 'null' }
   requestBodies:
     Rename:
       required: true
@@ -395,7 +607,10 @@ components:
               version: { $ref: '#/components/schemas/Revision' }
   responses:
     Resource:
-      description: Current management representation. Cache-Control no-store.
+      description: >-
+        Current management representation for an Organization or Workspace.
+        Cache-Control no-store. Workspace resources include parentId, path,
+        pathRestricted, stored status and derived effective lifecycle fields.
       content:
         application/json:
           schema: { $ref: '#/components/schemas/Resource' }

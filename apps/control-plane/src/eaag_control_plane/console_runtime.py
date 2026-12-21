@@ -11,16 +11,29 @@ from pathlib import Path
 from eaag_domain.errors import InvalidValue
 
 _SPA = re.compile(
-    r"^/(?:login|system-health|organizations"
+    r"^/(?:login|overview|system-health|organizations"
     r"(?:/[a-z][a-z0-9._-]{0,127}(?:/workspaces"
-    r"(?:/[a-z][a-z0-9._-]{0,127})?)?)?)?$"
+    r"(?:/[a-z][a-z0-9._-]{0,127})?)?)?"
+    r"|users|data-sources|data-catalog|datasets|semantic-models|knowledge-sources"
+    r"|query-workbench|access-flow-designer|data-access-tools|ai-consumers"
+    r"|exposure-profiles|mcp-rest-endpoints|access-policies|data-classification"
+    r"|data-protection|secrets-credentials|audit-logs|request-history|monitoring"
+    r"|settings|connections|catalog|workbench|modeler|registry|publication"
+    r"|governance)?$"
 )
-_ASSET = re.compile(r"^/assets/[A-Za-z0-9_-]+\.(?:js|css|woff2|svg)$")
+_ASSET = re.compile(
+    r"^/assets/[A-Za-z0-9_-]+\.(?:js|css|woff|woff2|svg|png|jpe?g|webp|ico)$"
+)
 _NOTICE = re.compile(r"^/third-party-notices/[a-z0-9-]+\.txt$")
+_ORGANIZATION_DETAIL = re.compile(r"^/organizations/[a-z][a-z0-9._-]{0,127}$")
+_ORGANIZATION_TAB = re.compile(rb"tab=(?:overview|workspaces|settings|lifecycle)")
 _TYPES = {
     ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
-    ".css": "text/css; charset=utf-8", ".woff2": "font/woff2",
-    ".svg": "image/svg+xml", ".txt": "text/plain; charset=utf-8",
+    ".css": "text/css; charset=utf-8", ".woff": "font/woff",
+    ".woff2": "font/woff2", ".svg": "image/svg+xml",
+    ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
+    ".webp": "image/webp", ".ico": "image/x-icon",
+    ".txt": "text/plain; charset=utf-8",
 }
 
 
@@ -63,7 +76,13 @@ class ProductConsole:
             return await self._response(send, 403, b"Forbidden.")
         if scope.get("method") not in {"GET", "HEAD"}:
             return await self._response(send, 405, b"Method not allowed.")
-        if scope.get("query_string"):
+        # Product navigation stores its detail tab in the URL. Permit only this
+        # closed presentation contract; never turn arbitrary query-bearing API,
+        # asset or unknown routes into an index.html success.
+        query = scope.get("query_string", b"")
+        if query and not (
+            _ORGANIZATION_DETAIL.fullmatch(path) and _ORGANIZATION_TAB.fullmatch(query)
+        ):
             return await self._response(send, 404, b"Not found.")
         if _SPA.fullmatch(path):
             relative = "index.html"

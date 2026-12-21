@@ -17,9 +17,33 @@ from eaag_domain.organizations.model import (
     WorkspaceStatus,
     require_administrator_continuity,
 )
+from eaag_domain.organizations.hierarchy import (
+    MAX_WORKSPACE_DEPTH,
+    EffectiveLifecycle,
+    EffectiveLifecycleStatus,
+    LifecycleBlockReason,
+    WorkspaceHierarchy,
+    effective_organization_lifecycle,
+    effective_workspace_lifecycle,
+    effective_workspace_lifecycle_from_status,
+    invalid_hierarchy,
+    require_new_workspace_parent,
+    resolve_workspace_hierarchy,
+)
 from eaag_domain.organizations.ports import OrganizationRepository, WorkspaceRepository
 
 __all__ = [
+    "MAX_WORKSPACE_DEPTH",
+    "EffectiveLifecycle",
+    "EffectiveLifecycleStatus",
+    "LifecycleBlockReason",
+    "WorkspaceHierarchy",
+    "effective_organization_lifecycle",
+    "effective_workspace_lifecycle",
+    "effective_workspace_lifecycle_from_status",
+    "invalid_hierarchy",
+    "require_new_workspace_parent",
+    "resolve_workspace_hierarchy",
     "MembershipRepository",
     "MembershipStatus",
     "OrganizationMembership",

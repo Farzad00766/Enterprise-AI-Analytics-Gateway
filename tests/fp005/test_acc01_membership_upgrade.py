@@ -26,7 +26,7 @@ def test_exact_additive_grant_and_preserved_predecessor():
     assert hashlib.sha256(old.read_bytes()).hexdigest() == (
         "f35da44b2399558cbec0498bf67391644d6f8a39f159d1da012bc7e5e9e06a3f"
     )
-    assert DEMO_REVISION == "acc01_002"
+    assert DEMO_REVISION == "acc01_004"
 
 
 def test_source_upgrade_guards_fresh_path_and_continuation():
@@ -43,7 +43,18 @@ def test_source_upgrade_guards_fresh_path_and_continuation():
     ):
         assert token in upgrade
     assert "acc01_002_membership_execute.sql" in fresh
+    assert "acc01_003_organization_hierarchy.sql" in fresh
+    assert "acc01_004_workspace_initial_administration.sql" in fresh
     assert "acc01_001_runtime_reads.sql" in fresh
+    org_upgrade = (ROOT / "scripts/acc01_org_upgrade.py").read_text()
+    for token in (
+        "pg_advisory_xact_lock(310016)", "acc01_002", "acc01_003",
+        "acc01_004", "preservedCounts",
+    ):
+        assert token in org_upgrade
+    org_workflow = (ROOT / "scripts/acc01-org-owner-validation.ps1").read_text()
+    for stage in ("'SourceContracts'", "'Upgrade'", "'Fresh'", "'Runtime'", "'DurableHTTP'", "'Restart'"):
+        assert stage in org_workflow
     continuation = script.split("function Invoke-Continue {", 1)[1].split(
         "function Invoke-DurableHTTP {", 1
     )[0]

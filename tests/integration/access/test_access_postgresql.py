@@ -498,8 +498,9 @@ class AccessPostgresTests(unittest.TestCase):
             )
             connection.execute(
                 text(
-                    "INSERT INTO governance.assignments VALUES "
-                    "(:org,'invalid-workspace',:pid,'human-user',:role,'workspace',:ws,1,'active')"
+                    "INSERT INTO governance.assignments(organization_id,assignment_id,principal_id,"
+                    "principal_type,role_id,scope_type,workspace_id,version,status,inheritance_scope) "
+                    "VALUES (:org,'invalid-workspace',:pid,'human-user',:role,'workspace',:ws,1,'active','self')"
                 ),
                 {
                     "org": self.org.value,

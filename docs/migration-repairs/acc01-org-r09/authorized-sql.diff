@@ -1,0 +1,28 @@
+--- a/deployments/local/acc01/migrations/acc01_003_organization_hierarchy.sql
++++ b/deployments/local/acc01/migrations/acc01_003_organization_hierarchy.sql
+@@ -82 +82 @@
+-  SELECT p.workspace_id,p.parent_workspace_id,1,ARRAY[p.workspace_id]
++  SELECT p.workspace_id,p.parent_workspace_id,1,ARRAY[p.workspace_id]::varchar[]
+@@ -120 +120 @@
+-  SELECT w.workspace_id,w.parent_workspace_id,w.status,1,ARRAY[w.workspace_id]
++  SELECT w.workspace_id,w.parent_workspace_id,w.status,1,ARRAY[w.workspace_id]::varchar[]
+@@ -161 +161 @@
+-  SELECT w.workspace_id,w.parent_workspace_id,w.status,1,ARRAY[w.workspace_id]
++  SELECT w.workspace_id,w.parent_workspace_id,w.status,1,ARRAY[w.workspace_id]::varchar[]
+@@ -200 +200 @@
+-  SELECT w.workspace_id,w.parent_workspace_id,1,ARRAY[w.workspace_id]
++  SELECT w.workspace_id,w.parent_workspace_id,1,ARRAY[w.workspace_id]::varchar[]
+@@ -334 +334 @@
+-  SELECT w.*,0 AS depth,ARRAY[w.workspace_id] AS path
++  SELECT w.*,0 AS depth,ARRAY[w.workspace_id]::varchar[] AS path
+@@ -467 +467 @@
+-  SELECT w.workspace_id,w.parent_workspace_id,w.status,1,ARRAY[w.workspace_id]
++  SELECT w.workspace_id,w.parent_workspace_id,w.status,1,ARRAY[w.workspace_id]::varchar[]
+@@ -581 +581 @@
+-   SELECT p.workspace_id,p.parent_workspace_id,p.status,1,ARRAY[p.workspace_id]
++   SELECT p.workspace_id,p.parent_workspace_id,p.status,1,ARRAY[p.workspace_id]::varchar[]
+--- a/deployments/local/acc01/migrations/acc01_004_workspace_initial_administration.sql
++++ b/deployments/local/acc01/migrations/acc01_004_workspace_initial_administration.sql
+@@ -217 +217 @@
+-   SELECT p.workspace_id,p.parent_workspace_id,p.status,1,ARRAY[p.workspace_id]
++   SELECT p.workspace_id,p.parent_workspace_id,p.status,1,ARRAY[p.workspace_id]::varchar[]

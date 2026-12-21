@@ -37,4 +37,5 @@ workspaces = Table(
     *common_columns(),
     Column("business_timezone", String(512)),
     Column("policy_refs", JSONB, nullable=False),
+    Column("parent_workspace_id", String(128)),
 )

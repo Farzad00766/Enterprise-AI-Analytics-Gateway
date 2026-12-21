@@ -1,0 +1,51 @@
+# VAL-AD-001 / ORG-R05-H02-OWNER-AUTH-001. Owner executed; no application service.
+name: ${NEXUS_VALIDATION_RUN_ID:?Unique validation run required}
+services:
+  postgres:
+    image: ${NEXUS_VALIDATION_POSTGRES_IMAGE:?Pinned reviewed postgres image required}
+    restart: "no"
+    command: ["postgres", "-c", "listen_addresses=*", "-c", "password_encryption=scram-sha-256"]
+    environment:
+      POSTGRES_USER: nexus_validation_owner
+      POSTGRES_DB: ${NEXUS_VALIDATION_DATABASE:?Unique validation database required}
+      POSTGRES_PASSWORD_FILE: /run/secrets/bootstrap
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    ports:
+      - target: 5432
+        published: "0"
+        host_ip: 127.0.0.1
+        protocol: tcp
+    secrets: [bootstrap]
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks: [isolated]
+    labels:
+      nexus.validation.scope: isolated-integration-v1
+      nexus.validation.run: ${NEXUS_VALIDATION_RUN_ID}
+      nexus.validation.candidate: ${NEXUS_VALIDATION_CANDIDATE}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U nexus_validation_owner -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 2s
+      retries: 45
+networks:
+  isolated:
+    name: ${NEXUS_VALIDATION_RUN_ID}_isolated
+    driver: bridge
+    # Dedicated resource isolation, NOT an outbound-network isolation boundary.
+    # Docker internal bridges can suppress effective published port allocation.
+    internal: false
+    labels:
+      nexus.validation.scope: isolated-integration-v1
+      nexus.validation.run: ${NEXUS_VALIDATION_RUN_ID}
+      nexus.validation.candidate: ${NEXUS_VALIDATION_CANDIDATE}
+volumes:
+  postgres_data:
+    name: ${NEXUS_VALIDATION_RUN_ID}_postgres_data
+    labels:
+      nexus.validation.scope: isolated-integration-v1
+      nexus.validation.run: ${NEXUS_VALIDATION_RUN_ID}
+      nexus.validation.candidate: ${NEXUS_VALIDATION_CANDIDATE}
+secrets:
+  bootstrap:
+    file: ${NEXUS_VALIDATION_SECRET_DIR:?Validation-only secret directory}/bootstrap

@@ -49,6 +49,10 @@ def organization_record(value: Organization) -> dict[str, Any]:
 def workspace_record(value: Workspace) -> dict[str, Any]:
     return common_record(value) | {
         "workspace_id": value.workspace_id.value,
+        "parent_workspace_id": (
+            value.parent_workspace_id.value
+            if value.parent_workspace_id is not None else None
+        ),
         "business_timezone": value.settings.business_timezone.value
         if value.settings.business_timezone
         else None,
@@ -87,6 +91,11 @@ def workspace_domain(row: Mapping[str, Any]) -> Workspace:
             not isinstance(ref, dict) or set(ref) != {"resourceId", "revision"} for ref in refs
         ):
             raise InvalidValue("Stored workspace policy references are invalid")
+        parent = (
+            row["parent_workspace_id"]
+            if "parent_workspace_id" in row and row["parent_workspace_id"] is not None
+            else None
+        )
         return Workspace(
             WorkspaceId(row["workspace_id"]),
             OrganizationId(row["organization_id"]),
@@ -102,6 +111,7 @@ def workspace_domain(row: Mapping[str, Any]) -> Workspace:
             ConcurrencyVersion(row["version"]),
             row["created_at"],
             row["updated_at"],
+            parent_workspace_id=WorkspaceId(parent) if parent is not None else None,
         )
     except (KeyError, TypeError, ValueError):
         raise InvalidValue("Stored workspace state is invalid") from None

@@ -41,6 +41,9 @@ def candidate_projection(
             if item["action"] != recognized.action or item["scope"] != recognized.scope_type:
                 raise AuthorizationDenied("Permission catalogue inconsistent")
             ids.append(recognized.permission_id)
+        # The SQL projection has already resolved only exact/inherited assignments
+        # applicable to this target scope from current effective membership and
+        # explicit assignment inheritance mode. Candidate evidence is target-scoped.
         roles.append(
             Role(
                 row["role_id"],

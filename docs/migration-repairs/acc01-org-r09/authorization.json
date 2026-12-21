@@ -1,0 +1,59 @@
+{
+  "authorizationId": "ORG-R09-OWNER-AUTH-001",
+  "status": "ACC-01-ORG-H01-R09_SOURCE_COMPLETE_PENDING_OWNER_VALIDATION",
+  "ownerConfirmedUnpublishedAndUnapplied": true,
+  "ownerReportedHeadAndRemoteMain": "204aecbc3e456e1549783e45c66d5458bd257ba1",
+  "ownerReportedPublicationInspection": "Both migrations untracked, no commit history in inspected refs, absent from main and cached origin/main.",
+  "r08CandidateManifestSha256": "082793dd9bbe26f643409770fb28625e7288df893345e2efd6f2bf790999d793",
+  "r08FailureEvidenceDirectory": "C:\\Users\\user\\AppData\\Local\\Temp\\opencode\\acc01-org-validation-9810a698c7f647899cb1b9eec80a67f7",
+  "preCorrectionSourceSnapshotDirectory": "C:\\Users\\user\\AppData\\Local\\Temp\\opencode\\acc01-org-r09-source-before",
+  "sqlDiff": "docs/migration-repairs/acc01-org-r09/authorized-sql.diff",
+  "changedFiles": [
+    "deployments/local/acc01/migrations/acc01_003_organization_hierarchy.sql",
+    "deployments/local/acc01/migrations/acc01_004_workspace_initial_administration.sql",
+    "deployments/local/acc01/migration-sources.json",
+    "scripts/acc01-org-owner-validation.ps1",
+    "scripts/acc01_org_pg_regression.py",
+    "scripts/acc01_org_probe.py",
+    "tests/fp005/test_acc01_org_h01.py",
+    "tests/fp005/test_acc01_org_r09.py",
+    "docs/13-development/acc01-org-handoff.md",
+    "docs/13-development/open-issues-and-validation.md",
+    "docs/migration-repairs/acc01-org-r09/authorization.json",
+    "docs/migration-repairs/acc01-org-r09/authorized-sql.diff",
+    "docs/acc01-org-source-delta.json"
+  ],
+  "migrations": [
+    {
+      "path": "deployments/local/acc01/migrations/acc01_003_organization_hierarchy.sql",
+      "originalSha256": "6bd0c8ca2377351e0b7071c6365527b3527627d8af8bd564c1049df0a5d0366d",
+      "correctedSha256": "d8c806ecb421fe877709e242ed689cb86efbab91e1e71a9a4d19ebe2afc44067",
+      "originalAnchorLines": [82, 120, 161, 200, 334, 467, 581],
+      "authorizedCastCount": 7
+    },
+    {
+      "path": "deployments/local/acc01/migrations/acc01_004_workspace_initial_administration.sql",
+      "originalSha256": "8ed0ce35c6ec8999bfe34a17a225a0813032b04f8ce060a4a302bbed0bb5f85b",
+      "correctedSha256": "4afb9f94420222ef43a3ffbb463119f0905f5707416b785d54809c98672325e0",
+      "originalAnchorLines": [217],
+      "authorizedCastCount": 1
+    }
+  ],
+  "ownerVerifiedPostRollback": {
+    "database": "eaag_acc01_demo",
+    "readOnly": "on",
+    "clusterId": "7720967072081985574",
+    "taskId": "acc01-7eab8fbbf0784d6ab757eddeca657a9d",
+    "ledger": ["acc01_002"],
+    "hasParentWorkspaceId": false,
+    "hasInheritanceScope": false,
+    "additiveFunctions": 0,
+    "counts": [2, 2, 2, 2, 4, 4]
+  },
+  "agentExecution": {
+    "sourceByteComparisonAndHashingOnly": true,
+    "testsBuildLintGitDockerDatabaseMigrationRuntimeExecuted": false
+  },
+  "productionAllowed": false,
+  "engineeringAcceptanceGranted": false
+}

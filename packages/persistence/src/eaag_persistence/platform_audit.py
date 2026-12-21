@@ -27,8 +27,8 @@ ORG_ACTIONS = frozenset({
     "organization.suspend", "organization.reactivate", "organization.initial-administration",
 })
 WS_ACTIONS = frozenset({
-    "workspace.create", "workspace.update", "workspace.settings.update",
-    "workspace.suspend", "workspace.reactivate",
+    "workspace.create", "workspace.initial-administration", "workspace.update",
+    "workspace.settings.update", "workspace.suspend", "workspace.reactivate",
 })
 
 
@@ -81,7 +81,9 @@ def _validate_representation(event):
             raise DependencyUnavailable("Denial resource disclosure rejected")
     elif event.resource is not None:
         kind = (
-            "principal" if event.action == "organization.initial-administration"
+            "principal" if event.action in {
+                "organization.initial-administration", "workspace.initial-administration",
+            }
             else "organization" if event.action in ORG_ACTIONS else "workspace"
         )
         if event.resource.kind != kind:
@@ -89,7 +91,8 @@ def _validate_representation(event):
     if event.event_type is not expected:
         raise DependencyUnavailable("Unsupported platform Audit event type")
     if event.outcome is Outcome.SUCCEEDED and event.action in {
-        "organization.create", "workspace.create", "organization.initial-administration",
+        "organization.create", "workspace.create",
+        "organization.initial-administration", "workspace.initial-administration",
     } and event.resource is None:
         raise DependencyUnavailable("Required creation Audit resource unavailable")
 

@@ -92,13 +92,16 @@ class FP005AuditParticipant:
         )
         if event.resource is not None:
             expected_kind = (
-                "principal" if event.action == "organization.initial-administration"
+                "principal" if event.action in {
+                    "organization.initial-administration", "workspace.initial-administration",
+                }
                 else "organization" if event.action in ORG_ACTIONS else "workspace"
             )
             if event.resource.kind != expected_kind:
                 raise AuthorizationDenied("Canonical Audit resource kind mismatch")
         elif event.outcome is Outcome.SUCCEEDED and event.action in {
-            "organization.create", "workspace.create", "organization.initial-administration",
+            "organization.create", "workspace.create",
+            "organization.initial-administration", "workspace.initial-administration",
         }:
             raise AuthorizationDenied("Required creation Audit resource unavailable")
         if event.outcome is Outcome.DENIED:

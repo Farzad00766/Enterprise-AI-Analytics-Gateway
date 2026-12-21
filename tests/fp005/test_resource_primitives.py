@@ -112,7 +112,11 @@ class ResourceAdapters(unittest.TestCase):
         self.organizations.add(self.org)
         self.assertEqual(self.last_call("fp005_resource_org_add"), organization_record(self.org))
         self.workspaces.add(self.ws)
-        self.assertEqual(self.last_call("fp005_resource_ws_add"), workspace_record(self.ws))
+        self.assertEqual(
+            self.last_call("fp005_resource_ws_add"),
+            {key: value for key, value in workspace_record(self.ws).items()
+             if key != "parent_workspace_id"},
+        )
         self.assertEqual(self.connection.execute.call_count, 2)
         self.assertEqual(self.active.call_count, 2)
         self.failed.assert_not_called()
@@ -140,7 +144,11 @@ class ResourceAdapters(unittest.TestCase):
         )
         self.workspaces.save(updated, self.ws.version)
         params = self.last_call("fp005_resource_ws_save")
-        self.assertEqual(params, workspace_record(updated) | {"expected": 1})
+        self.assertEqual(
+            params,
+            {key: value for key, value in workspace_record(updated).items()
+             if key != "parent_workspace_id"} | {"expected": 1},
+        )
         self.assertIsNone(params["business_timezone"])
         self.assertEqual(
             params["policy_refs"], [{"resourceId": "policy-b", "revision": "revision-b"}],

@@ -256,12 +256,18 @@ class Workspace:
     created_at: datetime
     updated_at: datetime
     pending_events: tuple[OrganizationEvent, ...] = ()
+    parent_workspace_id: WorkspaceId | None = None
 
     def __post_init__(self) -> None:
         if not isinstance(self.workspace_id, WorkspaceId) or not isinstance(
             self.organization_id, OrganizationId
         ):
             raise InvalidValue("Workspace and organization identifiers are mandatory")
+        if self.parent_workspace_id is not None and (
+            not isinstance(self.parent_workspace_id, WorkspaceId)
+            or self.parent_workspace_id == self.workspace_id
+        ):
+            raise InvalidValue("Workspace parent must be a distinct validated identifier")
         if not isinstance(self.settings, WorkspaceSettings) or not isinstance(
             self.status, WorkspaceStatus
         ):
@@ -285,9 +291,16 @@ class Workspace:
         settings: WorkspaceSettings,
         at: datetime,
         compatibility: WorkspacePolicyCompatibility,
+        *,
+        parent_workspace_id: WorkspaceId | None = None,
     ) -> Workspace:
         if organization.status is not OrganizationStatus.ACTIVE:
             raise InvariantViolation("Owning organization is not active")
+        if parent_workspace_id is not None and (
+            not isinstance(parent_workspace_id, WorkspaceId)
+            or parent_workspace_id == workspace_id
+        ):
+            raise InvalidValue("Workspace parent must be a distinct validated identifier")
         compatibility.require(organization, workspace_id, settings)
         return cls(
             workspace_id,
@@ -304,6 +317,7 @@ class Workspace:
                     EventType.WORKSPACE_CREATED, organization.organization_id, at, workspace_id
                 ),
             ),
+            parent_workspace_id,
         )
 
     def effective_timezone(self, organization: Organization) -> BusinessTimezone:
@@ -311,13 +325,33 @@ class Workspace:
             raise ScopeMismatch("Organization reference is outside this workspace scope")
         return self.settings.business_timezone or organization.settings.business_timezone
 
-    def require_effective_active(self, organization: Organization) -> None:
+    def require_effective_active(
+        self, organization: Organization, ancestors: tuple[Workspace, ...] = ()
+    ) -> None:
         if organization.organization_id != self.organization_id:
             raise ScopeMismatch("Workspace owner does not match")
         if organization.status is not OrganizationStatus.ACTIVE:
             raise InvariantViolation("Owning organization is not active")
         if self.status is not WorkspaceStatus.ACTIVE:
             raise InvariantViolation("Workspace is not active")
+        if not isinstance(ancestors, tuple) or any(
+            not isinstance(item, Workspace) for item in ancestors
+        ):
+            raise InvalidValue("Typed ancestor workspaces required")
+        expected_parent = self.parent_workspace_id
+        seen = {self.workspace_id}
+        for ancestor in reversed(ancestors):
+            if (
+                ancestor.organization_id != self.organization_id
+                or ancestor.workspace_id != expected_parent
+                or ancestor.workspace_id in seen
+                or ancestor.status is not WorkspaceStatus.ACTIVE
+            ):
+                raise InvariantViolation("Workspace hierarchy is not effective active")
+            seen.add(ancestor.workspace_id)
+            expected_parent = ancestor.parent_workspace_id
+        if expected_parent is not None:
+            raise InvariantViolation("Incomplete workspace hierarchy")
 
     def _transition(
         self, organization: Organization, expected: ConcurrencyVersion, at: datetime,
@@ -327,8 +361,8 @@ class Workspace:
         aware_timestamp(at)
         if organization.organization_id != self.organization_id:
             raise ScopeMismatch("Workspace owner does not match")
-        if organization.status is not OrganizationStatus.ACTIVE:
-            raise InvariantViolation("Owning organization is not active")
+        # Stored lifecycle transitions remain independent of ancestor/Organization
+        # lifecycle state. Effective operational blocking is derived separately.
         if self.status is not source or at < self.updated_at:
             raise InvariantViolation("Invalid workspace lifecycle transition")
         return replace(
@@ -361,16 +395,14 @@ class Workspace:
         expected: ConcurrencyVersion,
         at: datetime,
         compatibility: WorkspacePolicyCompatibility,
+        *,
+        ancestors: tuple[Workspace, ...] = (),
     ) -> Workspace:
         self.version.require(expected)
         aware_timestamp(at)
         if self.organization_id != organization.organization_id:
             raise ScopeMismatch("Organization reference is outside this workspace scope")
-        if (
-            organization.status is not OrganizationStatus.ACTIVE
-            or self.status is not WorkspaceStatus.ACTIVE
-        ):
-            raise InvariantViolation("Settings updates require active owning resources")
+        self.require_effective_active(organization, ancestors)
         if at < self.updated_at:
             raise InvariantViolation("Modification timestamp cannot move backwards")
         compatibility.require(organization, self.workspace_id, settings)
@@ -395,8 +427,10 @@ class Workspace:
     def rename(
         self, organization: Organization, name: ResourceName,
         expected: ConcurrencyVersion, at: datetime,
+        *,
+        ancestors: tuple[Workspace, ...] = (),
     ) -> Workspace:
-        self.require_effective_active(organization)
+        self.require_effective_active(organization, ancestors)
         self.version.require(expected)
         aware_timestamp(at)
         if at < self.updated_at or not isinstance(name, ResourceName) or name == self.name:

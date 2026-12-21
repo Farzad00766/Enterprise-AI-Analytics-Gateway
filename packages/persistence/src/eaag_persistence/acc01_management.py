@@ -8,13 +8,15 @@ business plus canonical Audit. No retries, cached permits or Memory fallback.
 
 import json
 from contextlib import contextmanager
+from dataclasses import dataclass
 from datetime import timedelta
 
 from eaag_application.audit.approval_binding import (
     ManagementApprovalBinding,
     organization_payload,
     organization_update_payload,
-    workspace_create_payload,
+    workspace_create_hierarchy_payload,
+    workspace_create_initial_admin_payload,
     workspace_update_payload,
 )
 from eaag_application.audit.operation_ports import (
@@ -28,12 +30,37 @@ from eaag_domain.audit import (
     ActorResolution, AuditEvent, AuditResource, EventType, Outcome, compute_digest,
 )
 from eaag_domain.errors import (
-    AuthorizationDenied, DependencyUnavailable, InvalidValue, MissingReference,
+    AuthorizationDenied, DependencyUnavailable, InvalidValue, InvariantViolation,
+    MissingReference,
 )
-from eaag_domain.governance import Scope
-from eaag_domain.organizations import Organization, Workspace, WorkspaceSettings
+from eaag_domain.governance import (
+    AssignmentInheritanceScope,
+    Role,
+    RoleAssignment,
+    Scope,
+    permission,
+)
+from eaag_domain.organizations import (
+    MAX_WORKSPACE_DEPTH,
+    Organization,
+    OrganizationStatus,
+    Workspace,
+    WorkspaceHierarchy,
+    WorkspaceSettings,
+    effective_workspace_lifecycle,
+    effective_workspace_lifecycle_from_status,
+    invalid_hierarchy,
+    resolve_workspace_hierarchy,
+)
 from eaag_domain.policy import Effect, Evaluation
-from eaag_domain.values import OrganizationId, ResourceName, WorkspaceId
+from eaag_domain.values import (
+    ConcurrencyVersion,
+    OrganizationId,
+    PrincipalReference,
+    PrincipalType,
+    ResourceName,
+    WorkspaceId,
+)
 
 from eaag_persistence.acc01_diagnostics import (
     classify_failure,
@@ -48,6 +75,13 @@ from eaag_persistence.mapping import (
 )
 
 POLICY_REF = "acc01-controlled-management-v1"
+
+
+@dataclass(frozen=True, slots=True)
+class _InitialWorkspaceAdministration:
+    administrator: PrincipalReference
+    role_id: str
+    assignment_id: str
 
 
 @contextmanager
@@ -197,16 +231,116 @@ class PostgreSQLManagementTransaction:
             "ws": scope.workspace_id.value if scope and scope.workspace_id else None,
         }
 
+    @staticmethod
+    def _lineage_from_rows(rows, scope):
+        values = []
+        for row in rows:
+            value = workspace_domain(row)
+            if value.organization_id != scope.organization_id:
+                raise AuthorizationDenied("Scoped resource unavailable")
+            values.append(value)
+        if len(values) > MAX_WORKSPACE_DEPTH + 1:
+            raise DependencyUnavailable("Workspace hierarchy bound exceeded")
+        target = next(
+            (item for item in values if item.workspace_id == scope.workspace_id), None,
+        )
+        if target is None:
+            return invalid_hierarchy()
+        catalog = {
+            item.workspace_id: item for item in values
+            if item.workspace_id != target.workspace_id
+        }
+        return resolve_workspace_hierarchy(target, catalog)
+
+    def _decode_hierarchical_roles(self, rows, scope, ancestor_ids):
+        principal = self.identity.principal
+        roles, assignments = [], []
+        allowed_anchors = {scope.workspace_id, *ancestor_ids}
+        for row in rows:
+            if (
+                row["principal_id"] != principal.principal_id
+                or row["principal_type"] != principal.principal_type.value
+            ):
+                raise AuthorizationDenied("Scoped resource unavailable")
+            items = row["permissions"]
+            if not isinstance(items, list) or not items:
+                raise AuthorizationDenied("Scoped resource unavailable")
+            ids = []
+            for item in items:
+                recognized = permission(item["id"], scope)
+                if (
+                    item["action"] != recognized.action
+                    or item["scope"] != recognized.scope_type
+                ):
+                    raise AuthorizationDenied("Scoped resource unavailable")
+                ids.append(recognized.permission_id)
+            anchor_id = WorkspaceId(row["role_workspace_id"])
+            if (
+                row["role_scope_type"] != "workspace"
+                or anchor_id not in allowed_anchors
+            ):
+                raise AuthorizationDenied("Scoped resource unavailable")
+            anchor = Scope("workspace", scope.organization_id, anchor_id)
+            roles.append(Role(
+                row["role_id"], ResourceName(row["role_name"]), anchor,
+                tuple(ids), ConcurrencyVersion(row["role_version"]),
+            ))
+            assignments.append(RoleAssignment(
+                row["assignment_id"], principal, row["role_id"], anchor,
+                ConcurrencyVersion(row["assignment_version"]), "active",
+                AssignmentInheritanceScope(row["inheritance_scope"]),
+            ))
+        return tuple(roles), tuple(assignments)
+
+    def organization_status(self, organization_id):
+        self._active()
+        value = self.idtx.run(
+            "SELECT organization.acc01_organization_status(:digest,:org)",
+            {
+                "digest": self.owner.tokens.digest(self.authentication),
+                "org": organization_id.value,
+            },
+        ).scalar_one_or_none()
+        return OrganizationStatus(value) if value is not None else None
+
+    def workspace_hierarchy(self, scope):
+        self._active()
+        if scope.kind != "workspace":
+            return WorkspaceHierarchy()
+        params = self._parameters(scope)
+        rows = self.idtx.run(
+            "SELECT * FROM organization.acc01_workspace_lineage(:digest,:org,:ws)", params,
+        ).mappings().all()
+        return self._lineage_from_rows(rows, scope)
+
     def facts(self, scope):
         params = self._parameters(scope)
-        with _read_stage("discovery_roles_projection"):
-            rows = self.idtx.run(
-                "SELECT * FROM governance.acc01_roles(:digest,:org,:ws)", params,
-            ).mappings().all()
-        with _read_stage("discovery_roles_decode"):
-            roles, assignments = FP005ManagementContext._decode(
-                rows, self.identity.principal, scope,
-            )
+        ancestor_ids = ()
+        if scope.kind == "workspace":
+            with _read_stage("discovery_roles_projection"):
+                rows = self.idtx.run(
+                    "SELECT * FROM governance.acc01_workspace_roles(:digest,:org,:ws)", params,
+                ).mappings().all()
+            with _read_stage("discovery_hierarchy_projection"):
+                lineage_rows = self.idtx.run(
+                    "SELECT * FROM organization.acc01_workspace_lineage(:digest,:org,:ws)", params,
+                ).mappings().all()
+            hierarchy = self._lineage_from_rows(lineage_rows, scope)
+            if hierarchy.valid:
+                ancestor_ids = tuple(item.workspace_id for item in hierarchy.ancestors)
+            with _read_stage("discovery_roles_decode"):
+                roles, assignments = self._decode_hierarchical_roles(
+                    rows, scope, ancestor_ids,
+                )
+        else:
+            with _read_stage("discovery_roles_projection"):
+                rows = self.idtx.run(
+                    "SELECT * FROM governance.acc01_roles(:digest,:org,:ws)", params,
+                ).mappings().all()
+            with _read_stage("discovery_roles_decode"):
+                roles, assignments = FP005ManagementContext._decode(
+                    rows, self.identity.principal, scope,
+                )
         versions, org_active, ws_active, member = (), True, True, True
         if scope.kind != "platform":
             with _read_stage("discovery_membership_projection"):
@@ -229,9 +363,28 @@ class PostgreSQLManagementTransaction:
             if scope.kind == "workspace":
                 versions += (membership["workspace_membership_version"],)
             org_active = membership["organization_status"] == "active"
-            ws_active = scope.kind == "organization" or membership["workspace_status"] == "active"
+            if scope.kind == "workspace":
+                # Rehydrate the target row only through the bounded lineage read;
+                # no hidden ancestor identity is disclosed outside this transaction.
+                workspace_rows = {}
+                for row in lineage_rows:
+                    value = workspace_domain(row)
+                    workspace_rows[value.workspace_id] = value
+                target = workspace_rows.get(scope.workspace_id)
+                if target is None:
+                    ws_active = False
+                else:
+                    effective = effective_workspace_lifecycle_from_status(
+                        OrganizationStatus(membership["organization_status"]),
+                        target,
+                        hierarchy,
+                    )
+                    ws_active = effective.active
+            else:
+                ws_active = True
         candidates = assemble_candidates(
             self.identity.principal, scope, versions, assignments, roles, self.now,
+            ancestor_workspace_ids=ancestor_ids if scope.kind == "workspace" else (),
         )
         return ManagementFacts(
             self.identity, scope, candidates, org_active, ws_active, member,
@@ -312,6 +465,39 @@ class PostgreSQLManagementTransaction:
     def visible_workspaces(self, scope):
         return self._visible(scope)
 
+    def require_timezone_support(self, identifiers):
+        self._active()
+        available = set(self.idtx.run("SELECT name FROM pg_catalog.pg_timezone_names").scalars())
+        if not set(identifiers) <= available:
+            raise DependencyUnavailable("Required timezone reference rules unavailable")
+
+    def principal_candidates(self, scope, page):
+        self._active()
+        parameters = {**self._parameters(scope), "search": page.search,
+                      "offset": page.offset, "limit": page.limit}
+        value = self.idtx.run(
+            "SELECT organization.acc01_principal_discovery(:digest,:org,:search,:offset,:limit)",
+            parameters,
+        ).scalar_one()
+        if (
+            not isinstance(value, dict) or set(value) != {"items", "total"}
+            or type(value["items"]) is not list or type(value["total"]) is not int
+            or value["total"] < len(value["items"]) or len(value["items"]) > page.limit
+        ):
+            raise DependencyUnavailable("Principal discovery projection unavailable")
+        for item in value["items"]:
+            if not isinstance(item, dict) or set(item) != {"principalId", "displayName"}:
+                raise DependencyUnavailable("Principal discovery projection unavailable")
+            try:
+                PrincipalReference(item["principalId"], PrincipalType.HUMAN_USER)
+                ResourceName(item["displayName"])
+            except InvalidValue:
+                raise DependencyUnavailable("Principal discovery projection unavailable") from None
+        identifiers = [item["principalId"] for item in value["items"]]
+        if identifiers != sorted(set(identifiers)):
+            raise DependencyUnavailable("Principal discovery projection unavailable")
+        return tuple(value["items"]), value["total"]
+
     def contexts(self):
         scopes = []
         decision = self.decide("organization.create", Scope("platform"))
@@ -322,8 +508,15 @@ class PostgreSQLManagementTransaction:
             if org.status.value == "active":
                 scopes.append(scope)
             for ws in self.visible_workspaces(scope):
-                if org.status.value == ws.status.value == "active":
-                    scopes.append(Scope("workspace", org.organization_id, ws.workspace_id))
+                ws_scope = Scope("workspace", org.organization_id, ws.workspace_id)
+                hierarchy = self.workspace_hierarchy(ws_scope)
+                if (
+                    org.status.value == "active"
+                    and effective_workspace_lifecycle_from_status(
+                        org.status, ws, hierarchy,
+                    ).active
+                ):
+                    scopes.append(ws_scope)
         return tuple(scopes)
 
     def workspace_scope(self, workspace_id):
@@ -366,16 +559,61 @@ class PostgreSQLManagementTransaction:
         self._stage("organization.create", org, extra=ws)
         return org, ws
 
-    def create_workspace(self, scope, name):
+    def create_workspace(
+        self, scope, name, parent_workspace_id=None, initial_administrator=None,
+    ):
         org = self.organization(scope)
         if org is None:
             raise MissingReference("Scoped resource unavailable")
+        if parent_workspace_id is not None:
+            if not isinstance(parent_workspace_id, WorkspaceId):
+                raise MissingReference("Scoped resource unavailable")
+            parent_scope = Scope("workspace", org.organization_id, parent_workspace_id)
+            parent = self.workspace(parent_scope)
+            if parent is None:
+                raise MissingReference("Scoped resource unavailable")
+            hierarchy = self.workspace_hierarchy(parent_scope)
+            if not hierarchy.valid:
+                raise InvariantViolation("Invalid workspace hierarchy")
+            if len(hierarchy.ancestors) + 2 > MAX_WORKSPACE_DEPTH:
+                raise InvariantViolation("Workspace hierarchy depth exceeded")
+            if not effective_workspace_lifecycle(org, parent, hierarchy).active:
+                raise InvariantViolation("Parent workspace is not effective active")
+        if initial_administrator is not None:
+            if (
+                not isinstance(initial_administrator, PrincipalReference)
+                or initial_administrator.principal_type is not PrincipalType.HUMAN_USER
+            ):
+                raise AuthorizationDenied("Initial workspace administrator unavailable")
+            account = self.idtx.principal(initial_administrator.principal_id)
+            if account is None or account.reference != initial_administrator:
+                raise AuthorizationDenied("Initial workspace administrator unavailable")
+            account.require_active(human=True)
+            eligible = self.idtx.run(
+                "SELECT organization.acc01_active_organization_member(:org,:principal)",
+                {
+                    "org": org.organization_id.value,
+                    "principal": initial_administrator.principal_id,
+                },
+            ).scalar_one()
+            if eligible is not True:
+                raise AuthorizationDenied("Initial workspace administrator unavailable")
         ws_id, settings = WorkspaceId(self.owner.tokens.identifier()), WorkspaceSettings()
+        extra = None
+        if initial_administrator is not None:
+            role_id = self.owner.tokens.identifier()
+            assignment_id = self.owner.tokens.identifier()
+            if len({ws_id.value, role_id, assignment_id}) != 3:
+                raise InvariantViolation("Initial workspace administration identifiers unavailable")
+            extra = _InitialWorkspaceAdministration(
+                initial_administrator, role_id, assignment_id,
+            )
         ws = Workspace.create(
             ws_id, org, name, self.identity.principal, settings, self.now,
             self.workspace_compatibility(org, ws_id, settings),
+            parent_workspace_id=parent_workspace_id,
         )
-        self._stage("workspace.create", ws)
+        self._stage("workspace.create", ws, extra=extra)
         return ws
 
     def save_organization(self, value, expected):
@@ -410,7 +648,13 @@ class PostgreSQLManagementTransaction:
         if kind.split(".")[0] != action.split(".")[0]:
             raise InvalidValue("Business/Audit action mismatch")
         request = self.owner.tokens.identifier()
-        event_ids = [self.owner.tokens.identifier() for _ in range(3 if extra else 1)]
+        is_organization_create = isinstance(value, Organization) and extra is not None
+        is_workspace_initial_admin = (
+            kind == "workspace.create"
+            and isinstance(extra, _InitialWorkspaceAdministration)
+        )
+        event_count = 3 if is_organization_create else 2 if is_workspace_initial_admin else 1
+        event_ids = [self.owner.tokens.identifier() for _ in range(event_count)]
         policy = POLICY_REF
         stamp = value.updated_at
         params = {"now": stamp, "request_id": request, "name": value.name.value}
@@ -422,7 +666,7 @@ class PostgreSQLManagementTransaction:
                 timezone=record["business_timezone"], locale=record["locale"],
                 retention=record["retention_policy_ref"], locality=record["locality_policy_ref"],
             )
-            if extra is not None:
+            if is_organization_create:
                 params.update(
                     org_id=value.organization_id.value, workspace_id=extra.workspace_id.value,
                     role_org=self.owner.tokens.identifier(), role_ws=self.owner.tokens.identifier(),
@@ -452,14 +696,35 @@ class PostgreSQLManagementTransaction:
             )
             if kind == "workspace.create":
                 params["workspace_id"] = value.workspace_id.value
+                params["parent_workspace_id"] = (
+                    value.parent_workspace_id.value
+                    if value.parent_workspace_id is not None else None
+                )
                 # Approval is organization-scoped even though Audit identifies the new workspace.
                 scope = Scope("organization", value.organization_id)
                 ws_value = None
-                digest = workspace_create_payload(
-                    action, org_value, policy, value.workspace_id.value, params["name"],
-                    params["timezone"], params["policy_refs"], request, event_ids[0],
-                )
-                method = "execute_workspace_create"
+                if is_workspace_initial_admin:
+                    params.update(
+                        administrator_id=extra.administrator.principal_id,
+                        role_id=extra.role_id,
+                        assignment_id=extra.assignment_id,
+                        event_admin_id=event_ids[1],
+                    )
+                    digest = workspace_create_initial_admin_payload(
+                        action, org_value, policy, value.workspace_id.value,
+                        params["parent_workspace_id"], params["name"],
+                        params["timezone"], params["policy_refs"],
+                        extra.administrator.principal_id, extra.role_id,
+                        extra.assignment_id, request, event_ids[0], event_ids[1],
+                    )
+                    method = "execute_workspace_create_initial_admin"
+                else:
+                    digest = workspace_create_hierarchy_payload(
+                        action, org_value, policy, value.workspace_id.value,
+                        params["parent_workspace_id"], params["name"],
+                        params["timezone"], params["policy_refs"], request, event_ids[0],
+                    )
+                    method = "execute_workspace_create_hierarchy"
             else:
                 params["expected"] = expected.value
                 digest = workspace_update_payload(
@@ -467,7 +732,11 @@ class PostgreSQLManagementTransaction:
                     params["timezone"], params["policy_refs"], request, event_ids[0],
                 )
                 method = "execute_workspace_update"
-        subject = value.owner if kind == "organization.create" else self.identity.principal
+        subject = (
+            value.owner if kind == "organization.create"
+            else extra.administrator if is_workspace_initial_admin
+            else self.identity.principal
+        )
         now = self.owner.clock.now()
         binding = ManagementApprovalBinding(
             self.owner.tokens.identifier(), self.owner.tokens.identifier(),
@@ -494,13 +763,20 @@ class PostgreSQLManagementTransaction:
                 raise
 
             def execute(adapter):
-                events = (
-                    [(action, resource_id, "organization", "v1"),
-                     ("workspace.create", extra.workspace_id.value, "workspace", "v1"),
-                     ("organization.initial-administration", subject.principal_id, "principal", None)]
-                    if extra else [(action, resource_id, action.split(".")[0],
-                                    "v" + str(value.version.value))]
-                )
+                if is_organization_create:
+                    events = [
+                        (action, resource_id, "organization", "v1"),
+                        ("workspace.create", extra.workspace_id.value, "workspace", "v1"),
+                        ("organization.initial-administration", subject.principal_id, "principal", None),
+                    ]
+                elif is_workspace_initial_admin:
+                    events = [
+                        (action, resource_id, "workspace", "v1"),
+                        ("workspace.initial-administration", extra.administrator.principal_id, "principal", None),
+                    ]
+                else:
+                    events = [(action, resource_id, action.split(".")[0],
+                               "v" + str(value.version.value))]
                 digests = []
                 for event_id, (event_action, resource, resource_kind, revision) in zip(event_ids, events):
                     event = AuditEvent(
@@ -515,8 +791,10 @@ class PostgreSQLManagementTransaction:
                     # The SQL executor owns chain linkage; the canonical digest is
                     # the SHA-256 of this immutable event, not a second chain rule.
                     digests.append(compute_digest(event))
-                if extra:
+                if is_organization_create:
                     params.update(digest_create=digests[0], digest_workspace=digests[1], digest_admin=digests[2])
+                elif is_workspace_initial_admin:
+                    params.update(event_digest=digests[0], event_admin_digest=digests[1])
                 else:
                     params["event_digest"] = digests[0]
                 if getattr(adapter, method)(binding, **params) is not True:

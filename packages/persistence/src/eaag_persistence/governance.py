@@ -84,6 +84,8 @@ class Roles:
             self.scope.organization_id,
             WorkspaceId(row["workspace_id"]) if row["workspace_id"] else None,
         )
+        from eaag_domain.governance import AssignmentInheritanceScope
+
         return RoleAssignment(
             row["assignment_id"],
             PrincipalReference(row["principal_id"], PrincipalType(row["principal_type"])),
@@ -91,6 +93,7 @@ class Roles:
             scope,
             ConcurrencyVersion(row["version"]),
             row["status"],
+            AssignmentInheritanceScope(row.get("inheritance_scope", "self")),
         )
 
     def assignments(self, principal_id: str | None = None) -> tuple[RoleAssignment, ...]:
@@ -169,8 +172,9 @@ class Roles:
         if role is None:
             raise AuthorizationDenied("Role unavailable")
         self.run(
-            "INSERT INTO governance.assignments VALUES "
-            "(:org,:id,:pid,:ptype,:role,:kind,:ws,:version,:status)",
+            "INSERT INTO governance.assignments(organization_id,assignment_id,principal_id,"
+            "principal_type,role_id,scope_type,workspace_id,version,status,inheritance_scope) "
+            "VALUES (:org,:id,:pid,:ptype,:role,:kind,:ws,:version,:status,:inheritance)",
             {
                 "id": value.assignment_id,
                 "pid": value.principal.principal_id,
@@ -180,6 +184,7 @@ class Roles:
                 "ws": self.scope.workspace_id.value if self.scope.workspace_id else None,
                 "version": value.version.value,
                 "status": value.status,
+                "inheritance": value.inheritance_scope.value,
             },
         )
 

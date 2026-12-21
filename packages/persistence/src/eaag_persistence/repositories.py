@@ -89,22 +89,29 @@ class _Repository:
             raise ConcurrencyConflict("Update must increment the expected version")
         # Identity, owner and creation metadata are never part of SET. The atomic
         # WHERE checks them too, so forged reconstituted snapshots cannot rewrite them.
+        immutable = {key, "organization_id", "owner_id", "owner_type", "created_at"}
+        conditions = [
+            table.c.organization_id == self._scope.organization_id.value,
+            table.c[key] == record[key],
+            table.c.version == expected.value,
+            table.c.owner_id == record["owner_id"],
+            table.c.owner_type == record["owner_type"],
+            table.c.created_at == record["created_at"],
+            table.c.updated_at <= record["updated_at"],
+        ]
+        if "parent_workspace_id" in table.c:
+            immutable.add("parent_workspace_id")
+            conditions.append(
+                table.c.parent_workspace_id.is_not_distinct_from(record.get("parent_workspace_id"))
+            )
         statement = (
             update(table)
-            .where(
-                table.c.organization_id == self._scope.organization_id.value,
-                table.c[key] == record[key],
-                table.c.version == expected.value,
-                table.c.owner_id == record["owner_id"],
-                table.c.owner_type == record["owner_type"],
-                table.c.created_at == record["created_at"],
-                table.c.updated_at <= record["updated_at"],
-            )
+            .where(*conditions)
             .values(
                 {
                     name: value
                     for name, value in record.items()
-                    if name not in {key, "organization_id", "owner_id", "owner_type", "created_at"}
+                    if name not in immutable
                 }
             )
         )

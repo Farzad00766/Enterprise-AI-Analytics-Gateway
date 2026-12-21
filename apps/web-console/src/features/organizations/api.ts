@@ -1,4 +1,4 @@
-/** Closed same-origin FP005 client. No bearer storage, synthetic fallback or authority headers. */
+/** Closed same-origin management client. No bearer storage, synthetic fallback or authority headers. */
 export type OrganizationSettings = {
   businessTimezone: string; locale: string;
   retentionPolicyRef: string | null; localityPolicyRef: string | null;
@@ -7,10 +7,16 @@ export type WorkspaceSettingsView = {
   businessTimezone: string | null;
   policyRefs: { resourceId: string; revision: string }[];
 };
+export type WorkspacePathEntry = { workspaceId: string; name: string };
+export type EffectiveStatus = "active" | "blocked";
 export type ManagedResource = {
-  organizationId: string; workspaceId?: string; name: string;
+  organizationId: string; workspaceId?: string; parentId?: string | null; name: string;
   status: "active" | "suspended" | "archived"; version: number;
   createdAt: string; updatedAt: string;
+  effectiveStatus?: EffectiveStatus;
+  blockingReason?: string | null;
+  path?: WorkspacePathEntry[];
+  pathRestricted?: boolean;
   settings: OrganizationSettings | WorkspaceSettingsView;
 };
 export type TenantScope = { type: "platform" | "organization" | "workspace"; organizationId?: string; workspaceId?: string };
@@ -31,20 +37,72 @@ export class ManagementFailure extends Error {
   constructor(public kind: "expired" | "forbidden" | "conflict" | "invalid" | "unavailable") { super(kind); }
 }
 const identifier = /^[a-z][a-z0-9._-]{0,127}$/;
+export type OrganizationCreationReceipt = {
+  organization: { organizationId: string; name: string };
+  defaultWorkspace: { organizationId: string; workspaceId: string };
+};
+export function organizationCreationReceipt(value: unknown): OrganizationCreationReceipt {
+  if (!value || typeof value !== "object" || Object.keys(value).length !== 2
+    || !("organization" in value) || !("defaultWorkspace" in value)) throw new ManagementFailure("invalid");
+  const org = value.organization;
+  const workspace = value.defaultWorkspace;
+  if (!org || typeof org !== "object" || Object.keys(org).length !== 2
+    || !("organizationId" in org) || typeof org.organizationId !== "string" || !identifier.test(org.organizationId)
+    || !("name" in org) || typeof org.name !== "string" || !org.name || org.name.length > 512
+    || !workspace || typeof workspace !== "object" || Object.keys(workspace).length !== 2
+    || !("organizationId" in workspace) || workspace.organizationId !== org.organizationId
+    || !("workspaceId" in workspace) || typeof workspace.workspaceId !== "string" || !identifier.test(workspace.workspaceId)) {
+    throw new ManagementFailure("invalid");
+  }
+  return value as OrganizationCreationReceipt;
+}
+const blockingReasons = new Set([
+  "organization_suspended", "workspace_suspended", "workspace_archived",
+  "ancestor_suspended", "ancestor_archived", "hierarchy_invalid",
+]);
+const baseKeys = ["organizationId", "workspaceId", "parentId", "name", "status", "version",
+  "createdAt", "updatedAt", "settings", "effectiveStatus", "blockingReason", "path", "pathRestricted"];
 export function resource(value: unknown): ManagedResource {
   if (!value || typeof value !== "object") throw new ManagementFailure("invalid");
   const row = value as Record<string, unknown>;
-  if (Object.keys(row).some(key => !["organizationId", "workspaceId", "name", "status", "version", "createdAt", "updatedAt", "settings"].includes(key))
+  const isWorkspace = row.workspaceId !== undefined;
+  if (Object.keys(row).some(key => !baseKeys.includes(key))
     || typeof row.organizationId !== "string" || !identifier.test(row.organizationId)
     || (row.workspaceId !== undefined && (typeof row.workspaceId !== "string" || !identifier.test(row.workspaceId)))
+    || (row.parentId !== undefined && row.parentId !== null && (typeof row.parentId !== "string" || !identifier.test(row.parentId)))
     || typeof row.name !== "string" || !row.name || row.name.length > 512
     || !["active", "suspended", "archived"].includes(String(row.status))
     || !Number.isSafeInteger(row.version) || Number(row.version) < 1
     || typeof row.createdAt !== "string" || !Number.isFinite(Date.parse(row.createdAt))
     || typeof row.updatedAt !== "string" || !Number.isFinite(Date.parse(row.updatedAt))
-    || !settings(row.settings, row.workspaceId !== undefined))
-    throw new ManagementFailure("invalid");
+    || !settings(row.settings, isWorkspace)
+    || !effectiveFields(row, isWorkspace)) throw new ManagementFailure("invalid");
   return row as ManagedResource;
+}
+function effectiveFields(row: Record<string, unknown>, workspace: boolean): boolean {
+  if (row.effectiveStatus !== undefined) {
+    if (row.effectiveStatus !== "active" && row.effectiveStatus !== "blocked") return false;
+    const reason = row.blockingReason;
+    if (row.effectiveStatus === "active") {
+      if (reason !== undefined && reason !== null) return false;
+    } else if (typeof reason !== "string" || !blockingReasons.has(reason)) return false;
+  } else if (row.blockingReason !== undefined && row.blockingReason !== null) {
+    return false;
+  }
+  if (!workspace) {
+    return row.parentId === undefined && row.path === undefined && row.pathRestricted === undefined;
+  }
+  if (row.path !== undefined) {
+    if (!Array.isArray(row.path) || row.path.length < 1 || row.path.length > 8) return false;
+    if (row.path.some((entry: unknown) => !entry || typeof entry !== "object"
+      || Object.keys(entry as object).length !== 2
+      || typeof (entry as Record<string, unknown>).workspaceId !== "string"
+      || !identifier.test(String((entry as Record<string, unknown>).workspaceId))
+      || typeof (entry as Record<string, unknown>).name !== "string"
+      || !(entry as Record<string, unknown>).name)) return false;
+  }
+  if (row.pathRestricted !== undefined && typeof row.pathRestricted !== "boolean") return false;
+  return true;
 }
 function settings(value: unknown, workspace: boolean): boolean {
   if (!value || typeof value !== "object") return false;
@@ -80,7 +138,13 @@ export function tenantScope(value: unknown): TenantScope {
   return row as TenantScope;
 }
 export async function managementRequest(path: string, signal: AbortSignal, method = "GET", data?: object): Promise<unknown> {
-  if (!/^\/api\/v1\/(?:organizations(?:\/[a-z0-9._/-]+)?|workspaces\/[a-z0-9._/-]+|contexts|management\/actions)$/.test(path.split("?")[0])) throw new ManagementFailure("invalid");
+  const pathname = path.split("?")[0];
+  const timezonePath = pathname === "/api/v1/reference-data/timezones";
+  if (timezonePath) {
+    if (method !== "GET" || data !== undefined) throw new ManagementFailure("invalid");
+  } else if (!/^\/api\/v1\/(?:organizations(?:\/[a-z0-9._/-]+)?|workspaces\/[a-z0-9._/-]+|contexts|management\/actions)$/.test(pathname)) {
+    throw new ManagementFailure("invalid");
+  }
   const controller = new AbortController();
   const abort = () => controller.abort();
   signal.addEventListener("abort", abort, { once: true });

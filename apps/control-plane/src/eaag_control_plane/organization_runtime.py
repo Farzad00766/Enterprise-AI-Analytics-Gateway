@@ -7,11 +7,16 @@ capabilities, not request headers or inferred creator privileges.
 import asyncio
 import json
 import re
+from datetime import datetime
 from http.cookies import SimpleCookie
 from ipaddress import ip_address
 from urllib.parse import parse_qs
 
-from eaag_application.coordination.organization_management import ManagementService, Page
+from eaag_application.coordination.organization_management import (
+    ManagementService,
+    Page,
+    WorkspaceView,
+)
 from eaag_application.organizations.creation import CreateOrganization
 from eaag_domain.errors import (
     AuthorizationDenied,
@@ -23,7 +28,13 @@ from eaag_domain.errors import (
 )
 from eaag_domain.governance import Scope
 from eaag_domain.identity import SecretText
-from eaag_domain.organizations import OrganizationSettings, Workspace, WorkspaceSettings
+from eaag_domain.organizations import (
+    Organization,
+    OrganizationSettings,
+    OrganizationStatus,
+    Workspace,
+    WorkspaceSettings,
+)
 from eaag_domain.values import (
     BusinessTimezone,
     ConcurrencyVersion,
@@ -43,7 +54,9 @@ ROOT = "/api/v1/organizations"
 CONTEXTS = "/api/v1/contexts"
 WORKSPACES = "/api/v1/workspaces"
 ACTIONS = "/api/v1/management/actions"
+TIMEZONES = "/api/v1/reference-data/timezones"
 IDENTIFIER = r"[a-z][a-z0-9._-]{0,127}"
+PRINCIPALS = re.compile(rf"^{ROOT}/({IDENTIFIER})/principals$")
 ROUTE = re.compile(
     rf"^{ROOT}(?:/({IDENTIFIER})(?:/(workspaces))?"
     rf"(?:/(suspend|reactivate))?)?$"
@@ -53,15 +66,64 @@ WORKSPACE_ROUTE = re.compile(
 )
 
 
-def representation(value):
-    result = {
+def organization_representation(value: Organization):
+    active = value.status is OrganizationStatus.ACTIVE
+    return {
         "organizationId": value.organization_id.value, "name": value.name.value,
         "status": value.status.value, "version": value.version.value,
         "createdAt": value.created_at.isoformat(), "updatedAt": value.updated_at.isoformat(),
+        "effectiveStatus": "active" if active else "blocked",
+        "blockingReason": None if active else "organization_suspended",
+        "settings": {
+            "businessTimezone": value.settings.business_timezone.value,
+            "locale": value.settings.locale,
+            "retentionPolicyRef": value.settings.retention_policy_ref,
+            "localityPolicyRef": value.settings.locality_policy_ref,
+        },
     }
-    if isinstance(value, Workspace):
-        result["workspaceId"] = value.workspace_id.value
-        result["settings"] = {
+
+
+def organization_creation_receipt(organization: Organization, default: Workspace):
+    """Authorized mutation output, not a resource read or a reusable permit.
+
+    Only newly generated identities and the submitted/validated name leave the
+    committed result. No settings, policy, membership, grants or read hydration.
+    """
+    return {
+        "organization": {
+            "organizationId": organization.organization_id.value,
+            "name": organization.name.value,
+        },
+        "defaultWorkspace": {
+            "organizationId": default.organization_id.value,
+            "workspaceId": default.workspace_id.value,
+        },
+    }
+
+
+def workspace_representation(view: WorkspaceView):
+    value = view.workspace
+    result = {
+        "organizationId": value.organization_id.value,
+        "workspaceId": value.workspace_id.value,
+        "parentId": (
+            view.parent_workspace_id.value
+            if view.parent_workspace_id is not None else None
+        ),
+        "name": value.name.value,
+        "status": value.status.value,
+        "effectiveStatus": view.effective_status.value,
+        "blockingReason": (
+            view.blocking_reason.value if view.blocking_reason is not None else None
+        ),
+        "path": [
+            {"workspaceId": entry.workspace_id.value, "name": entry.name.value}
+            for entry in view.path
+        ],
+        "pathRestricted": view.path_restricted,
+        "version": value.version.value,
+        "createdAt": value.created_at.isoformat(), "updatedAt": value.updated_at.isoformat(),
+        "settings": {
             "policyRefs": [
                 {"resourceId": ref.resource_id, "revision": ref.revision}
                 for ref in value.settings.policy_refs
@@ -70,15 +132,17 @@ def representation(value):
                 value.settings.business_timezone.value
                 if value.settings.business_timezone is not None else None
             ),
-        }
-    else:
-        result["settings"] = {
-            "businessTimezone": value.settings.business_timezone.value,
-            "locale": value.settings.locale,
-            "retentionPolicyRef": value.settings.retention_policy_ref,
-            "localityPolicyRef": value.settings.locality_policy_ref,
-        }
+        },
+    }
     return result
+
+
+def representation(value):
+    if isinstance(value, Organization):
+        return organization_representation(value)
+    if isinstance(value, WorkspaceView):
+        return workspace_representation(value)
+    raise InvalidValue("Typed management representation required")
 
 
 def parse_settings(value, kind):
@@ -129,7 +193,7 @@ class OrganizationHTTP(IdentityHTTP):
         return (
             super().handles_path(path) or path.startswith(ROOT)
             or path.startswith(CONTEXTS) or path.startswith(WORKSPACES)
-            or path.startswith("/api/v1/management")
+            or path.startswith("/api/v1/management") or path.startswith("/api/v1/reference-data")
         )
 
     async def identity(self, scope, receive, send, request_id):
@@ -167,7 +231,8 @@ class OrganizationHTTP(IdentityHTTP):
                 return await self.error(send, 404, "not_found", request_id)
             match = ROUTE.fullmatch(path)
             ws_match = WORKSPACE_ROUTE.fullmatch(path)
-            if path not in {CONTEXTS, ACTIONS} and match is None and ws_match is None:
+            principal_match = PRINCIPALS.fullmatch(path)
+            if path not in {CONTEXTS, ACTIONS, TIMEZONES} and match is None and ws_match is None and principal_match is None:
                 return await self.error(send, 404, "not_found", request_id)
             org, collection, transition = match.groups() if match else (None,) * 3
             workspace = None
@@ -175,9 +240,11 @@ class OrganizationHTTP(IdentityHTTP):
                 workspace, transition = ws_match.groups()
             if collection and transition:
                 return await self.error(send, 404, "not_found", request_id)
-            listing = path == ROOT or (collection and workspace is None and transition is None)
+            if principal_match:
+                org = principal_match.group(1)
+            listing = path == ROOT or (collection and workspace is None and transition is None) or principal_match is not None
             allowed = (
-                ("GET",) if path in {CONTEXTS, ACTIONS} else ("POST",) if transition
+                ("GET",) if path in {CONTEXTS, ACTIONS, TIMEZONES} or principal_match else ("POST",) if transition
                 else ("GET", "POST") if listing else ("GET", "PATCH")
             )
             if method not in allowed:
@@ -185,13 +252,22 @@ class OrganizationHTTP(IdentityHTTP):
                     send, 405, "method_not_allowed", request_id, ", ".join(allowed),
                 )
             query = parse_qs(scope.get("query_string", b"").decode("ascii"), keep_blank_values=True)
+            if path == TIMEZONES:
+                allowed_query = {"at"}
+            elif principal_match:
+                allowed_query = {"offset", "limit", "search"}
+            elif path == ACTIONS:
+                allowed_query = {"organizationId", "workspaceId"}
+            elif listing and method == "GET":
+                allowed_query = {"offset", "limit", "search", "status"}
+                if path != ROOT:
+                    allowed_query.add("parentId")
+            else:
+                allowed_query = set()
             if (
                 any(len(v) != 1 for v in query.values())
-                or set(query) - (
-                    {"organizationId", "workspaceId"} if path == ACTIONS
-                    else {"offset", "limit", "search"}
-                )
-                or (query and path != ACTIONS and (not listing or method != "GET"))
+                or set(query) - allowed_query
+                or (query and path not in {ACTIONS, TIMEZONES} and (not listing or method != "GET"))
             ):
                 return await self.error(send, 400, "invalid_request", request_id)
             body = bytearray()
@@ -252,6 +328,21 @@ class OrganizationHTTP(IdentityHTTP):
         self, token, method, path, org, collection, workspace, transition, value, query,
     ):
         service = self.management
+        if path == TIMEZONES:
+            raw = query.get("at", [None])[0]
+            if raw is not None and len(raw) > 40:
+                raise ValueError()
+            at = datetime.fromisoformat(raw.replace("Z", "+00:00")) if raw is not None else None
+            return service.reference_timezones(token, at)
+        principal_match = PRINCIPALS.fullmatch(path)
+        if principal_match:
+            page = Page(int(query.get("offset", ["0"])[0]), int(query.get("limit", ["25"])[0]),
+                        query.get("search", [""])[0])
+            items, total = service.discover_principals(
+                token, Scope("organization", OrganizationId(principal_match.group(1))), page,
+            )
+            return {"organizationId": principal_match.group(1), "items": list(items),
+                    "total": total, "offset": page.offset, "limit": page.limit}
         # Identity validation is repeated inside the same transaction as each
         # business use case; this precheck only maps invalid sessions consistently.
         if path == CONTEXTS:
@@ -280,35 +371,77 @@ class OrganizationHTTP(IdentityHTTP):
         )
         if workspace is not None:
             target = service.workspace_scope(token, WorkspaceId(workspace))
+        def workspace_result(workspace):
+            return workspace_representation(service.workspace_view(
+                token,
+                Scope("workspace", workspace.organization_id, workspace.workspace_id),
+            ))
+
         if method == "GET":
-            if path == ROOT or (collection and workspace is None):
+            if path == ROOT:
                 page = Page(
-                    int(query.get("offset", ["0"])[0]), int(query.get("limit", ["25"])[0]),
+                    int(query.get("offset", ["0"])[0]),
+                    int(query.get("limit", ["25"])[0]),
                     query.get("search", [""])[0],
+                    query.get("status", [None])[0],
                 )
                 items, total = service.discover(token, target, page)
-                return {"items": [representation(v) for v in items], "total": total,
-                        "offset": page.offset, "limit": page.limit}
-            return representation(service.read(token, target))
+                return {"items": [organization_representation(v) for v in items],
+                        "total": total, "offset": page.offset, "limit": page.limit}
+            if collection and workspace is None:
+                page = Page(
+                    int(query.get("offset", ["0"])[0]),
+                    int(query.get("limit", ["25"])[0]),
+                    query.get("search", [""])[0],
+                    query.get("status", [None])[0],
+                )
+                parent_raw = query.get("parentId", [None])[0]
+                root_only = parent_raw == "root"
+                parent_id = None
+                if parent_raw is not None and not root_only:
+                    if not re.fullmatch(IDENTIFIER, parent_raw):
+                        raise ValueError()
+                    parent_id = WorkspaceId(parent_raw)
+                views, total = service.discover_workspace_views(
+                    token, target, page,
+                    parent_workspace_id=parent_id, root_only=root_only,
+                )
+                return {"items": [workspace_representation(v) for v in views],
+                        "total": total, "offset": page.offset, "limit": page.limit}
+            if target.kind == "organization":
+                return organization_representation(service.read(token, target))
+            return workspace_result(service.read(token, target))
         if transition:
             if set(value) != {"version"} or type(value["version"]) is not int:
                 raise ValueError()
-            return representation(service.lifecycle(
+            result = service.lifecycle(
                 token, target, ConcurrencyVersion(value["version"]), transition,
-            ))
+            )
+            return (
+                workspace_result(result) if isinstance(result, Workspace)
+                else organization_representation(result)
+            )
         if method == "PATCH":
             if type(value.get("version")) is not int:
                 raise ValueError()
             if set(value) == {"name", "version"}:
-                return representation(service.rename(
+                result = service.rename(
                     token, target, ConcurrencyVersion(value["version"]),
                     ResourceName(value["name"]),
-                ))
+                )
+                return (
+                    workspace_result(result) if isinstance(result, Workspace)
+                    else organization_representation(result)
+                )
             if set(value) == {"settings", "version"} and type(value["settings"]) is dict:
-                return representation(service.update_settings(
+                result = service.update_settings(
                     token, target, ConcurrencyVersion(value["version"]),
                     parse_settings(value["settings"], target.kind),
-                ))
+                )
+                return (
+                    workspace_result(result) if isinstance(result, Workspace)
+                    else organization_representation(result)
+                )
             raise ValueError()
         if path == ROOT:
             if set(value) != {"name", "administratorId"}:
@@ -319,11 +452,29 @@ class OrganizationHTTP(IdentityHTTP):
                 OrganizationSettings(BusinessTimezone("UTC"), "en"),
             )
             organization, default = service.create_organization(token, command)
-            return {"organization": representation(organization),
-                    "defaultWorkspace": representation(default)}
-        if set(value) != {"name"}:
+            return organization_creation_receipt(organization, default)
+        if "name" not in value or set(value) - {"name", "parentId", "administratorId"}:
             raise ValueError()
-        return representation(service.create_workspace(token, target, ResourceName(value["name"])))
+        parent_id = None
+        if "parentId" in value and value["parentId"] is not None:
+            if type(value["parentId"]) is not str or value["parentId"] == "root" or not re.fullmatch(
+                IDENTIFIER, value["parentId"],
+            ):
+                raise ValueError()
+            parent_id = WorkspaceId(value["parentId"])
+        initial_administrator = None
+        if "administratorId" in value and value["administratorId"] is not None:
+            if type(value["administratorId"]) is not str or not re.fullmatch(
+                IDENTIFIER, value["administratorId"],
+            ):
+                raise ValueError()
+            initial_administrator = PrincipalReference(
+                value["administratorId"], PrincipalType.HUMAN_USER,
+            )
+        return workspace_representation(service.create_workspace_view(
+            token, target, ResourceName(value["name"]), parent_id,
+            initial_administrator,
+        ))
 
 
 def create_organization_app(config, *, clock=None):

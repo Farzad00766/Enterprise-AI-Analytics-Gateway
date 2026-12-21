@@ -28,25 +28,44 @@ from eaag_domain.errors import (
     MissingReference,
     ScopeMismatch,
 )
-from eaag_domain.governance import Role, RoleAssignment, Scope
+from eaag_domain.governance import (
+    AssignmentInheritanceScope,
+    Role,
+    RoleAssignment,
+    Scope,
+)
 from eaag_domain.organizations import (
+    MAX_WORKSPACE_DEPTH,
     AdministratorFact,
     MembershipStatus,
     OrganizationMembership,
     OrganizationStatus,
     Workspace,
+    WorkspaceHierarchy,
     WorkspaceMembership,
     WorkspacePolicyCompatibility,
     WorkspaceSettings,
     WorkspaceStatus,
+    effective_workspace_lifecycle_from_status,
+    invalid_hierarchy,
+    require_new_workspace_parent,
+    resolve_workspace_hierarchy,
 )
-from eaag_domain.values import ConcurrencyVersion, OrganizationId, ResourceName, WorkspaceId
+from eaag_domain.values import (
+    ConcurrencyVersion,
+    OrganizationId,
+    PrincipalReference,
+    PrincipalType,
+    ResourceName,
+    WorkspaceId,
+)
 
 ORG_PERMISSIONS = (
     "organization.list", "organization.read", "organization.update", "organization.suspend",
     "organization.reactivate", "workspace.create", "workspace.list",
 )
 WS_PERMISSIONS = ("workspace.read", "workspace.update", "workspace.suspend", "workspace.reactivate")
+INITIAL_WORKSPACE_ADMIN_ROLE = ResourceName("Initial workspace administrator")
 
 
 @dataclass
@@ -123,12 +142,60 @@ class MemoryManagementTransaction:
         self._active()
         return self.state.organizations.get(scope.organization_id)
 
+    def require_timezone_support(self, identifiers):
+        self._active()  # Python ZoneInfo validation is performed by reference_data.
+
+    def principal_candidates(self, scope, page):
+        self._active()
+        # Organization owns memberships; Identity is accessed through its public
+        # transaction principal port, never ControlledStore representation.
+        from eaag_domain.identity import AccountStatus
+
+        lower = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
+        search = page.search.translate(lower)
+        candidates = []
+        for (org, principal_id), membership in self.state.organization_members.items():
+            if (
+                org != scope.organization_id
+                or membership.organization_id != org
+                or membership.principal_id != principal_id
+                or membership.status is not MembershipStatus.ACTIVE
+            ):
+                continue
+            principal = self.idtx.principal(principal_id)
+            if (
+                principal is None or principal.status is not AccountStatus.ACTIVE
+                or principal.reference.principal_id != principal_id
+                or principal.reference.principal_type is not PrincipalType.HUMAN_USER
+            ):
+                continue
+            name = principal.display_name.value
+            if search not in principal_id.translate(lower) and search not in name.translate(lower):
+                continue
+            candidates.append({"principalId": principal_id, "displayName": name})
+        candidates.sort(key=lambda item: item["principalId"])
+        return tuple(candidates[page.offset:page.offset + page.limit]), len(candidates)
+
+    def organization_status(self, organization_id):
+        self._active()
+        value = self.state.organizations.get(organization_id)
+        return value.status if value is not None else None
+
     def workspace(self, scope):
         self._active()
         value = self.state.workspaces.get(scope.workspace_id)
         if value is not None and value.organization_id == scope.organization_id:
             return value
         return None
+
+    def workspace_hierarchy(self, scope):
+        self._active()
+        if scope.kind != "workspace":
+            return WorkspaceHierarchy()
+        workspace = self.workspace(scope)
+        if workspace is None:
+            return invalid_hierarchy()
+        return resolve_workspace_hierarchy(workspace, self.state.workspaces)
 
     def workspace_scope(self, workspace_id):
         self._active()
@@ -140,10 +207,20 @@ class MemoryManagementTransaction:
     def facts(self, scope):
         return self._facts_for(self.identity.principal, scope)
 
+    def _effective_active(self, organization, workspace, hierarchy=None):
+        if organization is None or workspace is None:
+            return False
+        if hierarchy is None:
+            hierarchy = resolve_workspace_hierarchy(workspace, self.state.workspaces)
+        return effective_workspace_lifecycle_from_status(
+            organization.status, workspace, hierarchy,
+        ).active
+
     def _facts_for(self, principal, scope):
         self._active()
         now = self.now
         roles, assignments, versions = [], [], ()
+        ancestor_ids = ()
         member = False
         org_active = ws_active = False
         if scope.kind == "platform":
@@ -159,15 +236,22 @@ class MemoryManagementTransaction:
         else:
             org = self.organization(scope)
             org_active = org is not None and org.status is OrganizationStatus.ACTIVE
-            membership = self.state.organization_members.get((scope.organization_id, principal))
+            membership = self.state.organization_members.get(
+                (scope.organization_id, principal.principal_id),
+            )
             member = membership is not None and membership.status is MembershipStatus.ACTIVE
             if member:
                 versions = (membership.version.value,)
             ws_active = True
             if scope.kind == "workspace":
                 ws = self.workspace(scope)
-                ws_active = ws is not None and ws.status is WorkspaceStatus.ACTIVE
-                membership = self.state.workspace_members.get((scope.workspace_id, principal))
+                hierarchy = self.workspace_hierarchy(scope)
+                ws_active = self._effective_active(org, ws, hierarchy)
+                if hierarchy.valid:
+                    ancestor_ids = tuple(item.workspace_id for item in hierarchy.ancestors)
+                membership = self.state.workspace_members.get(
+                    (scope.workspace_id, principal.principal_id),
+                )
                 member = member and membership is not None and (
                     membership.organization_id == scope.organization_id
                     and membership.status is MembershipStatus.ACTIVE
@@ -175,11 +259,17 @@ class MemoryManagementTransaction:
                 if member:
                     versions += (membership.version.value,)
             assignments = [
-                a for a in self.state.assignments if a.principal == principal and a.scope == scope
+                assignment for assignment in self.state.assignments
+                if assignment.principal == principal
+                and assignment.scope.organization_id == scope.organization_id
             ]
-            roles = [r for (s, _), r in self.state.roles.items() if s == scope]
+            roles = [
+                role for (role_scope, _), role in self.state.roles.items()
+                if role_scope.organization_id == scope.organization_id
+            ]
         candidates = assemble_candidates(
             principal, scope, versions, tuple(assignments), tuple(roles), now,
+            ancestor_workspace_ids=ancestor_ids if scope.kind == "workspace" else (),
         )
         return ManagementFacts(
             self.identity, scope, candidates, org_active, ws_active, member,
@@ -219,7 +309,7 @@ class MemoryManagementTransaction:
             if org.status is OrganizationStatus.ACTIVE:
                 values.append(scope)
             for ws in self.visible_workspaces(scope):
-                if org.status is OrganizationStatus.ACTIVE and ws.status is WorkspaceStatus.ACTIVE:
+                if org.status is OrganizationStatus.ACTIVE and self._effective_active(org, ws):
                     values.append(Scope("workspace", org.organization_id, ws.workspace_id))
         return tuple(values)
 
@@ -232,19 +322,113 @@ class MemoryManagementTransaction:
             organization, workspace_id, settings,
         )
 
-    def create_workspace(self, scope, name):
+    def create_workspace(
+        self, scope, name, parent_workspace_id=None, initial_administrator=None,
+    ):
         org = self.organization(scope)
         if org is None:
             raise MissingReference("Scoped resource unavailable")
+        if initial_administrator is not None:
+            if (
+                not isinstance(initial_administrator, PrincipalReference)
+                or initial_administrator.principal_type is not PrincipalType.HUMAN_USER
+            ):
+                raise AuthorizationDenied("Initial workspace administrator unavailable")
+            account = self.idtx.principal(initial_administrator.principal_id)
+            if account is None or account.reference != initial_administrator:
+                raise AuthorizationDenied("Initial workspace administrator unavailable")
+            account.require_active(human=True)
+            membership = self.state.organization_members.get(
+                (org.organization_id, initial_administrator.principal_id),
+            )
+            if (
+                membership is None
+                or membership.organization_id != org.organization_id
+                or membership.principal_id != initial_administrator.principal_id
+                or membership.status is not MembershipStatus.ACTIVE
+            ):
+                raise AuthorizationDenied("Initial workspace administrator unavailable")
+            if initial_administrator not in self.owner.approved_administrators:
+                raise AuthorizationDenied(
+                    "Initial workspace administrator requires explicit operator approval",
+                )
         settings, workspace_id = WorkspaceSettings(), WorkspaceId(self.owner.tokens.identifier())
+        role_id = assignment_id = None
+        if initial_administrator is not None:
+            role_id = self.owner.tokens.identifier()
+            assignment_id = self.owner.tokens.identifier()
+            if (
+                workspace_id in self.state.workspaces
+                or len({workspace_id.value, role_id, assignment_id}) != 3
+                or any(role.role_id == role_id for role in self.state.roles.values())
+                or any(item.assignment_id == assignment_id for item in self.state.assignments)
+            ):
+                raise DependencyUnavailable("Generated initial workspace identifiers unavailable")
+        if parent_workspace_id is not None:
+            if not isinstance(parent_workspace_id, WorkspaceId):
+                raise MissingReference("Scoped resource unavailable")
+            catalog = {}
+            cursor = parent_workspace_id
+            while cursor is not None:
+                if cursor in catalog or len(catalog) >= MAX_WORKSPACE_DEPTH:
+                    raise MissingReference("Scoped resource unavailable")
+                parent = self.state.workspaces.get(cursor)
+                if parent is None or parent.organization_id != org.organization_id:
+                    raise MissingReference("Scoped resource unavailable")
+                catalog[cursor] = parent
+                cursor = parent.parent_workspace_id
+            require_new_workspace_parent(org, workspace_id, parent_workspace_id, catalog)
         workspace = Workspace.create(
             workspace_id, org, name, self.identity.principal, settings, self.now,
             WorkspacePolicyCompatibility(
                 org.organization_id, workspace_id, org.version, settings, True,
             ),
+            parent_workspace_id=parent_workspace_id,
         )
         self.state.workspaces[workspace_id] = replace(workspace, pending_events=())
-        # Creation does not grant a membership/role to this or any other subject.
+        if initial_administrator is not None:
+            ws_scope = Scope("workspace", org.organization_id, workspace_id)
+            self.state.workspace_members[(workspace_id, initial_administrator.principal_id)] = (
+                WorkspaceMembership(
+                    org.organization_id,
+                    workspace_id,
+                    initial_administrator.principal_id,
+                    MembershipStatus.ACTIVE,
+                    ConcurrencyVersion(1),
+                )
+            )
+            self.state.roles[(ws_scope, role_id)] = Role(
+                role_id,
+                INITIAL_WORKSPACE_ADMIN_ROLE,
+                ws_scope,
+                WS_PERMISSIONS,
+                ConcurrencyVersion(1),
+            )
+            self.state.assignments.append(RoleAssignment(
+                assignment_id,
+                initial_administrator,
+                role_id,
+                ws_scope,
+                ConcurrencyVersion(1),
+                "active",
+                AssignmentInheritanceScope.SELF,
+            ))
+            self.additional_events.append(AuditEvent(
+                self.owner.tokens.identifier(),
+                EventType.WORKSPACE_CHANGE,
+                self.owner.clock.now(),
+                Scope("organization", org.organization_id),
+                "workspace.initial-administration",
+                Outcome.SUCCEEDED,
+                "controlled-management",
+                self.request_id,
+                self.request_id,
+                "internal",
+                ActorResolution.AUTHENTICATED,
+                principal=self.identity.principal,
+                resource=AuditResource(initial_administrator.principal_id, "principal"),
+            ))
+        # Without an explicit initial administrator no membership or role is granted.
         return workspace
 
     def save_organization(self, value, expected):
@@ -267,10 +451,12 @@ class MemoryManagementTransaction:
             raise MissingReference("Scoped resource unavailable")
         current.version.require(expected)
         if (
-            value.organization_id != current.organization_id or value.owner != current.owner
+            value.organization_id != current.organization_id
+            or value.parent_workspace_id != current.parent_workspace_id
+            or value.owner != current.owner
             or value.created_at != current.created_at or value.version != expected.next()
         ):
-            raise ScopeMismatch("Immutable workspace ownership or revision mismatch")
+            raise ScopeMismatch("Immutable workspace ownership, hierarchy or revision mismatch")
         self.state.workspaces[value.workspace_id] = replace(value, pending_events=())
 
     def audit(self, action, scope, resource_id):
@@ -341,11 +527,11 @@ class MemoryManagementTransaction:
             raise AuthorizationDenied("Subject not explicitly operator-approved")
         org, ws = administration.organization_scope, administration.workspace_scope
         principal = administration.principal
-        self.state.organization_members[(org.organization_id, principal)] = OrganizationMembership(
+        self.state.organization_members[(org.organization_id, principal.principal_id)] = OrganizationMembership(
             org.organization_id, principal.principal_id,
             MembershipStatus.ACTIVE, ConcurrencyVersion(1),
         )
-        self.state.workspace_members[(ws.workspace_id, principal)] = WorkspaceMembership(
+        self.state.workspace_members[(ws.workspace_id, principal.principal_id)] = WorkspaceMembership(
             org.organization_id, ws.workspace_id, principal.principal_id,
             MembershipStatus.ACTIVE, ConcurrencyVersion(1),
         )

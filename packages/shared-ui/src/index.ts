@@ -12,6 +12,11 @@ export {
   CardFooter,
 } from "./components/card";
 export { Skeleton } from "./components/skeleton";
+export { Input } from "./components/input";
+export { SearchableSelect, type SearchableSelectProps, type SearchOption } from "./components/searchable-select";
+export {
+  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
+} from "./components/select";
 export { Sidebar as AnimatedSidebar, SidebarBody, SidebarLink } from "./velora/animated-sidebar";
 export { ThemeToggler } from "./velora/theme-toggler";
 export { SpotlightCard } from "./velora/spotlight-card";

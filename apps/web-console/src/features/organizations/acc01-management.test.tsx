@@ -1,15 +1,25 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 import i18n from "../../app/i18n";
-import { SessionProvider } from "../identity/session";
+import { ProtectedRoute, SessionProvider } from "../identity/session";
 import { availableActions } from "./api";
 import { OrganizationsPage } from "./OrganizationsPage";
 
 const fetchMock = vi.fn();
 const account = { principalId: "actor", principalType: "human-user", displayName: "Actor", status: "active", version: 1 };
 const reply = (value: unknown, status = 200) => ({ ok: status < 400, status, json: async () => value, headers: new Headers() });
-const mount = () => render(<MemoryRouter initialEntries={["/organizations"]}><SessionProvider><OrganizationsPage /></SessionProvider></MemoryRouter>);
+const mount = () => render(
+  <MemoryRouter initialEntries={["/organizations"]}>
+    <SessionProvider>
+      <Routes>
+        <Route element={<ProtectedRoute />}>
+          <Route path="/organizations" element={<OrganizationsPage />} />
+        </Route>
+      </Routes>
+    </SessionProvider>
+  </MemoryRouter>,
+);
 beforeEach(async () => {
   fetchMock.mockReset(); vi.stubGlobal("fetch", fetchMock); await i18n.changeLanguage("en");
 });

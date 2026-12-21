@@ -1,0 +1,450 @@
+{
+  "scope": "ACC-01-ORG + H01 + H01-R01 + H01-R02 + H01-R03 + H01-R04 + H01-R05 Enterprise Organization, Hierarchical Workspace Management and Workspace Initial Administrator source candidate",
+  "status": "ACC-01-ORG-UX-R01_SOURCE_COMPLETE_PENDING_OWNER_VALIDATION",
+  "uxR01PreviousCandidateSha256": "8372a88dbe526a5891a9b56fcb14024deb349a0ba55b0fbaa11b127bb9be3a2a",
+  "uxR01ChangedFiles": [
+    "apps/web-console/src/features/organizations/org-management.test.tsx",
+    "apps/web-console/src/features/organizations/OrganizationsPage.tsx",
+    "docs/acc01-org-source-delta.json"
+  ],
+  "pencilUiReference": "https://app.pen.dev/s/XjO9ZMC-hPCHD-mkRFRN_3LZ0iIeea8wIPUAMpPkcXQ",
+  "pencilUiPreviousCandidateSha256": "d057ad41249211780da945b57fef7660c6b3c84353e4976cef7f8b1ff57a2852",
+  "pencilUiChangedFiles": [
+    "apps/web-console/src/features/organizations/OrganizationsPage.tsx",
+    "apps/web-console/src/features/organizations/WorkspaceExplorer.tsx",
+    "apps/web-console/src/features/organizations/Dialog.tsx",
+    "apps/web-console/src/features/organizations/presentation.tsx",
+    "apps/web-console/src/features/organizations/organizations.css",
+    "apps/web-console/src/features/organizations/org-management.test.tsx",
+    "docs/13-development/acc01-org-pencil-ui-handoff.md",
+    "docs/13-development/open-issues-and-validation.md",
+    "docs/acc01-org-source-delta.json"
+  ],
+  "r10PreviousCandidateSha256": "35974dc6167a480d58c847763e6926c5429886ce9ebb7888dc99f76fd2b190e0",
+  "r10ChangedFiles": [
+    "scripts/acc01-org-owner-validation.ps1",
+    "tests/fp005/acc01-org-orchestration.tests.ps1",
+    "docs/13-development/acc01-org-handoff.md",
+    "docs/13-development/open-issues-and-validation.md",
+    "docs/acc01-org-source-delta.json"
+  ],
+  "r09Authorization": "ORG-R09-OWNER-AUTH-001",
+  "r09PreviousCandidateSha256": "082793dd9bbe26f643409770fb28625e7288df893345e2efd6f2bf790999d793",
+  "r09ChangedFileInventory": "docs/migration-repairs/acc01-org-r09/authorization.json",
+  "baselineCommit": "204aecbc3e456e1549783e45c66d5458bd257ba1",
+  "productionAllowed": false,
+  "sourceDeltaIsNotOwnerAcceptance": true,
+  "preservedHistoricalEvidence": true,
+  "changedFiles": [
+    {
+      "path": "apps/control-plane/src/eaag_control_plane/organization_runtime.py",
+      "afterBytes": 23092,
+      "afterSha256": "31a98f02abdab968d75d99a51a5b118a2ad01c3b44c937552ae6d6a11fadfc64",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "apps/web-console/src/app/AppShell.tsx",
+      "afterBytes": 8063,
+      "afterSha256": "658670aa654d264a4e4ded4e3e5b4e7f5e43305f87e7cfbe5877f9e3d34bb4f1",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "apps/web-console/src/app/GlobalContextSwitcher.test.tsx",
+      "afterBytes": 4350,
+      "afterSha256": "e1149c3adae1773ffce8445b9b119b1c7a3e610fcb8fecf915e0f0b8a3532817",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "apps/web-console/src/app/GlobalContextSwitcher.tsx",
+      "afterBytes": 9848,
+      "afterSha256": "9ec98749dcd724847a9e396cd763cb09226cda5367f50044c08e350c76badf86",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "apps/web-console/src/features/design-system/catalogue.ts",
+      "afterBytes": 8805,
+      "afterSha256": "29f1a8444c57b826ecdc072d80f7923339315276f1919150085811ce230ee5b1",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/acc01-management.test.tsx",
+      "afterBytes": 3966,
+      "afterSha256": "5cf4fe3ffc6d4c9916018a7ae1e80f507a1d32f5a07a57b5336cd8a5e95b3286",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/api.ts",
+      "afterBytes": 8699,
+      "afterSha256": "71d6ac7c69ac35621393ca7932feacfb09f6cade7cdb3dd72d668ef97fdbc070",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/Dialog.tsx",
+      "afterBytes": 3727,
+      "afterSha256": "ff2c0422815f91d16a958f03f63ebf1e47d4fe9c7fe22b6d38da5892a01f5200",
+      "reason": "Pencil reference dialog presentation; existing focus/escape/return behavior retained"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/management.test.tsx",
+      "afterBytes": 6982,
+      "afterSha256": "7037f14e65a018a286cbdfd6c333eb6bc09f7a8719598c9378a80d27e05bf216",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/org-management.test.tsx",
+      "afterBytes": 16583,
+      "afterSha256": "d03b20ee9e41d118564af3fff6340904450256874a89468fcb6a1735dec88c06",
+      "reason": "UX-R01: remove five unsupported ByRoleOptions.exact properties; preserve string accessible-name matching and all assertions"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/OrganizationsPage.tsx",
+      "afterBytes": 43746,
+      "afterSha256": "521c763d347b5172d1266f2121c8fbd7da155ea579d574acad6cbffd7edd8e9c",
+      "reason": "UX-R01: remove the unused Badge import only; production UI behavior unchanged"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/WorkspaceExplorer.tsx",
+      "afterBytes": 44538,
+      "afterSha256": "0adc829fde12b0e7b34c244f3ce07e0f6c571060a9e5233e0cdb80660297271a",
+      "reason": "Pencil responsive master/detail tree, keyboard selection and existing authorized details/lifecycle reuse"
+    },
+    {
+      "path": "deployments/local/acc01/migration-sources.json",
+      "afterBytes": 5110,
+      "afterSha256": "e0a11681fd136ac9a87775468868ced2f619a1fc95d734b0e95e5c4341b72a15",
+      "reason": "ORG-R09-OWNER-AUTH-001: update only the two authorized candidate migration identities"
+    },
+    {
+      "path": "deployments/local/acc01/migrations/acc01_003_organization_hierarchy.sql",
+      "afterBytes": 36665,
+      "afterSha256": "d8c806ecb421fe877709e242ed689cb86efbab91e1e71a9a4d19ebe2afc44067",
+      "reason": "ORG-R09-OWNER-AUTH-001: exactly seven recursive array-anchor casts"
+    },
+    {
+      "path": "deployments/local/acc01/migrations/acc01_004_workspace_initial_administration.sql",
+      "afterBytes": 15472,
+      "afterSha256": "4afb9f94420222ef43a3ffbb463119f0905f5707416b785d54809c98672325e0",
+      "reason": "ORG-R09-OWNER-AUTH-001: exactly one recursive array-anchor cast"
+    },
+    {
+      "path": "docs/03-architecture/acc01-org-decisions.md",
+      "afterBytes": 21868,
+      "afterSha256": "fe546c8d32af0b0df5921f3d0046c88d223d8e2730dd134dad1d2800f681d2f1",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "docs/13-development/acc01-org-handoff.md",
+      "afterBytes": 47056,
+      "afterSha256": "c268de007cfd4536548f2fbf2d8409180490860bd48b1a189680710438c3a467",
+      "reason": "R10 Owner-confirmed stream defect, narrow tooling correction, pending regression and Runtime-only resume"
+    },
+    {
+      "path": "docs/13-development/acc01-org-velora-adoption.md",
+      "afterBytes": 14578,
+      "afterSha256": "633faaaee69e92a8ea9fcd2e2097b258fa05c90ef6cb8a7e97a761c45d3bd77f",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "docs/13-development/open-issues-and-validation.md",
+      "afterBytes": 64123,
+      "afterSha256": "f249294d3773160a59f69c1d1a7a281672e07ecdbefb11dba0c3aa9ae54f3b4c",
+      "reason": "Record Pencil UI source/Console/visual validation gates without closing historical Runtime obligations"
+    },
+    {
+      "path": "packages/application/src/eaag_application/audit/approval_binding.py",
+      "afterBytes": 6951,
+      "afterSha256": "5ca6f662ae9c573ae2a5b08a56bac0398039c1ac3c70e9b1921680eb91d14e0c",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/application/src/eaag_application/coordination/organization_management.py",
+      "afterBytes": 24491,
+      "afterSha256": "ceec258fd246ae9858871d276cfac9abe109e4a89d9a8f2747141b20a9d2651e",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/application/src/eaag_application/governance/candidates.py",
+      "afterBytes": 3205,
+      "afterSha256": "81c18fec9dc03a1c7fdd2573baed05c9dd649f8b936a1eb1f9de5c88b2d0a928",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/application/src/eaag_application/organizations/creation.py",
+      "afterBytes": 10525,
+      "afterSha256": "b61fb378e7d9e0af76906bd5e9ed4eb5521ed23946c0a50bc3fd6ea110e328ac",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/contracts/openapi/controlled-organizations.yaml",
+      "afterBytes": 25550,
+      "afterSha256": "98d61211c0974295f6b6858546be584434a5dee838c6ddbabe333ea41bb3aea4",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/domain/src/eaag_domain/governance/__init__.py",
+      "afterBytes": 6749,
+      "afterSha256": "8974c9e2defcbd490b07f71bbc25ec2dcb268f9fed02bb2c2baa1922f19b915a",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/domain/src/eaag_domain/organizations/__init__.py",
+      "afterBytes": 1758,
+      "afterSha256": "e0c04d35d5888cc533895cb07f0042541a4fa17d9e2b0f8806c53125ebd041e7",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/domain/src/eaag_domain/organizations/hierarchy.py",
+      "afterBytes": 10261,
+      "afterSha256": "87db8b19ab61c8e72067ca6709116cb0b41789b0ff43f717eddea952240f58d6",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/domain/src/eaag_domain/organizations/model.py",
+      "afterBytes": 18483,
+      "afterSha256": "6b47f984d5f7836df101c0b0df61d7e85a41d521324792a8d0bb584de3ab9cde",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/acc01_management.py",
+      "afterBytes": 37012,
+      "afterSha256": "61eef1c8b151881e25b62d3c0c060fd9948481120b6231f50a4ae340af29759b",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/acc01_target.py",
+      "afterBytes": 4827,
+      "afterSha256": "8eb7f9599bc47663d6fa64edcee2e65115e6774f63635d498dfe0f99be707a89",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/context_governance.py",
+      "afterBytes": 2477,
+      "afterSha256": "426e442797652c1288e21159f256839929813183b023abf87a1be6fd2b05cf8e",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/fp005_approval.py",
+      "afterBytes": 14260,
+      "afterSha256": "912d63c0905fa2a977215a283feda2c64435376d796c1bad53872eb2c75c6a77",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/fp005_audit.py",
+      "afterBytes": 7415,
+      "afterSha256": "5c603ac00f12fd0772340de7d744633fb1a04938b8e7a4f7033349a39c36c6e3",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/fp005_resources.py",
+      "afterBytes": 12362,
+      "afterSha256": "140bb26d26ef05cbd6d290c8aac3a98537efe76019f69625202150aac7519370",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/governance.py",
+      "afterBytes": 12771,
+      "afterSha256": "0c7b25923bc30717957f55b7bf2988d2c4d12984a9bb5ee8d63dc2ab2c1e09a7",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/mapping.py",
+      "afterBytes": 4148,
+      "afterSha256": "f22035653ecd9665f56b88a9ced8a2890804c5cd4e08f571f0295231e92de265",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/memory_management.py",
+      "afterBytes": 29131,
+      "afterSha256": "9c0777f98fe462d419d4be55575810b77474b088ce2140d824890b57e1d23f0e",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/platform_audit.py",
+      "afterBytes": 6992,
+      "afterSha256": "f1b4070119060c7dd4083e4da2c221929ed675514803fd7263b385abf1d01243",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/repositories.py",
+      "afterBytes": 7620,
+      "afterSha256": "4d8e5df0279c73ad1a67f6cd1bba3e18cbd3697045cf87d54da1951ba6ec76e2",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/tables.py",
+      "afterBytes": 1398,
+      "afterSha256": "5fe833b6ebb2095b27829562fd1ec80b4a0d4263fe76d0588caf33c6261f176a",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "scripts/acc01_durable_probe.py",
+      "afterBytes": 65506,
+      "afterSha256": "db8e57178e6e099df1a8791798327a134b2e4c2f8f1e66b7093e5a22b0aa8c59",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "scripts/acc01_migrate.py",
+      "afterBytes": 18766,
+      "afterSha256": "9849fae3fa133d4f7a6ff28d2a02a8debd51fc6e83b2c2d5e00e260ec4e96798",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "scripts/acc01_org_probe.py",
+      "afterBytes": 37635,
+      "afterSha256": "15daf2a4a19e5e2dbfb15168560b35633d4764fab7815d35b07d149f1039cfaa",
+      "reason": "R09 authenticated multilevel lineage, ancestor lifecycle, initial-admin and tenant denial coverage"
+    },
+    {
+      "path": "scripts/acc01_org_upgrade.py",
+      "afterBytes": 15536,
+      "afterSha256": "3af1cc2aabd998e643fb49c82c2761511ce371d39b6da76da8751a348ee9ad9a",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "scripts/acc01-org-owner-validation.ps1",
+      "afterBytes": 80190,
+      "afterSha256": "205557949c82d9f5fd63536d2593e043eda0b4434ffcca76a3a3223b9f52e12b",
+      "reason": "R10 Information-stream isolation, fail-closed return shapes, sanitized operation diagnostics and existing upgraded-target precheck"
+    },
+    {
+      "path": "scripts/fp003-node.ps1",
+      "afterBytes": 1862,
+      "afterSha256": "143d48b3ef80c021bbc5ab76141b372a93d15e37e1f2856526923a2d357ae4f9",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "tests/fp005/test_acc01_deployment.py",
+      "afterBytes": 13414,
+      "afterSha256": "76af98408af70b156c14962186dd3857de1781105da5ad6553e406fd7cef0ea7",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "tests/fp005/test_acc01_membership_upgrade.py",
+      "afterBytes": 3822,
+      "afterSha256": "57e025d2dde0889daf10d849faaa11eca3894c33e283bd6863e7dc05adda0fd2",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "tests/fp005/test_acc01_org_domain.py",
+      "afterBytes": 15017,
+      "afterSha256": "5e266eba927f6863402791e964e7a038c281d57397ec60ed2117811e1c8ad00d",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "tests/fp005/test_acc01_org_h01.py",
+      "afterBytes": 34251,
+      "afterSha256": "cda2c6413845f5df3bf6929cc91698a142b7f9e127f7c141140c737f99d6f5c6",
+      "reason": "Reconstruct original protected identity excluding only the Owner-authorized casts"
+    },
+    {
+      "path": "tests/fp005/test_acc01_org_http.py",
+      "afterBytes": 20057,
+      "afterSha256": "8e5e6e6a0d2bc53b369042bcdcacd87c23d08f4a1782f64087f04c0b9ec26322",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "tests/fp005/test_acc01_org_memory.py",
+      "afterBytes": 13860,
+      "afterSha256": "ebd26447ed83f275e7d7ead3491cc205c4cdfce905f1db38e9b67df4eaf555d6",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "tests/fp005/test_acc01_org_probe.py",
+      "afterBytes": 6795,
+      "afterSha256": "60a8b4d8b125349eaf347eafdae60d83ac15a9bf62d0e5845b9789dce83171ff",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "tests/fp005/test_acc01_org_sql.py",
+      "afterBytes": 13544,
+      "afterSha256": "1c0d320241615f4792244685e3fa9b7d5523f13f5365f28a68339fa3e8a59e9f",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "tests/fp005/test_initial_administration_sql.py",
+      "afterBytes": 22197,
+      "afterSha256": "83413ac9224372825bd713976c7a1ef5107e888e4b29e084788a7fb526e4e44c",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "tests/fp005/test_resource_primitives.py",
+      "afterBytes": 16945,
+      "afterSha256": "2adedaf9ff9c1cc12c39910a76e2bc9ae794c550297bf79bdadfa03e85f6b17c",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "tests/fp005/test_resource_unit_of_work.py",
+      "afterBytes": 13773,
+      "afterSha256": "ec48d31defb70c791b5731c5aa8f5582d2a75b0bc1a8a64f55b50569bc491469",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "tests/integration/access/test_access_postgresql.py",
+      "afterBytes": 22980,
+      "afterSha256": "30da15eba52da84f0712534f7109ae489af6ae2d3adbbf7810f0e30c141ef5d6",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "scripts/acc01_org_pg_regression.py",
+      "afterBytes": 11691,
+      "afterSha256": "0909d6ce1abe795d354fb6d874e992807daab992f5ebf3b94141a4c95369cd96",
+      "reason": "R09 actual PostgreSQL typing and read-only before/after preservation checks; Owner-run only"
+    },
+    {
+      "path": "tests/fp005/test_acc01_org_r09.py",
+      "afterBytes": 4009,
+      "afterSha256": "87b09f5655b659f9538b3e870489951c2546540c3278ce8e967ef95232b51719",
+      "reason": "R09 exact authorized SQL delta, integrity and workflow helper contracts; not runtime evidence"
+    },
+    {
+      "path": "docs/migration-repairs/acc01-org-r09/authorization.json",
+      "afterBytes": 2892,
+      "afterSha256": "ca53259a47457471f364920f16334398e3320aac3fe7ea87796a9a0fe24fab13",
+      "reason": "R09 Owner authorization, publication/rollback findings and complete changed-file inventory"
+    },
+    {
+      "path": "docs/migration-repairs/acc01-org-r09/authorized-sql.diff",
+      "afterBytes": 1744,
+      "afterSha256": "5528eef7e41dd0d4aa3dfd909c94d15c7cd206038ca0f4c0d42ce1619492065f",
+      "reason": "Exact eight-line authorized SQL correction"
+    },
+    {
+      "path": "tests/fp005/acc01-org-orchestration.tests.ps1",
+      "afterBytes": 13423,
+      "afterSha256": "72b5d86206d662670d7378cb0ebfa18cfeabfd501905b7d00368fe2298561486",
+      "reason": "R10 executable isolated PowerShell cold/cached, stream, shape, build/recreate and sanitized failure regressions; Owner execution only"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/presentation.tsx",
+      "afterBytes": 999,
+      "afterSha256": "f6439d4dc80f2b38ed6bf31873ee0ca984222fd4b94e1546feac1b11bdbd4bd8",
+      "reason": "Feature-local presentation compositions of existing Badge and installed icons; no authorization"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/organizations.css",
+      "afterBytes": 7363,
+      "afterSha256": "4bd9452fb9838a399cbcbb345d7d21c4c7102e351587c170ffa9bd6e07bc4ba5",
+      "reason": "Scoped Pencil reference layout using existing semantic theme tokens and responsive logical spacing"
+    },
+    {
+      "path": "docs/13-development/acc01-org-pencil-ui-handoff.md",
+      "afterBytes": 6261,
+      "afterSha256": "a00416bd32e77201fd3c788a0111d64d19b48f764f58dc4619d0f0ecfa38aaf9",
+      "reason": "Reference mapping, deliberate API/component gaps, inventory and unexecuted Owner checks"
+    }
+  ],
+  "preservedFiles": [
+    {
+      "path": "docs/acc01-source-delta.json",
+      "sha256": "6ac3da9064f4916c73393ba716cf3a85b9b7ca02c4645618e6d044975d25a1d9"
+    },
+    {
+      "path": "docs/13-development/acc01-owner-engineering-acceptance.md",
+      "sha256": "0f8673dfac9d858f70f79fc261f665c73dd9cb71c8fc1769a1f420cb8f6e8417"
+    },
+    {
+      "path": "docs/13-development/acc01-implementation-handoff.md",
+      "sha256": "67c8b71a7c60b685a68eccd8cb74e8102e063eaea227743aadf10c002a4fc878"
+    }
+  ]
+}

@@ -1,0 +1,1179 @@
+{
+  "scope": "ACC-01-ORG + H01 + H01-R01 + H01-R02 + H01-R03 + H01-R04 + H01-R05 Enterprise Organization, Hierarchical Workspace Management and Workspace Initial Administrator source candidate",
+  "status": "ACC-01-ORG-UX-FINAL-H02_SOURCE_COMPLETE_PENDING_OWNER_VALIDATION",
+  "uxFinalH02PreviousCandidateSha256": "493f971bf93e041ca5eb2692995a76d655e3262ed11dedff19c88cf92425d728",
+  "uxFinalH02BaselineArchive": "docs/acc01-org-ux-final-h02-previous-source-delta.json",
+  "uxFinalH02Handoff": "docs/13-development/acc01-org-ux-final-h02.md",
+  "uxFinalH02ExecutableValidation": "NOT_EXECUTED_OWNER_ONLY",
+  "uxFinalH02RuntimeInputsChanged": [
+    "apps/control-plane/src/eaag_control_plane/console_runtime.py",
+    "apps/web-console/src/features/organizations/OrganizationsPage.tsx",
+    "apps/web-console/src/features/organizations/org-management.test.tsx"
+  ],
+  "uxFinalH02ChangedFiles": [
+    "apps/control-plane/src/eaag_control_plane/console_runtime.py",
+    "apps/web-console/src/features/organizations/OrganizationsPage.tsx",
+    "tests/fp005/test_acc01_console.py",
+    "apps/web-console/src/features/organizations/org-management.test.tsx",
+    "docs/13-development/acc01-org-ux-final-h02.md",
+    "docs/acc01-org-ux-final-h02-previous-source-delta.json",
+    "docs/acc01-org-source-delta.json"
+  ],
+  "uxFinalH01PreviousCandidateSha256": "1f0d2170e3bd81f935ced8e0908fd67e186f2980d4ae91916d0fd1e6c6a25eb2",
+  "uxFinalH01BaselineArchive": "docs/acc01-org-ux-final-h01-previous-source-delta.json",
+  "uxFinalH01Handoff": "docs/13-development/acc01-org-ux-final-h01.md",
+  "uxFinalH01ExecutableValidation": "NOT_EXECUTED_OWNER_ONLY",
+  "uxFinalH01ChangedFiles": [
+    "packages/shared-ui/src/components/searchable-select.tsx",
+    "docs/13-development/acc01-org-ux-final-h01.md",
+    "docs/acc01-org-ux-final-h01-previous-source-delta.json",
+    "docs/acc01-org-source-delta.json"
+  ],
+  "uxFinalPreviousCandidateSha256": "b7b8f7a9dfe53ebff5ef44059bcf074df89daec99faaa3f0dd8a8cd87a3fd94d",
+  "uxFinalBaselineArchive": "docs/acc01-org-ux-final-previous-source-delta.json",
+  "uxFinalHandoff": "docs/13-development/acc01-org-ux-final.md",
+  "uxFinalExecutableValidation": "NOT_EXECUTED_OWNER_ONLY",
+  "uxFinalRuntimeFingerprintInputsChanged": [
+    "packages/shared-ui/src/components/searchable-select.tsx",
+    "packages/shared-ui/src/tokens.css",
+    "apps/web-console/src/features/organizations/ux-r02-controls.test.tsx"
+  ],
+  "uxFinalRebuildRequired": true,
+  "uxFinalHistoricalFields": "Earlier package fields describe their own historical candidates; this frontend delta requires a new application fingerprint.",
+  "uxFinalChangedFiles": [
+    "packages/shared-ui/src/components/searchable-select.tsx",
+    "packages/shared-ui/src/tokens.css",
+    "apps/web-console/src/features/organizations/ux-r02-controls.test.tsx",
+    "docs/13-development/acc01-org-ux-final.md",
+    "docs/acc01-org-ux-final-previous-source-delta.json",
+    "docs/acc01-org-source-delta.json"
+  ],
+  "runtimeGuardH01R01PreviousCandidateSha256": "67fe27da49609714c18743a11ead8ee36cff6f716f891370012d47d26e405a91",
+  "runtimeGuardH01R01BaselineArchive": "docs/acc01-org-runtime-guard-h01-r01-previous-source-delta.json",
+  "runtimeGuardH01R01Handoff": "docs/13-development/acc01-org-runtime-guard-h01-r01.md",
+  "runtimeGuardH01R01ExecutableValidation": "NOT_EXECUTED_OWNER_ONLY",
+  "runtimeGuardH01R01OriginalCause": "UNCONFIRMED_FULL_CONTEXT_OWNER_VALIDATION_REQUIRED",
+  "runtimeGuardH01R01RuntimeInputsChanged": false,
+  "runtimeGuardH01R01ChangedFiles": [
+    "scripts/acc01-org-owner-validation.ps1",
+    "tests/fp005/acc01-runtime-guard.tests.ps1",
+    "tests/fp005/acc01-readiness-context.tests.ps1",
+    "docs/13-development/acc01-org-runtime-guard-h01-r01.md",
+    "docs/13-development/acc01-org-ux-r02.md",
+    "docs/13-development/open-issues-and-validation.md",
+    "docs/acc01-org-runtime-guard-h01-r01-previous-source-delta.json",
+    "docs/acc01-org-source-delta.json"
+  ],
+  "runtimeGuardH01PreviousCandidateSha256": "86ebc95458ef5335ed8397c2bdbaef2cc52f77842c51a7114bc36a0b263fc7f1",
+  "runtimeGuardH01BaselineArchive": "docs/acc01-org-runtime-guard-h01-previous-source-delta.json",
+  "runtimeGuardH01Handoff": "docs/13-development/acc01-org-runtime-guard-h01.md",
+  "runtimeGuardH01ExecutableValidation": "NOT_EXECUTED_OWNER_ONLY",
+  "runtimeGuardH01RuntimeInputsChanged": false,
+  "runtimeGuardH01RebuildRequired": false,
+  "runtimeGuardH01OriginalRejectionCause": "UNCONFIRMED_SPECIFIC_DIAGNOSTICS_AUTHORED",
+  "runtimeGuardH01EvidenceContinuity": "HISTORICAL_OWNER_SUCCESS_PRESERVED_NOT_REBOUND_TO_NEW_CANDIDATE",
+  "runtimeGuardH01ChangedFiles": [
+    "scripts/acc01-org-owner-validation.ps1",
+    "tests/fp005/acc01-runtime-guard.tests.ps1",
+    "docs/13-development/acc01-org-runtime-guard-h01.md",
+    "docs/13-development/acc01-org-ux-r02.md",
+    "docs/13-development/open-issues-and-validation.md",
+    "docs/acc01-org-runtime-guard-h01-previous-source-delta.json",
+    "docs/acc01-org-source-delta.json"
+  ],
+  "uxR02R05H02R02PreviousCandidateSha256": "fe773a45f1981a292a0a3206bb72850d76c39c5475863be875b500f5a8aa1019",
+  "uxR02R05H02R02BaselineArchive": "docs/acc01-org-ux-r02-r05-h02-r01-h01-source-delta.json",
+  "uxR02R05H02R02Handoff": "docs/13-development/acc01-org-ux-r02-r05-h02-r02.md",
+  "uxR02R05H02R02ExecutableValidation": "NOT_EXECUTED_OWNER_ONLY",
+  "uxR02R05H02R02RuntimeRootCause": "UNCONFIRMED_SOURCE_DEFECTS_CORRECTED_PENDING_OWNER_EVIDENCE",
+  "uxR02R05H02R02ChangedFiles": [
+    "scripts/acc01_migrate.py",
+    "scripts/isolated_r02_validation.py",
+    "scripts/isolated_r02_suite.py",
+    "scripts/isolated_validation_diagnostics.py",
+    "scripts/isolated_validation_observation.py",
+    "scripts/acc01-isolated-owner-validation.ps1",
+    "tests/fp005/test_isolated_validation.py",
+    "docs/13-development/acc01-org-ux-r02-r05-h02-r02.md",
+    "docs/13-development/acc01-org-ux-r02.md",
+    "docs/13-development/open-issues-and-validation.md",
+    "docs/acc01-org-ux-r02-r05-h02-r01-h01-source-delta.json",
+    "docs/acc01-org-source-delta.json"
+  ],
+  "uxR02R05H02R01OwnerCorrection": "ACC-01-ORG-UX-R02-R05-H02-R01 Docker Connectivity Correction",
+  "uxR02R05H02R01PreviousCandidateSha256": "f0de2845794cf108f39af1e124ffefff9320386ac77fe0479ddd42a2149ae30e",
+  "uxR02R05H02R01BaselineArchive": "docs/acc01-org-ux-r02-r05-h02-source-delta.json",
+  "uxR02R05H02R01Handoff": "docs/13-development/acc01-org-ux-r02-r05-h02-r01.md",
+  "uxR02R05H02R01ExecutableValidation": "NOT_EXECUTED_OWNER_ONLY",
+  "uxR02R05H02R01NetworkBoundary": "DEDICATED_NON_INTERNAL_BRIDGE_LOOPBACK_INGRESS_NOT_EGRESS_DENIAL",
+  "uxR02R05H02R01LegacyRecovery": "EXACT_OLD_RUN_AND_CANDIDATE_CONTAINER_LOCAL_AUTHENTICATED_READ_ONLY_ATTESTATION_CLEANUP_ONLY",
+  "uxR02R05H02R01ChangedFiles": [
+    "deployments/validation/r02/compose.yaml",
+    "scripts/isolated_validation_docker.py",
+    "scripts/isolated_validation_legacy.py",
+    "scripts/isolated_r02_validation.py",
+    "scripts/acc01-isolated-owner-validation.ps1",
+    "tests/fp005/test_isolated_validation.py",
+    "docs/13-development/acc01-org-ux-r02-r05-h02-r01.md",
+    "docs/13-development/acc01-org-ux-r02-r05-h02.md",
+    "docs/13-development/acc01-org-ux-r02.md",
+    "docs/13-development/open-issues-and-validation.md",
+    "docs/adr/VAL-AD-001-isolated-integration-validation.md",
+    "docs/acc01-org-ux-r02-r05-h02-source-delta.json",
+    "docs/acc01-org-source-delta.json"
+  ],
+  "uxR02R05H02OwnerAuthorization": "ORG-R05-H02-OWNER-AUTH-001",
+  "uxR02R05H02ArchitectureDecision": "VAL-AD-001",
+  "uxR02R05H02PreviousCandidateSha256": "d1391de2ba80fb2a4514309dc3dcee631d63135c1d96b8888f07c48bc4982c43",
+  "uxR02R05H02BaselineArchive": "docs/acc01-org-ux-r02-r05-h01-source-delta.json",
+  "uxR02R05H02Handoff": "docs/13-development/acc01-org-ux-r02-r05-h02.md",
+  "uxR02R05H02ExecutableValidation": "NOT_EXECUTED_OWNER_ONLY",
+  "uxR02R05H02HistoricalFields": "Earlier H01 and prior fields describe their historical candidates, not current H02 authority.",
+  "uxR02R05H02ChangedFiles": [
+    "scripts/acc01_migrate.py",
+    "scripts/acc01-org-owner-validation.ps1",
+    "scripts/isolated_validation.py",
+    "scripts/isolated_validation_docker.py",
+    "scripts/isolated_r02_suite.py",
+    "scripts/isolated_r02_validation.py",
+    "scripts/isolated_r02_security.py",
+    "scripts/acc01_r02_structural_migration.py",
+    "scripts/acc01-isolated-owner-validation.ps1",
+    "deployments/validation/r02/compose.yaml",
+    "tests/fp005/test_isolated_validation.py",
+    "docs/adr/VAL-AD-001-isolated-integration-validation.md",
+    "docs/adr/index.md",
+    "docs/13-development/acc01-org-ux-r02-r05-h02.md",
+    "docs/13-development/acc01-org-ux-r02.md",
+    "docs/13-development/open-issues-and-validation.md",
+    "docs/acc01-org-ux-r02-r05-h01-source-delta.json",
+    "docs/acc01-org-source-delta.json"
+  ],
+  "uxR02R05H02FrozenMigrationIntegrity": "UNCHANGED_BYTE_HASHES_VERIFIED_NOT_EXECUTABLE_MIGRATION_VALIDATION",
+  "uxR02R05H02EngineeringAcceptance": "NOT_CLAIMED",
+  "uxR02R05H01OwnerAuthorization": "ORG-R05-H01-OWNER-AUTH-001",
+  "uxR02R05H01PreviousCandidateSha256": "56413a8556973a8d0629d3b6f1a70af5a09aeae6c5a810d061bebac14c31937f",
+  "uxR02R05H01BaselineArchive": "docs/acc01-org-ux-r02-r05-d01-source-delta.json",
+  "uxR02R05H01Handoff": "docs/13-development/acc01-org-ux-r02-r05-h01.md",
+  "uxR02R05H01ChangeScope": "DOCUMENTATION_AND_INTEGRITY_ONLY_BLOCKED_ASSESSMENT",
+  "uxR02R05H01Architecture": "Approved structural-migration/parity/acceptance separation cannot be implemented coherently until an existing authorized same-transaction fixture writer and exact runtime probe boundary are established.",
+  "uxR02R05H01FixtureMechanism": "NO_EXISTING_AUTHORIZED_ACC01_MECHANISM_FOUND",
+  "uxR02R05H01WorkflowImplementation": "NOT_IMPLEMENTED_SECURITY_BLOCKER",
+  "uxR02R05H01ExecutableValidation": "NOT_EXECUTED_OWNER_ONLY",
+  "uxR02R05H01OwnerReportedLedger": "acc01_004",
+  "uxR02R05H01ChangedFiles": [
+    "docs/acc01-org-ux-r02-r05-d01-source-delta.json",
+    "docs/13-development/acc01-org-ux-r02-r05-h01.md",
+    "docs/13-development/acc01-org-ux-r02.md",
+    "docs/13-development/open-issues-and-validation.md",
+    "docs/acc01-org-source-delta.json"
+  ],
+  "uxR02R03OwnerAuthorization": "ORG-R03-OWNER-AUTH-001",
+  "uxR02R03ProposedDecision": "ORG-AD-008",
+  "uxR02R03PreviousCandidateSha256": "3f239afedfdc2a001466c511844337f9c71383dce16897f02b4aa4ebbc88084d",
+  "uxR02R03BaselineArchive": "docs/acc01-org-ux-r02-r02-source-delta.json",
+  "uxR02R03ExecutableValidation": "NOT_EXECUTED_OWNER_ONLY",
+  "uxR02R03ContractVersion": "0.2.0",
+  "uxR02R03ChangedFiles": [
+    "apps/control-plane/src/eaag_control_plane/organization_runtime.py",
+    "apps/web-console/src/features/organizations/api.ts",
+    "apps/web-console/src/features/organizations/OrganizationsPage.tsx",
+    "apps/web-console/src/features/organizations/management.test.tsx",
+    "apps/web-console/src/features/organizations/org-management.test.tsx",
+    "packages/contracts/openapi/controlled-organizations.yaml",
+    "scripts/acc01_durable_probe.py",
+    "scripts/acc01_org_probe.py",
+    "scripts/acc01-org-owner-validation.ps1",
+    "tests/fp005/test_http_management.py",
+    "tests/fp005/test_acc01_org_http.py",
+    "tests/fp005/test_ux_r03_creation_response.py",
+    "docs/03-architecture/acc01-org-decisions.md",
+    "docs/13-development/acc01-org-ux-r02.md",
+    "docs/13-development/open-issues-and-validation.md",
+    "docs/acc01-org-ux-r02-r02-source-delta.json",
+    "docs/acc01-org-source-delta.json"
+  ],
+  "uxR02R02PreviousCandidateSha256": "fae2d8a42900abfa87d9334b9a20583586602eb49da7a19d07ed08f6cbdf24cb",
+  "uxR02R02BaselineArchive": "docs/acc01-org-ux-r02-r01-source-delta.json",
+  "uxR02R02ChangedFiles": [
+    "tests/fp005/test_http_management.py",
+    "docs/13-development/acc01-org-ux-r02.md",
+    "docs/acc01-org-ux-r02-r01-source-delta.json",
+    "docs/acc01-org-source-delta.json"
+  ],
+  "uxR02R02ExecutableValidation": "NOT_EXECUTED_OWNER_ONLY",
+  "uxR02R01PreviousCandidateSha256": "900a7a8a9939c31a34df5e3cd631e2fbe99e192400579d3d2d4b41e52d42b253",
+  "uxR02R01BaselineArchive": "docs/acc01-org-ux-r02-source-delta.json",
+  "uxR02R01ChangedFiles": [
+    "tests/fp005/test_ux_r02_discovery.py",
+    "docs/13-development/acc01-org-ux-r02.md",
+    "docs/acc01-org-ux-r02-source-delta.json",
+    "docs/acc01-org-source-delta.json"
+  ],
+  "uxR02R01ExecutableValidation": "NOT_EXECUTED_OWNER_ONLY",
+  "uxR02PreviousCandidateSha256": "16460c07b09996de82c4ca25beaca3465d949980db531b34bf323eaea29c33d4",
+  "uxR02BaselineArchive": "docs/acc01-org-ux-r01-source-delta.json",
+  "uxR02HandoffAndChangedFileInventory": "docs/13-development/acc01-org-ux-r02.md",
+  "uxR02Requirements": [
+    "R02-01",
+    "R02-02",
+    "R02-03",
+    "R02-04",
+    "R02-05",
+    "R02-06"
+  ],
+  "uxR02ExecutableValidation": "NOT_EXECUTED_OWNER_ONLY",
+  "uxR02Migration": {
+    "predecessor": "acc01_004",
+    "revision": "acc01_005",
+    "inventory": "deployments/local/acc01/ux-r02-migration-sources.json"
+  },
+  "uxR01PreviousCandidateSha256": "8372a88dbe526a5891a9b56fcb14024deb349a0ba55b0fbaa11b127bb9be3a2a",
+  "uxR01ChangedFiles": [
+    "apps/web-console/src/features/organizations/org-management.test.tsx",
+    "apps/web-console/src/features/organizations/OrganizationsPage.tsx",
+    "docs/acc01-org-source-delta.json"
+  ],
+  "pencilUiReference": "https://app.pen.dev/s/XjO9ZMC-hPCHD-mkRFRN_3LZ0iIeea8wIPUAMpPkcXQ",
+  "pencilUiPreviousCandidateSha256": "d057ad41249211780da945b57fef7660c6b3c84353e4976cef7f8b1ff57a2852",
+  "pencilUiChangedFiles": [
+    "apps/web-console/src/features/organizations/OrganizationsPage.tsx",
+    "apps/web-console/src/features/organizations/WorkspaceExplorer.tsx",
+    "apps/web-console/src/features/organizations/Dialog.tsx",
+    "apps/web-console/src/features/organizations/presentation.tsx",
+    "apps/web-console/src/features/organizations/organizations.css",
+    "apps/web-console/src/features/organizations/org-management.test.tsx",
+    "docs/13-development/acc01-org-pencil-ui-handoff.md",
+    "docs/13-development/open-issues-and-validation.md",
+    "docs/acc01-org-source-delta.json"
+  ],
+  "r10PreviousCandidateSha256": "35974dc6167a480d58c847763e6926c5429886ce9ebb7888dc99f76fd2b190e0",
+  "r10ChangedFiles": [
+    "scripts/acc01-org-owner-validation.ps1",
+    "tests/fp005/acc01-org-orchestration.tests.ps1",
+    "docs/13-development/acc01-org-handoff.md",
+    "docs/13-development/open-issues-and-validation.md",
+    "docs/acc01-org-source-delta.json"
+  ],
+  "r09Authorization": "ORG-R09-OWNER-AUTH-001",
+  "r09PreviousCandidateSha256": "082793dd9bbe26f643409770fb28625e7288df893345e2efd6f2bf790999d793",
+  "r09ChangedFileInventory": "docs/migration-repairs/acc01-org-r09/authorization.json",
+  "baselineCommit": "204aecbc3e456e1549783e45c66d5458bd257ba1",
+  "productionAllowed": false,
+  "sourceDeltaIsNotOwnerAcceptance": true,
+  "preservedHistoricalEvidence": true,
+  "changedFiles": [
+    {
+      "path": "apps/control-plane/src/eaag_control_plane/organization_runtime.py",
+      "afterBytes": 25159,
+      "afterSha256": "e7d964bf7e0aed89c20e6fd6dde3adc579f0ed966d1ee1290810931f43e3dc2c",
+      "reason": "ORG-R03-OWNER-AUTH-001: minimal committed Organization creation receipt without post-commit read; authorization unchanged"
+    },
+    {
+      "path": "apps/web-console/src/app/AppShell.tsx",
+      "afterBytes": 8063,
+      "afterSha256": "658670aa654d264a4e4ded4e3e5b4e7f5e43305f87e7cfbe5877f9e3d34bb4f1",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "apps/web-console/src/app/GlobalContextSwitcher.test.tsx",
+      "afterBytes": 4350,
+      "afterSha256": "e1149c3adae1773ffce8445b9b119b1c7a3e610fcb8fecf915e0f0b8a3532817",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "apps/web-console/src/app/GlobalContextSwitcher.tsx",
+      "afterBytes": 9848,
+      "afterSha256": "9ec98749dcd724847a9e396cd763cb09226cda5367f50044c08e350c76badf86",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "apps/web-console/src/features/design-system/catalogue.ts",
+      "afterBytes": 8805,
+      "afterSha256": "29f1a8444c57b826ecdc072d80f7923339315276f1919150085811ce230ee5b1",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/acc01-management.test.tsx",
+      "afterBytes": 3966,
+      "afterSha256": "5cf4fe3ffc6d4c9916018a7ae1e80f507a1d32f5a07a57b5336cd8a5e95b3286",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/api.ts",
+      "afterBytes": 10143,
+      "afterSha256": "3fb81054e67f3d0f6bc8d3dc664f2cb4084c4c47aa34b31f081a9ccb98826be6",
+      "reason": "R03 closed minimal receipt parser; no read authority or hidden fields accepted; R04-02 exact GET-only timezone endpoint and regression coverage"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/Dialog.tsx",
+      "afterBytes": 3727,
+      "afterSha256": "ff2c0422815f91d16a958f03f63ebf1e47d4fe9c7fe22b6d38da5892a01f5200",
+      "reason": "Pencil reference dialog presentation; existing focus/escape/return behavior retained"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/management.test.tsx",
+      "afterBytes": 9539,
+      "afterSha256": "5039eef9a52fa95da5fe622602ba35d3242c5e7dfb622d8c5f8337ee2dc288c1",
+      "reason": "R03 exact minimal receipt, owner-pair and non-resource validation regressions; R04-02 exact GET-only timezone endpoint and regression coverage"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/org-management.test.tsx",
+      "afterBytes": 32738,
+      "afterSha256": "39d900151e5a0672538194648c9e3808a954c1b07c7f9a18b0ca258098994947",
+      "reason": "UX-FINAL-H02 real Settings tab initial URL, normalized alignment structure, non-flow popup and no-implicit-PATCH regression; prior tests retained"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/OrganizationsPage.tsx",
+      "afterBytes": 44558,
+      "afterSha256": "97dca18f22e87da9c19d21e168144c7e2eaee07e57f8e9bded747f461ddc96d2",
+      "reason": "UX-FINAL-H02 top-aligned Settings fields, matching block label spacing and action offset; Locale/Policy/save semantics unchanged"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/WorkspaceExplorer.tsx",
+      "afterBytes": 56293,
+      "afterSha256": "3926b48bf6020bc32073e22aea036584ae64408567063b8f043487139646278e",
+      "reason": "UX-R02 shared settings/principal controls, bounded expansion, preserved search/tree state and authoritative inline creation"
+    },
+    {
+      "path": "deployments/local/acc01/migration-sources.json",
+      "afterBytes": 5110,
+      "afterSha256": "e0a11681fd136ac9a87775468868ced2f619a1fc95d734b0e95e5c4341b72a15",
+      "reason": "ORG-R09-OWNER-AUTH-001: update only the two authorized candidate migration identities"
+    },
+    {
+      "path": "deployments/local/acc01/migrations/acc01_003_organization_hierarchy.sql",
+      "afterBytes": 36665,
+      "afterSha256": "d8c806ecb421fe877709e242ed689cb86efbab91e1e71a9a4d19ebe2afc44067",
+      "reason": "ORG-R09-OWNER-AUTH-001: exactly seven recursive array-anchor casts"
+    },
+    {
+      "path": "deployments/local/acc01/migrations/acc01_004_workspace_initial_administration.sql",
+      "afterBytes": 15472,
+      "afterSha256": "4afb9f94420222ef43a3ffbb463119f0905f5707416b785d54809c98672325e0",
+      "reason": "ORG-R09-OWNER-AUTH-001: exactly one recursive array-anchor cast"
+    },
+    {
+      "path": "docs/03-architecture/acc01-org-decisions.md",
+      "afterBytes": 23720,
+      "afterSha256": "d9a87d37a1c9c9da2fa841213aa74f1e345c76f39f95c3d2b91844cbf89bfcd7",
+      "reason": "Proposed ORG-AD-008 record for authorized bounded mutation-result/read separation; ORG-AD-001 through 007 unchanged"
+    },
+    {
+      "path": "docs/13-development/acc01-org-handoff.md",
+      "afterBytes": 47608,
+      "afterSha256": "d6cc3f8f64fd85741b3499e754e4ab9c077a4d13469d0a4c5c7c293765c7a56b",
+      "reason": "Link current R02 sequence without rewriting R10 historical evidence"
+    },
+    {
+      "path": "docs/13-development/acc01-org-velora-adoption.md",
+      "afterBytes": 14578,
+      "afterSha256": "633faaaee69e92a8ea9fcd2e2097b258fa05c90ef6cb8a7e97a761c45d3bd77f",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "docs/13-development/open-issues-and-validation.md",
+      "afterBytes": 71126,
+      "afterSha256": "40b1c514fb2e7a3dddaea953c4a47ab36e5c13ceeb8e53644f595a9b585d3c62",
+      "reason": "Runtime guard H01 pending execution, historical successful R02 evidence and unchanged runtime-input continuity"
+    },
+    {
+      "path": "packages/application/src/eaag_application/audit/approval_binding.py",
+      "afterBytes": 6951,
+      "afterSha256": "5ca6f662ae9c573ae2a5b08a56bac0398039c1ac3c70e9b1921680eb91d14e0c",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/application/src/eaag_application/coordination/organization_management.py",
+      "afterBytes": 25822,
+      "afterSha256": "30cb35b87b5f7815f1cfa5871c703054b3f3811f4a1df5148e18b17a7c1c0aa5",
+      "reason": "UX-R02 reference-data and policy-authorized bounded principal query ports/use cases"
+    },
+    {
+      "path": "packages/application/src/eaag_application/governance/candidates.py",
+      "afterBytes": 3205,
+      "afterSha256": "81c18fec9dc03a1c7fdd2573baed05c9dd649f8b936a1eb1f9de5c88b2d0a928",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/application/src/eaag_application/organizations/creation.py",
+      "afterBytes": 10525,
+      "afterSha256": "b61fb378e7d9e0af76906bd5e9ed4eb5521ed23946c0a50bc3fd6ea110e328ac",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/contracts/openapi/controlled-organizations.yaml",
+      "afterBytes": 31043,
+      "afterSha256": "ebccf26a991fac1ce176d370e4ef22198d9755253c7f742edf656018d6690228",
+      "reason": "R03 controlled 0.2.0 minimal Organization creation receipt; request/read/security contracts unchanged; R04-01 Owner correction: two missing HTTP 200 response examples; foundation validation passed"
+    },
+    {
+      "path": "packages/domain/src/eaag_domain/governance/__init__.py",
+      "afterBytes": 6749,
+      "afterSha256": "8974c9e2defcbd490b07f71bbc25ec2dcb268f9fed02bb2c2baa1922f19b915a",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/domain/src/eaag_domain/organizations/__init__.py",
+      "afterBytes": 1758,
+      "afterSha256": "e0c04d35d5888cc533895cb07f0042541a4fa17d9e2b0f8806c53125ebd041e7",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/domain/src/eaag_domain/organizations/hierarchy.py",
+      "afterBytes": 10261,
+      "afterSha256": "87db8b19ab61c8e72067ca6709116cb0b41789b0ff43f717eddea952240f58d6",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/domain/src/eaag_domain/organizations/model.py",
+      "afterBytes": 18483,
+      "afterSha256": "6b47f984d5f7836df101c0b0df61d7e85a41d521324792a8d0bb584de3ab9cde",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/acc01_management.py",
+      "afterBytes": 38826,
+      "afterSha256": "0d6b23bb4606cf42e2266f3e3ce020f92e88dc38b46549cd071feac248906fe0",
+      "reason": "UX-R02 narrow owning SQL discovery and fail-closed timezone/projection validation"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/acc01_target.py",
+      "afterBytes": 5879,
+      "afterSha256": "caae59051bf8b2500b30f63bedbde22389b7577eaccf71e8e87f1a835b897ac7",
+      "reason": "UX-R02 separately named revision and restricted read capability verification; historical identity retained"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/context_governance.py",
+      "afterBytes": 2477,
+      "afterSha256": "426e442797652c1288e21159f256839929813183b023abf87a1be6fd2b05cf8e",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/fp005_approval.py",
+      "afterBytes": 14260,
+      "afterSha256": "912d63c0905fa2a977215a283feda2c64435376d796c1bad53872eb2c75c6a77",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/fp005_audit.py",
+      "afterBytes": 7415,
+      "afterSha256": "5c603ac00f12fd0772340de7d744633fb1a04938b8e7a4f7033349a39c36c6e3",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/fp005_resources.py",
+      "afterBytes": 12362,
+      "afterSha256": "140bb26d26ef05cbd6d290c8aac3a98537efe76019f69625202150aac7519370",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/governance.py",
+      "afterBytes": 12771,
+      "afterSha256": "0c7b25923bc30717957f55b7bf2988d2c4d12984a9bb5ee8d63dc2ab2c1e09a7",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/mapping.py",
+      "afterBytes": 4148,
+      "afterSha256": "f22035653ecd9665f56b88a9ced8a2890804c5cd4e08f571f0295231e92de265",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/memory_management.py",
+      "afterBytes": 30842,
+      "afterSha256": "090428e0a808b6a32798b5680765cab1492500f35a398b7e3ad2cc1a3a5dd202",
+      "reason": "UX-R02 active-human same-organization projection using public Identity principal port"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/platform_audit.py",
+      "afterBytes": 6992,
+      "afterSha256": "f1b4070119060c7dd4083e4da2c221929ed675514803fd7263b385abf1d01243",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/repositories.py",
+      "afterBytes": 7620,
+      "afterSha256": "4d8e5df0279c73ad1a67f6cd1bba3e18cbd3697045cf87d54da1951ba6ec76e2",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/tables.py",
+      "afterBytes": 1398,
+      "afterSha256": "5fe833b6ebb2095b27829562fd1ec80b4a0d4263fe76d0588caf33c6261f176a",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "scripts/acc01_durable_probe.py",
+      "afterBytes": 66720,
+      "afterSha256": "e8321777e0907f63710904803ef43ae94accb4ab5eb7f4d3dc14ebf52e448e30",
+      "reason": "R03 Owner probe receipt validation and separate traced authorized resource reads; historical evidence untouched"
+    },
+    {
+      "path": "scripts/acc01_migrate.py",
+      "afterBytes": 21310,
+      "afterSha256": "36c0b15873908e3c2b43817b9c69a68ec5eef86f9833b3803ee22916e49d70ea",
+      "reason": "R02 optional per-migration diagnostics and eleven-predicate postcondition correction; public retained contract and frozen SQL preserved"
+    },
+    {
+      "path": "scripts/acc01_org_probe.py",
+      "afterBytes": 36937,
+      "afterSha256": "ebe3454edb4b56af897e96f99929a61d7e241c7669ed8516b5b11b6a4595d6cc",
+      "reason": "R03 receipt-compatible Owner journey with separate read steps; no checkpoint/evidence rewrite"
+    },
+    {
+      "path": "scripts/acc01_org_upgrade.py",
+      "afterBytes": 15536,
+      "afterSha256": "3af1cc2aabd998e643fb49c82c2761511ce371d39b6da76da8751a348ee9ad9a",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "scripts/acc01-org-owner-validation.ps1",
+      "afterBytes": 93884,
+      "afterSha256": "56987ff32dc3c65fd39d744ca50f49586585be14ae6e256c043c5fdbebd7c9fa",
+      "reason": "H01-R01 narrow readiness contracts and bounded metadata, corrected success attribution, full DurableHTTP-context read-only Readiness entrypoint"
+    },
+    {
+      "path": "scripts/fp003-node.ps1",
+      "afterBytes": 1862,
+      "afterSha256": "143d48b3ef80c021bbc5ab76141b372a93d15e37e1f2856526923a2d357ae4f9",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "tests/fp005/test_acc01_deployment.py",
+      "afterBytes": 13414,
+      "afterSha256": "76af98408af70b156c14962186dd3857de1781105da5ad6553e406fd7cef0ea7",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "tests/fp005/test_acc01_membership_upgrade.py",
+      "afterBytes": 3822,
+      "afterSha256": "57e025d2dde0889daf10d849faaa11eca3894c33e283bd6863e7dc05adda0fd2",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "tests/fp005/test_acc01_org_domain.py",
+      "afterBytes": 15017,
+      "afterSha256": "5e266eba927f6863402791e964e7a038c281d57397ec60ed2117811e1c8ad00d",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "tests/fp005/test_acc01_org_h01.py",
+      "afterBytes": 34251,
+      "afterSha256": "cda2c6413845f5df3bf6929cc91698a142b7f9e127f7c141140c737f99d6f5c6",
+      "reason": "Reconstruct original protected identity excluding only the Owner-authorized casts"
+    },
+    {
+      "path": "tests/fp005/test_acc01_org_http.py",
+      "afterBytes": 20540,
+      "afterSha256": "12356e906d0c50deb9b11d4bd766dd7a037f452b515c6435f0aed88d05e7d321",
+      "reason": "R03 fixture receipt validation and separate authorized GETs preserve lifecycle/hierarchy assertions"
+    },
+    {
+      "path": "tests/fp005/test_acc01_org_memory.py",
+      "afterBytes": 13860,
+      "afterSha256": "ebd26447ed83f275e7d7ead3491cc205c4cdfce905f1db38e9b67df4eaf555d6",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "tests/fp005/test_acc01_org_probe.py",
+      "afterBytes": 6795,
+      "afterSha256": "60a8b4d8b125349eaf347eafdae60d83ac15a9bf62d0e5845b9789dce83171ff",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "tests/fp005/test_acc01_org_sql.py",
+      "afterBytes": 13544,
+      "afterSha256": "1c0d320241615f4792244685e3fa9b7d5523f13f5365f28a68339fa3e8a59e9f",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "tests/fp005/test_initial_administration_sql.py",
+      "afterBytes": 22197,
+      "afterSha256": "83413ac9224372825bd713976c7a1ef5107e888e4b29e084788a7fb526e4e44c",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "tests/fp005/test_resource_primitives.py",
+      "afterBytes": 16945,
+      "afterSha256": "2adedaf9ff9c1cc12c39910a76e2bc9ae794c550297bf79bdadfa03e85f6b17c",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "tests/fp005/test_resource_unit_of_work.py",
+      "afterBytes": 13773,
+      "afterSha256": "ec48d31defb70c791b5731c5aa8f5582d2a75b0bc1a8a64f55b50569bc491469",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "tests/integration/access/test_access_postgresql.py",
+      "afterBytes": 22980,
+      "afterSha256": "30da15eba52da84f0712534f7109ae489af6ae2d3adbbf7810f0e30c141ef5d6",
+      "reason": "ACC-01-ORG/H01-R08 upgrade failure investigation, sanitized diagnostics, regression coverage or validation record"
+    },
+    {
+      "path": "scripts/acc01_org_pg_regression.py",
+      "afterBytes": 11691,
+      "afterSha256": "0909d6ce1abe795d354fb6d874e992807daab992f5ebf3b94141a4c95369cd96",
+      "reason": "R09 actual PostgreSQL typing and read-only before/after preservation checks; Owner-run only"
+    },
+    {
+      "path": "tests/fp005/test_acc01_org_r09.py",
+      "afterBytes": 4009,
+      "afterSha256": "87b09f5655b659f9538b3e870489951c2546540c3278ce8e967ef95232b51719",
+      "reason": "R09 exact authorized SQL delta, integrity and workflow helper contracts; not runtime evidence"
+    },
+    {
+      "path": "docs/migration-repairs/acc01-org-r09/authorization.json",
+      "afterBytes": 2892,
+      "afterSha256": "ca53259a47457471f364920f16334398e3320aac3fe7ea87796a9a0fe24fab13",
+      "reason": "R09 Owner authorization, publication/rollback findings and complete changed-file inventory"
+    },
+    {
+      "path": "docs/migration-repairs/acc01-org-r09/authorized-sql.diff",
+      "afterBytes": 1744,
+      "afterSha256": "5528eef7e41dd0d4aa3dfd909c94d15c7cd206038ca0f4c0d42ce1619492065f",
+      "reason": "Exact eight-line authorized SQL correction"
+    },
+    {
+      "path": "tests/fp005/acc01-org-orchestration.tests.ps1",
+      "afterBytes": 13422,
+      "afterSha256": "065352c7c813c28e81c8399652a4e4226a61a4ad6f46e7faea6afc281283b1ec",
+      "reason": "Retain R10 executable regression with revised required-ledger diagnostic wording"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/presentation.tsx",
+      "afterBytes": 999,
+      "afterSha256": "f6439d4dc80f2b38ed6bf31873ee0ca984222fd4b94e1546feac1b11bdbd4bd8",
+      "reason": "Feature-local presentation compositions of existing Badge and installed icons; no authorization"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/organizations.css",
+      "afterBytes": 7363,
+      "afterSha256": "4bd9452fb9838a399cbcbb345d7d21c4c7102e351587c170ffa9bd6e07bc4ba5",
+      "reason": "Scoped Pencil reference layout using existing semantic theme tokens and responsive logical spacing"
+    },
+    {
+      "path": "docs/13-development/acc01-org-pencil-ui-handoff.md",
+      "afterBytes": 6261,
+      "afterSha256": "a00416bd32e77201fd3c788a0111d64d19b48f764f58dc4619d0f0ecfa38aaf9",
+      "reason": "Reference mapping, deliberate API/component gaps, inventory and unexecuted Owner checks"
+    },
+    {
+      "path": "apps/control-plane/src/eaag_control_plane/acc01_postgresql.py",
+      "afterBytes": 8013,
+      "afterSha256": "281401f957f215a652f7fd9a3a957b4322b86331ab3502b1b2c24689aec1d4a4",
+      "reason": "UX-R02 durable composition explicitly requires acc01_005, no fallback"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/PrincipalSelect.tsx",
+      "afterBytes": 7496,
+      "afterSha256": "67d05feb5e70f752a2e98db7443a2ce49a25fab9595f25be7ba44194cbb67871",
+      "reason": "UX-R02 explicit bounded organization principal selection, pagination and stale-work protection"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/PolicyReferencesEditor.tsx",
+      "afterBytes": 6647,
+      "afterSha256": "0eab312db0d65c6f75ce012ceacb119f1d7b2175af0d75f468646f7173265e72",
+      "reason": "UX-R02 non-mutating examples/copy, formatting and accessible indexed schema guidance"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/PolicyReferencesEditor.test.tsx",
+      "afterBytes": 3869,
+      "afterSha256": "c7f7ba59188a047da70b6072bf98c8781ae6e009f190f49ea5e1d9d8b44a5b07",
+      "reason": "UX-R02 authored editor schema, copy, formatting and accessibility tests"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/hierarchy-loader.ts",
+      "afterBytes": 4299,
+      "afterSha256": "8040041db881eaff3a7a4d8af57691499e85ee08514695a95424716ed3b27657",
+      "reason": "UX-R02 bounded deduplicated cached hierarchy reads with cancellation/version guards"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/hierarchy-loader.test.ts",
+      "afterBytes": 3098,
+      "afterSha256": "f511b4816c00be05e0028af6687a2795616c6454b75bc27b90fb7df501c52f2e",
+      "reason": "UX-R02 authored deduplication, invalidation, cancellation and request-budget regressions"
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/ux-r02-controls.test.tsx",
+      "afterBytes": 16619,
+      "afterSha256": "06bf1e7e4ddf7bb0ea229577ed9f2b087822f93e14d85aee89d7a616a433d4e9",
+      "reason": "UX-FINAL portaled form-flow stability, modal RTL/focus/Escape and outside-pointer regressions; all consumer/business tests retained; not executed"
+    },
+    {
+      "path": "apps/web-console/src/features/reference-data/TimezoneSelect.tsx",
+      "afterBytes": 3172,
+      "afterSha256": "c18b8f817738bbcaabf3b3d1d17d20cad61bc0897a4f3c3e856a0f9692f06f37",
+      "reason": "UX-R02 reusable localized searchable timezone setting control"
+    },
+    {
+      "path": "apps/web-console/src/features/reference-data/timezones.ts",
+      "afterBytes": 1893,
+      "afterSha256": "82d8e31df30d0ff66045b1629bbd0f77fb85fcf5bae5bb62bb4a8560119d9b7e",
+      "reason": "UX-R02 shared cached reference-data client with bounded catalogue validation"
+    },
+    {
+      "path": "apps/web-console/src/features/reference-data/timezones.test.ts",
+      "afterBytes": 2047,
+      "afterSha256": "c4771480079739ed5c29662b40e18af1518e2303cb301d7896ac7de5948ffc5e",
+      "reason": "UX-R02 authored catalogue request, validation and offset-label tests"
+    },
+    {
+      "path": "packages/application/src/eaag_application/reference_data.py",
+      "afterBytes": 6496,
+      "afterSha256": "37b755b0251c0e5fd41c79b505635a3b74df027e4c1593c8e8c168a19421a476",
+      "reason": "UX-R02 versioned public-domain IANA reference identifiers and date-specific offsets"
+    },
+    {
+      "path": "packages/shared-ui/src/components/searchable-select.tsx",
+      "afterBytes": 8909,
+      "afterSha256": "ef33557fbadb83a55d4cbad9073dff72ac880f97f20ce5bb39184ec0e291e0ad",
+      "reason": "UX-FINAL-H01 supported Root direction plus native asChild div direction boundary; portal/semantics/focus and all regression assertions preserved"
+    },
+    {
+      "path": "packages/shared-ui/src/index.ts",
+      "afterBytes": 1422,
+      "afterSha256": "cb3ec5267c3c98b1392061a125965a6d1d350584ca2a0d00331e2baa8d894d61",
+      "reason": "UX-R02 searchable-control public export"
+    },
+    {
+      "path": "deployments/local/acc01/migrations/acc01_005_principal_discovery.sql",
+      "afterBytes": 3936,
+      "afterSha256": "dfdd012e1865268636c2f039c3db3ec811c1a91ddb44ead2bac0281812ce776d",
+      "reason": "UX-R02 additive minimal Identity/Organization read capability, no business mutation"
+    },
+    {
+      "path": "deployments/local/acc01/ux-r02-migration-sources.json",
+      "afterBytes": 346,
+      "afterSha256": "ac5a751772f3bb397cb7f1fc5c5ab08657b9d76f38d8df6c14bcb4966c22cb0f",
+      "reason": "UX-R02 separate additive migration identity; historical migration inventory preserved"
+    },
+    {
+      "path": "scripts/acc01_org_ux_r02_upgrade.py",
+      "afterBytes": 7980,
+      "afterSha256": "2b85c0d5b727a60d1b8c7c67c509ab13febc9849b1fdcac70102f35e6420e38d",
+      "reason": "UX-R02 Owner-only guarded additive transition and verification-only path with preservation checks"
+    },
+    {
+      "path": "scripts/acc01_org_ux_r02_parity.py",
+      "afterBytes": 10891,
+      "afterSha256": "78e8dac83105463a9809358606da69414585cda402e3355c055471f1acd1d399",
+      "reason": "UX-R02 Owner-only real PostgreSQL/Memory parity and denied-role tests; fixtures always rolled back; R05-D01 sanitized step-level diagnostics only"
+    },
+    {
+      "path": "tests/fp005/test_http_management.py",
+      "afterBytes": 24893,
+      "afterSha256": "69890e84bcf64456231daa4d5f2699d4278302bdff269f70b750872d13ab5075",
+      "reason": "R03 retained HTTP foreign creation regression, minimal receipt/no hydration, exact provisioning/Audit batches and denied independent reads"
+    },
+    {
+      "path": "tests/fp005/test_ux_r02_reference_data.py",
+      "afterBytes": 2332,
+      "afterSha256": "9152ca2046e5b4ba48ee654927a3f130a2448b0023f9eebcf55afe5c14da6349",
+      "reason": "UX-R02 authored deterministic identifiers, date-specific offsets and unsupported-rule tests"
+    },
+    {
+      "path": "tests/fp005/test_ux_r02_discovery.py",
+      "afterBytes": 2820,
+      "afterSha256": "2b8b1b8fe08d55d0b2c55bca0b9218c7657ab28910a5ea231db0601ac3d0b13f",
+      "reason": "UX-R02-R01: correct four Evaluation reason fixtures to existing scoped permit/denial codes; all security assertions unchanged"
+    },
+    {
+      "path": "tests/fp005/test_ux_r02_postgresql.py",
+      "afterBytes": 5519,
+      "afterSha256": "29006f91b08004f897840c0fa98097981623479f132c7d2aea5b5a719ea9a4c0",
+      "reason": "UX-R02 authored SQL-adapter, target envelope, migration-integrity and rollback-probe guard tests"
+    },
+    {
+      "path": "tests/fp005/test_ux_r02_boundaries.py",
+      "afterBytes": 3241,
+      "afterSha256": "bcb791c5e9a2b7db4190ab029043e5cd7e61d48d479fb6c6578335f99968e9e6",
+      "reason": "UX-R02 authored dependency, entry-guard, presentation and contract boundary checks"
+    },
+    {
+      "path": "docs/acc01-org-ux-r01-source-delta.json",
+      "afterBytes": 24345,
+      "afterSha256": "16460c07b09996de82c4ca25beaca3465d949980db531b34bf323eaea29c33d4",
+      "reason": "Byte-for-byte archived R01 manifest before R02 candidate refresh"
+    },
+    {
+      "path": "docs/13-development/acc01-org-ux-r02.md",
+      "afterBytes": 48441,
+      "afterSha256": "93e1e00e9dd13063638287fb6fbaf6c306113ea016e669e5106fb17f050bd6e9",
+      "reason": "Runtime guard H01 current handoff; successful isolated/migration/deployment evidence preserved without repeating effects"
+    },
+    {
+      "path": "docs/acc01-org-ux-r02-source-delta.json",
+      "afterBytes": 31963,
+      "afterSha256": "900a7a8a9939c31a34df5e3cd631e2fbe99e192400579d3d2d4b41e52d42b253",
+      "reason": "Byte-for-byte archive of Owner-validated R02 source-integrity candidate before R02-R01 fixture correction"
+    },
+    {
+      "path": "docs/acc01-org-ux-r02-r01-source-delta.json",
+      "afterBytes": 32917,
+      "afterSha256": "fae2d8a42900abfa87d9334b9a20583586602eb49da7a19d07ed08f6cbdf24cb",
+      "reason": "Byte-for-byte archive of R02-R01 candidate before R02-R02 HTTP regression correction"
+    },
+    {
+      "path": "tests/fp005/test_ux_r03_creation_response.py",
+      "afterBytes": 4267,
+      "afterSha256": "0595228bc43ff1be97825442fcc13c6dd53d6d78aee727278f3fba0095c63335",
+      "reason": "R03 Memory/PostgreSQL mapping receipt parity, no hidden settings, no post-commit hydration and Owner-probe contract regressions"
+    },
+    {
+      "path": "docs/acc01-org-ux-r02-r02-source-delta.json",
+      "afterBytes": 33913,
+      "afterSha256": "3f239afedfdc2a001466c511844337f9c71383dce16897f02b4aa4ebbc88084d",
+      "reason": "Byte-for-byte archive before ORG-R03-OWNER-AUTH-001 bounded production response correction"
+    },
+    {
+      "path": "docs/13-development/acc01-org-ux-r02-r05-h01.md",
+      "afterBytes": 15357,
+      "afterSha256": "d8001156a5bab2ab7aedaca843d5cfffa0f611c99abaea6e915bc3df04b8d5ab",
+      "reason": "R05-H01 source-confirmed trigger cause, full fixture mechanism/transaction assessment and blocked Owner workflow"
+    },
+    {
+      "path": "docs/acc01-org-ux-r02-r05-d01-source-delta.json",
+      "afterBytes": 39137,
+      "afterSha256": "56413a8556973a8d0629d3b6f1a70af5a09aeae6c5a810d061bebac14c31937f",
+      "reason": "Exact Owner R05-D01 baseline archive before H01 blocked assessment"
+    },
+    {
+      "path": "scripts/isolated_validation.py",
+      "afterBytes": 10779,
+      "afterSha256": "c9c8017d4324ab72aa35c9f13ed0425c5a9aea4ae6243d432093dbb01971a3e0",
+      "reason": "VAL-AD-001 ownership, target, state, candidate and evidence contracts"
+    },
+    {
+      "path": "scripts/isolated_validation_docker.py",
+      "afterBytes": 12255,
+      "afterSha256": "0dfd57f86dacd4edee8311c1846ee69cea41979477af020742983b0f959021e6",
+      "reason": "R01 dedicated bridge/effective dynamic loopback guards, sanitized reason codes and candidate/mode-bound cleanup proof"
+    },
+    {
+      "path": "scripts/isolated_r02_suite.py",
+      "afterBytes": 11560,
+      "afterSha256": "f1854c2da57ff45384c909ce7289f30e9f2332f02239e733a0a76180119daeee",
+      "reason": "R02 validation-only coordinated writer receives required identifier/timezone CHECK helper execution; fixture semantics preserved"
+    },
+    {
+      "path": "scripts/isolated_r02_validation.py",
+      "afterBytes": 22726,
+      "afterSha256": "b9e5e24115ee33eb2469d204253a89ea2ae320d612f2c12243b66b5a93d2f564",
+      "reason": "R02 granular installer/downstream primary-preserving transaction diagnostics and read-only independently observed failed-target cleanup"
+    },
+    {
+      "path": "scripts/isolated_r02_security.py",
+      "afterBytes": 1597,
+      "afterSha256": "ca9984ac66dc6b225d151a00bc1ec40199e3d5978283d86f7ee61486ff20ddc9",
+      "reason": "Read-only exact function ownership, grants, FORCE RLS and enabled writer-trigger checks"
+    },
+    {
+      "path": "scripts/acc01_r02_structural_migration.py",
+      "afterBytes": 8565,
+      "afterSha256": "a91a8e6131d169d9df11c1183e5e0c23840a7a1fb763417999e634d0cafb042b",
+      "reason": "Exact-candidate isolated evidence and cleanup gate before retained structural-only migration/verification; no fixtures"
+    },
+    {
+      "path": "scripts/acc01-isolated-owner-validation.ps1",
+      "afterBytes": 2903,
+      "afterSha256": "7aaad20ab635b1401d76cc9392e16cf121b334ee60a2b81e365985c246f72ca4",
+      "reason": "R02 adds explicit read-only Diagnose action; network/legacy/credential contracts unchanged"
+    },
+    {
+      "path": "deployments/validation/r02/compose.yaml",
+      "afterBytes": 2013,
+      "afterSha256": "d9186343e92e127d69c854c08711fa2a9dbe1f4594c0dac92af0ed37d6c93f05",
+      "reason": "R01 explicit non-internal dedicated bridge for effective dynamic loopback publishing; outbound isolation not claimed"
+    },
+    {
+      "path": "tests/fp005/test_isolated_validation.py",
+      "afterBytes": 27536,
+      "afterSha256": "723ff8685a84105b96c054c81cdd4b615e90c616ae1eb91b590c25b7f599cf2d",
+      "reason": "R02 installer/transaction/classification/observation/helper regressions; Owner R01-H01 normalization and all previous tests preserved; not executed"
+    },
+    {
+      "path": "docs/adr/VAL-AD-001-isolated-integration-validation.md",
+      "afterBytes": 2659,
+      "afterSha256": "df0594eff3620633c7a0d6c06a512a9fafb0b426fa5247ba2d69effe8d50aaf5",
+      "reason": "Records explicit Owner-accepted isolated integration validation direction and unchanged product security boundaries"
+    },
+    {
+      "path": "docs/adr/index.md",
+      "afterBytes": 6248,
+      "afterSha256": "801fdca36369682920c8da2b6d0cbef65a8932b22d291952a34f862a3066c786",
+      "reason": "Index accepted VAL-AD-001 direction, distinguishing pending Owner execution"
+    },
+    {
+      "path": "docs/13-development/acc01-org-ux-r02-r05-h02.md",
+      "afterBytes": 17385,
+      "afterSha256": "9250f63c341017a9410d9f36d986bdd9199277e494deefa79d8739775ef627c4",
+      "reason": "H02 architecture, exact privilege/credential boundary, coverage, evidence, cleanup and four-stage Owner commands"
+    },
+    {
+      "path": "docs/acc01-org-ux-r02-r05-h01-source-delta.json",
+      "afterBytes": 41643,
+      "afterSha256": "d1391de2ba80fb2a4514309dc3dcee631d63135c1d96b8888f07c48bc4982c43",
+      "reason": "Byte-for-byte H01 blocked baseline archive before H02 changes"
+    },
+    {
+      "path": "scripts/isolated_validation_legacy.py",
+      "afterBytes": 5987,
+      "afterSha256": "7fc656a9c98a7d987c5cc81d1732992ff02afa0c7b5bad961f6689cffbd5d5d7",
+      "reason": "R01-H01: Normalize PostgreSQL inet client address without weakening exact loopback validation."
+    },
+    {
+      "path": "docs/13-development/acc01-org-ux-r02-r05-h02-r01.md",
+      "afterBytes": 10991,
+      "afterSha256": "b1b5e98ae263290c9032782376f020fdeb9bbba2ed151ae57b05eb05d76f384c",
+      "reason": "R01 root cause, outbound implications, preserved guards, Owner evidence and exact focused/recovery/fresh workflow commands"
+    },
+    {
+      "path": "docs/acc01-org-ux-r02-r05-h02-source-delta.json",
+      "afterBytes": 47331,
+      "afterSha256": "f0de2845794cf108f39af1e124ffefff9320386ac77fe0479ddd42a2149ae30e",
+      "reason": "Exact H02 baseline archive before Docker connectivity correction"
+    },
+    {
+      "path": "scripts/isolated_validation_diagnostics.py",
+      "afterBytes": 4306,
+      "afterSha256": "1344367a8d1b5e209533e776166d429dfc761facea25494626728072f4b63e25",
+      "reason": "R02 bounded exception classification and primary-preserving transaction/close/disposal helpers"
+    },
+    {
+      "path": "scripts/isolated_validation_observation.py",
+      "afterBytes": 3235,
+      "afterSha256": "36b90d128f3fdd918b8fdb86f56e15645bf2ed4c2604a6977fc77d23b91b06d2",
+      "reason": "R02 independent read-only empty/committed installation inspection; no reliance on schemaInstalled"
+    },
+    {
+      "path": "docs/13-development/acc01-org-ux-r02-r05-h02-r02.md",
+      "afterBytes": 13604,
+      "afterSha256": "c6a6cf7899d47f2b813da3395c2e06a622d87c575e090ec2eafbd3e1d012f0b0",
+      "reason": "R02 complete defects/hypotheses/compatibility review and consolidated diagnostic/cleanup/regression/fresh Owner commands"
+    },
+    {
+      "path": "docs/acc01-org-ux-r02-r05-h02-r01-h01-source-delta.json",
+      "afterBytes": 50265,
+      "afterSha256": "fe773a45f1981a292a0a3206bb72850d76c39c5475863be875b500f5a8aa1019",
+      "reason": "Exact Owner-validated R01-H01 manifest archive before R02 installer correction"
+    },
+    {
+      "path": "tests/fp005/acc01-runtime-guard.tests.ps1",
+      "afterBytes": 10306,
+      "afterSha256": "4f6bc5a57bab9c5cd9658d9d4e779615525edafd4f795b0d447185e89c6b64c9",
+      "reason": "H01-R01 distinct HTTP/helper/dictionary/status/consistency regressions added; previous guard cases preserved; not executed"
+    },
+    {
+      "path": "docs/13-development/acc01-org-runtime-guard-h01.md",
+      "afterBytes": 11387,
+      "afterSha256": "19b95f19f5911575bc6f0630abb91cc13d9572adbd552c14a8cf31a8a245bb58",
+      "reason": "Confirmed diagnostic defects, unconfirmed original cause, runtime-input/evidence continuity and consolidated remaining Owner commands"
+    },
+    {
+      "path": "docs/acc01-org-runtime-guard-h01-previous-source-delta.json",
+      "afterBytes": 52715,
+      "afterSha256": "86ebc95458ef5335ed8397c2bdbaef2cc52f77842c51a7114bc36a0b263fc7f1",
+      "reason": "Exact authoritative R02 candidate archive before runtime guard H01 orchestration correction"
+    },
+    {
+      "path": "tests/fp005/acc01-readiness-context.tests.ps1",
+      "afterBytes": 1200,
+      "afterSha256": "c06d6f7c913d8187d901d3b86e33538015692d7f5e8781c49380b8d2178bb41d",
+      "reason": "Owner-only read-only complete validator readiness regression in-process and independent pwsh; real HTTP/Docker, not run by offline suite"
+    },
+    {
+      "path": "docs/13-development/acc01-org-runtime-guard-h01-r01.md",
+      "afterBytes": 9183,
+      "afterSha256": "3f3c93276920b13de74a03d6117b348566fa2f5cfaa10624b776aa5309c83089",
+      "reason": "H01-R01 narrow source findings, full-context readiness contracts, evidence continuity and consolidated Owner commands"
+    },
+    {
+      "path": "docs/acc01-org-runtime-guard-h01-r01-previous-source-delta.json",
+      "afterBytes": 55014,
+      "afterSha256": "67fe27da49609714c18743a11ead8ee36cff6f716f891370012d47d26e405a91",
+      "reason": "Exact authoritative H01 candidate archive before bounded R01 readiness correction"
+    },
+    {
+      "path": "packages/shared-ui/src/tokens.css",
+      "afterBytes": 2995,
+      "afterSha256": "c23c171a487f7cbb08bd76977e43fd197828b2ebe6ae91cd4031fe2dab78738d",
+      "reason": "UX-FINAL bounded popup sizing/stacking and semantic-token scrollbar styling; existing token values unchanged"
+    },
+    {
+      "path": "docs/13-development/acc01-org-ux-final.md",
+      "afterBytes": 12016,
+      "afterSha256": "271a8b5a3dcf287972cfc0a1c8674ef716b3e79d85abbad9306aad9a00a048a2",
+      "reason": "UX-FINAL reuse gap, focused DOM versus browser acceptance, runtime rebuild/evidence continuity and exact Owner deployment/publication workflow"
+    },
+    {
+      "path": "docs/acc01-org-ux-final-previous-source-delta.json",
+      "afterBytes": 57142,
+      "afterSha256": "b7b8f7a9dfe53ebff5ef44059bcf074df89daec99faaa3f0dd8a8cd87a3fd94d",
+      "reason": "Exact previous Owner-validated candidate archive before shared searchable-select layout correction"
+    },
+    {
+      "path": "docs/13-development/acc01-org-ux-final-h01.md",
+      "afterBytes": 3593,
+      "afterSha256": "543ec63656424e7ba0009360e60d311107f323751152d5e1caa5d7772e7dcd86",
+      "reason": "Installed Radix type contract, minimal direction fix, unchanged tests and Owner validation/deployment continuity"
+    },
+    {
+      "path": "docs/acc01-org-ux-final-h01-previous-source-delta.json",
+      "afterBytes": 59384,
+      "afterSha256": "1f0d2170e3bd81f935ced8e0908fd67e186f2980d4ae91916d0fd1e6c6a25eb2",
+      "reason": "Exact UX-FINAL candidate archive before Radix direction type correction"
+    },
+    {
+      "path": "apps/control-plane/src/eaag_control_plane/console_runtime.py",
+      "afterBytes": 5795,
+      "afterSha256": "4b89f09de4496ea96834fda8759df5f545bbd4e2b24f4264585f2257faa88d9d",
+      "reason": "UX-FINAL-H02 narrow Organization-detail tab deep-link shell contract; API, host, path, method and asset boundaries preserved"
+    },
+    {
+      "path": "tests/fp005/test_acc01_console.py",
+      "afterBytes": 9240,
+      "afterSha256": "72f74695e19a195747dcb5c0c47e3e438d19cca997489c25182c8f1959b20741",
+      "reason": "UX-FINAL-H02 tab GET/HEAD positives and query/foreign-API/request-boundary denials; no test execution claimed"
+    },
+    {
+      "path": "docs/13-development/acc01-org-ux-final-h02.md",
+      "afterBytes": 8368,
+      "afterSha256": "1fefd800351ef6d98e0c4e71f87aeaab2c1f4624cfedff320fef66f6ecce2f51",
+      "reason": "Screenshot root causes, bounded corrections, regression limits and Owner deployment/deep-link/layout/publication checks"
+    },
+    {
+      "path": "docs/acc01-org-ux-final-h02-previous-source-delta.json",
+      "afterBytes": 60734,
+      "afterSha256": "493f971bf93e041ca5eb2692995a76d655e3262ed11dedff19c88cf92425d728",
+      "reason": "Exact previous candidate archive before Settings alignment and tab deep-link correction"
+    }
+  ],
+  "preservedFiles": [
+    {
+      "path": "docs/acc01-org-ux-final-h02-previous-source-delta.json",
+      "sha256": "493f971bf93e041ca5eb2692995a76d655e3262ed11dedff19c88cf92425d728"
+    },
+    {
+      "path": "docs/acc01-org-ux-final-h01-previous-source-delta.json",
+      "sha256": "1f0d2170e3bd81f935ced8e0908fd67e186f2980d4ae91916d0fd1e6c6a25eb2"
+    },
+    {
+      "path": "docs/acc01-org-ux-final-previous-source-delta.json",
+      "sha256": "b7b8f7a9dfe53ebff5ef44059bcf074df89daec99faaa3f0dd8a8cd87a3fd94d"
+    },
+    {
+      "path": "docs/acc01-org-runtime-guard-h01-r01-previous-source-delta.json",
+      "sha256": "67fe27da49609714c18743a11ead8ee36cff6f716f891370012d47d26e405a91"
+    },
+    {
+      "path": "docs/acc01-org-runtime-guard-h01-previous-source-delta.json",
+      "sha256": "86ebc95458ef5335ed8397c2bdbaef2cc52f77842c51a7114bc36a0b263fc7f1"
+    },
+    {
+      "path": "docs/acc01-org-ux-r02-r05-h02-r01-h01-source-delta.json",
+      "sha256": "fe773a45f1981a292a0a3206bb72850d76c39c5475863be875b500f5a8aa1019"
+    },
+    {
+      "path": "docs/acc01-org-ux-r02-r05-h02-source-delta.json",
+      "sha256": "f0de2845794cf108f39af1e124ffefff9320386ac77fe0479ddd42a2149ae30e"
+    },
+    {
+      "path": "docs/acc01-org-ux-r02-r05-h01-source-delta.json",
+      "sha256": "d1391de2ba80fb2a4514309dc3dcee631d63135c1d96b8888f07c48bc4982c43"
+    },
+    {
+      "path": "docs/acc01-org-ux-r02-r05-d01-source-delta.json",
+      "sha256": "56413a8556973a8d0629d3b6f1a70af5a09aeae6c5a810d061bebac14c31937f"
+    },
+    {
+      "path": "deployments/local/acc01/migrations/acc01_003_organization_hierarchy.sql",
+      "sha256": "d8c806ecb421fe877709e242ed689cb86efbab91e1e71a9a4d19ebe2afc44067"
+    },
+    {
+      "path": "deployments/local/acc01/migrations/acc01_004_workspace_initial_administration.sql",
+      "sha256": "4afb9f94420222ef43a3ffbb463119f0905f5707416b785d54809c98672325e0"
+    },
+    {
+      "path": "deployments/local/acc01/migrations/acc01_005_principal_discovery.sql",
+      "sha256": "dfdd012e1865268636c2f039c3db3ec811c1a91ddb44ead2bac0281812ce776d"
+    },
+    {
+      "path": "docs/acc01-org-ux-r02-r02-source-delta.json",
+      "sha256": "3f239afedfdc2a001466c511844337f9c71383dce16897f02b4aa4ebbc88084d"
+    },
+    {
+      "path": "docs/acc01-org-ux-r02-r01-source-delta.json",
+      "sha256": "fae2d8a42900abfa87d9334b9a20583586602eb49da7a19d07ed08f6cbdf24cb"
+    },
+    {
+      "path": "docs/acc01-org-ux-r02-source-delta.json",
+      "sha256": "900a7a8a9939c31a34df5e3cd631e2fbe99e192400579d3d2d4b41e52d42b253"
+    },
+    {
+      "path": "docs/acc01-org-ux-r01-source-delta.json",
+      "sha256": "16460c07b09996de82c4ca25beaca3465d949980db531b34bf323eaea29c33d4"
+    },
+    {
+      "path": "docs/acc01-source-delta.json",
+      "sha256": "6ac3da9064f4916c73393ba716cf3a85b9b7ca02c4645618e6d044975d25a1d9"
+    },
+    {
+      "path": "docs/13-development/acc01-owner-engineering-acceptance.md",
+      "sha256": "0f8673dfac9d858f70f79fc261f665c73dd9cb71c8fc1769a1f420cb8f6e8417"
+    },
+    {
+      "path": "docs/13-development/acc01-implementation-handoff.md",
+      "sha256": "67c8b71a7c60b685a68eccd8cb74e8102e063eaea227743aadf10c002a4fc878"
+    },
+    {
+      "path": "docs/acc01-org-ux-r02-r03-source-delta.json",
+      "sha256": "9c8046f89df7b487e0fbbbb939c9c77aa0f63cce36c509f0d7484a97455fb359"
+    },
+    {
+      "path": "docs/acc01-org-ux-r02-r04-01-source-delta.json",
+      "sha256": "293279fd83729e310c5eb3428f381c1bfb0c60f8d570fa76022d1bdc2f3ae41a"
+    },
+    {
+      "path": "docs/acc01-org-ux-r02-r04-02-source-delta.json",
+      "sha256": "c55bec308a7eee1b15a71a3a6e8dd604e662e3603b93b01ec656d337a3ae71a8"
+    },
+    {
+      "path": "docs/acc01-org-ux-r02-r04-02-h01-source-delta.json",
+      "sha256": "da86366af3f37687ecc0b20b35574c5f4b37d813dc71e53dcbd0a163cf391dc5"
+    },
+    {
+      "path": "docs/acc01-org-ux-r02-r05-h02-r01-source-delta.json",
+      "sha256": "c2d74dd6327b06adbe49f4243aa7b1db0fa9fe59f74757735c38c2d3093b8b8c"
+    }
+  ],
+  "uxR02R04PreviousCandidateSha256": "9c8046f89df7b487e0fbbbb939c9c77aa0f63cce36c509f0d7484a97455fb359",
+  "uxR02R04BaselineArchive": "docs/acc01-org-ux-r02-r03-source-delta.json",
+  "uxR02R04ChangedFiles": [
+    "packages/contracts/openapi/controlled-organizations.yaml"
+  ],
+  "uxR02R04FoundationValidation": "OWNER_PASSED_365_OPENAPI_EXAMPLES_ZERO_ERRORS_ZERO_WARNINGS",
+  "uxR02R04ExecutableValidation": "FULL_OWNER_REVALIDATION_PENDING",
+  "uxR02R0402ExecutableValidation": "PENDING_OWNER_VALIDATION",
+  "uxR02R0402PreviousCandidateSha256": "293279fd83729e310c5eb3428f381c1bfb0c60f8d570fa76022d1bdc2f3ae41a",
+  "uxR02R0402ChangedFiles": [
+    "apps/web-console/src/features/organizations/api.ts",
+    "apps/web-console/src/features/organizations/management.test.tsx"
+  ],
+  "uxR02R0402BaselineArchive": "docs/acc01-org-ux-r02-r04-01-source-delta.json",
+  "uxR02R0402H01PreviousCandidateSha256": "c55bec308a7eee1b15a71a3a6e8dd604e662e3603b93b01ec656d337a3ae71a8",
+  "uxR02R0402H01BaselineArchive": "docs/acc01-org-ux-r02-r04-02-source-delta.json",
+  "uxR02R0402H01ChangedFiles": [
+    "apps/web-console/src/features/organizations/ux-r02-controls.test.tsx"
+  ],
+  "uxR02R0402H01ExecutableValidation": "CONSOLE_REVALIDATION_PENDING",
+  "uxR02R0402H01ChangeScope": "TEST_SELECTOR_ONLY",
+  "uxR02R05D01PreviousCandidateSha256": "da86366af3f37687ecc0b20b35574c5f4b37d813dc71e53dcbd0a163cf391dc5",
+  "uxR02R05D01BaselineArchive": "docs/acc01-org-ux-r02-r04-02-h01-source-delta.json",
+  "uxR02R05D01ChangedFiles": [
+    "scripts/acc01_org_ux_r02_parity.py"
+  ],
+  "uxR02R05D01ChangeScope": "DIAGNOSTIC_ONLY",
+  "uxR02R05D01ExecutableValidation": "PENDING_OWNER_UPGRADE_DIAGNOSTIC"
+}

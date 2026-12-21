@@ -196,6 +196,90 @@ class FP005ManagementExecutionBinding:
             params,
         )
 
+    def execute_workspace_create_hierarchy(
+        self, binding, *, workspace_id, parent_workspace_id, name, timezone,
+        policy_refs, now, request_id, event_id, event_digest,
+    ):
+        from eaag_application.audit.approval_binding import (
+            workspace_create_hierarchy_payload,
+        )
+
+        operation = binding.operation
+        if operation != "workspace.create":
+            raise InvalidValue("Workspace create operation required")
+        approval_org, approval_ws = binding.organization_value(), binding.workspace_value()
+        digest = workspace_create_hierarchy_payload(
+            operation, approval_org, binding.policy_ref, workspace_id,
+            parent_workspace_id, name, timezone, policy_refs, request_id, event_id,
+        )
+        params = self._binding_parameters(
+            binding, operation, approval_org, approval_ws, digest,
+        )
+        params.update({
+            "workspace_id": workspace_id,
+            "parent_workspace_id": parent_workspace_id,
+            "name": name,
+            "timezone": timezone,
+            "policy_refs": policy_refs,
+            "now": now,
+            "request": request_id,
+            "event_id": event_id,
+            "event_digest": event_digest,
+        })
+        return self._call(
+            "governance.acc01_execute_workspace_create("
+            ":approval,:intent,:session,:actor,:actor_type,:subject,:operation,:org,:ws,"
+            ":policy,:workspace_id,:parent_workspace_id,:name,:timezone,:policy_refs,:now,"
+            ":request,:event_id,:event_digest)",
+            params,
+        )
+
+    def execute_workspace_create_initial_admin(
+        self, binding, *, workspace_id, parent_workspace_id, name, timezone,
+        policy_refs, administrator_id, role_id, assignment_id, now, request_id,
+        event_id, event_digest, event_admin_id, event_admin_digest,
+    ):
+        from eaag_application.audit.approval_binding import (
+            workspace_create_initial_admin_payload,
+        )
+
+        operation = binding.operation
+        if operation != "workspace.create":
+            raise InvalidValue("Workspace create operation required")
+        approval_org, approval_ws = binding.organization_value(), binding.workspace_value()
+        digest = workspace_create_initial_admin_payload(
+            operation, approval_org, binding.policy_ref, workspace_id,
+            parent_workspace_id, name, timezone, policy_refs, administrator_id,
+            role_id, assignment_id, request_id, event_id, event_admin_id,
+        )
+        params = self._binding_parameters(
+            binding, operation, approval_org, approval_ws, digest,
+        )
+        params.update({
+            "workspace_id": workspace_id,
+            "parent_workspace_id": parent_workspace_id,
+            "name": name,
+            "timezone": timezone,
+            "policy_refs": policy_refs,
+            "administrator_id": administrator_id,
+            "role_id": role_id,
+            "assignment_id": assignment_id,
+            "now": now,
+            "request_id": request_id,
+            "event_id": event_id,
+            "event_digest": event_digest,
+            "event_admin_id": event_admin_id,
+            "event_admin_digest": event_admin_digest,
+        })
+        return self._call(
+            "governance.acc01_execute_workspace_create_initial_admin("
+            ":approval,:intent,:session,:actor,:actor_type,:subject,:operation,:org,:ws,"
+            ":policy,:workspace_id,:parent_workspace_id,:name,:timezone,:policy_refs,"
+            ":administrator_id,:role_id,:assignment_id,:now,:request_id,:event_id,"
+            ":event_digest,:event_admin_id,:event_admin_digest)",
+            params,
+        )
+
     def execute_workspace_update(
         self, binding, *, expected, now, name, timezone, policy_refs, request_id,
         event_id, event_digest,

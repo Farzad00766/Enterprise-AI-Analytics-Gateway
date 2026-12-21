@@ -94,7 +94,7 @@ class CapabilityAndTargetGuards(unittest.TestCase):
     def test_manifest_hashes_match_sources_and_historical_chain_is_not_extended(self):
         manifest = json.loads((DEPLOYMENT / "migration-sources.json").read_text("utf-8"))
         self.assertEqual(manifest["profile"], "acc01-demo-v1")
-        self.assertEqual(len(manifest["files"]), 25)
+        self.assertEqual(len(manifest["files"]), 27)
         for row in manifest["files"]:
             path = ROOT / row["path"]
             self.assertTrue(path.is_file(), row["path"])
@@ -177,11 +177,46 @@ class CapabilityAndTargetGuards(unittest.TestCase):
         self.assertNotIn("Remove-Item -Recurse", validation)
 
     def test_acc01_frontend_uses_existing_supported_form_control(self):
+        shared_index = (ROOT / "packages/shared-ui/src/index.ts").read_text("utf-8")
+        exported: set[str] = set()
+        for block in re.findall(
+            r'export\s*\{([^}]+)\}\s*from\s*["\'][^"\']+["\']', shared_index, re.S,
+        ):
+            for item in block.split(","):
+                name = item.strip()
+                if not name or name.startswith("type "):
+                    continue
+                exported.add(name.split(" as ")[-1].strip())
+        self.assertIn("Input", exported)
+
+        input_source = (ROOT / "packages/shared-ui/src/components/input.tsx").read_text("utf-8")
+        self.assertIn(
+            'React.forwardRef<HTMLInputElement, React.ComponentProps<"input">>',
+            input_source,
+        )
+        self.assertIn("ref={ref}", input_source)
+        self.assertIn("{...props}", input_source)
+        self.assertIn("border-border-control", input_source)
+        self.assertIn('Input.displayName = "Input"', input_source)
+        self.assertIn("export { Input }", input_source)
+
         page = (ROOT / "apps/web-console/src/features/organizations/OrganizationsPage.tsx").read_text("utf-8")
-        self.assertNotIn("Button, Card, CardContent, Input } from \"@eaag/shared-ui\"", page)
+        import_blocks = re.findall(
+            r'import\s*\{([^}]+)\}\s*from\s*"@eaag/shared-ui"', page, re.S,
+        )
+        self.assertTrue(import_blocks)
+        requested = {
+            item.strip().split(" as ")[0].strip()
+            for block in import_blocks for item in block.split(",")
+            if item.strip() and not item.strip().startswith("type ")
+        }
+        self.assertIn("Input", requested)
+        self.assertLessEqual(requested, exported)
         self.assertIn("type ChangeEvent", page)
         self.assertIn("ChangeEvent<HTMLInputElement>", page)
-        self.assertIn("<input className=\"block rounded-control border border-border bg-panel p-2\" maxLength={128}", page)
+        self.assertRegex(page, r"<Input\b")
+        self.assertRegex(page, r"<Input[^>]*maxLength=\{128\}")
+        self.assertNotIn("<input ", page)
         test_source = (ROOT / "apps/web-console/src/features/organizations/acc01-management.test.tsx").read_text("utf-8")
         self.assertIn('findByRole("textbox", { name: "Search permitted resources" })', test_source)
 

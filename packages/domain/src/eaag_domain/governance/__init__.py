@@ -1,6 +1,7 @@
 """Governance public RBAC model. Candidate permissions never mean final policy Allow."""
 
 from dataclasses import dataclass, replace
+from enum import StrEnum
 from typing import Protocol
 
 from eaag_domain.errors import AuthorizationDenied, InvalidValue, InvariantViolation
@@ -135,6 +136,14 @@ class Role:
         return replace(self, permissions=permissions, version=self.version.next())
 
 
+class AssignmentInheritanceScope(StrEnum):
+    """Explicit assignment scope; hierarchy never implies expansion by default."""
+
+    SELF = "self"
+    DESCENDANTS = "descendants"
+    SELF_AND_DESCENDANTS = "self_and_descendants"
+
+
 @dataclass(frozen=True)
 class RoleAssignment:
     assignment_id: str
@@ -143,6 +152,7 @@ class RoleAssignment:
     scope: Scope
     version: ConcurrencyVersion
     status: str = "active"
+    inheritance_scope: AssignmentInheritanceScope = AssignmentInheritanceScope.SELF
 
     def __post_init__(self) -> None:
         identifier(self.assignment_id)
@@ -152,8 +162,14 @@ class RoleAssignment:
             or not isinstance(self.scope, Scope)
             or not isinstance(self.version, ConcurrencyVersion)
             or self.status not in {"active", "revoked"}
+            or not isinstance(self.inheritance_scope, AssignmentInheritanceScope)
         ):
             raise InvalidValue("Invalid assignment")
+        if (
+            self.scope.kind != "workspace"
+            and self.inheritance_scope is not AssignmentInheritanceScope.SELF
+        ):
+            raise InvalidValue("Descendant assignment scope is supported only on workspaces")
 
     def revoke(self, expected: ConcurrencyVersion) -> "RoleAssignment":
         self.version.require(expected)

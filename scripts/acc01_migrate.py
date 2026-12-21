@@ -4,7 +4,9 @@ Unchanged base migrations run through their own wrappers; unchanged, hash-pinned
 FP005 SQL runs through the accepted inventory directly. No historical wrapper,
 guard, source file or ledger is edited, and the historical Alembic head remains
 fp005_008. This additive profile installs a strictly empty, task-owned database
-in one all-or-nothing transaction and records acc01_001 only on success.
+in one all-or-nothing transaction, applies acc01_001, acc01_002, the
+ACC-01-ORG acc01_003 hierarchy migration and the ACC-01-ORG-H01 acc01_004
+workspace initial-administration migration, and records acc01_004 only on success.
 """
 
 import argparse
@@ -86,7 +88,7 @@ def _verified_sources():
     return historical, verified
 
 
-def _upgrade_base(connection, target):
+def _upgrade_base(connection, target, diagnostic=None):
     config = Config()
     config.set_main_option("script_location", str(VERSIONS.parent))
     config.attributes.update(
@@ -98,9 +100,13 @@ def _upgrade_base(connection, target):
     script = ScriptDirectory.from_config(config)
     # Same explicit EnvironmentContext pattern as the accepted isolated harness;
     # env.py target guards are untouched and not monkey-patched.
-    with EnvironmentContext(
-        config, script, fn=lambda current, _: script._upgrade_revs(target, current),
-    ):
+    def revisions(current, _):
+        for migration in script._upgrade_revs(target, current):
+            if diagnostic is not None:
+                diagnostic("migration-" + migration.revision.revision.replace("_", "-"))
+            yield migration
+
+    with EnvironmentContext(config, script, fn=revisions):
         context.configure(
             connection=connection,
             version_table_schema="s02_migrations",
@@ -124,8 +130,35 @@ def install(connection, attestation, credentials):
         170007, DEMO_PORT, "127.0.0.1", attestation["clusterId"],
     ):
         raise AuthorizationDenied("Demo provisioner/endpoint/cluster mismatch")
+    return _install_schema(
+        connection, database=DEMO_DATABASE, marker=DEMO_MARKER,
+        task_id=attestation["taskId"], cluster_id=attestation["clusterId"],
+        credentials=credentials, verified=(historical, sources),
+    )
+
+
+def _install_schema(connection, *, database, marker, task_id, cluster_id, credentials, verified,
+                    diagnostic=lambda operation: None):
+    """Canonical SQL/ledger sequence shared by attested installers only.
+
+    The retained entrypoint above retains its original guards. VAL-AD-001's
+    separate installer supplies an independently attested disposable target;
+    no historical SQL, wrappers, guards or module globals are rewritten.
+    """
+    diagnostic("installer-schema-composition")
+    historical, sources = verified
+    if database == DEMO_DATABASE:
+        if marker != DEMO_MARKER or re.fullmatch(r"acc01-[a-f0-9]{32}", task_id) is None:
+            raise AuthorizationDenied("Retained schema composition mismatch")
+    elif (
+        re.fullmatch(r"nexus_val_[a-f0-9]{32}", database) is None
+        or task_id != "nexus-val-" + database.removeprefix("nexus_val_")
+        or marker != "nexus-validation:" + task_id
+    ):
+        raise AuthorizationDenied("Validation schema composition mismatch")
     # Strictly fresh and all-or-nothing. Never adopt/reset an existing schema,
     # ledger, role set or initialized/dirty database.
+    diagnostic("installer-fresh-database")
     empty = connection.exec_driver_sql(
         "SELECT to_regnamespace('identity') IS NULL "
         "AND to_regnamespace('organization') IS NULL "
@@ -138,6 +171,7 @@ def install(connection, attestation, credentials):
     ).scalar_one()
     if empty is not True:
         raise AuthorizationDenied("Fresh empty task-owned database required; no reset/adoption")
+    diagnostic("installer-fresh-role-set")
     role_names = [*REQUIRED_ROLES, "eaag_acc01_target_owner"]
     role_placeholders = ",".join(f":r{index}" for index in range(len(role_names)))
     existing_roles = connection.execute(
@@ -146,7 +180,9 @@ def install(connection, attestation, credentials):
     ).scalar_one()
     if existing_roles != 0:
         raise AuthorizationDenied("Fresh task-owned cluster role set required")
-    connection.exec_driver_sql(f"COMMENT ON DATABASE {DEMO_DATABASE} IS '{DEMO_MARKER}'")
+    diagnostic("installer-database-marker")
+    connection.exec_driver_sql(f"COMMENT ON DATABASE {database} IS '{marker}'")
+    diagnostic("installer-role-creation")
     for role in (*REQUIRED_ROLES, "eaag_acc01_target_owner"):
         connection.exec_driver_sql(
             f"CREATE ROLE {role} NOLOGIN NOINHERIT NOSUPERUSER NOBYPASSRLS "
@@ -154,6 +190,7 @@ def install(connection, attestation, credentials):
         )
     # Closed role names; generated credentials are bound as data through the
     # driver's escaping composer. Never log the statement or credential values.
+    diagnostic("installer-runtime-credentials")
     if set(credentials) != {
         "eaag_s03_identity", "eaag_fp005_management", "eaag_fp005_operator",
     }:
@@ -166,18 +203,20 @@ def install(connection, attestation, credentials):
                     pg_sql.Identifier(role), pg_sql.Literal(password),
                 )
             )
+    diagnostic("installer-database-privileges")
     for role in credentials:
         connection.exec_driver_sql(
-            f"GRANT CONNECT ON DATABASE {DEMO_DATABASE} TO {role}"
+            f"GRANT CONNECT ON DATABASE {database} TO {role}"
         )
     connection.exec_driver_sql(
-        f"REVOKE ALL ON DATABASE {DEMO_DATABASE} FROM PUBLIC;"
+        f"REVOKE ALL ON DATABASE {database} FROM PUBLIC;"
         "REVOKE ALL ON SCHEMA public FROM PUBLIC;"
-        f"GRANT CREATE ON DATABASE {DEMO_DATABASE} TO eaag_s02_owner,eaag_s02_migrator;"
+        f"GRANT CREATE ON DATABASE {database} TO eaag_s02_owner,eaag_s02_migrator;"
         "CREATE SCHEMA s02_migrations;"
         "GRANT USAGE ON SCHEMA s02_migrations TO eaag_s03_identity"
     )
-    _upgrade_base(connection, "s03_001")
+    _upgrade_base(connection, "s03_001", diagnostic)
+    diagnostic("installer-identity-privileges")
     connection.exec_driver_sql(
         "GRANT USAGE ON SCHEMA identity,organization TO eaag_s03_identity;"
         "GRANT SELECT,INSERT,UPDATE ON identity.principals,identity.credentials,"
@@ -189,12 +228,14 @@ def install(connection, attestation, credentials):
         "GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA identity TO eaag_s03_identity;"
         "GRANT SELECT ON s02_migrations.alembic_version TO eaag_s03_identity"
     )
-    _upgrade_base(connection, "s04_003")
+    _upgrade_base(connection, "s04_003", diagnostic)
+    diagnostic("installer-coordination-schema-privileges")
     connection.exec_driver_sql(
         "GRANT CREATE ON SCHEMA identity TO eaag_s041_identity_cap;"
         "GRANT CREATE ON SCHEMA governance,organization TO eaag_s041_governance_cap"
     )
-    _upgrade_base(connection, "s041_003")
+    _upgrade_base(connection, "s041_003", diagnostic)
+    diagnostic("installer-context-schema-privileges")
     connection.exec_driver_sql(
         "REVOKE CREATE ON SCHEMA identity FROM eaag_s041_identity_cap;"
         "REVOKE CREATE ON SCHEMA governance,organization FROM eaag_s041_governance_cap;"
@@ -202,15 +243,17 @@ def install(connection, attestation, credentials):
         "GRANT CREATE ON SCHEMA organization TO eaag_s051_organization_read;"
         "GRANT CREATE ON SCHEMA governance TO eaag_s051_governance_read"
     )
-    _upgrade_base(connection, "s051_001")
+    _upgrade_base(connection, "s051_001", diagnostic)
+    diagnostic("installer-context-schema-revoke")
     connection.exec_driver_sql(
         "REVOKE CREATE ON SCHEMA identity FROM eaag_s051_identity_read;"
         "REVOKE CREATE ON SCHEMA organization FROM eaag_s051_organization_read;"
         "REVOKE CREATE ON SCHEMA governance FROM eaag_s051_governance_read"
     )
-    _upgrade_base(connection, "s072_001")
+    _upgrade_base(connection, "s072_001", diagnostic)
     current = "s072_001"
     for spec in MIGRATION_INVENTORY:
+        diagnostic("migration-" + spec["revision"].replace("_", "-"))
         if spec["down_revision"] != current:
             raise AuthorizationDenied("Historical migration order mismatch")
         names = (
@@ -228,16 +271,35 @@ def install(connection, attestation, credentials):
         current = spec["revision"]
     if current != "fp005_008":
         raise AuthorizationDenied("Historical predecessor not reached")
+    diagnostic("migration-acc01-001")
     connection.exec_driver_sql(
         (DEPLOYMENT_SQL / "acc01_001_runtime_reads.sql").read_text("utf-8")
     )
+    diagnostic("migration-acc01-002")
     connection.exec_driver_sql(
         (DEPLOYMENT_SQL / "acc01_002_membership_execute.sql").read_text("utf-8")
     )
     connection.execute(text(
-        "UPDATE s02_migrations.alembic_version SET version_num=:revision "
+        "UPDATE s02_migrations.alembic_version SET version_num='acc01_002' "
         "WHERE version_num='fp005_008'"
+    ))
+    diagnostic("migration-acc01-003")
+    connection.exec_driver_sql(
+        (DEPLOYMENT_SQL / "acc01_003_organization_hierarchy.sql").read_text("utf-8")
+    )
+    connection.execute(text(
+        "UPDATE s02_migrations.alembic_version SET version_num='acc01_003' "
+        "WHERE version_num='acc01_002'"
+    ))
+    diagnostic("migration-acc01-004")
+    connection.exec_driver_sql(
+        (DEPLOYMENT_SQL / "acc01_004_workspace_initial_administration.sql").read_text("utf-8")
+    )
+    connection.execute(text(
+        "UPDATE s02_migrations.alembic_version SET version_num=:revision "
+        "WHERE version_num='acc01_003'"
     ), {"revision": DEMO_REVISION})
+    diagnostic("installer-attestation-installation")
     connection.exec_driver_sql(
         "CREATE SCHEMA acc01_target AUTHORIZATION eaag_acc01_target_owner;"
         "CREATE TABLE acc01_target.installation("
@@ -254,7 +316,7 @@ def install(connection, attestation, credentials):
     connection.execute(text(
         "INSERT INTO acc01_target.installation(task_id,cluster_id) "
         "VALUES(:task,:cluster)"
-    ), {"task": attestation["taskId"], "cluster": attestation["clusterId"]})
+    ), {"task": task_id, "cluster": cluster_id})
     connection.exec_driver_sql("""
         CREATE FUNCTION acc01_target.attestation()
         RETURNS TABLE(task_id text,cluster_id text)
@@ -271,17 +333,32 @@ def install(connection, attestation, credentials):
           eaag_s03_identity,eaag_fp005_management,eaag_fp005_operator;
     """)
     # Postconditions on the actual privileges/ledger before returning success.
+    diagnostic("installer-postconditions")
     post = connection.exec_driver_sql(
         "SELECT "
-        "(SELECT version_num FROM s02_migrations.alembic_version)='acc01_002' "
+        "(SELECT version_num FROM s02_migrations.alembic_version)='acc01_004' "
         "AND has_function_privilege('eaag_s03_identity',"
         "'organization.acc01_membership(text,text,text)','EXECUTE'),"
         "has_function_privilege('eaag_s03_identity',"
+        "'organization.acc01_active_organization_member(text,text)','EXECUTE'),"
+        "has_function_privilege('eaag_s03_identity',"
         "'organization.acc01_read_lock()','EXECUTE'),"
+        "has_function_privilege('eaag_s03_identity',"
+        "'organization.acc01_workspace_lineage(text,text,text)','EXECUTE'),"
+        "has_function_privilege('eaag_s03_identity',"
+        "'governance.acc01_workspace_roles(text,text,text)','EXECUTE'),"
         "has_function_privilege('eaag_fp005_management',"
         "'governance.fp005_execute_organization_create("
         "text,text,text,text,text,text,text,text,text,text,text,text,text,text,text,"
         "text,text,text,text,text,text,timestamptz,text,text,text,text,text,text,text)','EXECUTE'),"
+        "has_function_privilege('eaag_fp005_management',"
+        "'governance.acc01_execute_workspace_create("
+        "text,text,text,text,text,text,text,text,text,text,text,text,text,text,text,"
+        "timestamptz,text,text,text)','EXECUTE'),"
+        "has_function_privilege('eaag_fp005_management',"
+        "'governance.acc01_execute_workspace_create_initial_admin("
+        "text,text,text,text,text,text,text,text,text,text,text,text,text,text,text,"
+        "text,text,text,timestamptz,text,text,text,text,text)','EXECUTE'),"
         "NOT has_function_privilege('eaag_s03_identity',"
         "'governance.fp005_issue_management_approval_bound("
         "text,text,text,text,text,text,text,text,text,text,text,text,text,timestamptz,timestamptz)',"
@@ -294,11 +371,15 @@ def install(connection, attestation, credentials):
         "WHERE r.rolname IN ('eaag_fp005_approval_owner','eaag_fp005_execution_owner',"
         "'eaag_fp005_management','eaag_fp005_operator'))"
     ).one()
-    if tuple(post) != (True, True, True, True, True, True):
+    # Eleven selected predicates; the first also includes the ledger condition.
+    # Preserve every predicate rather than rejecting an otherwise valid row by
+    # comparing it with an impossible twelve-column tuple.
+    if tuple(post) != (True,) * 11:
         raise AuthorizationDenied("ACC-01 postcondition failed")
     return {
-        "profile": "acc01-demo-v1", "taskId": attestation["taskId"],
-        "clusterId": attestation["clusterId"], "revision": DEMO_REVISION,
+        "profile": "acc01-demo-v1" if database == DEMO_DATABASE else "nexus-isolated-validation-v1",
+        "taskId": task_id,
+        "clusterId": cluster_id, "revision": DEMO_REVISION,
         "productionAllowed": False,
         "historicalSourceRevisions": [entry["revision"] for entry in historical],
         "sourceFiles": sources,

@@ -1,7 +1,8 @@
 param(
   [Parameter(Mandatory=$true)]
   [ValidateSet('versions','ci','dev','studio','typecheck','build','build:studio','test','audit','ls')]
-  [string]$Task
+  [string]$Task,
+  [string]$TestJsonReport
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
@@ -29,6 +30,8 @@ try {
     & $node $npm audit --json
   } elseif ($Task -eq 'ls') {
     & $node $npm ls --all
+  } elseif ($Task -eq 'test' -and -not [string]::IsNullOrWhiteSpace($TestJsonReport)) {
+    & $node $npm run test -- --reporter=default --reporter=json "--outputFile.json=$TestJsonReport"
   } else {
     & $node $npm run $Task
   }

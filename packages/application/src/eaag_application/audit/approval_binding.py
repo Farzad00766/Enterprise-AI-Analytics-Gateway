@@ -60,6 +60,29 @@ def workspace_create_payload(operation, org, policy, workspace_id, name, timezon
     ])
 
 
+def workspace_create_hierarchy_payload(operation, org, policy, workspace_id,
+                                       parent_workspace_id, name, timezone,
+                                       policy_refs, request_id, event_id):
+    """Payload including the immutable parent link; mirrors acc01 execution SQL."""
+    return payload_digest([
+        "workspace.execution", operation, org, policy, workspace_id,
+        parent_workspace_id, name, timezone, policy_refs, request_id, event_id,
+    ])
+
+
+def workspace_create_initial_admin_payload(
+    operation, org, policy, workspace_id, parent_workspace_id, name, timezone,
+    policy_refs, administrator_id, role_id, assignment_id, request_id,
+    event_id, event_admin_id,
+):
+    """Bind workspace creation plus explicit initial administrator provisioning."""
+    return payload_digest([
+        "workspace.execution", operation, org, policy, workspace_id,
+        parent_workspace_id, name, timezone, policy_refs, administrator_id,
+        role_id, assignment_id, request_id, event_id, event_admin_id,
+    ])
+
+
 def workspace_update_payload(operation, org, policy, workspace_id, expected, name,
                              timezone, policy_refs, request_id, event_id):
     return payload_digest([

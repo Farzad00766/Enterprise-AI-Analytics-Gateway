@@ -30,12 +30,12 @@ export type ComponentRecord = (typeof catalogue)[number];
 export const studioCategories = ["tokens", "typography", "navigation", "data", "cards", "backgrounds", "effects", "buttons", "motion", "process"] as const;
 export type StudioCategory = (typeof studioCategories)[number];
 const adoption: Record<string, [StudioCategory, string, string, string[]]> = {
-  "animated-sidebar": ["navigation", "Shared product navigation; never authorization.", "ناوبری مشترک محصول؛ نه مرجع مجوزدهی.", ["expanded", "collapsed", "pinned", "drawer"]],
-  "data-grid": ["data", "Future catalogue/result tables; no execution or database access.", "جدول فهرست و نتایج آینده؛ بدون اجرا یا دسترسی پایگاه داده.", ["normal", "loading", "empty", "error", "selection", "sorting"]],
-  "theme-toggler": ["navigation", "Shared non-sensitive theme preference.", "ترجیح غیرحساس پوستهٔ مشترک.", ["light", "dark", "reduced"]],
+  "animated-sidebar": ["navigation", "Reference navigation source; the ACC-01-UI shell composes it with resizable/group behavior. Never authorization.", "سورس مرجع ناوبری؛ پوستهٔ ACC-01-UI آن را با رفتار تغییر اندازه و گروه‌ها ترکیب می‌کند. نه مرجع مجوزدهی.", ["expanded", "collapsed", "pinned", "drawer"]],
+  "data-grid": ["data", "Adopted by Organizations & Workspaces for server-paginated organization tables and used by the Studio catalogue; no database access or authorization.", "در سازمان‌ها و فضاهای کاری برای جدول‌های صفحه‌بندی‌شدهٔ سرور سازمان‌ها و فهرست استودیو به‌کار می‌رود؛ بدون دسترسی پایگاه داده یا مجوزدهی.", ["normal", "loading", "empty", "error", "selection", "sorting"]],
+  "theme-toggler": ["navigation", "Adopted by the application shell for the shared non-sensitive theme preference.", "در پوستهٔ برنامه برای ترجیح غیرحساس پوسته به‌کار می‌رود.", ["light", "dark", "reduced"]],
   dock: ["navigation", "Optional keyboard shortcuts; not a replacement for navigation.", "میان‌بر اختیاری کیبورد؛ نه جایگزین ناوبری.", ["focus", "pointer", "touch", "reduced"]],
   "bento-grid": ["cards", "Future landing summaries; no invented metrics.", "خلاصه‌های ورودی آینده؛ بدون سنجهٔ ساختگی.", ["responsive", "focus"]],
-  "spotlight-card": ["cards", "Health panels and optional diagnostic emphasis.", "پنل سلامت و تأکید اختیاری تشخیصی.", ["focus", "pointer", "static"]],
+  "spotlight-card": ["cards", "Adopted by Overview, System Health, Organizations & Workspaces hierarchy/detail panels and capability placeholders for operational panels.", "در نمای کلی، سلامت سامانه، پنل‌های سلسله‌مراتب/جزئیات سازمان‌ها و فضاهای کاری و جایگزین‌های قابلیت برای پنل‌های عملیاتی به‌کار می‌رود.", ["focus", "pointer", "static"]],
   "card-hover-effect": ["cards", "Accessible capability links when actually implemented.", "پیوندهای دسترس‌پذیر قابلیت‌ها پس از پیاده‌سازی واقعی.", ["focus", "pointer", "reduced"]],
   "wobble-card": ["cards", "Optional editorial emphasis, not dense forms/tables.", "تأکید نمایشی اختیاری؛ نه فرم و جدول متراکم.", ["pointer", "static", "reduced"]],
   "tilt-card": ["cards", "Optional pointer-only emphasis, maximum 4 degrees in Studio.", "تأکید اختیاری اشاره‌گر؛ حداکثر چهار درجه در استودیو.", ["pointer", "static", "reduced"]],
@@ -54,8 +54,8 @@ const adoption: Record<string, [StudioCategory, string, string, string[]]> = {
   "animated-list": ["data", "Actual supplied list changes; Studio data is synthetic.", "تغییر واقعی فهرست ورودی؛ دادهٔ استودیو نمایشی است.", ["added", "removed", "paused", "reduced"]],
   "multi-step-loader": ["process", "Controlled progress input; no invented backend progress.", "پیشرفت ورودی کنترل‌شده؛ بدون پیشرفت ساختگی بک‌اند.", ["pending", "completed", "failed"]],
   timeline: ["process", "Chronological records with timestamps; Studio records are synthetic.", "رکورد زمانی مرتب با زمان‌نما؛ رکوردهای استودیو نمایشی‌اند.", ["chronological", "status", "reduced"]],
-  "stateful-button": ["buttons", "Real Promise settlement; Studio settlement is manually controlled.", "نتیجهٔ واقعی Promise؛ نتیجهٔ استودیو دستی کنترل می‌شود.", ["idle", "loading", "success", "error", "disabled"]],
-  "blur-fade": ["motion", "Brief entrance, never delay interaction.", "ورود کوتاه؛ بدون تأخیر در تعامل.", ["entering", "static", "reduced"]],
+  "stateful-button": ["buttons", "Adopted by Overview and System Health for real readiness refresh actions; Studio settlement is manual.", "در نمای کلی و سلامت سامانه برای تازه‌سازی واقعی آمادگی به‌کار می‌رود؛ نتیجهٔ استودیو دستی است.", ["idle", "loading", "success", "error", "disabled"]],
+  "blur-fade": ["motion", "Adopted by System Health for restrained entrance; never delays interaction.", "در سلامت سامانه برای ورود ملایم به‌کار می‌رود؛ هرگز تعامل را تأخیر نمی‌اندازد.", ["entering", "static", "reduced"]],
   "dot-pattern": ["backgrounds", "Static decorative geometry, no external asset.", "هندسهٔ تزئینی ثابت؛ بدون دارایی خارجی.", ["static", "light", "dark"]],
 };
 export const studioCatalogue = [...catalogue,

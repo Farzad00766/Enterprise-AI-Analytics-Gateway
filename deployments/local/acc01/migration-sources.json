@@ -100,6 +100,14 @@
     {
       "path": "deployments/local/acc01/migrations/acc01_002_membership_execute.sql",
       "sha256": "77f4aa4144c335d4dd66408929c9ea2bc79b1a131dd6e35320e5f28964402486"
+    },
+    {
+      "path": "deployments/local/acc01/migrations/acc01_003_organization_hierarchy.sql",
+      "sha256": "d8c806ecb421fe877709e242ed689cb86efbab91e1e71a9a4d19ebe2afc44067"
+    },
+    {
+      "path": "deployments/local/acc01/migrations/acc01_004_workspace_initial_administration.sql",
+      "sha256": "4afb9f94420222ef43a3ffbb463119f0905f5707416b785d54809c98672325e0"
     }
   ]
 }

@@ -92,13 +92,13 @@ def create_demo_postgresql_app(config, *, identity_url, management_url, operator
         DemoIdentityStore, PostgreSQLManagementStore, TrustedManagementIssuer,
     )
     from eaag_persistence.acc01_target import (
-        DEMO_DATABASE, DEMO_PORT, DEMO_REVISION, DemoTargetVerifier,
+        DEMO_DATABASE, DEMO_PORT, UX_R02_REVISION, DemoTargetVerifier,
     )
     from eaag_persistence.fp005_management_composition import FP005ManagementComposition
     from sqlalchemy import create_engine
     from sqlalchemy.pool import NullPool
 
-    verifier = DemoTargetVerifier(DEMO_PORT, DEMO_REVISION, task_id, cluster_id)
+    verifier = DemoTargetVerifier(DEMO_PORT, UX_R02_REVISION, task_id, cluster_id)
     verifier.require_endpoint(identity_url)
     for url, role in (
         (management_url, "eaag_fp005_management"), (operator_url, "eaag_fp005_operator"),
