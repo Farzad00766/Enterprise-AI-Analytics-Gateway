@@ -1,0 +1,19 @@
+{
+  "scope": {
+    "type": "organization",
+    "organizationId": "synthetic-org"
+  },
+  "items": [
+    {
+      "principalId": "synthetic-person",
+      "displayName": "Synthetic Person",
+      "identityStatus": "active",
+      "version": 1,
+      "membershipStatus": "active",
+      "membershipVersion": 1
+    }
+  ],
+  "total": 1,
+  "offset": 0,
+  "limit": 25
+}

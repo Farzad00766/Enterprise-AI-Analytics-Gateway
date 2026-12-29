@@ -94,7 +94,7 @@ export const navGroups: readonly NavGroup[] = [
     items: [
       item("overview", "nav.items.overview", "nav.purposes.overview", "/overview", "platform", LayoutDashboard, "available"),
       item("organizations", "nav.items.organizationsWorkspaces", "nav.purposes.organizationsWorkspaces", "/organizations", "platform", Building2, "available"),
-      item("users", "nav.items.usersRoles", "nav.purposes.usersRoles", "/users", "platform", Users),
+      item("users", "nav.items.usersRoles", "nav.purposes.usersRoles", "/users", "platform", Users, "available"),
     ],
   },
   {

@@ -21,7 +21,8 @@ from alembic.runtime.environment import EnvironmentContext
 from alembic.script import ScriptDirectory
 from eaag_domain.errors import AuthorizationDenied
 from eaag_persistence.acc01_target import (
-    DEMO_DATABASE, DEMO_MARKER, DEMO_PORT, DEMO_REVISION, RETAINED_CLUSTER,
+    DEMO_DATABASE, DEMO_MARKER, DEMO_PORT, DEMO_REVISION, IAM_P01_REVISION,
+    RETAINED_CLUSTER,
 )
 from psycopg import sql as pg_sql
 from sqlalchemy import URL, create_engine, event, text
@@ -137,8 +138,19 @@ def install(connection, attestation, credentials):
     )
 
 
+def _advance_acc01_ledger(connection, previous, revision):
+    updated = connection.execute(text(
+        "UPDATE s02_migrations.alembic_version SET version_num=:revision "
+        "WHERE version_num=:previous"
+    ), {"revision": revision, "previous": previous})
+    if updated.rowcount != 1:
+        raise AuthorizationDenied("ACC-01 ledger transition mismatch")
+
+
 def _install_schema(connection, *, database, marker, task_id, cluster_id, credentials, verified,
-                    diagnostic=lambda operation: None):
+                    target_revision="acc01_008", diagnostic=lambda operation: None):
+    if target_revision not in {"acc01_006", "acc01_007", "acc01_008"}:
+        raise AuthorizationDenied("Unsupported isolated target revision")
     """Canonical SQL/ledger sequence shared by attested installers only.
 
     The retained entrypoint above retains its original guards. VAL-AD-001's
@@ -279,26 +291,45 @@ def _install_schema(connection, *, database, marker, task_id, cluster_id, creden
     connection.exec_driver_sql(
         (DEPLOYMENT_SQL / "acc01_002_membership_execute.sql").read_text("utf-8")
     )
-    connection.execute(text(
-        "UPDATE s02_migrations.alembic_version SET version_num='acc01_002' "
-        "WHERE version_num='fp005_008'"
-    ))
+    _advance_acc01_ledger(connection, "fp005_008", "acc01_002")
     diagnostic("migration-acc01-003")
     connection.exec_driver_sql(
         (DEPLOYMENT_SQL / "acc01_003_organization_hierarchy.sql").read_text("utf-8")
     )
-    connection.execute(text(
-        "UPDATE s02_migrations.alembic_version SET version_num='acc01_003' "
-        "WHERE version_num='acc01_002'"
-    ))
+    _advance_acc01_ledger(connection, "acc01_002", "acc01_003")
     diagnostic("migration-acc01-004")
     connection.exec_driver_sql(
         (DEPLOYMENT_SQL / "acc01_004_workspace_initial_administration.sql").read_text("utf-8")
     )
-    connection.execute(text(
-        "UPDATE s02_migrations.alembic_version SET version_num=:revision "
-        "WHERE version_num='acc01_003'"
-    ), {"revision": DEMO_REVISION})
+    _advance_acc01_ledger(connection, "acc01_003", "acc01_004")
+    diagnostic("migration-acc01-005")
+    connection.exec_driver_sql(
+        (DEPLOYMENT_SQL / "acc01_005_principal_discovery.sql").read_text("utf-8")
+    )
+    _advance_acc01_ledger(connection, "acc01_004", "acc01_005")
+    diagnostic("migration-acc01-006")
+    connection.exec_driver_sql(
+        (DEPLOYMENT_SQL / "acc01_006_iam_p01_primitives.sql").read_text("utf-8")
+    )
+    _advance_acc01_ledger(connection, "acc01_005", "acc01_006")
+    if target_revision in {"acc01_007", "acc01_008"}:
+        diagnostic("migration-acc01-007")
+        connection.exec_driver_sql(
+            (DEPLOYMENT_SQL / "acc01_007_iam_p01_permission_boundary.sql").read_text("utf-8")
+        )
+        _advance_acc01_ledger(connection, "acc01_006", "acc01_007")
+        from iam_p01_permission_successor import verify_permission_successor
+        verify_permission_successor(connection)
+    if target_revision == "acc01_008":
+        diagnostic("migration-acc01-008")
+        from iam_p01_authorization_successor import (
+            verified_authorization_successor, verify_authorization_predecessor,
+        )
+        from eaag_persistence.iam_authorization_envelope import verify_iam_authorization_envelope
+        verify_authorization_predecessor(connection)
+        connection.exec_driver_sql(verified_authorization_successor())
+        _advance_acc01_ledger(connection, "acc01_007", "acc01_008")
+        verify_iam_authorization_envelope(connection)
     diagnostic("installer-attestation-installation")
     connection.exec_driver_sql(
         "CREATE SCHEMA acc01_target AUTHORIZATION eaag_acc01_target_owner;"
@@ -336,7 +367,7 @@ def _install_schema(connection, *, database, marker, task_id, cluster_id, creden
     diagnostic("installer-postconditions")
     post = connection.exec_driver_sql(
         "SELECT "
-        "(SELECT version_num FROM s02_migrations.alembic_version)='acc01_004' "
+        "(SELECT version_num FROM s02_migrations.alembic_version)='" + target_revision + "' "
         "AND has_function_privilege('eaag_s03_identity',"
         "'organization.acc01_membership(text,text,text)','EXECUTE'),"
         "has_function_privilege('eaag_s03_identity',"
@@ -379,7 +410,7 @@ def _install_schema(connection, *, database, marker, task_id, cluster_id, creden
     return {
         "profile": "acc01-demo-v1" if database == DEMO_DATABASE else "nexus-isolated-validation-v1",
         "taskId": task_id,
-        "clusterId": cluster_id, "revision": DEMO_REVISION,
+        "clusterId": cluster_id, "revision": target_revision,
         "productionAllowed": False,
         "historicalSourceRevisions": [entry["revision"] for entry in historical],
         "sourceFiles": sources,

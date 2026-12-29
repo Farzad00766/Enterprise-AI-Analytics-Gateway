@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from copy import deepcopy
+import hashlib
 from importlib.metadata import version
 import json
 from pathlib import Path
@@ -17,6 +18,7 @@ import sys
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
+ARCHIVE_CONTRACT = "docs/historical-archive-integrity.json"
 ERRORS: list[str] = []
 WARNINGS: list[str] = []
 COUNTS: dict[str, int] = {}
@@ -72,6 +74,184 @@ def error(message: str) -> None:
     ERRORS.append(message)
 
 
+def validate_historical_json_duplicates(
+    path: Path, allowed_duplicates: set[str], relative: str
+) -> dict:
+    """Allow only declared, value-identical duplicate properties in archived JSON.
+
+    Historical evidence manifests remain byte-preserved. Their declared duplicate
+    properties must carry the same primitive value at every occurrence; any other
+    duplicate property or conflicting value is rejected.
+    """
+    duplicates: Counter[str] = Counter()
+
+    def hook(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                duplicates[key] += 1
+                if key not in allowed_duplicates:
+                    raise ValueError(f"Undeclared duplicate JSON property: {key}")
+                if result[key] != value or type(result[key]) is not type(value):
+                    raise ValueError(f"Conflicting duplicate JSON property: {key}")
+            else:
+                result[key] = value
+        return result
+
+    value = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=hook)
+    observed = {key for key, count in duplicates.items() if count}
+    if observed != allowed_duplicates:
+        error(
+            f"Historical duplicate property declaration mismatch: {relative}: "
+            f"declared={sorted(allowed_duplicates)} observed={sorted(observed)}"
+        )
+    return value
+
+
+def validate_historical_archives() -> set[str]:
+    """Verify the explicit immutable snapshot/manifest archive contract.
+
+    Returns the repository-relative Markdown paths that are covered by verified
+    archived snapshot bytes. Those historical copies are validated by exact file
+    inventory and pinned hashes instead of resolving links against the current
+    repository tree. A missing or incomplete contract never grants an exception.
+    """
+    contract_path = ROOT / ARCHIVE_CONTRACT
+    if not contract_path.is_file():
+        error(f"Missing historical archive integrity contract: {ARCHIVE_CONTRACT}")
+        return set()
+    try:
+        contract = json.loads(contract_path.read_text(encoding="utf-8"))
+    except (ValueError, UnicodeError) as exc:
+        error(f"Invalid historical archive integrity contract: {exc}")
+        return set()
+    if not isinstance(contract, dict) or contract.get("schemaVersion") != "eaag-historical-archive-integrity-v1":
+        error("Invalid historical archive integrity contract schemaVersion")
+        return set()
+    snapshots = contract.get("snapshots")
+    manifests = contract.get("historicalManifests")
+    if not isinstance(snapshots, list) or not isinstance(manifests, list):
+        error("Historical archive integrity contract requires snapshots and historicalManifests lists")
+        return set()
+
+    archived_markdown: set[str] = set()
+    declared_roots: set[str] = set()
+    verified_files = 0
+    for snapshot in snapshots:
+        if not isinstance(snapshot, dict) or not isinstance(snapshot.get("root"), str) or not isinstance(snapshot.get("files"), list):
+            error("Invalid historical snapshot entry in archive integrity contract")
+            continue
+        root_relative = snapshot["root"]
+        if (
+            not root_relative.startswith("docs/source-snapshots/")
+            or ".." in Path(root_relative).parts
+            or root_relative in declared_roots
+        ):
+            error(f"Invalid or duplicate historical snapshot root: {root_relative}")
+            continue
+        declared_roots.add(root_relative)
+        root_path = ROOT / root_relative
+        if not root_path.is_dir():
+            error(f"Missing historical snapshot root: {root_relative}")
+            continue
+        declared_files: set[str] = set()
+        for entry in snapshot["files"]:
+            if (
+                not isinstance(entry, dict)
+                or not isinstance(entry.get("path"), str)
+                or type(entry.get("bytes")) is not int
+                or entry["bytes"] < 0
+                or not isinstance(entry.get("sha256"), str)
+                or re.fullmatch(r"[a-f0-9]{64}", entry["sha256"]) is None
+            ):
+                error(f"Invalid historical snapshot file entry: {root_relative}")
+                continue
+            relative = entry["path"]
+            path = ROOT / relative
+            if (
+                not relative.startswith(root_relative + "/")
+                or ".." in Path(relative).parts
+                or relative in declared_files
+            ):
+                error(f"Invalid or duplicate historical snapshot file path: {relative}")
+                continue
+            declared_files.add(relative)
+            if not path.is_file():
+                error(f"Missing historical snapshot file: {relative}")
+                continue
+            data = path.read_bytes()
+            if len(data) != entry["bytes"] or hashlib.sha256(data).hexdigest() != entry["sha256"]:
+                error(f"Historical snapshot integrity mismatch: {relative}")
+                continue
+            verified_files += 1
+            if path.suffix == ".md":
+                archived_markdown.add(relative)
+        actual_files: set[str] = set()
+        if root_path.is_dir():
+            for item in root_path.rglob("*"):
+                if item.is_file() or item.is_symlink():
+                    actual_files.add(item.relative_to(ROOT).as_posix())
+        extra = sorted(actual_files - declared_files)
+        missing = sorted(declared_files - actual_files)
+        for relative in extra:
+            error(f"Unregistered historical snapshot file: {relative}")
+        for relative in missing:
+            if not (ROOT / relative).exists():
+                continue  # already reported as missing above
+            error(f"Historical snapshot file not verified: {relative}")
+
+    snapshot_parent = ROOT / "docs/source-snapshots"
+    if snapshot_parent.is_dir():
+        for directory in sorted(p for p in snapshot_parent.iterdir() if p.is_dir()):
+            relative = directory.relative_to(ROOT).as_posix()
+            if relative not in declared_roots:
+                error(f"Unregistered historical snapshot root: {relative}")
+
+    verified_manifests = 0
+    for manifest in manifests:
+        if (
+            not isinstance(manifest, dict)
+            or not isinstance(manifest.get("path"), str)
+            or type(manifest.get("bytes")) is not int
+            or manifest["bytes"] < 0
+            or not isinstance(manifest.get("sha256"), str)
+            or re.fullmatch(r"[a-f0-9]{64}", manifest["sha256"]) is None
+            or not isinstance(manifest.get("duplicateProperties"), list)
+            or not all(isinstance(key, str) and key for key in manifest["duplicateProperties"])
+            or len(set(manifest["duplicateProperties"])) != len(manifest["duplicateProperties"])
+        ):
+            error("Invalid historical manifest entry in archive integrity contract")
+            continue
+        relative = manifest["path"]
+        path = ROOT / relative
+        if (
+            not relative.startswith("docs/")
+            or not relative.endswith(".json")
+            or ".." in Path(relative).parts
+        ):
+            error(f"Invalid historical manifest path: {relative}")
+            continue
+        if not path.is_file():
+            error(f"Missing historical manifest: {relative}")
+            continue
+        data = path.read_bytes()
+        if len(data) != manifest["bytes"] or hashlib.sha256(data).hexdigest() != manifest["sha256"]:
+            error(f"Historical manifest integrity mismatch: {relative}")
+            continue
+        try:
+            validate_historical_json_duplicates(path, set(manifest["duplicateProperties"]), relative)
+        except (ValueError, UnicodeError) as exc:
+            error(f"Invalid historical manifest JSON: {relative}: {exc}")
+            continue
+        verified_manifests += 1
+    COUNTS.update(
+        historicalSnapshotsVerified=len(declared_roots),
+        historicalSnapshotFilesVerified=verified_files,
+        historicalManifestsVerified=verified_manifests,
+    )
+    return archived_markdown
+
+
 def slugify(heading: str) -> str:
     return re.sub(r"[^\w\- ]", "", heading.strip().lower()).replace(" ", "-")
 
@@ -111,7 +291,9 @@ def validate_documents() -> None:
         file = ROOT / path
         if not file.exists():
             error(f"Missing required artifact: {path}")
-    md = [p for p in ROOT.rglob("*.md") if p.relative_to(ROOT).parts[0] not in {".git", "resources", ".venv", ".venv-validation", "node_modules", ".tools"}]
+    archived_markdown = validate_historical_archives()
+    md_all = [p for p in ROOT.rglob("*.md") if p.relative_to(ROOT).parts[0] not in {".git", "resources", ".venv", ".venv-validation", "node_modules", ".tools"}]
+    md = [p for p in md_all if p.relative_to(ROOT).as_posix() not in archived_markdown]
     validate_links(md)
     for path in manifest["documentationPaths"]:
         file = ROOT / path
@@ -150,7 +332,7 @@ def validate_documents() -> None:
         sections = [int(n) for n in re.findall(r"^## (\d+)\.", text, re.M)]
         if sections != list(range(1, 26)):
             error(f"Subsystem must have all 25 sections: {file.name}")
-    COUNTS.update(markdownFiles=len(md), adrs=len(adrs), requirementAndAcceptanceDefinitions=len(definitions), requiredDocumentationPages=len(manifest["documentationPaths"]))
+    COUNTS.update(markdownFiles=len(md), archivedMarkdownFilesVerified=len(archived_markdown), adrs=len(adrs), requirementAndAcceptanceDefinitions=len(definitions), requiredDocumentationPages=len(manifest["documentationPaths"]))
     index = (ROOT / "docs/adr/index.md").read_text(encoding="utf-8")
     indexed_ids = [int(value) for value in re.findall(r"^\| \[ADR-(\d{3})\]", index, re.M)]
     if indexed_ids != list(range(1, 61)):

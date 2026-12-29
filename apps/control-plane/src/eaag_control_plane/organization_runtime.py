@@ -188,12 +188,14 @@ def scope_representation(scope):
 
 class OrganizationHTTP(IdentityHTTP):
     cookie_path = "/api/v1"
+    iam = None
 
     def handles_path(self, path):
         return (
             super().handles_path(path) or path.startswith(ROOT)
             or path.startswith(CONTEXTS) or path.startswith(WORKSPACES)
             or path.startswith("/api/v1/management") or path.startswith("/api/v1/reference-data")
+            or path.startswith("/api/v1/iam")
         )
 
     async def identity(self, scope, receive, send, request_id):
@@ -232,7 +234,15 @@ class OrganizationHTTP(IdentityHTTP):
             match = ROUTE.fullmatch(path)
             ws_match = WORKSPACE_ROUTE.fullmatch(path)
             principal_match = PRINCIPALS.fullmatch(path)
-            if path not in {CONTEXTS, ACTIONS, TIMEZONES} and match is None and ws_match is None and principal_match is None:
+            iam_path = path.startswith("/api/v1/iam/")
+            if iam_path:
+                from eaag_control_plane.iam_runtime import allowed_methods
+                iam_methods = allowed_methods(path)
+                if not iam_methods:
+                    return await self.error(send, 404, "not_found", request_id)
+                if len(scope.get("query_string", b"")) > 4096:
+                    return await self.error(send, 400, "invalid_request", request_id)
+            if not iam_path and path not in {CONTEXTS, ACTIONS, TIMEZONES} and match is None and ws_match is None and principal_match is None:
                 return await self.error(send, 404, "not_found", request_id)
             org, collection, transition = match.groups() if match else (None,) * 3
             workspace = None
@@ -244,6 +254,7 @@ class OrganizationHTTP(IdentityHTTP):
                 org = principal_match.group(1)
             listing = path == ROOT or (collection and workspace is None and transition is None) or principal_match is not None
             allowed = (
+                iam_methods if iam_path else
                 ("GET",) if path in {CONTEXTS, ACTIONS, TIMEZONES} or principal_match else ("POST",) if transition
                 else ("GET", "POST") if listing else ("GET", "PATCH")
             )
@@ -252,7 +263,10 @@ class OrganizationHTTP(IdentityHTTP):
                     send, 405, "method_not_allowed", request_id, ", ".join(allowed),
                 )
             query = parse_qs(scope.get("query_string", b"").decode("ascii"), keep_blank_values=True)
-            if path == TIMEZONES:
+            if iam_path:
+                from eaag_control_plane.iam_runtime import QUERY_KEYS
+                allowed_query = QUERY_KEYS if method == "GET" else set()
+            elif path == TIMEZONES:
                 allowed_query = {"at"}
             elif principal_match:
                 allowed_query = {"offset", "limit", "search"}
@@ -267,7 +281,7 @@ class OrganizationHTTP(IdentityHTTP):
             if (
                 any(len(v) != 1 for v in query.values())
                 or set(query) - allowed_query
-                or (query and path not in {ACTIONS, TIMEZONES} and (not listing or method != "GET"))
+                or (query and not iam_path and path not in {ACTIONS, TIMEZONES} and (not listing or method != "GET"))
             ):
                 return await self.error(send, 400, "invalid_request", request_id)
             body = bytearray()
@@ -328,6 +342,9 @@ class OrganizationHTTP(IdentityHTTP):
         self, token, method, path, org, collection, workspace, transition, value, query,
     ):
         service = self.management
+        if path.startswith("/api/v1/iam/"):
+            from eaag_control_plane.iam_runtime import dispatch
+            return dispatch(self.iam, token, method, path, value, query)
         if path == TIMEZONES:
             raw = query.get("at", [None])[0]
             if raw is not None and len(raw) > 40:
@@ -477,7 +494,7 @@ class OrganizationHTTP(IdentityHTTP):
         ))
 
 
-def create_organization_app(config, *, clock=None):
+def create_organization_app(config, *, clock=None, platform_permission_reader=None):
     """Explicit Memory composition only; never silently substitutes for requested SQL."""
     host = create_identity_app(
         config, clock=clock, persistence_profile="memory", http_type=OrganizationHTTP,
@@ -485,9 +502,12 @@ def create_organization_app(config, *, clock=None):
     store = MemoryManagementStore(
         host.service, host.policy, OpaqueTokens(), host.service.clock, host.participant,
         lambda tx: tx.initial_platform_assignment(),
+        platform_permission_reader=platform_permission_reader,
     )
     host.management_store = store
     host.management = ManagementService(store, host.service.clock)
+    from eaag_application.identity.management import IdentityManagement
+    host.iam = IdentityManagement(store, host.service)
     return host
 
 

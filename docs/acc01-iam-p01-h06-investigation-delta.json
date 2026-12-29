@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "iam-p01-h06-investigation-v1",
+  "authorization": "IAM-P01-OWNER-AUTH-001",
+  "status": "IN_PROGRESS_SOURCE_DEFECTS_IDENTIFIED_ATTRIBUTION_AND_CAPABILITY_REVIEW_PENDING",
+  "authoritativeRuntimeCandidateManifest": "docs/acc01-iam-p01-source-delta.json",
+  "authoritativeRuntimeCandidateSha256": "c17b704071f2a41d4abcfe97df914617c830a0f8cfb0cb7f3d32fd04efc49d2e",
+  "replacesRuntimeCandidate": false,
+  "execution": "NOT_EXECUTED_OWNER_ONLY",
+  "productionAllowed": false,
+  "changedFiles": [
+    {
+      "path": "scripts/iam_p01_prepare_diagnostic.py",
+      "bytes": 20852,
+      "sha256": "3f55e596557697b89697cd3e4e2767f5310adee282063e4d537604d2ee198426"
+    },
+    {
+      "path": "tests/identity/test_iam_p01_prepare_diagnostic.py",
+      "bytes": 7074,
+      "sha256": "6da814b72e09769064afc896e02517b090662e0e38e76d7b7d422bcab5d74ed3"
+    },
+    {
+      "path": "docs/13-development/acc01-iam-p01-h06-investigation.md",
+      "bytes": 15176,
+      "sha256": "27a625e1814de454f9a838561dc93ba8848d0671ff9296731ce1d6fcc3dc7afa"
+    },
+    {
+      "path": "docs/13-development/open-issues-and-validation.md",
+      "bytes": 72094,
+      "sha256": "5cf5dc0ddcc3d53716edf29d9d2dcc13d3ba1a0b1a458ead5fe8239994a4053f"
+    }
+  ],
+  "preservedFiles": [
+    {
+      "path": "docs/acc01-iam-p01-source-delta.json",
+      "bytes": 12081,
+      "sha256": "c17b704071f2a41d4abcfe97df914617c830a0f8cfb0cb7f3d32fd04efc49d2e"
+    },
+    {
+      "path": "deployments/local/acc01/migrations/acc01_006_iam_p01_primitives.sql",
+      "bytes": 77867,
+      "sha256": "06e3b57b94ae0393907cb474d8cf34cb11e006f13c368ee66cec6143d852e5c7"
+    }
+  ],
+  "self": "docs/acc01-iam-p01-h06-investigation-delta.json",
+  "selfHashExcluded": true,
+  "totalInvestigationPaths": 5
+}

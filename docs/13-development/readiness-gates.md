@@ -8,6 +8,21 @@ full FP005, enterprise-hardening or existing VAL gate. Gate A remains BLOCKED;
 production remains DISABLED. ACC-01-UI_NOT_STARTED. Earlier readiness criteria
 below remain in force; publication of ACC-01 is not execution enablement.
 
+## IAM-P01 bounded acceptance overlay - 2026-12-29
+
+[IAM-P01 acceptance](acc01-iam-p01-owner-acceptance.md) records formal Owner
+acceptance for validated candidate
+`7a5b43b55f37967f25ccb4d26909b0720340bfbb263758d867bbcc850c07da5e`.
+Recorded status: **IAM-P01_OWNER_ACCEPTED_PUBLICATION_PENDING** because
+repository instructions reserve Git publication to the Owner. Acceptance is
+bounded to the controlled IAM-P01 identity and membership increment and its
+recorded isolated Fresh/Upgrade/targeted Browser evidence. It closes no
+VAL-006/013/016/017 or other global validation gate, does not accept FP005 as a
+whole or First Release, and does not authorize P02/P03. Gate A remains
+**BLOCKED**; Production remains **DISABLED**; `productionAllowed = false`.
+Earlier readiness criteria below remain in force; this record is not execution
+or deployment enablement.
+
 ## Current readiness assessment
 
 The current baseline is the [accepted Slice 07.2.7 Candidate02 engineering closeout](slice-07-2-final-engineering-acceptance.md), including accepted canonical revision `s072_001` and 1,049 historically validated combined tests. This is bounded engineering acceptance. P1-011 and P1-012 remain partial, VAL-013 and VAL-017 remain open, and INT-R03 remains unresolved for production. This assessment closes no validation issue or readiness gate.

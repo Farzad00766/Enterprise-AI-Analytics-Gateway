@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "iam-p01-permission-sources-v1",
+  "predecessor": "acc01_006",
+  "revision": "acc01_007",
+  "path": "deployments/local/acc01/migrations/acc01_007_iam_p01_permission_boundary.sql",
+  "sha256": "40bd174620eb59f9ccb6a4c19da973758734d4b1de78bbbfaaf7b90fbdfb8ceb",
+  "productionAllowed": false
+}

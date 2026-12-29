@@ -1,0 +1,1277 @@
+{
+  "schemaVersion": "iam-p01-h08-018-source-v1",
+  "authorization": "IAM-P01-OWNER-AUTH-001",
+  "status": "IAM-P01-H08-018_OFFLINE_VALIDATED_PENDING_TARGETED_LIVE_BROWSER_VALIDATION",
+  "baselineCommit": "9ce8e8944783296704c2366d16ebf4ff8ef666a6",
+  "predecessorManifest": "docs/acc01-iam-p01-h08-017-source-delta.json",
+  "predecessorManifestSha256": "118b03804b0614045acf913ef38ccc0eb8283364e5d806c507cf9fa854f86ef9",
+  "targetRevision": "acc01_008",
+  "remediationId": "IAM-P01-H08-018",
+  "rootCauseId": "H08-018-RCA-001",
+  "historicalBackendStackAttributed": false,
+  "h08ChangedPaths": [
+    "docs/13-development/acc01-iam-p01-h08-018-handoff.md",
+    "docs/13-development/open-issues-and-validation.md",
+    "docs/acc01-iam-p01-source-delta.json",
+    "packages/contracts/openapi/controlled-iam.yaml",
+    "schemas/platform/iam-p01.schema.json",
+    "scripts/acc01-iam-p01-owner-validation.ps1",
+    "scripts/iam-p01-browser-contract.mjs",
+    "scripts/iam-p01-browser-validation.mjs",
+    "scripts/iam-p01-h08-browser-targeted-owner.ps1",
+    "scripts/iam-p01-h08-owner.ps1",
+    "scripts/iam-p01-h08-targeted-owner.ps1",
+    "scripts/iam-p01-isolated-owner.ps1",
+    "scripts/iam-p01-output-contract.ps1",
+    "scripts/iam_p01_browser_readiness.py",
+    "scripts/iam_p01_h08_live_harness.py",
+    "scripts/iam_p01_isolated_owner.py",
+    "scripts/iam_p01_permission_successor.py",
+    "tests/identity/iam_p01_h08_016_targeted_owner_harness.ps1",
+    "tests/identity/iam_p01_h08_017_browser_harness.ps1",
+    "tests/identity/iam_p01_h08_018_browser_targeted_harness.ps1",
+    "tests/identity/test_iam_p01_contracts.py",
+    "tests/identity/test_iam_p01_h08.py",
+    "tests/identity/test_iam_p01_h08_016.py",
+    "tests/identity/test_iam_p01_h08_017.py",
+    "tests/identity/test_iam_p01_h08_018.py",
+    "tests/identity/test_iam_p01_preservation.py"
+  ],
+  "changedFiles": [
+    {
+      "path": "docs/13-development/acc01-iam-p01-h08-018-handoff.md",
+      "sha256": "c3265cfe45fb32ab0442d0a5653a51cdbfbf4f56f42de98b0567849bef3a6892",
+      "bytes": 30528
+    },
+    {
+      "path": "docs/13-development/open-issues-and-validation.md",
+      "sha256": "810c8ad300348fd3ec1369e63f5ddf535ae386be2826a839d8ca868d5c9a698d",
+      "bytes": 98846
+    },
+    {
+      "path": "packages/contracts/openapi/controlled-iam.yaml",
+      "sha256": "afa6bc9b68687321d703b9a45769a35e7095b3e7e3657af083718e44cc5093a6",
+      "bytes": 18578
+    },
+    {
+      "path": "schemas/platform/iam-p01.schema.json",
+      "sha256": "37b2965dacf329983f43aa802353cf9b8856d7335be7abcfdc998e88acc699c6",
+      "bytes": 6724
+    },
+    {
+      "path": "scripts/acc01-iam-p01-owner-validation.ps1",
+      "sha256": "4c1d3118cc5d426834541f06bcd6a7567847864937854348a369d4cd10a40120",
+      "bytes": 19906
+    },
+    {
+      "path": "scripts/iam-p01-browser-contract.mjs",
+      "sha256": "9e825d4c8665a28686f9d539ee71ae175744eeb0e0ddfcda6076fb4009ad8362",
+      "bytes": 19685
+    },
+    {
+      "path": "scripts/iam-p01-browser-validation.mjs",
+      "sha256": "ca28426e877a5a8d52a164c36c63f40ec99c044f78b3dcd497f3912eb21af667",
+      "bytes": 54685
+    },
+    {
+      "path": "scripts/iam-p01-h08-browser-targeted-owner.ps1",
+      "sha256": "d1ba9bf0c0dcd02f5ce4e62f9fbc5ed5d6513eb289298c205ea8681cf99b4b4e",
+      "bytes": 75892
+    },
+    {
+      "path": "scripts/iam-p01-h08-owner.ps1",
+      "sha256": "d51ba420e494a2e1eb9ad13e107cb2c2ce057d01a2e5d2d041f4da33f40e9134",
+      "bytes": 26132
+    },
+    {
+      "path": "scripts/iam-p01-h08-targeted-owner.ps1",
+      "sha256": "dfea114bc8d42051bef06f946fa571af5273de20879aa0df2bf22b1ab6a25f5b",
+      "bytes": 48247
+    },
+    {
+      "path": "scripts/iam-p01-isolated-owner.ps1",
+      "sha256": "f7a2995d3e593e6491c9d5a31030b1b52ef880ba86d79e1f63450d7a8468fa67",
+      "bytes": 30061
+    },
+    {
+      "path": "scripts/iam-p01-output-contract.ps1",
+      "sha256": "15a29036cc000d861ff8766557a40a2b2f3047a4c0abf2614bca474af53db0ef",
+      "bytes": 20917
+    },
+    {
+      "path": "scripts/iam_p01_browser_readiness.py",
+      "sha256": "71237708a90b9cbcd436361c870635a8cd0c32282bd73cf494536a9b06d9ad0c",
+      "bytes": 16595
+    },
+    {
+      "path": "scripts/iam_p01_h08_live_harness.py",
+      "sha256": "787f83187cb13ea56bc499c9f34c3bb05f47afe8fd808613710f2b10b63fa74a",
+      "bytes": 67606
+    },
+    {
+      "path": "scripts/iam_p01_isolated_owner.py",
+      "sha256": "4ab2487d85f04be0f3aa89f67bbcdca07c29c99fd0210ab13b466e9c28b1455c",
+      "bytes": 51102
+    },
+    {
+      "path": "scripts/iam_p01_permission_successor.py",
+      "sha256": "6f2408241a76820b2c44361aa58c222a0b260200ad3421e67d099360fbaea6f7",
+      "bytes": 4302
+    },
+    {
+      "path": "tests/identity/iam_p01_h08_016_targeted_owner_harness.ps1",
+      "sha256": "89d96dc766f71c39c066482e347f2d55ec4a1e397f7f386b83721fc05e2f2687",
+      "bytes": 39705
+    },
+    {
+      "path": "tests/identity/iam_p01_h08_017_browser_harness.ps1",
+      "sha256": "82095c54a37b98095ca35f7ba77da277d89a3d40ef83e4c86b1d9b1542e1bd06",
+      "bytes": 38379
+    },
+    {
+      "path": "tests/identity/iam_p01_h08_018_browser_targeted_harness.ps1",
+      "sha256": "0925b81bcd12d2e3a32ec4ca975735cffc1d097e7d73864e3f285e4f2049d838",
+      "bytes": 46745
+    },
+    {
+      "path": "tests/identity/test_iam_p01_contracts.py",
+      "sha256": "a1ff7801e50ae50f725cc9399dba822cefb7c895a3722e4abd50206f5b8c5a69",
+      "bytes": 8191
+    },
+    {
+      "path": "tests/identity/test_iam_p01_h08.py",
+      "sha256": "f98f74c0d61b65d027f23de2f55b354f2ef5421d128b46448ca91bf0cdeeac88",
+      "bytes": 11538
+    },
+    {
+      "path": "tests/identity/test_iam_p01_h08_016.py",
+      "sha256": "bb9400160208198c63fca5bdce58e92cb16bbc5459938a4a9f257331f72e7c33",
+      "bytes": 55820
+    },
+    {
+      "path": "tests/identity/test_iam_p01_h08_017.py",
+      "sha256": "6430de65873c82d204644f46d6b134b0abdb365a165e1287d8117a962eadd14e",
+      "bytes": 23071
+    },
+    {
+      "path": "tests/identity/test_iam_p01_h08_018.py",
+      "sha256": "41dd1aa5b47ebaa6be64a967472b1420b4aeb94b78c3dcd35ae2136f64e80a94",
+      "bytes": 39991
+    },
+    {
+      "path": "tests/identity/test_iam_p01_preservation.py",
+      "sha256": "7d215b1e831d6ed750fdec2f109b99f57cef40791f90f5c8c1e8612f462fb0a1",
+      "bytes": 19565
+    }
+  ],
+  "preservedFiles": [
+    {
+      "path": "apps/control-plane/src/eaag_control_plane/acc01_postgresql.py",
+      "sha256": "4ed68ffdf0e6a11f2f3c1b8082a3ce6ad340da2c3641c437d370a509c2e608e2",
+      "bytes": 10943
+    },
+    {
+      "path": "apps/control-plane/src/eaag_control_plane/console_runtime.py",
+      "sha256": "cce11e642124ad41d16d74737eef91516e98e86626cd377a03bfd772ba2c4e83",
+      "bytes": 6034
+    },
+    {
+      "path": "apps/control-plane/src/eaag_control_plane/iam_operator.py",
+      "sha256": "8b74a2a87f7e629225812705861b4ab79005d5655a2da4b7520f20bbb83ecfa6",
+      "bytes": 4355
+    },
+    {
+      "path": "apps/control-plane/src/eaag_control_plane/iam_runtime.py",
+      "sha256": "4a344cd128e1eb5739699124731b7bc2c0efc0d70ea3bfb43008688d90eae2b1",
+      "bytes": 5789
+    },
+    {
+      "path": "apps/control-plane/src/eaag_control_plane/management_composition.py",
+      "sha256": "a982234faa3a409e21738af1454d5f89da8ab25ccbed7ab46b4c245856c3ddaa",
+      "bytes": 6568
+    },
+    {
+      "path": "apps/control-plane/src/eaag_control_plane/organization_runtime.py",
+      "sha256": "ca4414c73a5f344e2ded2afa3886e1247c684a93527741478eef0fa00944b63e",
+      "bytes": 26345
+    },
+    {
+      "path": "apps/web-console/src/App.tsx",
+      "sha256": "830e21c6398c520373d9b40accaffa746a45e38df8172d74549756297e6aecd9",
+      "bytes": 3798
+    },
+    {
+      "path": "apps/web-console/src/app/navigation.test.tsx",
+      "sha256": "f797e1469311d049fdc09076496a961898cb14caf17531bbb073973cdc28b582",
+      "bytes": 10338
+    },
+    {
+      "path": "apps/web-console/src/app/navigation.ts",
+      "sha256": "0324051c7ad5afca27452fca4c6a47af27b13e74a2301d769175a9e97b2cb924",
+      "bytes": 7450
+    },
+    {
+      "path": "apps/web-console/src/features/iam/MembershipScopeSelect.tsx",
+      "sha256": "286977a14e99c082cd99b6ad1d507701f418ebf8d67645ee2c2523738684c49e",
+      "bytes": 3086
+    },
+    {
+      "path": "apps/web-console/src/features/iam/UsersPage.test.tsx",
+      "sha256": "51da8e59d5b43266ad48719982808a1df7c7053cc3eea01e1f378930135e5349",
+      "bytes": 3082
+    },
+    {
+      "path": "apps/web-console/src/features/iam/UsersPage.tsx",
+      "sha256": "c6b8d3fd97ff0ce61363ad9916c70f9fd3ce57cca28aedf5d74889d3fe94f31c",
+      "bytes": 26144
+    },
+    {
+      "path": "apps/web-console/src/features/iam/api.test.ts",
+      "sha256": "43c7ca1dbbc189fffe63455eca1e31e0eddbbf56e29e491ed1a1258ba1a8b887",
+      "bytes": 2569
+    },
+    {
+      "path": "apps/web-console/src/features/iam/api.ts",
+      "sha256": "c0a9e3f104c7d36dccb1c07543858e06e4e2a516de3395b6eaf67a98caaeb06e",
+      "bytes": 6590
+    },
+    {
+      "path": "apps/web-console/src/features/iam/recovery.test.ts",
+      "sha256": "82e09bea06c659656fd8bcd8a748c6db9f06bf5fdf56e1e0b789fdb0c76d73e7",
+      "bytes": 1415
+    },
+    {
+      "path": "apps/web-console/src/features/iam/recovery.ts",
+      "sha256": "8f1a184fed42736f93c4b3559cac47a321e5bde533a700dd0c05f662d9b36fd2",
+      "bytes": 1706
+    },
+    {
+      "path": "apps/web-console/src/features/organizations/api.ts",
+      "sha256": "50ea46388d40a70addcb2e6afdce65f55668a317577d219b7fff63a89362c8ce",
+      "bytes": 10332
+    },
+    {
+      "path": "deployments/local/acc01/iam-p01-authorization-sources.json",
+      "sha256": "6dbb617d1b0e4b6da0ccaf9391b909e5c31282d7064a4f31bd6e720cd21adf9c",
+      "bytes": 325
+    },
+    {
+      "path": "deployments/local/acc01/iam-p01-migration-sources.json",
+      "sha256": "5814b86768fa10777315f50e7a122828d42657013635c9da1b452edb6d608e2a",
+      "bytes": 302
+    },
+    {
+      "path": "deployments/local/acc01/iam-p01-permission-sources.json",
+      "sha256": "e2df4659784a60924a6656eee549a06baaaf274bcbbaa296b71b293888cdfc11",
+      "bytes": 312
+    },
+    {
+      "path": "deployments/local/acc01/migration-sources.json",
+      "sha256": "7a816f724cb080a31cbbd589bf1cf0bb4101654fd20c4ab374a33fa5cc81dcde",
+      "bytes": 5885
+    },
+    {
+      "path": "deployments/local/acc01/migrations/acc01_003_organization_hierarchy.sql",
+      "sha256": "d8c806ecb421fe877709e242ed689cb86efbab91e1e71a9a4d19ebe2afc44067",
+      "bytes": 36665
+    },
+    {
+      "path": "deployments/local/acc01/migrations/acc01_004_workspace_initial_administration.sql",
+      "sha256": "4afb9f94420222ef43a3ffbb463119f0905f5707416b785d54809c98672325e0",
+      "bytes": 15472
+    },
+    {
+      "path": "deployments/local/acc01/migrations/acc01_005_principal_discovery.sql",
+      "sha256": "dfdd012e1865268636c2f039c3db3ec811c1a91ddb44ead2bac0281812ce776d",
+      "bytes": 3936
+    },
+    {
+      "path": "deployments/local/acc01/migrations/acc01_006_iam_p01_primitives.sql",
+      "sha256": "62eb5dc2be0b02fa2c17438c54625f7004de94814e56d451774934afb38407f1",
+      "bytes": 83022
+    },
+    {
+      "path": "deployments/local/acc01/migrations/acc01_007_iam_p01_permission_boundary.sql",
+      "sha256": "40bd174620eb59f9ccb6a4c19da973758734d4b1de78bbbfaaf7b90fbdfb8ceb",
+      "bytes": 4459
+    },
+    {
+      "path": "deployments/local/acc01/migrations/acc01_008_iam_p01_authorization_closure.sql",
+      "sha256": "75dc104f0e7c790b16962affc503b55958f7b51c133e26b182868a3d3a7e400f",
+      "bytes": 29165
+    },
+    {
+      "path": "deployments/validation/r02/compose.yaml",
+      "sha256": "d9186343e92e127d69c854c08711fa2a9dbe1f4594c0dac92af0ed37d6c93f05",
+      "bytes": 2013
+    },
+    {
+      "path": "docs/03-architecture/acc01-iam-decisions.md",
+      "sha256": "239b62ceea02dfa0ab2ee110dced5586917d4a16f849e6435988fe95fc639333",
+      "bytes": 6085
+    },
+    {
+      "path": "docs/03-architecture/acc01-iam-p01-h08-integrity-fence.md",
+      "sha256": "c7e0c8dbe9006366e7687eafe687d17f4d426b505a248b8523acab58133326ee",
+      "bytes": 4021
+    },
+    {
+      "path": "docs/13-development/acc01-iam-p01-h06-handoff.md",
+      "sha256": "987f9a8fb0d27ca8617c735b26f4753f6ce9723d3984a454f2d58ac6e0b93eda",
+      "bytes": 15122
+    },
+    {
+      "path": "docs/13-development/acc01-iam-p01-h06-investigation.md",
+      "sha256": "27a625e1814de454f9a838561dc93ba8848d0671ff9296731ce1d6fcc3dc7afa",
+      "bytes": 15176
+    },
+    {
+      "path": "docs/13-development/acc01-iam-p01-h07-handoff.md",
+      "sha256": "9f1419a31a7dd6b5aeaa9e1dbed699a36e94f89661b2cffbe1e8263eca1a0fcf",
+      "bytes": 12489
+    },
+    {
+      "path": "docs/13-development/acc01-iam-p01-h08-008-handoff.md",
+      "sha256": "4eb5760c3cc719caf7f9fcf98036172973c9b1d5a083370eab898c8076bd454d",
+      "bytes": 7588
+    },
+    {
+      "path": "docs/13-development/acc01-iam-p01-h08-009-handoff.md",
+      "sha256": "442219ac792944d5a6cb7bf96944ecb63c539ac7f4be6a0e67d7610ffdf23644",
+      "bytes": 20084
+    },
+    {
+      "path": "docs/13-development/acc01-iam-p01-h08-010-handoff.md",
+      "sha256": "bc2357a735b1a67e820913ace5dbdde039c122e3c6f694dce70c840feb14cc72",
+      "bytes": 21328
+    },
+    {
+      "path": "docs/13-development/acc01-iam-p01-h08-011-handoff.md",
+      "sha256": "69021cffc5bce11d413f847014a0b2eaf7ef76594723b6774099b5dfa01b4986",
+      "bytes": 18922
+    },
+    {
+      "path": "docs/13-development/acc01-iam-p01-h08-012-handoff.md",
+      "sha256": "f8ab176d5c3426367c999cfc63c358e4c86b8bcae0262ce9f1342b5313be9e78",
+      "bytes": 23474
+    },
+    {
+      "path": "docs/13-development/acc01-iam-p01-h08-013-handoff.md",
+      "sha256": "9ec2850e1d54a766e89a901bf5ec4553203484719658a099fdf2b0e77566d318",
+      "bytes": 28555
+    },
+    {
+      "path": "docs/13-development/acc01-iam-p01-h08-014-handoff.md",
+      "sha256": "f46f20acd9dab5216240d9ce8e0f4427b82782ae8c016c6a232abde93ded04fe",
+      "bytes": 24552
+    },
+    {
+      "path": "docs/13-development/acc01-iam-p01-h08-015-handoff.md",
+      "sha256": "ae264e6966d30e2227c3e56cbf133076ff741e97fa28736fa9ab4d4a12e41b52",
+      "bytes": 23196
+    },
+    {
+      "path": "docs/13-development/acc01-iam-p01-h08-016-handoff.md",
+      "sha256": "7beb4b5b8e27d8bd926c9b319a0173d60a01ee308f36ca573e03dc4b87a2f106",
+      "bytes": 37177
+    },
+    {
+      "path": "docs/13-development/acc01-iam-p01-h08-017-handoff.md",
+      "sha256": "9662444db23c44464cd96fe47f1fc6e230679025e70da1cc3788678850e6d034",
+      "bytes": 16562
+    },
+    {
+      "path": "docs/13-development/acc01-iam-p01-h08-authorization-closure-review.md",
+      "sha256": "1f0f1f7b412335d99432e3d0d54cdb07a4486f03cba819938aa5e616ccf4ba17",
+      "bytes": 10376
+    },
+    {
+      "path": "docs/13-development/acc01-iam-p01-h08-consolidated-remediation-proposal.md",
+      "sha256": "52cdc70d1e96144c3acdc6f8b11f20c28dfcc6b58878f6e274aacd6b4c6af555",
+      "bytes": 18261
+    },
+    {
+      "path": "docs/13-development/acc01-iam-p01-h08-handoff.md",
+      "sha256": "55ec85e7b1297a1af9da081dd88a270550deddc4cd6ee622a119a11fba54d58d",
+      "bytes": 20276
+    },
+    {
+      "path": "docs/13-development/acc01-iam-p01-h08-investigation.md",
+      "sha256": "f714571505659a91209d3a073b9eb7c3c7f6db9015f61e044e622e9e55e01c15",
+      "bytes": 10761
+    },
+    {
+      "path": "docs/13-development/acc01-iam-p01-h08-targeted-attribution-v2.md",
+      "sha256": "87069372e217304bfc1d873d7db7dc759b06519744ac12aa6dbc345b52a400ef",
+      "bytes": 11013
+    },
+    {
+      "path": "docs/13-development/acc01-iam-p01-handoff.md",
+      "sha256": "6d442e39c852e08758848f57ca8d50ee42cc974171c3900cab7c32dc5d18c6de",
+      "bytes": 71144
+    },
+    {
+      "path": "docs/acc01-iam-p01-h05-source-delta.json",
+      "sha256": "c17b704071f2a41d4abcfe97df914617c830a0f8cfb0cb7f3d32fd04efc49d2e",
+      "bytes": 12081
+    },
+    {
+      "path": "docs/acc01-iam-p01-h06-investigation-delta.json",
+      "sha256": "a60ec5950e280539f75f0343f4264da3b9a65842f72f116c690c80cc92638462",
+      "bytes": 1773
+    },
+    {
+      "path": "docs/acc01-iam-p01-h06-source-delta.json",
+      "sha256": "fd3040cc4884524212366938b535367d32820af327013f68380eec9787b549d6",
+      "bytes": 14275
+    },
+    {
+      "path": "docs/acc01-iam-p01-h07-source-delta.json",
+      "sha256": "08058073b98d2afc3c5e1570ad8dd471a74b6b1755e481d8e1168a0a8ca69fd6",
+      "bytes": 14717
+    },
+    {
+      "path": "docs/acc01-iam-p01-h08-007-source-delta.json",
+      "sha256": "558bb24f61e5c0bcad1a8e4c1ba4f95bde3fb4569c85fcf98e59abcdb53fca6d",
+      "bytes": 19818
+    },
+    {
+      "path": "docs/acc01-iam-p01-h08-008-authorization-matrix.json",
+      "sha256": "1d180008a67f1556a21168b4565f9e81e0c8874231fe25ed8456a9a1b523822b",
+      "bytes": 19502
+    },
+    {
+      "path": "docs/acc01-iam-p01-h08-008-source-delta.json",
+      "sha256": "aa905540b187f3303ef8a5b6aa3489af5160097cc3706f0fba6aab168ffc4a63",
+      "bytes": 22084
+    },
+    {
+      "path": "docs/acc01-iam-p01-h08-009-source-delta.json",
+      "sha256": "3549a886304a6091c7019ce4202d2cf2cbfcc542b54c7a8c965638d3b4076bfc",
+      "bytes": 21326
+    },
+    {
+      "path": "docs/acc01-iam-p01-h08-010-source-delta.json",
+      "sha256": "91a485677bfdcddaf25a0bb3107228f8b034fc55d505d74ca490429f973b2cb3",
+      "bytes": 22463
+    },
+    {
+      "path": "docs/acc01-iam-p01-h08-011-source-delta.json",
+      "sha256": "db9c96335b7061a66af9bba1df6bb40590eea87d8fb6724bd2542947d4b48666",
+      "bytes": 23109
+    },
+    {
+      "path": "docs/acc01-iam-p01-h08-012-source-delta.json",
+      "sha256": "754e78fda7b7372a9f380fbbc6c17d70fd727f00b9819b749d114446b1e23a15",
+      "bytes": 24521
+    },
+    {
+      "path": "docs/acc01-iam-p01-h08-013-source-delta.json",
+      "sha256": "8a0e3f488ffa13c1eff6d43e2de5ba9e4b5a08eef06d8f5d2896b8fe92324825",
+      "bytes": 25872
+    },
+    {
+      "path": "docs/acc01-iam-p01-h08-014-source-delta.json",
+      "sha256": "86fe0bad6a18e2756d4125712fd556a27ef92d5aae02d9ade419e25000f090d2",
+      "bytes": 27469
+    },
+    {
+      "path": "docs/acc01-iam-p01-h08-015-source-delta.json",
+      "sha256": "f39cd291318d6214317d698a96b8ea9132cb3557764acae66f3cf4ce5d8cfa4b",
+      "bytes": 30456
+    },
+    {
+      "path": "docs/acc01-iam-p01-h08-016-source-delta.json",
+      "sha256": "c8398d088d11328273653157d920e3683518d54617bf811c2e386743a321278f",
+      "bytes": 42500
+    },
+    {
+      "path": "docs/acc01-iam-p01-h08-017-source-delta.json",
+      "sha256": "118b03804b0614045acf913ef38ccc0eb8283364e5d806c507cf9fa854f86ef9",
+      "bytes": 44747
+    },
+    {
+      "path": "docs/acc01-iam-p01-h08-authorization-matrix.json",
+      "sha256": "d204eec6d8231c02f2311191e3a5d425ffbf210711601162153c602f56d5cb29",
+      "bytes": 12151
+    },
+    {
+      "path": "docs/acc01-iam-p01-h08-authorization-operations-v2.json",
+      "sha256": "e47752dd6457732f4be3101b4cf9cef7480515d94d0beafc8d9e333e87c29dd3",
+      "bytes": 12011
+    },
+    {
+      "path": "docs/acc01-iam-p01-h08-constraint-closure-matrix.json",
+      "sha256": "40a4dc4222c98a6d781f5ba01499e6765fa4bf37f15116ecceccee7030667fbe",
+      "bytes": 20163
+    },
+    {
+      "path": "docs/acc01-iam-p01-h08-diagnostic-sources-v2.json",
+      "sha256": "516d62b133b1fddd5af15db1708946ee8a658e41169ee6227ddf19b6350259bb",
+      "bytes": 3153
+    },
+    {
+      "path": "docs/acc01-iam-p01-h08-diagnostic-sources.json",
+      "sha256": "8155ab0812e31c46b4cbe1edc12a2b2f9f929a717ff58a786b80618d16a36990",
+      "bytes": 905
+    },
+    {
+      "path": "docs/acc01-org-source-delta.json",
+      "sha256": "c24886b1e34213353d63ffe217cd937219de9deeef1d6156cc45070bcb019b64",
+      "bytes": 63276
+    },
+    {
+      "path": "docs/diagnostic-snapshots/iam-p01-h08-v1/docs/acc01-iam-p01-h08-authorization-matrix.json",
+      "sha256": "d204eec6d8231c02f2311191e3a5d425ffbf210711601162153c602f56d5cb29",
+      "bytes": 12151
+    },
+    {
+      "path": "docs/diagnostic-snapshots/iam-p01-h08-v1/docs/acc01-iam-p01-h08-diagnostic-sources.json",
+      "sha256": "8155ab0812e31c46b4cbe1edc12a2b2f9f929a717ff58a786b80618d16a36990",
+      "bytes": 905
+    },
+    {
+      "path": "docs/diagnostic-snapshots/iam-p01-h08-v1/scripts/iam_p01_h08_permission_inspect.py",
+      "sha256": "8252b1b60b29d446249adce2336e69f2f5b8f7d009e8cb250450df63556edc75",
+      "bytes": 42343
+    },
+    {
+      "path": "docs/diagnostic-snapshots/iam-p01-h08-v1/scripts/isolated_validation.py",
+      "sha256": "c9c8017d4324ab72aa35c9f13ed0425c5a9aea4ae6243d432093dbb01971a3e0",
+      "bytes": 10779
+    },
+    {
+      "path": "docs/diagnostic-snapshots/iam-p01-h08-v1/scripts/isolated_validation_docker.py",
+      "sha256": "0dfd57f86dacd4edee8311c1846ee69cea41979477af020742983b0f959021e6",
+      "bytes": 12255
+    },
+    {
+      "path": "docs/diagnostic-snapshots/iam-p01-h08-v1/tests/identity/test_iam_p01_h08_inspect.py",
+      "sha256": "b1c203991a0a980307a4f955e7d30eba2286f7b8c86d6a20039980317c275ae1",
+      "bytes": 5900
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-008/packages/persistence/src/eaag_persistence/iam_authorization_envelope.py",
+      "sha256": "c0a45d38349196ed18eb3db2c896b3b78f482b034b634a3d42b23d18d4c27411",
+      "bytes": 7167
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-009/deployments/local/acc01/migrations/acc01_008_iam_p01_authorization_closure.sql",
+      "sha256": "39a5600bd947f3848307a84e5b9b554de4a0c1494cbdb9651cd43effac63cbc1",
+      "bytes": 11450
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-009/scripts/iam_p01_authorization_contracts.py",
+      "sha256": "1ec199a8ed55a670e771f3b144c27f646d68358c56e1c26f0dbadc4b9c1a13b5",
+      "bytes": 10156
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-010/scripts/iam_p01_authorization_contracts.py",
+      "sha256": "3b1125ff4e84a481efbb2515b07aef247df74cbf27f6c089a323b920a0e3ca7e",
+      "bytes": 19145
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-010/tests/identity/test_iam_p01_h08_010.py",
+      "sha256": "42d1c2b2a62dd3bd9b248f2eef32dd0aa55918b1168acbb325fa1ca51524edbf",
+      "bytes": 33973
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-010/tests/identity/test_iam_p01_h08_constraint_contracts.py",
+      "sha256": "3a36e1e0edc367985e8baa34cb3beed2495ee1a53ee1a9493b62ff45ea0526f2",
+      "bytes": 12363
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-011/scripts/iam-p01-h08-owner.ps1",
+      "sha256": "9ef2d97b0ca0baee29fc55004a02685eb9de0b29aa0e62b5643f080c0cf6bbf1",
+      "bytes": 21391
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-011/scripts/iam-p01-isolated-owner.ps1",
+      "sha256": "0e1ec9b0f52b2ac2c13cb018dc02ab618443b7e31f11b164816e5fd8a57bca7a",
+      "bytes": 23388
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-011/scripts/iam_p01_permission_successor.py",
+      "sha256": "641eaf689d9981bbb2faeedc08e745dfb174781b4425a5302c8f78dec0c4e59a",
+      "bytes": 3952
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-011/tests/identity/test_iam_p01_h08_010.py",
+      "sha256": "28a4ee1ae54b28292fd8cb7059f99ae08f5a4a9f8aa152f285f77de33b9eccfc",
+      "bytes": 36643
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-012/scripts/iam-p01-h08-owner.ps1",
+      "sha256": "eea4f5d875b0d225273876eac1cc4351ca30a021364498acb7d4fd0f5ce2008a",
+      "bytes": 21120
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-012/scripts/iam-p01-isolated-owner.ps1",
+      "sha256": "bfcb1b81b9ec5c861218e089309e475bc059ed16ed74b82603d509b351b8447f",
+      "bytes": 23247
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-012/scripts/iam-p01-output-contract.ps1",
+      "sha256": "82f1149a266c2ab3662899ebca8ed2d07a09b9e0e7d03e9beb35baf6fc533747",
+      "bytes": 3770
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-012/scripts/iam_p01_permission_successor.py",
+      "sha256": "3fcccde277bb11e7cc1bc498d8583542b7d4ffe63502bfde2ae6417856705294",
+      "bytes": 4002
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-014/scripts/acc01-iam-p01-owner-validation.ps1",
+      "sha256": "85f76f6901b40c8c4a1aa037469abf8987ff41d3e845be83e2a0e1925ff86bc6",
+      "bytes": 16247
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-014/scripts/iam_p01_isolated_owner.py",
+      "sha256": "06b627ec616f0bdc0cd42be2bd31a3f9a1819f6ea53681a08c7d5c752c3be776",
+      "bytes": 49203
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-014/scripts/iam_p01_permission_successor.py",
+      "sha256": "dd3f442ea5c374b45c64c2cb729511ca3abcf2e898dd97919f42e7fafc1671ba",
+      "bytes": 4052
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-014/scripts/iam_p01_postgresql_validation.py",
+      "sha256": "f115777f0533dd447653838511e41f2b0cc651f9acebed1bbeb7ddfc816953ef",
+      "bytes": 41396
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-014/tests/identity/test_iam_p01_h08.py",
+      "sha256": "dcec40f06393c62d75e6969ee4db9d71ca8e55596e6466ca08e4a6265aea7ef4",
+      "bytes": 11285
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-014/tests/identity/test_iam_p01_preservation.py",
+      "sha256": "fd4bc7c4dc8a5259562dc428e90584326790a533eeb05ef89b63beeb25cb7c89",
+      "bytes": 5115
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-015/deployments/local/acc01/iam-p01-authorization-sources.json",
+      "sha256": "ae9e59e3914e2bc645a5672e8e17302c058bfbc165f72b2ddce94e87bb1c738a",
+      "bytes": 325
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-015/deployments/local/acc01/migration-sources.json",
+      "sha256": "fca02b6714c93a5025e288d7a0926f098a84e76f177440b3a994a72600e721c2",
+      "bytes": 5885
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-015/deployments/local/acc01/migrations/acc01_008_iam_p01_authorization_closure.sql",
+      "sha256": "11f324eb5d6039e209db05089ded447a2198bd2c4793275c1425f56414e92160",
+      "bytes": 12221
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-015/packages/persistence/src/eaag_persistence/repositories.py",
+      "sha256": "4d8e5df0279c73ad1a67f6cd1bba3e18cbd3697045cf87d54da1951ba6ec76e2",
+      "bytes": 7620
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-015/scripts/acc01-iam-p01-owner-validation.ps1",
+      "sha256": "c9a9f13a34ec7dd0275213e89fff26594502f4baa152905280e89c5d73c637e1",
+      "bytes": 16247
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-015/scripts/iam_p01_authorization_contracts.py",
+      "sha256": "b0c77958839b0183e8c271c715b059e5a0ed99198790ec474321137f54d16f79",
+      "bytes": 19203
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-015/scripts/iam_p01_isolated_owner.py",
+      "sha256": "5cb62a67bb3e2b70ba887874a3364d5ff555e0d78661a94a852ae334845a656d",
+      "bytes": 49729
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-015/scripts/iam_p01_permission_successor.py",
+      "sha256": "e3c0e522d40018d4e3317c8fbee3a2ce26b624c3d9168563754a8e42e928da37",
+      "bytes": 4102
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-015/scripts/iam_p01_pg_diagnostics.py",
+      "sha256": "11701f8d145d290039a21b2f760b9892f9e2fd7386b03d2932b2bfd90b016246",
+      "bytes": 15290
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-015/tests/identity/test_iam_p01_h08.py",
+      "sha256": "f9d211f91b777072c923dc5dff1b0b1d95558df1f3acc5420d1c5d472ac55cfe",
+      "bytes": 11285
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-015/tests/identity/test_iam_p01_preservation.py",
+      "sha256": "ddea93e86bbf480d09a2a4eefa3ca2354e69bfa8b2cd2c035274b090c4971cac",
+      "bytes": 6150
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-016/deployments/local/acc01/iam-p01-authorization-sources.json",
+      "sha256": "2cfe3c75dd9e5d95b030fd42deed954a6839b5598f7b9ae496560708a2d09607",
+      "bytes": 325
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-016/deployments/local/acc01/migration-sources.json",
+      "sha256": "64753035462401b9e869d59a9f5d51dd5d0a69f2f41b623f578f1730492c6dda",
+      "bytes": 5885
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-016/deployments/local/acc01/migrations/acc01_008_iam_p01_authorization_closure.sql",
+      "sha256": "bce0cb15208dc4ad4676c93544d07a2f761aaec0f65416cf2a6d19cb692feff9",
+      "bytes": 28280
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-016/docs/13-development/open-issues-and-validation.md",
+      "sha256": "d703325155b3f0da20a257735b6d5115b205b1844a60753f2c7fd4eeb4af296e",
+      "bytes": 89680
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-016/packages/persistence/src/eaag_persistence/acc01_diagnostics.py",
+      "sha256": "f4ab3feab23caee37c8a2ed44b588ba17176aaf3ac66d1078d9256e8409e3fb3",
+      "bytes": 6378
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-016/packages/persistence/src/eaag_persistence/iam_authorization_envelope.py",
+      "sha256": "2bafa9af63aba7e9906c582140c1fc9132c3b5d5572e70a3cf3a71ea4118b0b3",
+      "bytes": 7167
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-016/packages/persistence/src/eaag_persistence/repositories.py",
+      "sha256": "1c95af4e76fc405b0f5b8798925c76c38d111d38fa7f17948d56ae08e5a477d5",
+      "bytes": 14016
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-016/scripts/acc01-iam-p01-owner-validation.ps1",
+      "sha256": "f1fa5ac3757a564d745a44540f914c8356c8739c032461449ed583b1876607dc",
+      "bytes": 16247
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-016/scripts/iam-p01-h08-owner.ps1",
+      "sha256": "22b3a3e5d239980e84ba35dcd1b8a36d3eea667b1ee75485cb5f27d1443c4c50",
+      "bytes": 20882
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-016/scripts/iam-p01-isolated-owner.ps1",
+      "sha256": "e07e9d8d7fb1f3c7cb3a0d96189880d2638a6b70f8d33cf22f272ee6f26c9520",
+      "bytes": 23168
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-016/scripts/iam-p01-output-contract.ps1",
+      "sha256": "b78ea90622bc987d9757024fc07a499494e4131dfa19eb87785bc2f7cee0c52e",
+      "bytes": 8858
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-016/scripts/iam_p01_authorization_contracts.py",
+      "sha256": "11bdc7f9180abc4ccadbecafa8e6d2e9b7640e4f76deeb969eedf29ed09cd11d",
+      "bytes": 19708
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-016/scripts/iam_p01_isolated_owner.py",
+      "sha256": "387b2e1378f0024ee31f3b24774ca20bb57746fc44cee2cf1affcdb53c69ab96",
+      "bytes": 51480
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-016/scripts/iam_p01_permission_successor.py",
+      "sha256": "45130f04a939677e29d1076554f0af50e92b4953fcec642b5f2726ebbb805d86",
+      "bytes": 4152
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-016/scripts/iam_p01_pg_diagnostics.py",
+      "sha256": "385f631213fdeb49de9e1d71992f54607adce65a2f098eee6d1cb00919e1eb66",
+      "bytes": 24106
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-016/scripts/iam_p01_postgresql_validation.py",
+      "sha256": "9fb6bd693df0e3d9b5774c5ea920c25f908803818dde789ddb099772d392dfb5",
+      "bytes": 49834
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-016/scripts/iam_p01_preparation.py",
+      "sha256": "063c341a7c9fe31fadabbacc15cbd1b6bf1b3713ed7fc58e42469e2666b155bb",
+      "bytes": 10545
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-016/tests/identity/test_iam_p01_h08.py",
+      "sha256": "d3b1e0f1eeb475e6413213f932b8cb512594782a2939bb5116a681103df94e7a",
+      "bytes": 11538
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-016/tests/identity/test_iam_p01_preservation.py",
+      "sha256": "9160d77fbb539e7f6913c59a9fe26ac6c1b3b0b0dcaaa30b52d10c73beddf474",
+      "bytes": 10099
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-017/docs/13-development/open-issues-and-validation.md",
+      "sha256": "5ec7a3743c47fe2b6089830df4dfda1afcc551fe9e9726db3e59ed8dce39090e",
+      "bytes": 92858
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-017/scripts/acc01-iam-p01-owner-validation.ps1",
+      "sha256": "35f3dc36f66e21f48d6b80fb5e410b18f3ef49ceb58f6e129435f9ecfcedc41d",
+      "bytes": 17275
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-017/scripts/iam-p01-browser-validation.mjs",
+      "sha256": "6060d4ca5bb444dfb4d9afb2388e4501144abefcde7203c9b0894cc1800b74ac",
+      "bytes": 9371
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-017/scripts/iam-p01-h08-targeted-owner.ps1",
+      "sha256": "a3bda13b1ef8bbe19422fedea3d1b0181d64341681739d395d4df513c17cca1a",
+      "bytes": 48239
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-017/scripts/iam-p01-isolated-owner.ps1",
+      "sha256": "81c9409ee80c404f05dd008ecc01e88f2641179f0e6fc16f263b1340c09ce4b3",
+      "bytes": 28016
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-017/scripts/iam-p01-output-contract.ps1",
+      "sha256": "b9eb9f8639d53ffc65a224af5844e60008b280e8a9ec4bd57603201cbab2225a",
+      "bytes": 16762
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-017/scripts/iam_p01_h08_live_harness.py",
+      "sha256": "1dac40dc431849f22ba8f2dae29117fe2546cdac91dd75ca02373412a30e1929",
+      "bytes": 67498
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-017/scripts/iam_p01_isolated_owner.py",
+      "sha256": "fcb05d96d356561596b3ac1bb6799da23cc94eca987f1c10772e645cd43b3a62",
+      "bytes": 53155
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-017/scripts/iam_p01_permission_successor.py",
+      "sha256": "edb54995ddda0b99b20e9cb485b5420f4024c470548e5f4f2a2ed92198d3e33d",
+      "bytes": 4202
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-017/tests/identity/iam_p01_h08_016_targeted_owner_harness.ps1",
+      "sha256": "c4c8db9230571bc90ce09cec37785d324c63905175cca641bf168df9a4c20810",
+      "bytes": 39697
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-017/tests/identity/test_iam_p01_h08.py",
+      "sha256": "49b84f2fc878555d5a41a6a8a9c489d97f2ed744de18375c6cbe5e47216d054b",
+      "bytes": 11538
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-017/tests/identity/test_iam_p01_h08_016.py",
+      "sha256": "c78bb08de14cf1f32bf5ebae02e03a285b0395afbac61fe3117c6ca5f9437055",
+      "bytes": 55501
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-017/tests/identity/test_iam_p01_preservation.py",
+      "sha256": "39017cf9a5db0da1bb829439f1e7d5fad9195b49a27c5e1e0ddd6db76314fa9c",
+      "bytes": 13880
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-018/docs/13-development/open-issues-and-validation.md",
+      "sha256": "9af04f68f00de0d17a3affae07a9e111bb7b76dfda75eb95ea35eff904ce0e0b",
+      "bytes": 95367
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-018/scripts/acc01-iam-p01-owner-validation.ps1",
+      "sha256": "909b8b8217efc3454fd33b2bc1b0e03f6c2ef9c56f0ed2c1e03dcede69fb6049",
+      "bytes": 19854
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-018/scripts/iam-p01-browser-validation.mjs",
+      "sha256": "6fc0877eb4e57c726936f8bd3af209f692db2d8d7edc1e061db0206362e0579f",
+      "bytes": 23127
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-018/scripts/iam-p01-h08-owner.ps1",
+      "sha256": "a2d01cb2d701e2db8f9ce6e55995c13c44bb36bb0792dd1836fb77952ae8325c",
+      "bytes": 24046
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-018/scripts/iam-p01-h08-targeted-owner.ps1",
+      "sha256": "64537519aee4724fcbb25ac9ad1361c132f9d0fa231915999fc09e9466a86240",
+      "bytes": 48248
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-018/scripts/iam-p01-isolated-owner.ps1",
+      "sha256": "b67a8250ff31bf7bdc36234fac0769580050735df0c63fa4a84d230410f8719c",
+      "bytes": 28836
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-018/scripts/iam-p01-output-contract.ps1",
+      "sha256": "8ab5e8f555f114e3d5c9676d3aa9bf8528c8ee41a632f31c7fe0bb8ef8d85bce",
+      "bytes": 20550
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-018/scripts/iam_p01_h08_live_harness.py",
+      "sha256": "cbef22478e48330bd5d9a9e05f5e247c6c6ecd436813d34cf410e21361508ef5",
+      "bytes": 67557
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-018/scripts/iam_p01_isolated_owner.py",
+      "sha256": "4ba209346da838b9a6d7790fef125b9f011bb071c502e7dd550a371144704c2e",
+      "bytes": 50455
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-018/scripts/iam_p01_permission_successor.py",
+      "sha256": "e898b3acd6c248c52f7634a9c52a22d5ceba59a38d6486f005559e4513a9e610",
+      "bytes": 4252
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-018/tests/identity/iam_p01_h08_016_targeted_owner_harness.ps1",
+      "sha256": "99b081a5c96f79b4a1b90ab1d9f8fa0849de4f1e2951729e12fcf7a94c89571c",
+      "bytes": 39706
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-018/tests/identity/iam_p01_h08_017_browser_harness.ps1",
+      "sha256": "275fe634a0a7158a5c9f1d28e3edc607be8a3471a583e3836f3073d2297a0ab3",
+      "bytes": 37797
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-018/tests/identity/test_iam_p01_h08.py",
+      "sha256": "dbab1658a2fc1528f44142fe12293340a0b7bc285b7e5285ba52369e31e2abc7",
+      "bytes": 11538
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-018/tests/identity/test_iam_p01_h08_016.py",
+      "sha256": "9137ec16301eae1d6c4df6752967eba9f625fd6fd8cecad97838b876ec2771c9",
+      "bytes": 55740
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-018/tests/identity/test_iam_p01_h08_017.py",
+      "sha256": "1e806a979f66eed68016513f773ece04814fe20f1e85dba22af196029b756989",
+      "bytes": 22669
+    },
+    {
+      "path": "docs/source-snapshots/iam-p01-h08-018/tests/identity/test_iam_p01_preservation.py",
+      "sha256": "ff40110410b4bfc38e63e00f92be20b168b83f45788601513cd523186d67de8f",
+      "bytes": 16445
+    },
+    {
+      "path": "packages/application/src/eaag_application/governance/iam_authority.py",
+      "sha256": "67f72058d3e4251037e88cd3580828bec42cceec3fac53e61b7f09a01b81acac",
+      "bytes": 963
+    },
+    {
+      "path": "packages/application/src/eaag_application/identity/directory.py",
+      "sha256": "8facd187132d2ee3948fb9dd55f3a84a8da0ba9dfbf75cf6cd8243d99371eab4",
+      "bytes": 6766
+    },
+    {
+      "path": "packages/application/src/eaag_application/identity/management.py",
+      "sha256": "24e92e597255cf433b7c8dbe9ffe95e17c73917ee8dc985a68d8c5aeff3e67da",
+      "bytes": 12460
+    },
+    {
+      "path": "packages/application/src/eaag_application/identity/ports.py",
+      "sha256": "ff893159459d88669bd327c33813253fe21c13d5225acaed85a124f79041efc2",
+      "bytes": 4429
+    },
+    {
+      "path": "packages/application/src/eaag_application/testing/audit.py",
+      "sha256": "ef7f3313736e967cd8e88224eb8982f6fc7e6e11ad46adc431930f1d6f3e983d",
+      "bytes": 13560
+    },
+    {
+      "path": "packages/domain/src/eaag_domain/audit/iam.py",
+      "sha256": "17ff91200d7675dfc87c24204070b2ded75239020c0c4cd2afd4a530d53b2878",
+      "bytes": 3925
+    },
+    {
+      "path": "packages/domain/src/eaag_domain/governance/__init__.py",
+      "sha256": "ddcbe3c27b587f1aa7f908e61cddc8e5b1b6c9158334f1a646584d6696c7f44c",
+      "bytes": 7481
+    },
+    {
+      "path": "packages/domain/src/eaag_domain/identity/__init__.py",
+      "sha256": "df169e65a8fbb3bd13f1df4e3cab67b3630eb74c87fb28267a51ed44e4139c68",
+      "bytes": 8352
+    },
+    {
+      "path": "packages/domain/src/eaag_domain/organizations/membership.py",
+      "sha256": "dc1d807923d0509d54b839f226039343d314be7dd6a2d74941d93500d2496ff8",
+      "bytes": 3986
+    },
+    {
+      "path": "packages/identity-adapters/src/eaag_identity_adapters/controlled.py",
+      "sha256": "c788c64ec4f81ad9b49b49136022a59a6ee1e0581eadedec895e0c922d3b7be7",
+      "bytes": 13738
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/acc01_diagnostics.py",
+      "sha256": "dad985187b0d7b65043752195641ea1aaccdb977f9fc26ef50c7e9cf2c25e451",
+      "bytes": 23611
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/acc01_target.py",
+      "sha256": "c97ecb67bd541d25a945648acc390deea70cc697a0964e7db8aecd211b2b0d6b",
+      "bytes": 10559
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/iam_authorization_envelope.py",
+      "sha256": "2bafa9af63aba7e9906c582140c1fc9132c3b5d5572e70a3cf3a71ea4118b0b3",
+      "bytes": 7167
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/iam_capacity.py",
+      "sha256": "7ec028f458d6d8382c69dccfc1bdab2c2431692ac08d36e02cb8c38c9b1b21cc",
+      "bytes": 4685
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/iam_isolated_target.py",
+      "sha256": "dbe5de993b28ac3a54cb2c0990e5312044c7c1254775ab843a4934fed7a4dfc4",
+      "bytes": 9334
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/iam_memory.py",
+      "sha256": "7b0c5148958ec41ca0b7ef11cb962f374f7c08832fb099363e00b6f0a7cdf0b7",
+      "bytes": 17732
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/iam_postgresql.py",
+      "sha256": "24aebab012a3d8a6421bfa89bc43b62c4f36f192b6059dd9ccabfdc80c7da502",
+      "bytes": 15390
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/identity.py",
+      "sha256": "67e7a6d16a5d5cc695e71ed6864d6eae3bd4f15ff22efe40ee5cbfbbf494687c",
+      "bytes": 18344
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/memory_management.py",
+      "sha256": "6044fed4cc29ca72be2673bc1566f3fb562a69c11149baba15fd92291260eb66",
+      "bytes": 36475
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/platform_audit.py",
+      "sha256": "00a2cc99240ac5f629be01297fbe52ade202aa5f11a52231183d9890199a7415",
+      "bytes": 7141
+    },
+    {
+      "path": "packages/persistence/src/eaag_persistence/repositories.py",
+      "sha256": "c03c2adfc7bd9f4cb9268c44afac51d122cd8ec513a63a43a469cb9cb2b808d4",
+      "bytes": 14466
+    },
+    {
+      "path": "scripts/acc01_iam_p01_operator.py",
+      "sha256": "924408601a8f0e38a269283002c5343db7be08d2125d077a6b9fcebe81717f9e",
+      "bytes": 5757
+    },
+    {
+      "path": "scripts/acc01_iam_p01_upgrade.py",
+      "sha256": "77d67beaf4a7a105aa48ee7ce7cb33ca376440d8e3c3dfe32087bd2664cf2f1c",
+      "bytes": 10766
+    },
+    {
+      "path": "scripts/acc01_migrate.py",
+      "sha256": "33bb85cc3c0d5730aa120b93c83dcf7dff6539ab5ed10dabeaee47314e2a9270",
+      "bytes": 23498
+    },
+    {
+      "path": "scripts/iam-p01-browser-input.mjs",
+      "sha256": "4b8719819f34006fcce0d905dee7d0d479c5e37d9eac865564e7ae8eaf376f8a",
+      "bytes": 8041
+    },
+    {
+      "path": "scripts/iam_p01_008_validation.py",
+      "sha256": "9c5a6286be06b400011a42d18682f756bb80570c6b62c15884689acbc747ccd1",
+      "bytes": 14320
+    },
+    {
+      "path": "scripts/iam_p01_authorization_contracts.py",
+      "sha256": "dc94e9b68fbc7f14bd2d257dc5193831cb90536bef5f01d5e671d16b121dd0fe",
+      "bytes": 20190
+    },
+    {
+      "path": "scripts/iam_p01_authorization_successor.py",
+      "sha256": "bfeba7fdbbd2e25e6bf789af62f6fed78136081244c49829a4f8cf9bf383a250",
+      "bytes": 7116
+    },
+    {
+      "path": "scripts/iam_p01_durable_probe.py",
+      "sha256": "d80c2b0e84b92a2161b5b459b5135f5807ac4cf182d753f776fb56552b96f0f1",
+      "bytes": 7313
+    },
+    {
+      "path": "scripts/iam_p01_h06_sql_validation.py",
+      "sha256": "48593041f2996a97f9b939e4df8fce14bf9e181a9a8159eab35a47f7a049a785",
+      "bytes": 8497
+    },
+    {
+      "path": "scripts/iam_p01_h07_enrollment_inspect.py",
+      "sha256": "6729a4378fbce8497a3f09a12b640c9e6cd9fcb4017da540dde09283d1afd866",
+      "bytes": 9186
+    },
+    {
+      "path": "scripts/iam_p01_h08_permission_inspect.py",
+      "sha256": "87aab93e24ef5b7b7e3e71f9eafedc65ef3958cf869de5e9d2569ec272996b13",
+      "bytes": 65461
+    },
+    {
+      "path": "scripts/iam_p01_h08_sql_validation.py",
+      "sha256": "d38d5371ade4ef1a4144109e39032f94f968ce751d31243c31f760c58d96480e",
+      "bytes": 6705
+    },
+    {
+      "path": "scripts/iam_p01_isolated_runtime.py",
+      "sha256": "5588d44acd8673b4f5d69250b7f8147a66da7f513848cfdb95b2d1760399f651",
+      "bytes": 12697
+    },
+    {
+      "path": "scripts/iam_p01_isolated_runtime_app.py",
+      "sha256": "893d27850172ee4e06c825cf25485ac21b8e0877f29d60699fbd94c757ce28d8",
+      "bytes": 1861
+    },
+    {
+      "path": "scripts/iam_p01_pg_diagnostics.py",
+      "sha256": "e39f5b0f3493d25a95ab1ce630c9c4e559efd4f0cad24ca59bdea2d4db75ae1e",
+      "bytes": 31292
+    },
+    {
+      "path": "scripts/iam_p01_postgresql_validation.py",
+      "sha256": "2fafc2a84b78319f8e84d37e567d9038108a09c3dc8ce3e2a349e23435a64e77",
+      "bytes": 49925
+    },
+    {
+      "path": "scripts/iam_p01_preparation.py",
+      "sha256": "af6c9e5fc61bd72a3cd985b4b62a8a7507d7dc7db79d3382336ac8dfd7bb24d2",
+      "bytes": 8812
+    },
+    {
+      "path": "scripts/iam_p01_prepare_diagnostic.py",
+      "sha256": "3f55e596557697b89697cd3e4e2767f5310adee282063e4d537604d2ee198426",
+      "bytes": 20852
+    },
+    {
+      "path": "scripts/iam_p01_restart_validation.py",
+      "sha256": "3e7d191c844ebc22fb7a92f1dcd72501e921cee0a16e90d081cf65796f5d46dd",
+      "bytes": 7089
+    },
+    {
+      "path": "scripts/isolated_r02_suite.py",
+      "sha256": "f1854c2da57ff45384c909ce7289f30e9f2332f02239e733a0a76180119daeee",
+      "bytes": 11560
+    },
+    {
+      "path": "scripts/isolated_validation.py",
+      "sha256": "c9c8017d4324ab72aa35c9f13ed0425c5a9aea4ae6243d432093dbb01971a3e0",
+      "bytes": 10779
+    },
+    {
+      "path": "scripts/isolated_validation_docker.py",
+      "sha256": "0dfd57f86dacd4edee8311c1846ee69cea41979477af020742983b0f959021e6",
+      "bytes": 12255
+    },
+    {
+      "path": "tests/architecture/test_iam_p01_boundaries.py",
+      "sha256": "ccbedb0be09f418b14bbd3a205b53ed5b8191ff1f8455624417d2f106e511b67",
+      "bytes": 2110
+    },
+    {
+      "path": "tests/fp005/test_iam_p01_memory_http.py",
+      "sha256": "e917d3dabf4c2669e5ed52265c9a869a56b9e3cdc44c78d15cb0764c725d0124",
+      "bytes": 20545
+    },
+    {
+      "path": "tests/identity/iam_p01_h08_013_orchestration_harness.ps1",
+      "sha256": "77201f7e4d2b3ad6c5011ba18f9ddb026c63cf4d5e7aac10236a972cbd94f567",
+      "bytes": 25114
+    },
+    {
+      "path": "tests/identity/test_iam_p01_audit.py",
+      "sha256": "1d5e53f459ef80afa8ca2b7113ec8ace79b2ee807f4e3c05e89e4c1dbe346d18",
+      "bytes": 3477
+    },
+    {
+      "path": "tests/identity/test_iam_p01_directory.py",
+      "sha256": "bc04522dd0060d92e9731142d2428d0d22038ff8390aa79e35f3b537d4eff6d2",
+      "bytes": 5076
+    },
+    {
+      "path": "tests/identity/test_iam_p01_domain.py",
+      "sha256": "9e01b89ab63fdfda76b047b8955d6858b5a3d52b49dba52ed5846fdfe5f367f7",
+      "bytes": 3647
+    },
+    {
+      "path": "tests/identity/test_iam_p01_h06.py",
+      "sha256": "ba7368f7596417d9465027d3ae03ba237da261476e8a4300c9fb8060c5a84758",
+      "bytes": 13696
+    },
+    {
+      "path": "tests/identity/test_iam_p01_h07.py",
+      "sha256": "26c6cd33a18cc25735c71100b9c5b9fb65c089c709ea2f888da1e3e2c8eaec57",
+      "bytes": 4595
+    },
+    {
+      "path": "tests/identity/test_iam_p01_h08_008.py",
+      "sha256": "88fc012bb49e1e1b36f8e3d66617d43555acc776ce64456a9c05766c73a4a642",
+      "bytes": 7959
+    },
+    {
+      "path": "tests/identity/test_iam_p01_h08_009.py",
+      "sha256": "e8ae5e9b16f975dff614d4fb12040c0fe8ab859fb6448eaceca0e7397edb50e5",
+      "bytes": 19704
+    },
+    {
+      "path": "tests/identity/test_iam_p01_h08_010.py",
+      "sha256": "4ce09fb1a821562c63298604086d73d98ab22929c1aee8b536cdef034a332789",
+      "bytes": 37001
+    },
+    {
+      "path": "tests/identity/test_iam_p01_h08_012.py",
+      "sha256": "5497e6a9e1e1d3c9c7b7ace4d92fd61a1751d8ca131be57c0892a115d55c072e",
+      "bytes": 13347
+    },
+    {
+      "path": "tests/identity/test_iam_p01_h08_013.py",
+      "sha256": "b8fe8318c7d11db718c4f75ccfad7ddb1eef17dc26cf0b6d642eaa5116a37480",
+      "bytes": 14479
+    },
+    {
+      "path": "tests/identity/test_iam_p01_h08_014.py",
+      "sha256": "3b570be837975b28843fcd4e84e948cb4705d4b43f1dd65ffc953c5446a47cfe",
+      "bytes": 20490
+    },
+    {
+      "path": "tests/identity/test_iam_p01_h08_015.py",
+      "sha256": "bb8999c1fc91d8ccf1634bcbe41f21b9bcbff8356b06973b59cf07fc2e62339b",
+      "bytes": 86021
+    },
+    {
+      "path": "tests/identity/test_iam_p01_h08_constraint_contracts.py",
+      "sha256": "a4c54636815a6c75a99df93269772085871f3b5893b13b064cf3e8c089f78b2e",
+      "bytes": 12625
+    },
+    {
+      "path": "tests/identity/test_iam_p01_h08_inspect.py",
+      "sha256": "669046d9c144461168001a3aac44f7b3fe53d712669c94a966f35a7372af74b1",
+      "bytes": 11396
+    },
+    {
+      "path": "tests/identity/test_iam_p01_isolated_owner.py",
+      "sha256": "fda877d0ccacb3d641c2ac29ef78bd5132876436882265709ac8870e803e9938",
+      "bytes": 6488
+    },
+    {
+      "path": "tests/identity/test_iam_p01_management.py",
+      "sha256": "dda572ee6e7a70b33dcc1625ae370781ad03f4db68f60971b96790e743d5cb92",
+      "bytes": 1760
+    },
+    {
+      "path": "tests/identity/test_iam_p01_postgresql_boundary.py",
+      "sha256": "5e3a6cb0d5c2f54b161b8eafa9222a795422a6ac85b63105c68053aaf0ca4d1e",
+      "bytes": 2054
+    },
+    {
+      "path": "tests/identity/test_iam_p01_prepare_diagnostic.py",
+      "sha256": "e9fbd91ce468c16e32ecb882acb2dfc8f30c900eb018c31e9e6b4b03c0860a30",
+      "bytes": 7291
+    }
+  ],
+  "inventorySelfExcluded": true,
+  "totalTaskPaths": 245,
+  "testsExecuted": true,
+  "offlineValidationExecuted": true,
+  "runtimeValidationExecuted": false,
+  "runtimeAcceptanceGranted": false,
+  "engineeringAcceptanceGranted": false,
+  "productionAllowed": false
+}

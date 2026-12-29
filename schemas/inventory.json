@@ -574,6 +574,28 @@
         "examples/platform/AuditEvent-v1alpha2-invalid-scope.json",
         "examples/platform/AuditEvent-v1alpha2-legacy-version.json"
       ]
+    },
+    {
+      "schemaId": "https://schemas.example.invalid/eaag/v1alpha1/platform/iam-p01.schema.json",
+      "version": "v1alpha1-draft",
+      "kind": "controlled-iam-p01",
+      "owner": "Identity Management / Organization Management",
+      "path": "schemas/platform/iam-p01.schema.json",
+      "documentation": "docs/13-development/acc01-iam-p01-handoff.md",
+      "relatedAdrs": [
+        "ADR-007",
+        "ADR-020",
+        "ADR-027",
+        "ADR-030",
+        "ADR-039"
+      ],
+      "phase": "Phase 01 controlled IAM P01 source contract only; not runtime acceptance",
+      "validationStatus": "Draft; actual current structural status in docs/hardening-validation-results.json",
+      "examples": [
+        "examples/platform/IamP01Command.json",
+        "examples/platform/IamP01Receipt.json",
+        "examples/platform/IamP01Page.json"
+      ]
     }
   ],
   "contracts": [
@@ -876,6 +898,21 @@
       "contract": "schemas/platform/audit-event-v1alpha2.schema.json",
       "kind": "document",
       "visibility": "internal Audit evidence"
+    },
+    {
+      "contract": "schemas/platform/iam-p01.schema.json#/$defs/Command",
+      "kind": "definition",
+      "visibility": "controlled IAM P01 source contract; not runtime acceptance or client authority"
+    },
+    {
+      "contract": "schemas/platform/iam-p01.schema.json#/$defs/Receipt",
+      "kind": "definition",
+      "visibility": "controlled IAM P01 source contract; not runtime acceptance or client authority"
+    },
+    {
+      "contract": "schemas/platform/iam-p01.schema.json#/$defs/Page",
+      "kind": "definition",
+      "visibility": "controlled IAM P01 source contract; not runtime acceptance or client authority"
     }
   ]
 }

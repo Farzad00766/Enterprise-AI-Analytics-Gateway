@@ -2,6 +2,14 @@
   "profile": "acc01-demo-v1",
   "files": [
     {
+      "path": "deployments/local/acc01/migrations/acc01_008_iam_p01_authorization_closure.sql",
+      "sha256": "75dc104f0e7c790b16962affc503b55958f7b51c133e26b182868a3d3a7e400f"
+    },
+    {
+      "path": "deployments/local/acc01/migrations/acc01_007_iam_p01_permission_boundary.sql",
+      "sha256": "40bd174620eb59f9ccb6a4c19da973758734d4b1de78bbbfaaf7b90fbdfb8ceb"
+    },
+    {
       "path": "infrastructure/database/migrations/versions/s02_001_organization.py",
       "sha256": "58fe95de1aa8900df46f2793c685b53bea1f1db891829bb05e4c0cda4d0360a4"
     },
@@ -108,6 +116,14 @@
     {
       "path": "deployments/local/acc01/migrations/acc01_004_workspace_initial_administration.sql",
       "sha256": "4afb9f94420222ef43a3ffbb463119f0905f5707416b785d54809c98672325e0"
+    },
+    {
+      "path": "deployments/local/acc01/migrations/acc01_005_principal_discovery.sql",
+      "sha256": "dfdd012e1865268636c2f039c3db3ec811c1a91ddb44ead2bac0281812ce776d"
+    },
+    {
+      "path": "deployments/local/acc01/migrations/acc01_006_iam_p01_primitives.sql",
+      "sha256": "62eb5dc2be0b02fa2c17438c54625f7004de94814e56d451774934afb38407f1"
     }
   ]
 }

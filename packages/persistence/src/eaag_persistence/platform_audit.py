@@ -56,6 +56,10 @@ def require_identity_write(event):
 
 
 def _validate_representation(event):
+    if event.reason_code == "iam-p01":
+        from eaag_domain.audit.iam import validate_iam_event
+        validate_iam_event(event)
+        return
     if event.action in IDENTITY_ACTIONS and event.reason_code == "controlled-identity":
         require_identity_write(event)
         return

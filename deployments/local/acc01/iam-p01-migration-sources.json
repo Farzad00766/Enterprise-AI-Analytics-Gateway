@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "iam-p01-migration-sources-v1",
+  "predecessor": "acc01_005",
+  "revision": "acc01_006",
+  "path": "deployments/local/acc01/migrations/acc01_006_iam_p01_primitives.sql",
+  "sha256": "62eb5dc2be0b02fa2c17438c54625f7004de94814e56d451774934afb38407f1",
+  "productionAllowed": false
+}

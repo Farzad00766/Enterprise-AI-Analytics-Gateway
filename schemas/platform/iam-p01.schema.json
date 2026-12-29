@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/eaag/v1alpha1/platform/iam-p01.schema.json",
+  "title": "P01 controlled identity management source contracts (not runtime acceptance)",
+  "$defs": {
+    "Preferences": {
+      "type": "object", "additionalProperties": false, "required": ["locale", "timezone"],
+      "properties": {
+        "locale": { "enum": ["en", "fa"] },
+        "timezone": { "type": "string", "minLength": 1, "maxLength": 512 }
+      }
+    },
+    "Activity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["auditEventId", "occurredAt", "action", "outcome", "scope"],
+      "properties": {
+        "auditEventId": { "$ref": "#/$defs/Id" },
+        "occurredAt": { "type": "string", "format": "date-time" },
+        "action": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "outcome": { "enum": ["succeeded", "denied", "failed", "cancelled"] },
+        "scope": { "$ref": "#/$defs/Scope" }
+      }
+    },
+    "Id": { "type": "string", "pattern": "^[a-z][a-z0-9._-]{0,127}$" },
+    "Version": { "type": "integer", "minimum": 1 },
+    "Scope": {
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["type"], "properties": { "type": { "const": "platform" } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "organizationId"], "properties": {
+          "type": { "const": "organization" }, "organizationId": { "$ref": "#/$defs/Id" }
+        } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "organizationId", "workspaceId"], "properties": {
+          "type": { "const": "workspace" }, "organizationId": { "$ref": "#/$defs/Id" }, "workspaceId": { "$ref": "#/$defs/Id" }
+        } }
+      ]
+    },
+    "User": {
+      "type": "object", "additionalProperties": false,
+      "required": ["principalId", "displayName", "identityStatus", "version", "membershipStatus", "membershipVersion"],
+      "properties": {
+        "principalId": { "$ref": "#/$defs/Id" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "identityStatus": { "enum": ["active", "disabled"] },
+        "version": { "$ref": "#/$defs/Version" },
+        "membershipStatus": { "enum": [null, "active", "suspended", "revoked"] },
+        "membershipVersion": { "type": ["integer", "null"], "minimum": 1 },
+        "scope": { "$ref": "#/$defs/Scope" },
+        "preferences": { "$ref": "#/$defs/Preferences" }
+      }
+    },
+    "Page": {
+      "type": "object", "additionalProperties": false, "required": ["scope", "items", "total", "offset", "limit"],
+      "properties": {
+        "scope": { "$ref": "#/$defs/Scope" },
+        "items": { "type": "array", "maxItems": 25, "items": { "$ref": "#/$defs/User" } },
+        "total": { "type": "integer", "minimum": 0 },
+        "offset": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "limit": { "type": "integer", "minimum": 1, "maximum": 25 }
+      }
+    },
+    "Command": {
+      "type": "object", "additionalProperties": false,
+      "required": ["operationId", "action", "scope", "principalId"],
+      "properties": {
+        "operationId": { "$ref": "#/$defs/Id" }, "principalId": { "$ref": "#/$defs/Id" },
+        "scope": { "$ref": "#/$defs/Scope" }, "expectedVersion": { "$ref": "#/$defs/Version" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "password": { "type": "string", "writeOnly": true, "minLength": 15, "maxLength": 1024 },
+        "sessionId": { "$ref": "#/$defs/Id" },
+        "preferences": { "$ref": "#/$defs/Preferences" },
+        "action": { "enum": ["identity.create", "identity.update", "identity.suspend", "identity.reactivate",
+          "identity.sessions.revoke", "membership.add", "membership.suspend", "membership.reactivate", "membership.revoke"] }
+      },
+      "allOf": [
+        { "if": { "properties": { "action": { "const": "identity.create" } } },
+          "then": { "required": ["displayName", "password"], "not": { "anyOf": [ { "required": ["expectedVersion"] }, { "required": ["sessionId"] } ] } },
+          "else": { "not": { "required": ["password"] } } },
+        { "if": { "properties": { "action": { "const": "identity.update" } } },
+          "then": { "required": ["displayName"] } },
+        { "if": { "properties": { "action": { "enum": ["identity.create", "identity.update"] } } },
+          "else": { "not": { "anyOf": [ { "required": ["displayName"] }, { "required": ["preferences"] } ] } } },
+        { "if": { "properties": { "action": { "const": "identity.sessions.revoke" } } },
+          "then": { "required": ["sessionId"] }, "else": { "not": { "required": ["sessionId"] } } },
+        { "if": { "properties": { "action": { "enum": ["identity.create", "membership.add"] } } },
+          "then": { "not": { "required": ["expectedVersion"] } },
+          "else": { "required": ["expectedVersion"] } },
+        { "if": { "properties": { "action": { "pattern": "^identity\\." } } },
+          "then": { "properties": { "scope": { "properties": { "type": { "const": "platform" } } } } },
+          "else": { "properties": { "scope": { "properties": { "type": { "enum": ["organization", "workspace"] } } } } } }
+      ]
+    },
+    "Receipt": {
+      "type": "object", "additionalProperties": false,
+      "required": ["operationId", "action", "scope", "principalId", "version", "outcome"],
+      "properties": {
+        "operationId": { "$ref": "#/$defs/Id" }, "principalId": { "$ref": "#/$defs/Id" },
+        "scope": { "$ref": "#/$defs/Scope" }, "action": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "version": { "$ref": "#/$defs/Version" }, "outcome": { "const": "committed" }
+      }
+    },
+    "Session": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sessionId", "issuedAt", "expiresAt", "idleExpiresAt", "revoked", "version", "live"],
+      "properties": {
+        "sessionId": { "$ref": "#/$defs/Id" },
+        "issuedAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "idleExpiresAt": { "type": "string", "format": "date-time" },
+        "revoked": { "type": "boolean" }, "version": { "enum": [1, 2] }, "live": { "type": "boolean" }
+      }
+    },
+    "Membership": {
+      "type": "object", "additionalProperties": false, "required": ["scope", "status", "version"],
+      "properties": {
+        "scope": { "$ref": "#/$defs/Scope" }, "status": { "enum": ["active", "suspended", "revoked"] },
+        "version": { "$ref": "#/$defs/Version" }, "effectiveEligible": { "type": "boolean" }
+      }
+    }
+  }
+}

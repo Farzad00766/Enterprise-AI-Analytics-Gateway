@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "iam-p01-h08-diagnostic-sources-v2",
+  "deployedCandidateSha256": "558bb24f61e5c0bcad1a8e4c1ba4f95bde3fb4569c85fcf98e59abcdb53fca6d",
+  "previousDiagnosticManifestSha256": "8155ab0812e31c46b4cbe1edc12a2b2f9f929a717ff58a786b80618d16a36990",
+  "previousSnapshotRoot": "docs/diagnostic-snapshots/iam-p01-h08-v1",
+  "purpose": "Read-only historical error sanitization and expanded operation-contract comparison; full static closure not claimed",
+  "productionAllowed": false,
+  "files": [
+    {"path":"scripts/iam_p01_h08_permission_inspect.py","sha256":"87aab93e24ef5b7b7e3e71f9eafedc65ef3958cf869de5e9d2569ec272996b13"},
+    {"path":"scripts/isolated_validation.py","sha256":"c9c8017d4324ab72aa35c9f13ed0425c5a9aea4ae6243d432093dbb01971a3e0"},
+    {"path":"scripts/isolated_validation_docker.py","sha256":"0dfd57f86dacd4edee8311c1846ee69cea41979477af020742983b0f959021e6"},
+    {"path":"docs/acc01-iam-p01-h08-authorization-matrix.json","sha256":"d204eec6d8231c02f2311191e3a5d425ffbf210711601162153c602f56d5cb29"},
+    {"path":"docs/acc01-iam-p01-h08-authorization-operations-v2.json","sha256":"e47752dd6457732f4be3101b4cf9cef7480515d94d0beafc8d9e333e87c29dd3"},
+    {"path":"infrastructure/database/migrations/versions/s041_001_coordination.sql","sha256":"e3b8f65895b07355fd0b4b278b84fe1328815422b9b01bc20371db97c6a02aa8"},
+    {"path":"infrastructure/database/migrations/versions/s051_001_context_reads.sql","sha256":"b9727b1107a696083fe2db547597a778df62c47aaa29bdcd9bbcc4f870f94401"},
+    {"path":"infrastructure/database/migrations/versions/s06_001_audit.sql","sha256":"7b4e281bc05643294fbc748a10fc3ee0db5021436a6b97088d5cf79e80bd0d3e"},
+    {"path":"infrastructure/database/migrations/versions/s064_001_audit_integrity.sql","sha256":"ef0e2d796bc0d4f02ceeb9494e99a40b4494ab6c27f22d0e70bda938fcb648b6"},
+    {"path":"infrastructure/database/migrations/versions/s072_001_audit_attribution.sql","sha256":"89f2abde3086ba95d8cef5ca76a1661ce8843c7d2601a6cb1964f948b80903f2"},
+    {"path":"infrastructure/database/migrations/versions/fp005_006_management_capability.sql","sha256":"f335a35063d33919edf53792f6375183e9add91fc7ae1908de07b00c089af7b7"},
+    {"path":"infrastructure/database/migrations/versions/fp005_008_platform_audit_capacity.sql","sha256":"a2a0d3bbee44c8e5a20200d626be277722a8116a9281e2233b6fec0a1e0ef799"},
+    {"path":"deployments/local/acc01/migrations/acc01_001_runtime_reads.sql","sha256":"f35da44b2399558cbec0498bf67391644d6f8a39f159d1da012bc7e5e9e06a3f"},
+    {"path":"deployments/local/acc01/migrations/acc01_003_organization_hierarchy.sql","sha256":"d8c806ecb421fe877709e242ed689cb86efbab91e1e71a9a4d19ebe2afc44067"},
+    {"path":"deployments/local/acc01/migrations/acc01_005_principal_discovery.sql","sha256":"dfdd012e1865268636c2f039c3db3ec811c1a91ddb44ead2bac0281812ce776d"},
+    {"path":"deployments/local/acc01/migrations/acc01_006_iam_p01_primitives.sql","sha256":"62eb5dc2be0b02fa2c17438c54625f7004de94814e56d451774934afb38407f1"},
+    {"path":"deployments/local/acc01/migrations/acc01_007_iam_p01_permission_boundary.sql","sha256":"40bd174620eb59f9ccb6a4c19da973758734d4b1de78bbbfaaf7b90fbdfb8ceb"}
+  ]
+}

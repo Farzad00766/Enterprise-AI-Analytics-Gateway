@@ -34,7 +34,7 @@ export function availableActions(value: unknown): ManagementAction[] {
   return value.actions as ManagementAction[];
 }
 export class ManagementFailure extends Error {
-  constructor(public kind: "expired" | "forbidden" | "conflict" | "invalid" | "unavailable") { super(kind); }
+  constructor(public kind: "expired" | "forbidden" | "conflict" | "invalid" | "unavailable", public httpStatus?: number) { super(kind); }
 }
 const identifier = /^[a-z][a-z0-9._-]{0,127}$/;
 export type OrganizationCreationReceipt = {
@@ -142,7 +142,7 @@ export async function managementRequest(path: string, signal: AbortSignal, metho
   const timezonePath = pathname === "/api/v1/reference-data/timezones";
   if (timezonePath) {
     if (method !== "GET" || data !== undefined) throw new ManagementFailure("invalid");
-  } else if (!/^\/api\/v1\/(?:organizations(?:\/[a-z0-9._/-]+)?|workspaces\/[a-z0-9._/-]+|contexts|management\/actions)$/.test(pathname)) {
+  } else if (!/^\/api\/v1\/(?:organizations(?:\/[a-z0-9._/-]+)?|workspaces\/[a-z0-9._/-]+|contexts|management\/actions|iam\/(?:users(?:\/[a-z][a-z0-9._-]{0,127}(?:\/(?:memberships|membership-scopes|sessions|activity))?)?|operations(?:\/[a-z][a-z0-9._-]{0,127})?))$/.test(pathname)) {
     throw new ManagementFailure("invalid");
   }
   const controller = new AbortController();
@@ -158,7 +158,7 @@ export async function managementRequest(path: string, signal: AbortSignal, metho
     });
     if (!response.ok) throw new ManagementFailure(response.status === 401 ? "expired"
       : response.status === 403 || response.status === 404 ? "forbidden"
-      : response.status === 409 ? "conflict" : response.status >= 500 ? "unavailable" : "invalid");
+      : response.status === 409 ? "conflict" : response.status >= 500 ? "unavailable" : "invalid", response.status);
     try { return await response.json(); } catch { throw new ManagementFailure("invalid"); }
   } catch (error) {
     if (signal.aborted) throw new DOMException("Aborted", "AbortError");

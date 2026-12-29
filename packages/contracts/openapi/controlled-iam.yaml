@@ -1,0 +1,364 @@
+openapi: 3.1.0
+info:
+  title: ORACLE NEXUS controlled IAM P01
+  version: 0.1.0
+  description: >-
+    Source contract only, not runtime acceptance or proof of availability. The
+    controlled Memory composition and the bounded durable PostgreSQL composition
+    share the existing Identity service, current session, explicit server Policy,
+    mandatory Audit and no-fallback boundaries; protected runtime validation is
+    separate evidence. Numeric loopback, exact Host/Origin, duplicate-free
+    bounded JSON and no implicit IAM grants to existing roles apply.
+servers:
+  - url: http://127.0.0.1:8765
+security:
+  - ControlledSession: []
+paths:
+  /api/v1/iam/users:
+    get:
+      operationId: iamP01Directory
+      summary: Read the visibility-filtered controlled IAM user directory
+      security: [{ControlledSession: []}]
+      x-authorization: identity.list or organization.identity.list
+      x-tenant-scope: platform-or-organization-selected-scope
+      x-audit: {required: true, eventType: resource-read}
+      x-validation: [Exact numeric-loopback Host and Origin, Current session, Explicit scope Policy, Bounded duplicate-free query, Filter before count/sort/page]
+      description: >-
+        Authorize before querying. Organization scope contains existing members
+        only; totals/search/sort/page are visibility-filtered. Missing or foreign
+        authorization is non-disclosing. No emails, credential/provider subjects.
+      parameters:
+        - $ref: '#/components/parameters/Organization'
+        - {name: search, in: query, schema: {type: string, maxLength: 128}}
+        - {name: identityStatus, in: query, schema: {enum: [active, disabled]}}
+        - {name: membershipStatus, in: query, schema: {enum: [active, suspended, revoked]}}
+        - {name: sort, in: query, schema: {enum: [principalId, displayName, identityStatus], default: principalId}}
+        - {name: descending, in: query, schema: {type: boolean, default: false}}
+        - {name: offset, in: query, schema: {type: integer, minimum: 0, maximum: 10000, default: 0}}
+        - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 25, default: 25}}
+      responses:
+        '200':
+          description: Authorized page; membership and identity states independent.
+          content:
+            application/json:
+              schema: {$ref: '../../../schemas/platform/iam-p01.schema.json#/$defs/Page'}
+              example:
+                scope: {type: organization, organizationId: synthetic-org}
+                items:
+                  - principalId: synthetic-person
+                    displayName: Synthetic Person
+                    identityStatus: active
+                    version: 1
+                    membershipStatus: active
+                    membershipVersion: 1
+                total: 1
+                offset: 0
+                limit: 25
+        default: {$ref: '#/components/responses/Failure'}
+  /api/v1/iam/users/{principalId}:
+    parameters:
+      - $ref: '#/components/parameters/Principal'
+      - $ref: '#/components/parameters/Organization'
+    get:
+      operationId: iamP01ReadUser
+      summary: Read a minimal authorized identity detail
+      security: [{ControlledSession: []}]
+      x-authorization: identity.read or organization.identity.read
+      x-tenant-scope: platform-or-organization-selected-scope
+      x-audit: {required: true, eventType: resource-read}
+      x-validation: [Exact numeric-loopback Host and Origin, Current session, Explicit scope Policy, Bounded selector, Non-disclosing not-found]
+      description: >-
+        Current exact-scope identity read permission. Identity and membership
+        state remain independent; no credential or provider material is returned.
+        Missing or foreign targets are non-disclosing.
+      responses:
+        '200':
+          description: Minimal independently authorized user detail.
+          content:
+            application/json:
+              schema: {$ref: '../../../schemas/platform/iam-p01.schema.json#/$defs/User'}
+              example:
+                principalId: synthetic-person
+                displayName: Synthetic Person
+                identityStatus: active
+                version: 1
+                membershipStatus: active
+                membershipVersion: 1
+                scope: {type: organization, organizationId: synthetic-org}
+                preferences: {locale: en, timezone: UTC}
+        default: {$ref: '#/components/responses/Failure'}
+  /api/v1/iam/users/{principalId}/memberships:
+    parameters:
+      - $ref: '#/components/parameters/Principal'
+      - $ref: '#/components/parameters/Organization'
+      - {name: workspaceId, in: query, schema: {$ref: '../../../schemas/platform/iam-p01.schema.json#/$defs/Id'}}
+    get:
+      operationId: iamP01ReadMemberships
+      summary: Read authorized memberships for a principal
+      security: [{ControlledSession: []}]
+      x-authorization: membership.manage or workspace.membership.manage
+      x-tenant-scope: organization-with-authorized-workspace-scopes
+      x-audit: {required: true, eventType: resource-read}
+      x-validation: [Exact numeric-loopback Host and Origin, Current session, Organization or Workspace membership administration Policy, Non-disclosing not-found]
+      description: >-
+        Read the authorized Organization boundary and only independently
+        authorized Workspace memberships for the selected principal. No
+        ancestor, sibling or descendant membership is inferred.
+      responses:
+        '200':
+          description: Authorized Organization boundary and independently authorized Workspace memberships only.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [items]
+                properties:
+                  items: {type: array, items: {$ref: '../../../schemas/platform/iam-p01.schema.json#/$defs/Membership'}}
+              example:
+                items:
+                  - scope: {type: organization, organizationId: synthetic-org}
+                    status: active
+                    version: 1
+                  - scope: {type: workspace, organizationId: synthetic-org, workspaceId: synthetic-workspace}
+                    status: active
+                    version: 1
+                    effectiveEligible: true
+        default: {$ref: '#/components/responses/Failure'}
+  /api/v1/iam/users/{principalId}/sessions:
+    parameters:
+      - $ref: '#/components/parameters/Principal'
+    get:
+      operationId: iamP01ReadSessions
+      summary: Read safe session metadata for a principal
+      security: [{ControlledSession: []}]
+      x-authorization: identity.sessions.read at platform scope
+      x-tenant-scope: platform-scope
+      x-audit: {required: true, eventType: resource-read}
+      x-validation: [Exact numeric-loopback Host and Origin, Current session, Platform session-administration Policy, Bounded selector]
+      description: Organization membership administration alone never grants cross-principal session enumeration.
+      responses:
+        '200':
+          description: Safe metadata only; version is 1 before revocation, terminal 2 afterward.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [items]
+                properties:
+                  items: {type: array, items: {$ref: '../../../schemas/platform/iam-p01.schema.json#/$defs/Session'}}
+              example:
+                items:
+                  - sessionId: session-synthetic
+                    issuedAt: '2026-01-01T00:00:00Z'
+                    expiresAt: '2026-01-01T08:00:00Z'
+                    idleExpiresAt: '2026-01-01T01:00:00Z'
+                    revoked: false
+                    version: 1
+                    live: true
+        default: {$ref: '#/components/responses/Failure'}
+  /api/v1/iam/users/{principalId}/membership-scopes:
+    parameters:
+      - $ref: '#/components/parameters/Principal'
+      - $ref: '#/components/parameters/Organization'
+      - {name: search, in: query, schema: {type: string, maxLength: 128}}
+      - {name: offset, in: query, schema: {type: integer, minimum: 0, maximum: 10000, default: 0}}
+      - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 25, default: 25}}
+    get:
+      operationId: iamP01EligibleMembershipScopes
+      summary: Discover eligible membership scopes for a principal
+      security: [{ControlledSession: []}]
+      x-authorization: organization membership.manage AND each current workspace.membership.manage
+      x-tenant-scope: organization-with-eligible-workspace-scopes
+      x-audit: {required: true, eventType: resource-read}
+      x-validation: [Exact numeric-loopback Host and Origin, Current session, Organization membership administration and each Workspace membership administration Policy, Active Organization member and effective hierarchy eligibility, Bounded query, Filter before count/page]
+      description: >-
+        Existing active Organization member only. Authorization and effective
+        hierarchy eligibility precede search/count/page. Workspace name appears
+        only under independent workspace.read; otherwise label is the scope ID.
+        Returned choices are not a write permit and create no role assignment.
+      responses:
+        '200':
+          description: Authorized candidate scopes.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [items, total, offset, limit]
+                properties:
+                  items:
+                    type: array
+                    maxItems: 25
+                    items:
+                      type: object
+                      additionalProperties: false
+                      required: [scope, label]
+                      properties:
+                        scope: {$ref: '../../../schemas/platform/iam-p01.schema.json#/$defs/Scope'}
+                        label: {type: string, minLength: 1, maxLength: 512}
+                  total: {type: integer, minimum: 0}
+                  offset: {type: integer, minimum: 0, maximum: 10000}
+                  limit: {type: integer, minimum: 1, maximum: 25}
+              example:
+                items:
+                  - scope: {type: workspace, organizationId: synthetic-org, workspaceId: synthetic-workspace}
+                    label: Synthetic Workspace
+                total: 1
+                offset: 0
+                limit: 25
+        default: {$ref: '#/components/responses/Failure'}
+  /api/v1/iam/users/{principalId}/activity:
+    parameters:
+      - $ref: '#/components/parameters/Principal'
+      - $ref: '#/components/parameters/Organization'
+    get:
+      operationId: iamP01ReadIdentityActivity
+      summary: Read bounded committed identity activity for a user
+      security: [{ControlledSession: []}]
+      x-authorization: identity.activity.read or organization.identity.activity.read
+      x-tenant-scope: platform-or-organization-selected-scope
+      x-audit: {required: true, eventType: resource-read}
+      x-validation: [Exact numeric-loopback Host and Origin, Current session, Exact-scope activity-read Policy, Bounded latest committed facts only]
+      description: >-
+        Actual committed canonical identity/membership facts in the selected scope
+        only; at most 25 latest authorized records. No actor names, raw metadata,
+        credentials, policy text, operational query or cross-tenant activity.
+        This projection does not fabricate an audit feed from mutation receipts.
+      responses:
+        '200':
+          description: Minimal independently authorized activity facts.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [items]
+                properties:
+                  items: {type: array, maxItems: 25, items: {$ref: '../../../schemas/platform/iam-p01.schema.json#/$defs/Activity'}}
+              example:
+                items:
+                  - auditEventId: audit-synthetic-1
+                    occurredAt: '2026-01-01T00:00:00Z'
+                    action: identity.update
+                    outcome: succeeded
+                    scope: {type: organization, organizationId: synthetic-org}
+        default: {$ref: '#/components/responses/Failure'}
+  /api/v1/iam/operations:
+    post:
+      operationId: iamP01Execute
+      summary: Execute one explicit controlled IAM mutation
+      security: [{ControlledSession: []}]
+      x-tenant-scope: explicit-command-scope
+      x-audit: {required: true, transactional: true}
+      x-authorization: explicit action and scope; current target eligibility and administrator continuity
+      x-validation: [Exact numeric-loopback Host and Origin, Exact X-EAAG-CSRF header, Duplicate-free JSON maximum 4096 bytes, Current session and explicit action/scope Policy, Current target eligibility and administrator continuity, Actor-bound operationId replay without password reapplication]
+      description: >-
+        One independent operation, not a bulk provisioning workflow. Exact fields,
+        maximum 4096 bytes; Origin and X-EAAG-CSRF required. Explicit operationId is
+        actor-bound. Reuse with changed non-secret command is 409; a replay never
+        reapplies a password. Receipt has no protected-resource hydration. Organization
+        member add also requires explicit platform identity discovery authority;
+        Workspace add also requires Organization membership administration.
+        No automatic roles, ancestor/descendant memberships, activation email or
+        credential delivery. Suspended memberships reactivate; revoked memberships
+        do not silently reactivate. Self-lockout operations are rejected.
+        Optional regional preferences support en/fa and an authoritative IANA
+        timezone through shared reference data. Preferences never confer authority.
+      parameters:
+        - {name: Origin, in: header, required: true, schema: {type: string}}
+        - {name: X-EAAG-CSRF, in: header, required: true, schema: {const: '1'}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '../../../schemas/platform/iam-p01.schema.json#/$defs/Command'}
+            example:
+              operationId: op-example
+              action: membership.suspend
+              principalId: synthetic-person
+              scope: {type: organization, organizationId: synthetic-org}
+              expectedVersion: 1
+      responses:
+        '201':
+          description: Minimal committed receipt, including replay of an already committed operation.
+          content:
+            application/json:
+              schema: {$ref: '../../../schemas/platform/iam-p01.schema.json#/$defs/Receipt'}
+              example:
+                operationId: op-synthetic-membership-suspend
+                action: membership.suspend
+                principalId: synthetic-person
+                scope: {type: organization, organizationId: synthetic-org}
+                version: 2
+                outcome: committed
+        default: {$ref: '#/components/responses/Failure'}
+  /api/v1/iam/operations/{operationId}:
+    parameters:
+      - {name: operationId, in: path, required: true, schema: {$ref: '../../../schemas/platform/iam-p01.schema.json#/$defs/Id'}}
+      - $ref: '#/components/parameters/Organization'
+      - {name: workspaceId, in: query, schema: {$ref: '../../../schemas/platform/iam-p01.schema.json#/$defs/Id'}}
+      - {name: action, in: query, required: true, schema: {type: string, maxLength: 128}}
+    get:
+      operationId: iamP01Reconcile
+      summary: Reconcile a previously submitted IAM operation receipt
+      security: [{ControlledSession: []}]
+      x-tenant-scope: exact-original-operation-scope-and-action
+      x-audit: {required: true, eventType: resource-read}
+      x-authorization: current authority for original operation, exact actor and scope binding
+      x-validation: [Exact numeric-loopback Host and Origin, Current session, Current authority for original action and exact scope, Required explicit action query, Actor-bound operationId receipt]
+      description: >-
+        Reauthorization is independent of protected identity reads. Missing receipt
+        or lost authority returns a generic unavailable/not-found outcome: it is NOT
+        proof of rollback and MUST NOT trigger blind write retries.
+      responses:
+        '200':
+          description: Existing actor-bound committed receipt without credential/fingerprint fields.
+          content:
+            application/json:
+              schema: {$ref: '../../../schemas/platform/iam-p01.schema.json#/$defs/Receipt'}
+              example:
+                operationId: op-synthetic-membership-suspend
+                action: membership.suspend
+                principalId: synthetic-person
+                scope: {type: organization, organizationId: synthetic-org}
+                version: 2
+                outcome: committed
+        default: {$ref: '#/components/responses/Failure'}
+components:
+  securitySchemes:
+    ControlledSession:
+      type: apiKey
+      in: cookie
+      name: eaag_controlled_session
+  parameters:
+    Principal:
+      name: principalId
+      in: path
+      required: true
+      schema: {$ref: '../../../schemas/platform/iam-p01.schema.json#/$defs/Id'}
+    Organization:
+      name: organizationId
+      in: query
+      description: Explicit Organization selector, not authority; absent means explicit platform scope where supported.
+      schema: {$ref: '../../../schemas/platform/iam-p01.schema.json#/$defs/Id'}
+  responses:
+    Failure:
+      description: >-
+        Sanitized 400 invalid_request/invalid_transition, 401 unauthenticated,
+        403 boundary/origin denial, 404 non-disclosing not_found, 409 revision_conflict,
+        or 503 identity_unavailable. A failed response is never proof a submitted
+        mutation rolled back. Retain operationId and reconcile.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [error]
+            properties:
+              error:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}

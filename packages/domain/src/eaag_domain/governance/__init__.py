@@ -46,6 +46,21 @@ class Permission:
 
 # Explicit canonical action mapping, not prefix inheritance or an arbitrary database catalogue.
 PERMISSIONS = (
+    *(
+        Permission(action, action, scope, action, owner)
+        for owner, scope, actions in (
+            ("Identity Management", "platform", (
+                "identity.list", "identity.read", "identity.create", "identity.update",
+                "identity.suspend", "identity.reactivate", "identity.sessions.read",
+                "identity.sessions.revoke", "identity.activity.read",
+            )),
+            ("Identity Management", "organization", (
+                "organization.identity.list", "organization.identity.read", "organization.identity.activity.read",
+            )),
+            ("Organization Management", "workspace", ("workspace.membership.manage",)),
+        )
+        for action in actions
+    ),
     Permission(
         "organization.create",
         "Create organization",

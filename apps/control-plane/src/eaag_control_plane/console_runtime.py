@@ -14,7 +14,7 @@ _SPA = re.compile(
     r"^/(?:login|overview|system-health|organizations"
     r"(?:/[a-z][a-z0-9._-]{0,127}(?:/workspaces"
     r"(?:/[a-z][a-z0-9._-]{0,127})?)?)?"
-    r"|users|data-sources|data-catalog|datasets|semantic-models|knowledge-sources"
+    r"|users(?:/[a-z][a-z0-9._-]{0,127})?|data-sources|data-catalog|datasets|semantic-models|knowledge-sources"
     r"|query-workbench|access-flow-designer|data-access-tools|ai-consumers"
     r"|exposure-profiles|mcp-rest-endpoints|access-policies|data-classification"
     r"|data-protection|secrets-credentials|audit-logs|request-history|monitoring"
@@ -27,6 +27,8 @@ _ASSET = re.compile(
 _NOTICE = re.compile(r"^/third-party-notices/[a-z0-9-]+\.txt$")
 _ORGANIZATION_DETAIL = re.compile(r"^/organizations/[a-z][a-z0-9._-]{0,127}$")
 _ORGANIZATION_TAB = re.compile(rb"tab=(?:overview|workspaces|settings|lifecycle)")
+_IAM_DETAIL = re.compile(r"^/users(?:/[a-z][a-z0-9._-]{0,127})?$")
+_IAM_SCOPE = re.compile(rb"organizationId=[a-z][a-z0-9._-]{0,127}")
 _TYPES = {
     ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
     ".css": "text/css; charset=utf-8", ".woff": "font/woff",
@@ -82,6 +84,7 @@ class ProductConsole:
         query = scope.get("query_string", b"")
         if query and not (
             _ORGANIZATION_DETAIL.fullmatch(path) and _ORGANIZATION_TAB.fullmatch(query)
+            or _IAM_DETAIL.fullmatch(path) and _IAM_SCOPE.fullmatch(query)
         ):
             return await self._response(send, 404, b"Not found.")
         if _SPA.fullmatch(path):

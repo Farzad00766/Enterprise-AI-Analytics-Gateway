@@ -388,5 +388,17 @@
     "schema": "schemas/platform/audit-event-v1alpha2.schema.json",
     "valid": false,
     "reason": "Legacy version on dual-actor contract"
+  },
+  "examples/platform/IamP01Command.json": {
+    "schema": "schemas/platform/iam-p01.schema.json#/$defs/Command",
+    "valid": true
+  },
+  "examples/platform/IamP01Receipt.json": {
+    "schema": "schemas/platform/iam-p01.schema.json#/$defs/Receipt",
+    "valid": true
+  },
+  "examples/platform/IamP01Page.json": {
+    "schema": "schemas/platform/iam-p01.schema.json#/$defs/Page",
+    "valid": true
   }
 }

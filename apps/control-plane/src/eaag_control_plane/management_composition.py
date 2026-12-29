@@ -24,6 +24,7 @@ class DurableManagementBindings:
 
     identity_store: object
     management_store_factory: Callable
+    iam_store_factory: Callable | None = None
 
 
 def create_durable_management_app(config, bindings, *, clock=None):
@@ -46,7 +47,7 @@ def create_durable_management_app(config, bindings, *, clock=None):
         raise InvalidValue("Explicit FP005 durable Identity store required")
     if not callable(bindings.management_store_factory):
         raise InvalidValue("Explicit owning ManagementStore factory required")
-    service = management = None
+    service = management = iam = None
     try:
         service, store, participant = compose(
             mode=config.mode.value, clock=clock, store=bindings.identity_store,
@@ -66,6 +67,17 @@ def create_durable_management_app(config, bindings, *, clock=None):
                    for method in ("begin", "runtime_ready", "close"))
         ):
             raise InvalidValue("Approved durable management adapter required; no fallback")
+        if bindings.iam_store_factory is not None:
+            from eaag_application.identity.management import IdentityManagement
+            from eaag_persistence.iam_postgresql import PostgreSQLIdentityManagementStore
+
+            iam = bindings.iam_store_factory(service, host.policy, OpaqueTokens(), service.clock)
+            if (
+                not isinstance(iam, PostgreSQLIdentityManagementStore)
+                or iam.identity_service is not service or iam.evaluator is not host.policy
+            ):
+                raise InvalidValue("Explicit same-service durable IAM composition required")
+            host.iam = IdentityManagement(iam, service)
 
         @asynccontextmanager
         async def dependency():
@@ -75,19 +87,26 @@ def create_durable_management_app(config, bindings, *, clock=None):
                     raise DependencyUnavailable("Durable Identity unavailable")
                 if await asyncio.to_thread(management.runtime_ready) is not True:
                     raise DependencyUnavailable("Durable Management unavailable")
+                if iam is not None and await asyncio.to_thread(iam.runtime_ready) is not True:
+                    raise DependencyUnavailable("Durable IAM successor capabilities unavailable")
 
                 async def ready():
                     return (
                         await asyncio.to_thread(store.runtime_ready) is True
                         and await asyncio.to_thread(management.runtime_ready) is True
+                        and (iam is None or await asyncio.to_thread(iam.runtime_ready) is True)
                     )
 
                 yield ready
             finally:
                 try:
-                    await asyncio.to_thread(management.close)
+                    if iam is not None:
+                        await asyncio.to_thread(iam.close)
                 finally:
-                    service.close()
+                    try:
+                        await asyncio.to_thread(management.close)
+                    finally:
+                        service.close()
 
         runtime = ApplicationRuntime(config, dependencies=(dependency,))
         host.runtime = runtime
@@ -101,6 +120,11 @@ def create_durable_management_app(config, bindings, *, clock=None):
     except BaseException:
         # Preserve the construction failure if either partial-resource cleanup
         # operation also fails; still attempt both independent disposals.
+        if iam is not None and callable(getattr(iam, "close", None)):
+            try:
+                iam.close()
+            except BaseException:
+                pass
         if management is not None and callable(getattr(management, "close", None)):
             try:
                 management.close()

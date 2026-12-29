@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "iam-p01-h08-diagnostic-sources-v1",
+  "deployedCandidateSha256": "558bb24f61e5c0bcad1a8e4c1ba4f95bde3fb4569c85fcf98e59abcdb53fca6d",
+  "purpose": "Read-only H08 catalog collection; incomplete static authorization closure",
+  "productionAllowed": false,
+  "files": [
+    {
+      "path": "scripts/iam_p01_h08_permission_inspect.py",
+      "sha256": "8252b1b60b29d446249adce2336e69f2f5b8f7d009e8cb250450df63556edc75"
+    },
+    {
+      "path": "scripts/isolated_validation.py",
+      "sha256": "c9c8017d4324ab72aa35c9f13ed0425c5a9aea4ae6243d432093dbb01971a3e0"
+    },
+    {
+      "path": "scripts/isolated_validation_docker.py",
+      "sha256": "0dfd57f86dacd4edee8311c1846ee69cea41979477af020742983b0f959021e6"
+    },
+    {
+      "path": "docs/acc01-iam-p01-h08-authorization-matrix.json",
+      "sha256": "d204eec6d8231c02f2311191e3a5d425ffbf210711601162153c602f56d5cb29"
+    }
+  ]
+}

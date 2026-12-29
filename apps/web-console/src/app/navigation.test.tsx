@@ -126,7 +126,7 @@ describe("Oracle Nexus approved navigation architecture", () => {
     }
     expect(visibleNavigation({ authenticated: false })).toEqual([]);
     expect(primaryNavItems.filter((item) => item.availability === "available").map((item) => item.id))
-      .toEqual(["overview", "organizations", "system-health"]);
+      .toEqual(["overview", "organizations", "users", "system-health"]);
     const filtered = visibleNavigation({
       authenticated: true,
       capabilities: new Set(["nexus.organizations", "nexus.overview"]),

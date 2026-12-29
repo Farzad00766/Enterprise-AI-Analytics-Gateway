@@ -1,0 +1,57 @@
+"""Frozen predecessor migrations/evidence. This file is not execution evidence."""
+
+import hashlib
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[2]
+PINS = {
+    "docs/acc01-iam-p01-h08-008-source-delta.json": "aa905540b187f3303ef8a5b6aa3489af5160097cc3706f0fba6aab168ffc4a63",
+    "docs/source-snapshots/iam-p01-h08-008/packages/persistence/src/eaag_persistence/iam_authorization_envelope.py": "c0a45d38349196ed18eb3db2c896b3b78f482b034b634a3d42b23d18d4c27411",
+    "docs/acc01-iam-p01-h08-009-source-delta.json": "3549a886304a6091c7019ce4202d2cf2cbfcc542b54c7a8c965638d3b4076bfc",
+    "docs/source-snapshots/iam-p01-h08-009/deployments/local/acc01/migrations/acc01_008_iam_p01_authorization_closure.sql": "39a5600bd947f3848307a84e5b9b554de4a0c1494cbdb9651cd43effac63cbc1",
+    "docs/source-snapshots/iam-p01-h08-009/scripts/iam_p01_authorization_contracts.py": "1ec199a8ed55a670e771f3b144c27f646d68358c56e1c26f0dbadc4b9c1a13b5",
+    "docs/acc01-iam-p01-h08-010-source-delta.json": "91a485677bfdcddaf25a0bb3107228f8b034fc55d505d74ca490429f973b2cb3",
+    "docs/source-snapshots/iam-p01-h08-010/scripts/iam_p01_authorization_contracts.py": "3b1125ff4e84a481efbb2515b07aef247df74cbf27f6c089a323b920a0e3ca7e",
+    "docs/source-snapshots/iam-p01-h08-010/tests/identity/test_iam_p01_h08_010.py": "42d1c2b2a62dd3bd9b248f2eef32dd0aa55918b1168acbb325fa1ca51524edbf",
+    "docs/source-snapshots/iam-p01-h08-010/tests/identity/test_iam_p01_h08_constraint_contracts.py": "3a36e1e0edc367985e8baa34cb3beed2495ee1a53ee1a9493b62ff45ea0526f2",
+    "docs/acc01-iam-p01-h08-011-source-delta.json": "db9c96335b7061a66af9bba1df6bb40590eea87d8fb6724bd2542947d4b48666",
+    "docs/source-snapshots/iam-p01-h08-011/scripts/iam-p01-isolated-owner.ps1": "0e1ec9b0f52b2ac2c13cb018dc02ab618443b7e31f11b164816e5fd8a57bca7a",
+    "docs/source-snapshots/iam-p01-h08-011/scripts/iam-p01-h08-owner.ps1": "9ef2d97b0ca0baee29fc55004a02685eb9de0b29aa0e62b5643f080c0cf6bbf1",
+    "docs/source-snapshots/iam-p01-h08-011/scripts/iam_p01_permission_successor.py": "641eaf689d9981bbb2faeedc08e745dfb174781b4425a5302c8f78dec0c4e59a",
+    "docs/source-snapshots/iam-p01-h08-011/tests/identity/test_iam_p01_h08_010.py": "28a4ee1ae54b28292fd8cb7059f99ae08f5a4a9f8aa152f285f77de33b9eccfc",
+    "docs/acc01-iam-p01-h08-012-source-delta.json": "754e78fda7b7372a9f380fbbc6c17d70fd727f00b9819b749d114446b1e23a15",
+    "docs/source-snapshots/iam-p01-h08-012/scripts/iam-p01-isolated-owner.ps1": "bfcb1b81b9ec5c861218e089309e475bc059ed16ed74b82603d509b351b8447f",
+    "docs/source-snapshots/iam-p01-h08-012/scripts/iam-p01-h08-owner.ps1": "eea4f5d875b0d225273876eac1cc4351ca30a021364498acb7d4fd0f5ce2008a",
+    "docs/source-snapshots/iam-p01-h08-012/scripts/iam-p01-output-contract.ps1": "82f1149a266c2ab3662899ebca8ed2d07a09b9e0e7d03e9beb35baf6fc533747",
+    "docs/source-snapshots/iam-p01-h08-012/scripts/iam_p01_permission_successor.py": "3fcccde277bb11e7cc1bc498d8583542b7d4ffe63502bfde2ae6417856705294",
+    "docs/acc01-iam-p01-h08-013-source-delta.json": "8a0e3f488ffa13c1eff6d43e2de5ba9e4b5a08eef06d8f5d2896b8fe92324825",
+    "docs/source-snapshots/iam-p01-h08-014/scripts/iam_p01_postgresql_validation.py": "f115777f0533dd447653838511e41f2b0cc651f9acebed1bbeb7ddfc816953ef",
+    "docs/source-snapshots/iam-p01-h08-014/scripts/iam_p01_permission_successor.py": "dd3f442ea5c374b45c64c2cb729511ca3abcf2e898dd97919f42e7fafc1671ba",
+    "docs/source-snapshots/iam-p01-h08-014/scripts/iam_p01_isolated_owner.py": "06b627ec616f0bdc0cd42be2bd31a3f9a1819f6ea53681a08c7d5c752c3be776",
+    "docs/source-snapshots/iam-p01-h08-014/scripts/acc01-iam-p01-owner-validation.ps1": "85f76f6901b40c8c4a1aa037469abf8987ff41d3e845be83e2a0e1925ff86bc6",
+    "docs/source-snapshots/iam-p01-h08-014/tests/identity/test_iam_p01_h08.py": "dcec40f06393c62d75e6969ee4db9d71ca8e55596e6466ca08e4a6265aea7ef4",
+    "docs/source-snapshots/iam-p01-h08-014/tests/identity/test_iam_p01_preservation.py": "fd4bc7c4dc8a5259562dc428e90584326790a533eeb05ef89b63beeb25cb7c89",
+    "deployments/local/acc01/migrations/acc01_008_iam_p01_authorization_closure.sql": "11f324eb5d6039e209db05089ded447a2198bd2c4793275c1425f56414e92160",
+    "docs/acc01-iam-p01-h08-diagnostic-sources.json": "8155ab0812e31c46b4cbe1edc12a2b2f9f929a717ff58a786b80618d16a36990",
+    "docs/acc01-iam-p01-h08-diagnostic-sources-v2.json": "516d62b133b1fddd5af15db1708946ee8a658e41169ee6227ddf19b6350259bb",
+    "scripts/iam_p01_h08_permission_inspect.py": "87aab93e24ef5b7b7e3e71f9eafedc65ef3958cf869de5e9d2569ec272996b13",
+    "docs/acc01-iam-p01-h08-007-source-delta.json": "558bb24f61e5c0bcad1a8e4c1ba4f95bde3fb4569c85fcf98e59abcdb53fca6d",
+    "deployments/local/acc01/migrations/acc01_006_iam_p01_primitives.sql": "62eb5dc2be0b02fa2c17438c54625f7004de94814e56d451774934afb38407f1",
+    "deployments/local/acc01/migrations/acc01_007_iam_p01_permission_boundary.sql": "40bd174620eb59f9ccb6a4c19da973758734d4b1de78bbbfaaf7b90fbdfb8ceb",
+    "docs/acc01-iam-p01-h07-source-delta.json": "08058073b98d2afc3c5e1570ad8dd471a74b6b1755e481d8e1168a0a8ca69fd6",
+    "docs/acc01-iam-p01-h06-source-delta.json": "fd3040cc4884524212366938b535367d32820af327013f68380eec9787b549d6",
+    "docs/acc01-iam-p01-h05-source-delta.json": "c17b704071f2a41d4abcfe97df914617c830a0f8cfb0cb7f3d32fd04efc49d2e",
+    "docs/acc01-org-source-delta.json": "c24886b1e34213353d63ffe217cd937219de9deeef1d6156cc45070bcb019b64",
+    "deployments/local/acc01/migrations/acc01_003_organization_hierarchy.sql": "d8c806ecb421fe877709e242ed689cb86efbab91e1e71a9a4d19ebe2afc44067",
+    "deployments/local/acc01/migrations/acc01_004_workspace_initial_administration.sql": "4afb9f94420222ef43a3ffbb463119f0905f5707416b785d54809c98672325e0",
+    "deployments/local/acc01/migrations/acc01_005_principal_discovery.sql": "dfdd012e1865268636c2f039c3db3ec811c1a91ddb44ead2bac0281812ce776d",
+}
+
+
+class P01Preservation(unittest.TestCase):
+    def test_original_migration_and_manifest_bytes(self):
+        for path, digest in PINS.items():
+            with self.subTest(path=path):
+                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)

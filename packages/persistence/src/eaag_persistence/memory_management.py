@@ -59,6 +59,7 @@ from eaag_domain.values import (
     ResourceName,
     WorkspaceId,
 )
+from eaag_persistence.iam_memory import MemoryIdentityManagementParticipant
 
 ORG_PERMISSIONS = (
     "organization.list", "organization.read", "organization.update", "organization.suspend",
@@ -76,13 +77,18 @@ class ManagementState:
     workspace_members: dict = field(default_factory=dict)
     roles: dict = field(default_factory=dict)
     assignments: list = field(default_factory=list)
+    admissions: dict = field(default_factory=dict)
 
 
 class MemoryManagementStore:
-    def __init__(self, identity_service, evaluator, tokens, clock, operator, grant_reader):
+    def __init__(self, identity_service, evaluator, tokens, clock, operator, grant_reader,
+                 *, platform_permission_reader=None):
         self.identity_service, self.evaluator = identity_service, evaluator
         self.tokens, self.clock, self.operator = tokens, clock, operator
         self.grant_reader = grant_reader
+        # Optional trusted Governance projection, never request/config/UI authority.
+        # The default preserves the accepted bootstrap role exactly.
+        self.platform_permission_reader = platform_permission_reader
         self.state, self.lock = ManagementState(), RLock()
         self.approved_administrators = set()
 
@@ -103,8 +109,78 @@ class MemoryManagementStore:
     def begin(self, authentication):
         return MemoryManagementTransaction(self, authentication)
 
+    def enroll_iam_management(self, operator_authentication, subject, scope):
+        """Explicit local operator channel only; no HTTP/config/username bootstrap.
 
-class MemoryManagementTransaction:
+        A distinct live human operator enrolls a fixed management-only profile.
+        No membership, data-content permission or arbitrary role definition is added.
+        """
+        from eaag_application.governance.iam_authority import iam_management_permissions
+        from eaag_application.identity.management import IdentityManagement
+        from eaag_domain.identity import AccountStatus
+
+        if not isinstance(subject, PrincipalReference) or not isinstance(scope, Scope):
+            raise AuthorizationDenied("Explicit management enrollment required")
+        if self.operator.permit("identity.management.enroll", subject.principal_id) is not True:
+            raise AuthorizationDenied("Explicit operator channel required")
+        with IdentityManagement(self, self.identity_service).transaction(
+            operator_authentication, "identity.management.enroll", scope,
+        ) as tx:
+            if tx.identity.principal == subject:
+                raise AuthorizationDenied("Distinct live operator and subject required")
+            principal = tx.idtx.principal(subject.principal_id)
+            if principal is None or principal.reference != subject or principal.status is not AccountStatus.ACTIVE:
+                raise AuthorizationDenied("Eligible management subject required")
+            principal.require_active(human=True)
+            if scope.kind != "platform":
+                facts = tx._facts_for(subject, scope)
+                if not (facts.memberships_active and facts.organization_active and facts.workspace_active):
+                    raise AuthorizationDenied("Independent active scope membership required")
+            permissions = iam_management_permissions(scope)
+            role_id, assignment_id = self.tokens.identifier(), self.tokens.identifier()
+            role = Role(role_id, ResourceName("P01 explicit management authority"),
+                        scope, permissions, ConcurrencyVersion(1))
+            tx.state.roles[(scope, role_id)] = role
+            tx.state.assignments.append(RoleAssignment(
+                assignment_id, subject, role_id, scope, ConcurrencyVersion(1),
+            ))
+            tx.iam_audit("identity.management.enroll", scope, subject.principal_id)
+            tx.commit()
+            return {"assignmentId": assignment_id, "scope": scope.kind, "outcome": "committed"}
+
+    def admit_iam_subject(self, operator_authentication, actor, organization_id, subject):
+        """Operator-bound single-use subject admission for one Organization.
+        It grants no directory privilege, membership or role and is audited.
+        """
+        from eaag_domain.identity import AccountStatus
+        from eaag_domain.organizations import OrganizationStatus
+        if (
+            not isinstance(actor, PrincipalReference) or not isinstance(subject, PrincipalReference)
+            or actor == subject or not isinstance(organization_id, OrganizationId)
+            or self.operator.permit("identity.subject.admit", subject.principal_id) is not True
+        ):
+            raise AuthorizationDenied("Explicit operator subject admission required")
+        with self.begin(operator_authentication) as tx:
+            operator = tx.identity.principal
+            if operator == actor or operator == subject:
+                raise AuthorizationDenied("Distinct operator, actor and subject required")
+            tx.require_active_principal(operator)
+            tx.require_active_principal(actor)
+            tx.require_active_principal(subject)
+            org = tx.organization(Scope("organization", organization_id))
+            if org is None or org.status is not OrganizationStatus.ACTIVE:
+                raise AuthorizationDenied("Active organization required for admission")
+            key = (actor.principal_id, organization_id.value, subject.principal_id)
+            if key in tx.state.admissions:
+                raise ConcurrencyConflict("IAM subject admission already exists")
+            tx.state.admissions[key] = True
+            tx.iam_audit("identity.subject.admit", Scope("organization", organization_id), subject.principal_id)
+            tx.commit()
+            return {"scope": {"type": "organization", "organizationId": organization_id.value},
+                    "subjectId": subject.principal_id, "outcome": "committed"}
+
+
+class MemoryManagementTransaction(MemoryIdentityManagementParticipant):
     def __init__(self, owner, authentication):
         self.owner, self.authentication = owner, authentication
         self.finished = False
@@ -229,9 +305,15 @@ class MemoryManagementTransaction:
             if grant is not None and grant.principal == principal and grant.status == "active":
                 roles = [Role(
                     grant.role_id, ResourceName("Initial platform role"), scope,
-                    ("organization.create",), ConcurrencyVersion(1),
+                    tuple(self.owner.platform_permission_reader(self.idtx, principal))
+                    if self.owner.platform_permission_reader is not None
+                    else ("organization.create",), ConcurrencyVersion(1),
                 )]
                 assignments = [grant]
+            # Explicitly enrolled Governance roles coexist with the immutable
+            # historical bootstrap grant. Enrollment is never inferred from it.
+            assignments += [a for a in self.state.assignments if a.scope == scope and a.principal == principal]
+            roles += [r for (s, _), r in self.state.roles.items() if s == scope]
             member = org_active = ws_active = True
         else:
             org = self.organization(scope)
@@ -502,12 +584,16 @@ class MemoryManagementTransaction:
         self._active()
         self.state = deepcopy(self.owner.state)
         self.additional_events = []
+        from eaag_domain.audit.iam import IAM_ACTIONS, validate_iam_event
+        iam = action in IAM_ACTIONS
         self.event = AuditEvent(
             self.owner.tokens.identifier(), EventType.AUTHORIZATION_DENIED,
             self.now, Scope("platform"), action, Outcome.DENIED,
-            "management-policy-denied", self.request_id, self.request_id, "internal",
+            "iam-p01" if iam else "management-policy-denied", self.request_id, self.request_id, "internal",
             ActorResolution.AUTHENTICATED, principal=self.identity.principal,
         )
+        if iam:
+            validate_iam_event(self.event)
         self.commit()
 
     def require_active_principal(self, principal):

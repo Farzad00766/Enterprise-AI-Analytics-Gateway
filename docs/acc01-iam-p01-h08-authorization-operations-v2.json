@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "iam-p01-h08-authorization-operations-v2",
+  "status": "OPERATION_CONTRACTS_AUTHORED_FULL_CLOSURE_NOT_CLAIMED",
+  "deployedCandidateSha256": "558bb24f61e5c0bcad1a8e4c1ba4f95bde3fb4569c85fcf98e59abcdb53fca6d",
+  "productionAllowed": false,
+  "functionEdgeContract": {
+    "source": "scripts/iam_p01_h08_permission_inspect.py:EDGES and CLOSURE_FUNCTION_EDGES",
+    "requirements": ["schema USAGE", "function EXECUTE", "exact owner", "SECURITY DEFINER", "fixed pg_catalog search_path"],
+    "passingClassification": "UNRESOLVED",
+    "reason": "Passing metadata does not prove guards, data-dependent predicates or behavioral authorization"
+  },
+  "checks": [
+    {"id":"H08-OP-001","kind":"schema","role":"eaag_s02_owner","object":"audit","privilege":"USAGE","expected":true,"source":"acc01_006:1318","path":"enrollment -> audit"},
+    {"id":"H08-OP-002","kind":"schema","role":"eaag_s06_audit_writer","object":"audit","privilege":"USAGE","expected":true,"source":"s06_001_audit:83","path":"writer object resolution"},
+    {"id":"H08-OP-003","kind":"table","role":"eaag_s02_owner","object":"identity.principals","privilege":"SELECT","expected":true,"source":"acc01_006:1243-1246","path":"enrollment eligibility"},
+    {"id":"H08-OP-004","kind":"table","role":"eaag_s02_owner","object":"identity.principals","privilege":"UPDATE","expected":true,"source":"acc01_006:1243-1246","path":"enrollment row locks"},
+    {"id":"H08-OP-005","kind":"table","role":"eaag_s02_owner","object":"governance.iam_p01_platform_authorities","privilege":"SELECT","expected":true,"source":"acc01_006:1251-1253","path":"enrollment uniqueness"},
+    {"id":"H08-OP-006","kind":"table","role":"eaag_s02_owner","object":"governance.iam_p01_platform_authorities","privilege":"INSERT","expected":true,"source":"acc01_006:1255-1256","path":"provisional authority"},
+    {"id":"H08-OP-007","kind":"table","role":"eaag_s06_audit_writer","object":"audit.events","privilege":"SELECT","expected":true,"source":"s06_001_audit:88; acc01_006:285,308","path":"duplicate/head/RETURNING"},
+    {"id":"H08-OP-008","kind":"table","role":"eaag_s06_audit_writer","object":"audit.events","privilege":"INSERT","expected":true,"source":"s06_001_audit:88; acc01_006:302","path":"canonical event"},
+    {"id":"H08-OP-009","kind":"sequence","role":"eaag_s06_audit_writer","object":"audit.audit_sequence","privilege":"USAGE","expected":true,"source":"s06_001_audit:12,85","path":"event default sequence"},
+    {"id":"H08-OP-010","kind":"table","role":"eaag_s06_audit_writer","object":"audit.outbox","privilege":"SELECT","expected":true,"source":"s06_001_audit:89","path":"queue/capacity"},
+    {"id":"H08-OP-011","kind":"table","role":"eaag_s06_audit_writer","object":"audit.outbox","privilege":"INSERT","expected":true,"source":"s06_001_audit:89; acc01_006:309","path":"outbox obligation"},
+    {"id":"H08-OP-012","kind":"table","role":"eaag_s06_audit_writer","object":"audit.platform_chain_state","privilege":"SELECT","expected":true,"source":"fp005_008:99,106,128-133","path":"chain lock/update predicates"},
+    {"id":"H08-OP-013","kind":"table","role":"eaag_s06_audit_writer","object":"audit.platform_chain_state","privilege":"UPDATE","expected":true,"source":"fp005_008:99,106,128-133","path":"chain lock/advance"},
+    {"id":"H08-OP-014","kind":"column","role":"eaag_s06_audit_writer","object":"organization.workspaces","column":"organization_id","privilege":"SELECT","expected":true,"source":"acc01_006:442-444","path":"scoped append/workspace check","sourceClassification":"MISSING_PERMISSION"},
+    {"id":"H08-OP-015","kind":"column","role":"eaag_s06_audit_writer","object":"organization.workspaces","column":"workspace_id","privilege":"SELECT","expected":true,"source":"acc01_006:442-444","path":"scoped append/workspace check","sourceClassification":"MISSING_PERMISSION"},
+    {"id":"H08-OP-016","kind":"column","role":"eaag_s041_identity_cap","object":"identity.principals","column":"status","privilege":"UPDATE","expected":true,"source":"s041_001_coordination:7; acc01_006:568","path":"lifecycle"},
+    {"id":"H08-OP-017","kind":"column","role":"eaag_s041_identity_cap","object":"identity.principals","column":"version","privilege":"UPDATE","expected":true,"source":"s041_001_coordination:7; acc01_006:569","path":"lifecycle"},
+    {"id":"H08-OP-018","kind":"column","role":"eaag_s041_identity_cap","object":"identity.sessions","column":"principal_id","privilege":"SELECT","expected":true,"source":"s041_001_coordination:8; acc01_006:572","path":"lifecycle revocation predicate"},
+    {"id":"H08-OP-019","kind":"column","role":"eaag_s041_identity_cap","object":"identity.sessions","column":"revoked","privilege":"UPDATE","expected":true,"source":"s041_001_coordination:8; acc01_006:572","path":"monotonic revocation"},
+    {"id":"H08-OP-020","kind":"table","role":"eaag_s041_governance_cap","object":"governance.administrative_coverage","privilege":"SELECT","expected":true,"source":"s041_001_coordination:9-19; acc01_006:395","path":"coverage"},
+    {"id":"H08-OP-021","kind":"table","role":"eaag_s041_governance_cap","object":"governance.assignments","privilege":"SELECT","expected":true,"source":"s041_001_coordination:9-19; acc01_006:403","path":"coverage"},
+    {"id":"H08-OP-022","kind":"table","role":"eaag_s041_governance_cap","object":"governance.roles","privilege":"SELECT","expected":true,"source":"s041_001_coordination:9-19; acc01_006:404","path":"coverage"},
+    {"id":"H08-OP-023","kind":"table","role":"eaag_s041_governance_cap","object":"governance.role_permissions","privilege":"SELECT","expected":true,"source":"s041_001_coordination:9-19; acc01_006:405","path":"coverage"},
+    {"id":"H08-OP-024","kind":"table","role":"eaag_s041_governance_cap","object":"organization.organization_memberships","privilege":"SELECT","expected":true,"source":"s041_001_coordination:9-19; acc01_006:398","path":"coverage"},
+    {"id":"H08-OP-025","kind":"table","role":"eaag_s051_governance_read","object":"governance.iam_p01_platform_authorities","privilege":"SELECT","expected":true,"source":"acc01_006:85,103-115","path":"platform permission facts"},
+    {"id":"H08-OP-026","kind":"table","role":"eaag_s051_organization_read","object":"organization.workspaces","privilege":"SELECT","expected":true,"source":"acc01_001:4-5; acc01_006:687-706","path":"ancestor/workspace/name projection"},
+    {"id":"H08-OP-027","kind":"table","role":"eaag_s02_owner","object":"identity.iam_operation_receipts","privilege":"INSERT","expected":true,"source":"acc01_006:505-533","path":"receipt participant; FORCE RLS additionally required"},
+    {"id":"H08-OP-028","kind":"table","role":"eaag_s02_owner","object":"organization.organization_memberships","privilege":"UPDATE","expected":true,"source":"acc01_006:1188,1201-1202","path":"membership revision/transition"},
+    {"id":"H08-OP-029","kind":"table","role":"eaag_s02_owner","object":"organization.workspace_memberships","privilege":"UPDATE","expected":true,"source":"acc01_006:1191,1204-1205","path":"membership revision/transition"},
+    {"id":"H08-OP-030","kind":"function","role":"eaag_fp005_management","object":"audit.iam_p01_activity(text,text,text)","privilege":"EXECUTE","expected":false,"source":"acc01_007:57-59","path":"direct private activity denied"},
+    {"id":"H08-OP-031","kind":"function","role":"eaag_s03_identity","object":"audit.iam_p01_activity(text,text,text)","privilege":"EXECUTE","expected":false,"source":"acc01_007:57-59","path":"direct private activity denied"},
+    {"id":"H08-OP-032","kind":"function","role":"eaag_fp005_operator","object":"audit.iam_p01_activity(text,text,text)","privilege":"EXECUTE","expected":false,"source":"acc01_007:57-59","path":"direct private activity denied"},
+    {"id":"H08-OP-033","kind":"table","role":"eaag_fp005_management","object":"audit.events","privilege":"SELECT","expected":false,"source":"s06_001_audit:88; no runtime table access","path":"negative runtime event read"},
+    {"id":"H08-OP-034","kind":"table","role":"eaag_fp005_management","object":"audit.events","privilege":"INSERT","expected":false,"source":"s06_001_audit:88; no runtime table access","path":"negative runtime event write"},
+    {"id":"H08-OP-035","kind":"table","role":"eaag_fp005_operator","object":"governance.iam_p01_platform_authorities","privilege":"INSERT","expected":false,"source":"acc01_006:83,1263-1266","path":"negative direct authority insert"},
+    {"id":"H08-OP-036","kind":"table","role":"eaag_fp005_management","object":"identity.iam_operation_receipts","privilege":"SELECT","expected":false,"source":"acc01_006:58-65,505-533","path":"negative direct receipt read"}
+  ],
+  "policyChecks": [
+    {"id":"H08-POLICY-001","object":"audit.events","name":"fp004_platform_writer_read","role":"eaag_s06_audit_writer","command":"r","using":"scope_type='platform' AND organization_id IS NULL","source":"fp004_001_platform_identity_audit:12-13","path":"duplicate lookup / RETURNING SELECT"},
+    {"id":"H08-POLICY-002","object":"audit.events","name":"fp004_platform_writer_insert","role":"eaag_s06_audit_writer","command":"a","withCheck":"scope_type='platform' AND organization_id IS NULL AND workspace_id IS NULL AND schema_version='v1alpha1' AND event_type IN ('authentication','resource-read')","source":"fp004_001_platform_identity_audit:14-17","path":"historical authentication/resource-read INSERT"},
+    {"id":"H08-POLICY-003","object":"audit.events","name":"iam_p01_platform_writer_insert_v2","role":"eaag_s06_audit_writer","command":"a","withCheckForm":"PINNED_IAM_PLATFORM_INSERT_V2","source":"acc01_007:21-53","path":"exact additional IAM platform events"},
+    {"id":"H08-POLICY-004","object":"audit.platform_chain_state","name":"platform_chain_state_writer","role":"eaag_s06_audit_writer","command":"*","using":"singleton","withCheck":"singleton","source":"fp005_008:96-97","path":"FORCE-RLS chain lock and advance"},
+    {"id":"H08-POLICY-005","object":"identity.iam_operation_receipts","name":"iam_receipt_owner","role":"eaag_s02_owner","command":"*","using":"true","withCheck":"true","source":"acc01_006:65-66","path":"FORCE-RLS owned receipt"}
+  ],
+  "sourceDefects": [
+    {"id":"H08-SRC-001","classification":"POLICY_MISMATCH","object":"audit.integrity_lock(text)","effectiveRole":"eaag_s06_audit_delivery","source":["acc01_006:429-440,462-463","s072_001_audit_attribution:59-62","s064_001_audit_integrity:40-46"],"expected":"Scoped append must retain SERIALIZABLE and integrity enforcement","sourceDefinedOutcome":"READ COMMITTED-only nested helper raises 42501 under SERIALIZABLE","observedLiveOutcome":null,"enrollmentFailureAttribution":false,"coverage":"Read-only installed-body comparison; later isolated serializable scoped append success/blocked tests"},
+    {"id":"H08-SRC-002","classification":"MISSING_PERMISSION","object":"organization.workspaces","effectiveRole":"eaag_s06_audit_writer","source":["acc01_006:442-444","s072_001_audit_attribution:35-51"],"expected":"Owning workspace ownership projection, without writer raw table grant","sourceDefinedOutcome":"Writer directly reads two workspace columns; existing grants/projector belong to audit_reader","observedLiveOutcome":null,"enrollmentFailureAttribution":false,"coverage":"H08-OP-014/015; owning projector grants/RLS; later foreign-workspace denial test"}
+  ],
+  "behavioralDesign": {
+    "eachPositiveEdge": ["valid session and scope success", "revoked session denial", "missing nested privilege fail closed", "wrong organization/workspace denial"],
+    "eachNegativeEdge": ["direct call/read/write remains denied", "no PUBLIC or owner membership substitute"],
+    "atomicity": ["authority/event/outbox/head roll back together", "receipt/mutation/Audit roll back together", "stale-head failure preserves chain"],
+    "policy": ["INSERT RETURNING SELECT visibility", "UPDATE read predicate and WITH CHECK", "null platform tenant IDs", "cross-tenant matching IDs", "restrictive/unknown expressions stay unresolved"],
+    "execution": "NOT_EXECUTED"
+  }
+}

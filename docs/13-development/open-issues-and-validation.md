@@ -1,5 +1,407 @@
 # Open Issues And Validation
 
+## IAM-P01-H08-018 - Browser login-form RCA, frontend contract remediation and Targeted Live Browser validation; offline validated pending targeted live Browser validation
+
+[Confirmed login-form RCA, full journey contract matrix, remediation,
+enhanced diagnostics, targeted Owner runner, orchestration harness and Owner
+commands](acc01-iam-p01-h08-018-handoff.md).
+H08/017 candidate
+`118b03804b0614045acf913ef38ccc0eb8283364e5d806c507cf9fa854f86ef9`
+completed fresh full Owner validation through all nine source gates,
+Preflight, Prepare, AuthorizationCatalog, SQLRegression, AuditReview, full
+PostgreSQL, Start, DurableHTTP, Restart and RestartValidation, then failed
+Browser before Seal at `journey.login-form` with zero completed checks (run
+`nexus-val-49398973d03144cf97312d6dd53da0a3`, preserved parent not accessed).
+Confirmed orchestration root cause: no `-ConsoleDirectory` was supplied, the
+runtime state recorded `consoleDirectory: null`, `iam_p01_isolated_runtime_app.py`
+skipped `ProductConsole`, and the backend-only FastAPI app answered `/login`
+with a JSON 404; the pre-H08/018 navigation helper accepted the JSON document
+as navigation and waited for login selectors that could not exist. The failed
+run is now in `PRESERVED_RUNS`; H08/017 manifest archive
+`docs/acc01-iam-p01-h08-017-source-delta.json` and 16 pre-H08/018 snapshots are
+preserved/pinned. Full contract audit confirmed validator defects in
+`seven-sections` (counted sidebar plus IAM nav buttons), create-dialog input
+indexing (two SearchableSelect combobox inputs shifted the password field),
+login/create readiness races, missing HTTP/content-type/route checks, the
+over-broad `shell-six-groups-twenty-three-entries` assertion and missing
+readiness waits; the product login route/selectors and 6-group/23-entry shell
+match actual Frontend source. `scripts/iam-p01-browser-validation.mjs` now
+records bounded sanitized navigation/HTTP/content-type/route/readiness/selector/
+asset/JS diagnostics; full Owner validation now requires/defaults to
+`apps/web-console/dist` and verifies runtime state; isolated-owner Browser
+refuses backend-only runtimes. `scripts/iam-p01-h08-browser-targeted-owner.ps1`
+implements the requested fresh-target targeted Browser workflow (source gates,
+fresh parent/pinned image, Prepare, catalog/SQL/Audit prerequisites, fresh hash
+approvals, Frontend build/serving identity, Start, separate backend/frontend
+readiness, real Browser suite, exact 8-check inventory/predicate validation,
+`iam-p01-h08-targeted-browser-validation-v1` evidence) without running
+unrelated full PostgreSQL/DurableHTTP/restart stages and without substituting
+for Full Owner validation, upgrade validation, Seal or engineering acceptance.
+Foundation validator baseline commit 9ce8e894 passes; current failures are
+classified in the handoff (historical snapshot relative links introduced by
+H08 preservation, historical H05 duplicate JSON property, and earlier IAM P01
+schema/OpenAPI inventory debt; unresolved foundation debt blocks final
+engineering acceptance until Owner disposition). Migration SQL
+`acc01_001`-`acc01_008` (including `acc01_008` SHA-256
+`75dc104f0e7c790b16962affc503b55958f7b51c133e26b182868a3d3a7e400f`), grants,
+ACLs, RLS, SECURITY DEFINER boundaries, IAM/Audit logic and H08/017 evidence
+are unchanged. Offline regressions/gates pass; real targeted Browser validation
+was NOT executed. Gate A BLOCKED; Production DISABLED; Engineering NOT
+ACCEPTED.
+
+## IAM-P01-H08-017 - Browser validation stdin lifecycle and orchestration remediation; offline validated pending Owner Browser/full validation (superseded by H08/018)
+
+[Confirmed RCA, minimal Browser-boundary remediation, credential/redaction
+analysis, synthetic orchestration harness and Owner commands](acc01-iam-p01-h08-017-handoff.md).
+H08/016 candidate
+`c8398d088d11328273653157d920e3683518d54617bf811c2e386743a321278f` passed the
+targeted PostgreSQL run 9/9 scenarios and 20/20 checks, and its fresh full
+Owner validation passed all nine source gates, Preflight, Prepare,
+AuthorizationCatalog, SQLRegression, AuditReview, full PostgreSQL, Start,
+DurableHTTP, Restart and RestartValidation, then failed Browser before Seal.
+Failed full run `nexus-val-945ffd4aec9e417393d6092456e339f5` and its private
+parent remain preserved and are denylisted; H08/016 successful/failed evidence
+was not modified or reused. Confirmed root cause `H08-017-RCA-001`: the
+pre-H08/017 `scripts/iam-p01-browser-validation.mjs` line 27 called
+`process.stdin.destroy()` on the newline-terminated PowerShell pipeline
+credential, while line 24-30 resolved only on stdin `end`; destroy emits
+`close`, leaving an unsettled top-level await (Node exit 13). The input had
+actually reached Node and the Browser journey was never reached, so browser
+executable compatibility is not the cause. New
+`scripts/iam-p01-browser-input.mjs` explicitly settles success/EOF/empty/
+malformed/cancellation/error/timeout cases without credential echo; the
+Browser validator, Owner runner, isolated owner and output-contract now bind
+run/candidate metadata, capture Node stdout/stderr separately, emit bounded
+sanitized Browser diagnostics/classification/check IDs and register failed
+stage evidence without masking the primary exit code. Migrations
+`acc01_001`-`acc01_008` (including `acc01_008` at
+`75dc104f0e7c790b16962affc503b55958f7b51c133e26b182868a3d3a7e400f`), grants,
+RLS/policies, SECURITY DEFINER boundaries, IAM/Audit/persistence/restart
+behavior and H08/016 evidence are preserved. Final manifest schema
+`iam-p01-h08-017-source-v1`, status
+`IAM-P01-H08-017_OFFLINE_VALIDATED_PENDING_OWNER_BROWSER_AND_FULL_VALIDATION`,
+222 paths; H08/016 manifest archive
+`c8398d088d11328273653157d920e3683518d54617bf811c2e386743a321278f` and 13
+pre-H08/017 snapshots are pinned. Offline regressions and frozen-base gates
+passed; real Browser journey/full Owner validation was NOT executed. Gate A
+BLOCKED; Production DISABLED; Engineering NOT ACCEPTED.
+
+## IAM-P01-H08-016 - PostgreSQL `subject_is_managed` authorization defect, diagnostics and failed-stage evidence; offline validated pending runtime (superseded by H08/017)
+
+[Confirmed RCA, minimal narrow grant, diagnostics/evidence fixes, tests and
+Owner commands](acc01-iam-p01-h08-016-handoff.md).
+Owner's H08/015 candidate
+`f39cd291318d6214317d698a96b8ea9132cb3557764acae66f3cf4ce5d8cfa4b` passed all
+nine offline source gates, Preflight, Prepare, AuthorizationCatalog,
+SQLRegression and AuditReview, then failed PostgreSQL at check 19/20
+`application.identity-update-preferences` with `SQLSTATE 42501`,
+`failureClassification=authorization_denied`,
+`failureOriginLayer=persistence-translation`, `dependencyComponentId=eaag_persistence.repositories`,
+`contractId=owned-persistence`, `deniedObject=null`, `functionContext=[]` and
+`transactionOutcome=unknown` after the fixture-init transaction committed.
+Confirmed source/evidence root cause `H08-016-RCA-001`:
+`identity.managed_disable_guard()` is a `SECURITY INVOKER` BEFORE UPDATE trigger
+on `identity.principals`; its condition references
+`governance.subject_is_managed(OLD.principal_id)`, whose EXECUTE was granted
+only to `eaag_s03_identity` and `eaag_s041_identity_cap`, not the invoking root
+`eaag_s02_owner`. PostgreSQL may evaluate the function call even when status is
+unchanged (the old constraint matrix wrongly assumed short-circuit), and
+PostgreSQL 17 raised `42501`; `database_call` translated it to
+`AuthorizationDenied` while raw denied object/function context was lost.
+The unaccepted `acc01_008` successor now adds only
+`GRANT EXECUTE ON FUNCTION governance.subject_is_managed(text) TO eaag_s02_owner`,
+with an exact postcondition and source contract; no PUBLIC/runtime/table grant,
+RLS or guard predicate changed. `acc01_001`-`acc01_007` remain byte-identical
+(`acc01_006` `62eb5dc2be0b02fa2c17438c54625f7004de94814e56d451774934afb38407f1`).
+Diagnostics now preserve raw-derived `deniedObject`, `functionContext`,
+`authorizationBoundaryId`, `rejectionCategory`, confirmed/inferred origin and
+split fixture/application transaction outcomes through closed allowlists;
+failed-run stage evidence now records evidence directories, report/diagnostic
+hashes and explicit missing-evidence flags without polluting strict JSON
+stdout. The reusable Owner-only integration harness
+(`scripts/iam_p01_h08_live_harness.py`) is genuinely executable in targeted and
+full live modes as well as static-only validation; the reusable Owner runner
+`scripts/iam-p01-h08-targeted-owner.ps1` wraps the manifest/source gates, fresh
+target preparation, catalog/SQL predicates, fresh approvals, targeted harness
+and evidence registration on success/failure. Targeted live execution was not
+performed. Failed H08/015 run
+`nexus-val-16756fc1113e4ac29e41eb43fcb8fe90` is in `PRESERVED_RUNS`; exact
+H08/015 manifest archive and 19 pre-H08/016 snapshots are preserved/pinned.
+Offline tests/gates and final candidate hash are recorded in the handoff and
+final report. No Docker, live PostgreSQL, SQL, migration, runtime, browser or
+preserved target was accessed or executed. Gate A BLOCKED; Production
+DISABLED; Engineering NOT ACCEPTED.
+
+## IAM-P01-H08-015 - PostgreSQL preferences precedence defect, diagnostics and downstream review; offline validated pending runtime (superseded by H08/016)
+
+[Confirmed RCA, minimal successor correction, diagnostics, downstream review,
+tests and Owner command](acc01-iam-p01-h08-015-handoff.md).
+Owner's H08/014 candidate
+`86fe0bad6a18e2756d4125712fd556a27ef92d5aae02d9ade419e25000f090d2` passed all
+nine offline source gates, Preflight, Prepare, AuthorizationCatalog,
+SQLRegression and AuditReview, then failed PostgreSQL at completed-check 19/20
+with `application.identity-update-preferences`,
+`failureClassification=dependency_unavailable`, `sqlstate=null`,
+`observedOutcomeCategory=exception`, `transactionOutcome=unknown` and fixture
+init committed. Confirmed source/evidence root cause `H08-015-RCA-001`: frozen
+`acc01_006` `governance.iam_p01_execute` parsed
+`p_command->'preferences' - ARRAY['locale','timezone']` as
+`p_command -> ('preferences' - ARRAY[...])` because PostgreSQL binds binary `-`
+tighter than `->`; the unknown literal array subtraction raises
+`22P02`/`42883` raw `DBAPIError`, which `database_call` translated without
+preserving SQLSTATE. The unaccepted `acc01_008` successor now replaces only
+that function body with the parenthesized expression via `CREATE OR REPLACE`
+(owner/ACL/`search_path`/all other body lines unchanged; frozen
+`acc01_001`-`acc01_007` byte-identical). `database_call` preserves safe
+structured metadata and `iam-p01-pg-validation-diagnostics-v1` adds compatible
+component/contract/operation/origin/category/cause-chain/recovered-SQLSTATE and
+transaction-confirmed-vs-indeterminate fields with closed allowlists and no raw
+secrets/SQL/parameters/rows. All downstream behavioral paths were reviewed with
+no additional confirmed defect. Failed H08/014 run
+`nexus-val-74e789dd49884f4e964a03cb81fe2ac6` is in `PRESERVED_RUNS`; exact
+H08/014 manifest archive and pre-H08/015 snapshots are preserved/pinned. Offline
+tests/gates and final candidate hash are recorded in the handoff and final
+report. No Docker, live PostgreSQL, SQL, migration, runtime, browser or
+preserved target was executed. Gate A BLOCKED; Production DISABLED;
+Engineering NOT ACCEPTED.
+
+## IAM-P01-H08-014 - PostgreSQL unique-violation RCA and diagnostics; offline validated pending runtime (superseded by H08/015)
+
+[Confirmed RCA, behavioral review matrix, diagnostics schema, tests and Owner
+command](acc01-iam-p01-h08-014-handoff.md).
+Owner's H08/013 candidate
+`8a0e3f488ffa13c1eff6d43e2de5ba9e4b5a08eef06d8f5d2896b8fe92324825` passed all
+nine source gates, Preflight, Prepare, AuthorizationCatalog, SQLRegression and
+AuditReview, then failed PostgreSQL with `sqlstate=23505`,
+`deniedObject=null`, `functionContext=[]`, `outcome=not_started`. Confirmed
+source/evidence root cause: validator fixture `run_application_scenarios`
+reused the same `workspace_id` values in a second organization, violating
+`organization.workspaces` `workspace_id PRIMARY KEY` (`workspaces_pkey`; the
+schema also keeps `workspace_scoped_key UNIQUE (organization_id, workspace_id)`).
+This is a validator fixture defect, not a product or migration defect. Fixtures
+now use distinct organization-owned workspace IDs via `workspace_fixture_plan`;
+migrations 001–007 and all product constraints/RLS/ACL/authorization semantics
+are preserved. Versioned sanitized diagnostics
+(`iam-p01-pg-validation-diagnostics-v1`) now record stable check/phase IDs,
+allowlisted schema/table/constraint identifiers, SQLSTATE/failure class,
+expected/observed outcome, completed/failed checks, confirmed rollback vs
+unknown transaction outcome, candidate/run/revision and redaction limits, and
+are persisted on failure beside validator output and in captured stderr without
+masking the primary failure. Failed H08/013 run
+`nexus-val-46b252d83ee541b2ad6a6ca16b03dac8` is in `PRESERVED_RUNS`; H08/013
+manifest and pre-H08/014 snapshots are archived/pinned. Offline tests/gates are
+recorded in the handoff and final report. No Docker, PostgreSQL, SQL, runtime
+or target was executed. Gate A BLOCKED; Production DISABLED; Engineering NOT
+ACCEPTED.
+
+## IAM-P01-H08-013 - orchestration invocation closure; offline validated pending runtime (superseded by H08/014)
+
+[Confirmed invocation/depth evidence, full orchestration review, harness and
+Owner command](acc01-iam-p01-h08-013-handoff.md).
+Owner's H08/012 candidate `754e78fda7b7372a9f380fbbc6c17d70fd727f00b9819b749d114446b1e23a15`
+passed Source gates, Prepare, AuthorizationCatalog (output contract worked),
+SQLRegression (six checks), AuditReview (78 policy rows checked; chain verified)
+and Owner approval entry, then failed at PostgreSQL. The exact cause was
+`Invoke-RunnerStage` invoking `acc01-iam-p01-owner-validation.ps1` through
+PowerShell array splatting (`& $runner @Arguments`), which passed the literal
+`-OwnerRun` token as the first positional parameter `Stage`, failing the runner
+ValidateSet before any PostgreSQL behavioral assertion or database connection.
+The forwarding uses a shared ProcessStartInfo helper with an explicit
+command-line vector; a production argument builder is exercised by an
+end-to-end offline PowerShell orchestration harness for fresh/upgrade flows.
+The observed PowerShell JSON depth warning was also confirmed: `authorization-contracts.json`
+was serialized with `ConvertTo-Json -Depth 12` and contains two literal
+`"System.Object[]"` depth truncations; orchestrator JSON evidence files are now
+written verbatim from the strict-validated stdout. Failed H08/012 run
+`nexus-val-34cc949f1d354b9c9dbadff676fc2e1a` added to `PRESERVED_RUNS`;
+H08/012 manifest/snapshots archived. Gate A BLOCKED; Production DISABLED;
+Engineering NOT ACCEPTED.
+
+## IAM-P01-H08-012 — PowerShell output-contract remediation; superseded by H08/013
+
+[H08/012 output-contract handoff, offline reproduction, modified files and
+Owner command](acc01-iam-p01-h08-012-handoff.md).
+Owner's H08/011 candidate `db9c96335b7061a66af9bba1df6bb40590eea87d8fb6724bd2542947d4b48666`
+passed SourceIntegrity, Preservation, eight other offline gates, AuthorizationContracts,
+Preflight and Prepare (all three preparation transactions committed; revision
+acc01_008) and the isolated AuthorizationCatalog stage (exit 0; diagnostics file
+`authorization-catalog-diagnostics.json` SHA-256 `4fea4b3552e24c9504669d7ac99d2dbfc159e857c215894144b7fee7fdfc0e75`
+shows a passed attempt with matching ACL/policy/edge checks including the
+H08/010 root session-projection grants). The orchestrator then failed parsing
+captured JSON at `iam-p01-h08-012` root-cause line 212 because the isolated
+wrapper's human-readable `AuthorizationCatalog diagnostics: ...` line (written
+with `Write-Host`) entered nested child stdout and, via `2>&1`, contaminated
+`$authorization.Output`. The reproduction, exact propagation chain, minimal
+remediation (dedicated stdout/stderr capture helper, strict single-JSON parser,
+stderr diagnostics, preserved binding predicates), preventive review matrix and
+executable synthetic PowerShell subprocess regressions are recorded in the
+handoff. The failed H08/011 isolated run
+`nexus-val-40fd9436803d477bb6a26df99d36661d` is added to the preserved-run
+denylist; the H08/011 manifest and pre-fix source snapshots are archived. No
+migration SQL, grants, RLS, function bodies or authorization predicates were
+changed. No Docker, live PostgreSQL, SQL, migration, runtime, browser or auth
+runtime stage was executed. Gate A BLOCKED; Production DISABLED; Engineering NOT
+ACCEPTED.
+
+## IAM-P01-H08-011 — offline regression closure; superseded by H08/012 output-contract validation
+
+[Offline validation handoff, root causes, command/evidence inventory](acc01-iam-p01-h08-011-handoff.md).
+Owner's H08/010 Application stage (candidate
+`91a485677bfdcddaf25a0bb3107228f8b034fc55d505d74ca490429f973b2cb3`) passed
+SourceIntegrity and Preservation, then failed the
+`h08-successor-and-policy-contracts` group: 76 tests ran, 71 passed, 2 failures,
+3 errors. Root causes were verified against the unchanged source and fixtures:
+DEF-001 the binding-failure test did not capture the deliberately raised
+`ValidationRejected("008-new-current-run-required")` (fail-closed behavior and
+persisted diagnostics were correct); DEF-002/003 the `CatalogConnection` body
+fixture returned precomputed digest strings from `prosrc` while the production
+body review hashes raw `prosrc` text (the real validator comparison is exact and
+correct); DEF-004 the signature test regex matched across adjacent Python string
+literals, yielding `timestamptz,""text,...` from raw source instead of the
+correct concatenated runtime string; DEF-005 the diagnostic `guarded()` wrapper
+never recorded successful sub-stage completion (`H08-010-ACL-000` absent), a
+diagnostic-implementation defect fixed by calling `tracker.passed()` on return;
+the test counts were updated for the exact completion inventory. No permission,
+SQL, body-verification or fail-open change was made. Under this task's explicit
+Owner authorization, the five targeted tests and all nine offline Application
+groups were then executed, followed by the verified offline source gates; all
+results are recorded in the handoff. No Docker, live PostgreSQL, SQL, migration,
+runtime, browser, recovery or cleanup operation was executed. Candidate manifest
+records `testsExecuted: true`, `offlineValidationExecuted: true`,
+`runtimeValidationExecuted: false`. Runtime validation, Gate A (BLOCKED),
+Production (DISABLED) and engineering acceptance (NOT ACCEPTED) remain Owner
+decisions. H08/011 is a task identifier; database revision remains `acc01_008`.
+
+## IAM-P01-H08-010 — root session-projection grants; superseded by H08/011 offline validation
+
+[Confirmed RCA, changed files, pipeline review matrix and next Owner command](acc01-iam-p01-h08-010-handoff.md).
+The Owner-reported H08/009 candidate `3549a886304a6091c7019ce4202d2cf2cbfcc542b54c7a8c965638d3b4076bfc`
+passed all eight source gates, AuthorizationContracts, Preflight and Prepare
+(all three preparation transactions committed; revision acc01_008), then failed
+AuthorizationCatalog with aggregate-only `ValidationRejected` output.
+The confirmed origin is a genuine migration-chain defect detected correctly by
+the new inherited function-edge contract: `eaag_s02_owner` holds EXECUTE on
+neither `identity.context_session(text)` nor `identity.iam_p01_authenticate(text)`
+in any pinned migration 001–008, while `identity.iam_p01_receipt`,
+`identity.iam_p01_record_receipt`, `governance.iam_p01_execute`,
+`governance.iam_p01_emit_audit`, `identity.iam_p01_directory` and
+`identity.iam_p01_read` — all SECURITY DEFINER owned by the root — call those
+projections as their definer. The H08/009 failure predicate was the
+`has_function_privilege('eaag_s02_owner','identity.context_session(text)','EXECUTE')`
+conjunct of the inherited function-edge check (reason `008-inherited-function-contract`);
+the earlier ACL and policy layers match on the installed 008 catalog.
+The unaccepted 008 successor is amended with the two exact data-free grants and
+matching postconditions; the validator adds the missing root→authenticate edge,
+ACL-level supplemental rules for both grants, and structured sanitized per-check
+diagnostics persisted as `authorization-catalog-diagnostics.json` in the run
+directory with stable check identifiers, safe expected/observed values and
+hashes; both PowerShell wrappers capture the diagnostics path and integrity hash
+before terminating and the Seal allowlist covers the file. The historical
+AuditReview capability signature was re-verified exactly (16 arguments) and a
+regression now pins it. The failed H08/009 candidate manifest and the pre-amendment
+008 SQL and validator sources are archived under their original hashes; the
+failed run is denylisted and its evidence preserved (only the two non-secret
+report files were read). New source-derived fake-port regressions reproduce the
+H08/009 failure through the archived 009 validator against a model parsed from
+the migration chain, and exercise the fixed chain, diagnostics, drift, denial,
+binding and read-only behavior. No tests, validators, SQL, Docker, runtime,
+recovery or cleanup were executed. Live ACL/RLS/MVCC/behavioral validation and
+engineering acceptance remain Owner items. H08/010 is a task identifier; the
+database revision remains `acc01_008`. Gate A BLOCKED; Production DISABLED;
+Engineering NOT ACCEPTED.
+
+## IAM-P01-H08-009 — catalog representation correction; superseded validation direction
+
+[Historical H08/009 handoff](acc01-iam-p01-h08-009-handoff.md). The NULLIF
+deparsed-representation correction is preserved in the current candidate. The
+H08/009 validation direction (fresh prepare through AuthorizationCatalog) was
+executed by the Owner and failed at AuthorizationCatalog; the outcome and the
+completed root-cause analysis above supersede the earlier pending-validation
+framing. The failed run and cycle evidence are preserved; do not retry or
+continue them. The original H08/009 record is retained verbatim in the
+historical handoff document; only the two authorized non-secret JSON diagnostics
+were read, and no execution was performed by the assistant in either cycle.
+
+## ACC-01-IAM-P01-H08 — consolidated 008 source; Owner validation outstanding
+
+The [008 handoff](acc01-iam-p01-h08-008-handoff.md) supersedes the earlier 007-only
+installation/readiness direction below. Owner-authorized source repairs four
+confirmed dependencies using exact helper grants, the existing owning workspace
+projection, and an Audit-owned per-organization MVCC write-conflict fence with
+an additive block-write trigger. Frozen 006/007 and historical diagnostic sources
+remain preserved. Fresh 008, real 007→008 and 006→007→008 validation use new
+isolated targets only. Catalog and body comparisons are not behavioral acceptance.
+The canonical wrapper records source gates, authorization contracts, preparation,
+SQL regressions, explicit independent Audit-body/capacity approval, protected
+application regressions and selected runtime/restart/Browser/sealing stages.
+No tests, validators, SQL, Docker, migrations or runtime operations have been
+executed by the assistant for this consolidated remediation. Owner execution,
+mixed-isolation behavior, fresh/upgrade evidence and acceptance remain unverified.
+Historical log/frame/preparation attribution remains unresolved.
+Gate A BLOCKED; Production DISABLED.
+
+## ACC-01-IAM-P01-H08 — consolidated permission successor pending Owner validation
+
+[H08 handoff and permission matrix](acc01-iam-p01-h08-handoff.md). Owner confirms
+READ_ONLY_EVIDENCE_COMPLETE/CATALOG_PROVEN_ROW_POLICY_MISMATCH: historical
+Audit writer INSERT excludes role-assignment/principal-change/authorization-denied,
+while H07 namespace correction is present. Required activity EXECUTE gap is
+independently proven and reachable through Identity root. Additive pinned 007
+preserves historical policies and 006 bytes, admits exact role/action/type/row
+combinations and keeps activity private to the NOLOGIN root. Source/port,
+read-only SQL predicate and actual protected functional/rollback regressions
+authored, not executed. Fresh install/readiness require 007; isolated 006->007
+port refuses all failed targets and owns no commit. All prior deployments and
+manifests preserved. No historical backend-stack attribution claimed.
+Gate A BLOCKED; Production DISABLED; Owner validation/acceptance pending.
+
+## ACC-01-IAM-P01-H07 — enrollment permission successor pending Owner validation
+
+[H07 corrective handoff](acc01-iam-p01-h07-handoff.md). Owner reports H06 source/
+boundary/static checks passed, schema and fixtures committed, enrollment rolled
+back with 42501. Source identifies missing Audit namespace USAGE for effective
+NOLOGIN enrollment root eaag_s02_owner, before the private Audit writer call.
+Minimal USAGE grant plus early catalog envelope guard authored; no runtime table
+grant, role membership, permissive policy or RLS weakening. Corrected SQLRegression
+to honor historical Audit enabled-RLS/nonowner-writer versus Organization FORCE-RLS.
+Authorized/unauthorized, cross-tenant denied-and-audited and post-authority Audit
+failure atomic rollback regression sources authored, not executed.
+Both failed environments and H05/H06 manifests/evidence preserved. Optional one
+read-only original-H06 inspector supplied; no further diagnostic-only cycle or
+in-place retry required. Actual H07 permissions/runtime acceptance remains Owner
+execution pending. Gate A BLOCKED; Production DISABLED.
+
+## ACC-01-IAM-P01-H06 — corrective successor pending Owner validation
+
+[Corrective H06 handoff](acc01-iam-p01-h06-handoff.md). Owner explicitly authorized
+correction of independently confirmed defects without exact historical statement
+matching. Unaccepted 006 CASE boundaries, variable/record ambiguity, ancestor
+eligibility, owning NOLOGIN Audit/Organization capabilities and transaction-local
+FORCE-RLS selection corrected without broad policies or runtime table grants.
+Authenticated Identity history executor, operation diagnostics, transaction-aware
+checkpoints, guarded partial cleanup/recovery and JSON absence semantics authored.
+Source/fake-port and independent READ-ONLY PostgreSQL parser/capability regressions
+authored, not executed. Earlier investigation hold below is historical; H05 target
+and evidence remain preserved. Probable historical cause is not definitive
+attribution. Source complete pending Owner validation; Gate A BLOCKED; Production
+DISABLED. No retained acc01_005 access, tests, Docker/SQL, cleanup or Git writes
+were performed by the assistant.
+
+## ACC-01-IAM-P01-H06 — preparation attribution and capability review hold
+
+[Source investigation and single guarded Owner diagnostic](acc01-iam-p01-h06-investigation.md).
+The 006 unparenthesized CASE-in-IF parser defect is confirmed from PostgreSQL
+17.7 source and matches the reported offset boundary; exact logged-statement
+attribution is not established by the previous empty-array diagnostic.
+Complete four-candidate/001–006 textual review also found downstream Audit
+executor/login incompatibility, ambiguous update variables, incorrect
+non-root workspace eligibility and a FORCE-RLS/security-definer capability
+composition conflict. No permissive RLS/grant changes are authorized.
+Preserve the failed H05 isolated run, H05 manifest and all frozen migrations;
+no Prepare retry or Cleanup yet. Explicit-stage read-only diagnostic and offline
+regressions authored, not executed. H06 source-complete status is not claimed.
+Gate A BLOCKED; Production DISABLED.
+
 ## Runtime guard H01-R01 — full-context readiness pending Owner execution
 
 [Bounded handoff](acc01-org-runtime-guard-h01-r01.md). Owner verified actual

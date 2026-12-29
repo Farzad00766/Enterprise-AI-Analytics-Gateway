@@ -11,6 +11,7 @@ from eaag_domain.audit import (
     DeliveryState,
     DualActorAuditEvent,
     VersionedAuditEvent,
+    EventType as AuditEventType,
     chain_record,
     outbox_entry,
 )
@@ -160,6 +161,48 @@ class MemoryAuditStore(
     def committed_count(self) -> int:
         with self._lock:
             return len(self._committed)
+
+    def identity_activity(self, scope, principal_id: str, *, limit: int = 25) -> tuple[dict, ...]:
+        """Minimal canonical IAM facts only, after independent disclosure Policy.
+
+        No credentials, actor names, metadata payloads, policy text or foreign
+        scope events. This is a projection of actual committed records, not a feed
+        synthesized from mutation receipts.
+        """
+        from eaag_domain.governance import Scope
+        from eaag_domain.values import identifier
+
+        identifier(principal_id)
+        if not isinstance(scope, Scope) or type(limit) is not int or not 1 <= limit <= 25:
+            raise InvalidValue("Invalid activity projection")
+        with self._lock:
+            values = []
+            for record in sorted(self._committed.values(), key=lambda row: row.sequence, reverse=True):
+                event = record.event
+                if event.scope != scope:
+                    continue
+                subject = event.resource.resource_id if event.resource and event.resource.kind == "principal" else None
+                actor = getattr(event, "principal", None)
+                own_authentication = event.event_type.value == "authentication" and actor and actor.principal_id == principal_id
+                if subject != principal_id and not own_authentication:
+                    continue
+                if event.event_type not in {
+                    # Restrict to identity/membership facts, never operational
+                    # data/query/exposure history implicit in platform authority.
+                    AuditEventType.AUTHENTICATION, AuditEventType.PRINCIPAL_CHANGE,
+                    AuditEventType.MEMBERSHIP_CHANGE, AuditEventType.ROLE_ASSIGNMENT,
+                    AuditEventType.RESOURCE_READ,
+                }:
+                    continue
+                values.append({"auditEventId": event.audit_event_id,
+                               "occurredAt": event.occurred_at.isoformat(),
+                               "action": event.action, "outcome": event.outcome.value,
+                               "scope": {"type": scope.kind,
+                                   **({"organizationId": scope.organization_id.value} if scope.organization_id else {}),
+                                   **({"workspaceId": scope.workspace_id.value} if scope.workspace_id else {})}})
+                if len(values) == limit:
+                    break
+            return tuple(values)
 
     # AuditOutboxStore
     def pending(self, limit: int) -> tuple[AuditOutboxEntry, ...]:

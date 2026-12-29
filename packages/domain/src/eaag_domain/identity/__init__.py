@@ -8,6 +8,7 @@ from typing import Protocol
 
 from eaag_domain.errors import AuthorizationDenied, InvalidValue, InvariantViolation
 from eaag_domain.values import (
+    BusinessTimezone,
     ConcurrencyVersion,
     PrincipalReference,
     PrincipalType,
@@ -24,11 +25,24 @@ class AccountStatus(StrEnum):
 
 
 @dataclass(frozen=True)
+class IdentityPreferences:
+    """Supported product regional preferences; never authorization attributes."""
+
+    locale: str = "en"
+    timezone: BusinessTimezone = BusinessTimezone("UTC")
+
+    def __post_init__(self) -> None:
+        if type(self.locale) is not str or self.locale not in {"en", "fa"} or not isinstance(self.timezone, BusinessTimezone):
+            raise InvalidValue("Supported locale and typed IANA timezone required")
+
+
+@dataclass(frozen=True)
 class Principal:
     reference: PrincipalReference
     display_name: ResourceName
     status: AccountStatus
     version: ConcurrencyVersion
+    preferences: IdentityPreferences = IdentityPreferences()
 
     def __post_init__(self) -> None:
         if not isinstance(self.reference, PrincipalReference) or not isinstance(
@@ -37,7 +51,7 @@ class Principal:
             raise InvalidValue("Typed principal reference and display name required")
         if not isinstance(self.status, AccountStatus) or not isinstance(
             self.version, ConcurrencyVersion
-        ):
+        ) or not isinstance(self.preferences, IdentityPreferences):
             raise InvalidValue("Typed principal status and version required")
 
     def require_active(self, *, human: bool = False) -> None:
@@ -51,6 +65,27 @@ class Principal:
         if self.status is AccountStatus.DISABLED:
             raise InvariantViolation("Principal is already disabled")
         return replace(self, status=AccountStatus.DISABLED, version=self.version.next())
+
+    def rename(self, name: ResourceName, expected: ConcurrencyVersion) -> "Principal":
+        """Change supported profile metadata without changing eligibility or grants."""
+        return self.edit_profile(name, self.preferences, expected)
+
+    def edit_profile(
+        self, name: ResourceName, preferences: IdentityPreferences, expected: ConcurrencyVersion,
+    ) -> "Principal":
+        self.version.require(expected)
+        if not isinstance(name, ResourceName) or not isinstance(preferences, IdentityPreferences):
+            raise InvalidValue("Typed principal profile required")
+        if name == self.display_name and preferences == self.preferences:
+            raise InvariantViolation("Principal profile is unchanged")
+        return replace(self, display_name=name, preferences=preferences, version=self.version.next())
+
+    def reactivate(self, expected: ConcurrencyVersion) -> "Principal":
+        """Pure transition only; callers must coordinate authority, Audit and sessions."""
+        self.version.require(expected)
+        if self.status is not AccountStatus.DISABLED:
+            raise InvariantViolation("Principal is not disabled")
+        return replace(self, status=AccountStatus.ACTIVE, version=self.version.next())
 
 
 @dataclass(frozen=True)

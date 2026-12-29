@@ -12,6 +12,7 @@ const CapabilityPlaceholderPage = lazy(() => import("./features/placeholders/Cap
 const SystemHealthPage = lazy(() => import("./features/system-health/SystemHealthPage").then(module => ({ default: module.SystemHealthPage })));
 const LoginPage = lazy(() => import("./features/identity/LoginPage").then(module => ({ default: module.LoginPage })));
 const OrganizationsPage = lazy(() => import("./features/organizations/OrganizationsPage").then(module => ({ default: module.OrganizationsPage })));
+const UsersPage = lazy(() => import("./features/iam/UsersPage").then(module => ({ default: module.UsersPage })));
 const ComponentStudio = (import.meta.env.DEV || __EAAG_STUDIO_BUILD__)
   ? lazy(() => import("./features/design-system/ComponentStudio").then((module) => ({ default: module.ComponentStudio })))
   : null;
@@ -41,6 +42,8 @@ export function App() {
           <Route index element={<Navigate to="/overview" replace />} />
           <Route path="/overview" element={<OverviewPage />} />
           <Route path="/system-health" element={<SystemHealthPage />} />
+          <Route path="/users" element={<UsersPage />} />
+          <Route path="/users/:principalId" element={<UsersPage />} />
           <Route path="/organizations" element={<OrganizationsPage />} />
           <Route path="/organizations/:organizationId" element={<OrganizationsPage />} />
           <Route path="/organizations/:organizationId/workspaces" element={<OrganizationsPage />} />

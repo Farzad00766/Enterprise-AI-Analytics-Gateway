@@ -38,6 +38,37 @@ def unique_json_pairs(pairs):
     return result
 
 
+def historical_duplicate_allowlist(root: Path):
+    """Archived historical JSON may repeat only declared, value-identical keys."""
+    contract_path = root / "docs/historical-archive-integrity.json"
+    if not contract_path.is_file():
+        return {}
+    try:
+        contract = json.loads(contract_path.read_text(encoding="utf-8"))
+        return {
+            item["path"]: set(item.get("duplicateProperties", []))
+            for item in contract.get("historicalManifests", [])
+            if isinstance(item, dict) and isinstance(item.get("path"), str)
+        }
+    except (ValueError, UnicodeError, TypeError):
+        return {}
+
+
+def parse_historical_json(text: str, allowed_duplicates: set[str]):
+    def hook(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                if key not in allowed_duplicates:
+                    raise ValueError(f"Undeclared duplicate JSON property: {key}")
+                if result[key] != value or type(result[key]) is not type(value):
+                    raise ValueError(f"Conflicting duplicate JSON property: {key}")
+            else:
+                result[key] = value
+        return result
+    return json.loads(text, object_pairs_hook=hook)
+
+
 def load_yaml_strict(text):
     import yaml
 
@@ -63,9 +94,15 @@ def validate_hardening(root: Path, error, warnings, counts, require_openapi=Fals
         return
     yaml_files = [p for p in root.rglob("*") if p.suffix in {".yaml", ".yml"} and p.relative_to(root).parts[0] not in {".git", ".venv", ".venv-validation", "node_modules"}]
     json_files = [p for p in root.rglob("*.json") if p.relative_to(root).parts[0] not in {".git", "resources", ".venv", ".venv-validation", "node_modules"}]
+    historical_duplicates = historical_duplicate_allowlist(root)
     for file in json_files:
+        relative = file.relative_to(root).as_posix()
         try:
-            json.loads(file.read_text(encoding="utf-8"), object_pairs_hook=unique_json_pairs)
+            text = file.read_text(encoding="utf-8")
+            if relative in historical_duplicates:
+                parse_historical_json(text, historical_duplicates[relative])
+            else:
+                json.loads(text, object_pairs_hook=unique_json_pairs)
         except (ValueError, UnicodeError) as exc:
             error(f"Invalid JSON: {file.relative_to(root)}: {exc}")
     counts["jsonFilesParsed"] = len(json_files)

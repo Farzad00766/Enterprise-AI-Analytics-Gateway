@@ -1,0 +1,10 @@
+{
+  "operationId": "op-synthetic-membership-suspend",
+  "action": "membership.suspend",
+  "principalId": "synthetic-person",
+  "scope": {
+    "type": "organization",
+    "organizationId": "synthetic-org"
+  },
+  "expectedVersion": 1
+}

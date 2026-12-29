@@ -34,6 +34,11 @@ Status: Draft 2020-12 contracts. [Machine inventory](../../schemas/inventory.jso
 | [semantic-model](../../schemas/semantic/semantic-model.schema.json) | v1alpha1-draft / Semantic Modeling / Business Metrics | [spec](../06-contracts/semantic-dsl.md); ADR-008, ADR-031, ADR-032, ADR-052 | 3 | 3 mapped fixtures; [actual check output](../hardening-validation-results.json) |
 | [analytical-tool](../../schemas/tools/analytical-tool.schema.json) | v1alpha1-draft / AI Tool Management | [spec](../06-contracts/analytical-tool-dsl.md); ADR-010, ADR-011, ADR-012, ADR-032 | 5 | 2 mapped fixtures; [actual check output](../hardening-validation-results.json) |
 | [mcp-endpoint](../../schemas/tools/mcp-endpoint.schema.json) | v1alpha1-draft / AI Tool Management | [spec](../06-contracts/analytical-tool-dsl.md); ADR-010, ADR-011, ADR-012, ADR-032 | 5 | 1 mapped fixtures; [actual check output](../hardening-validation-results.json) |
+| [iam-p01](../../schemas/platform/iam-p01.schema.json) | v1alpha1-draft / Identity Management / Organization Management | [IAM P01 source contract handoff](../13-development/acc01-iam-p01-handoff.md); ADR-007, ADR-020, ADR-027, ADR-030, ADR-039 | Phase 01 controlled IAM P01 source contract only; not runtime acceptance | 3 mapped fixtures; [actual check output](../hardening-validation-results.json) |
+
+## Historical archives
+
+Immutable historical snapshots under `docs/source-snapshots/` and predecessor IAM source-delta manifests are validated through [the explicit archive integrity contract](../historical-archive-integrity.json): exact file inventory plus pinned byte size and SHA-256. Archived markdown is not treated as an active link target; a declared historical duplicate JSON property is accepted only in the pinned manifest and only when every occurrence carries the same primitive value.
 
 ## Phase 1 reusable definitions
 

@@ -41,6 +41,7 @@ class State:
     capabilities: dict = field(default_factory=dict, repr=False)
     initial_assignment: RoleAssignment | None = None
     initialized: bool = False
+    management_receipts: dict = field(default_factory=dict, repr=False)
 
 
 class ControlledStore:
@@ -93,6 +94,46 @@ class Transaction:
 
     def principal(self, key):
         return self.state.principals.get(key)
+
+    def principals(self):
+        return tuple(self.state.principals.values())
+
+    def management_activity(self, scope, principal_id, authentication_digest):
+        return self.store.audit.identity_activity(scope, principal_id)
+
+    def save_principal(self, principal, expected):
+        current = self.principal(principal.reference.principal_id)
+        if (
+            current is None or current.reference != principal.reference
+            or current.version.value != expected or principal.version.value != expected + 1
+        ):
+            raise ConcurrencyConflict("Principal version conflict")
+        if current.status != principal.status:
+            grant = self.state.initial_assignment
+            if grant is not None and grant.principal == principal.reference:
+                raise AuthorizationDenied("Platform administrator replacement is unavailable")
+        self.state.principals[principal.reference.principal_id] = principal
+
+    def sessions_for(self, principal_id):
+        return tuple(s for s in self.state.sessions.values() if s.principal_id == principal_id)
+
+    def revoke_session_id(self, principal_id, session_id):
+        for digest, session in tuple(self.state.sessions.items()):
+            if session.principal_id == principal_id and session.context.session_id == session_id:
+                self.state.sessions[digest] = replace(session, revoked=True)
+                return
+        raise AuthorizationDenied("Session unavailable")
+
+    def management_receipt(self, actor_id, operation_id):
+        return deepcopy(self.state.management_receipts.get((actor_id, operation_id)))
+
+    def save_management_receipt(self, actor_id, operation_id, receipt):
+        key = (actor_id, operation_id)
+        if key in self.state.management_receipts:
+            raise ConcurrencyConflict("Operation already recorded")
+        if len(self.state.management_receipts) >= self.store.max_records:
+            raise DependencyUnavailable("Receipt capacity unavailable")
+        self.state.management_receipts[key] = deepcopy(receipt)
 
     def initial_platform_assignment(self):
         return self.state.initial_assignment
@@ -234,6 +275,7 @@ class SecurityParticipant:
             "identity.bootstrap.arm", "identity.coordinated.bootstrap",
             "identity.disable", "identity.create",
             "organization.initial-administration",
+            "identity.management.enroll", "identity.subject.admit",
         }
 
     def stage(self, tx, action, outcome, principal_id):

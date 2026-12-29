@@ -10,7 +10,17 @@ from eaag_domain.values import ConcurrencyVersion, OrganizationId, WorkspaceId, 
 
 class MembershipStatus(StrEnum):
     ACTIVE = "active"
+    SUSPENDED = "suspended"
     REVOKED = "revoked"
+
+
+def _transition(value, status, expected):
+    value.version.require(expected)
+    if status is MembershipStatus.SUSPENDED and value.status is not MembershipStatus.ACTIVE:
+        raise InvariantViolation("Only active membership can be suspended")
+    if status is MembershipStatus.ACTIVE and value.status is not MembershipStatus.SUSPENDED:
+        raise InvariantViolation("Only suspended membership can be reactivated")
+    return replace(value, status=status, version=value.version.next())
 
 
 @dataclass(frozen=True)
@@ -34,6 +44,12 @@ class OrganizationMembership:
         if self.status is MembershipStatus.REVOKED:
             raise InvariantViolation("Membership already revoked")
         return replace(self, status=MembershipStatus.REVOKED, version=self.version.next())
+
+    def suspend(self, expected: ConcurrencyVersion) -> "OrganizationMembership":
+        return _transition(self, MembershipStatus.SUSPENDED, expected)
+
+    def reactivate(self, expected: ConcurrencyVersion) -> "OrganizationMembership":
+        return _transition(self, MembershipStatus.ACTIVE, expected)
 
 
 @dataclass(frozen=True)
@@ -59,6 +75,12 @@ class WorkspaceMembership:
         if self.status is MembershipStatus.REVOKED:
             raise InvariantViolation("Membership already revoked")
         return replace(self, status=MembershipStatus.REVOKED, version=self.version.next())
+
+    def suspend(self, expected: ConcurrencyVersion) -> "WorkspaceMembership":
+        return _transition(self, MembershipStatus.SUSPENDED, expected)
+
+    def reactivate(self, expected: ConcurrencyVersion) -> "WorkspaceMembership":
+        return _transition(self, MembershipStatus.ACTIVE, expected)
 
 
 class MembershipRepository(Protocol):

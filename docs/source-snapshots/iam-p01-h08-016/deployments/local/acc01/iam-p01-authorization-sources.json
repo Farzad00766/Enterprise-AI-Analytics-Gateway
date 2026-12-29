@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "iam-p01-authorization-sources-v1",
+  "predecessor": "acc01_007",
+  "revision": "acc01_008",
+  "path": "deployments/local/acc01/migrations/acc01_008_iam_p01_authorization_closure.sql",
+  "sha256": "bce0cb15208dc4ad4676c93544d07a2f761aaec0f65416cf2a6d19cb692feff9",
+  "productionAllowed": false
+}

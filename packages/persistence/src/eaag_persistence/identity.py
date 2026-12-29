@@ -5,17 +5,18 @@ from types import TracebackType
 from typing import Any, Self
 
 from eaag_application.identity.ports import IdentityTransaction
-from eaag_domain.errors import AuthorizationDenied, ConcurrencyConflict, InvariantViolation
+from eaag_domain.errors import AuthorizationDenied, ConcurrencyConflict, DependencyUnavailable, InvariantViolation
 from eaag_domain.identity import (
     AccountStatus,
     AuthenticationContext,
     Credential,
     ExternalIdentityReference,
+    IdentityPreferences,
     Principal,
     SecretText,
     Session,
 )
-from eaag_domain.values import ConcurrencyVersion, PrincipalReference, PrincipalType, ResourceName
+from eaag_domain.values import BusinessTimezone, ConcurrencyVersion, PrincipalReference, PrincipalType, ResourceName
 from sqlalchemy import Connection, Engine, text
 
 from eaag_persistence.configuration import verify_target
@@ -115,6 +116,7 @@ class IdentityPostgresTransaction(IdentityTransaction):
             ResourceName(row["display_name"]),
             AccountStatus(row["status"]),
             ConcurrencyVersion(row["version"]),
+            IdentityPreferences(row.get("locale", "en"), BusinessTimezone(row.get("business_timezone", "UTC"))),
         )
 
     def credential(self, principal_id: str) -> Credential | None:
@@ -133,16 +135,109 @@ class IdentityPostgresTransaction(IdentityTransaction):
             else None
         )
 
+    def principals(self) -> tuple[Principal, ...]:
+        # Identity-owned projection. Callers must authorize directory scope first;
+        # Organization visibility is supplied by its owning participant, not here.
+        rows = self.run(
+            "SELECT principal_id FROM identity.principals "
+            "WHERE principal_type='human-user' ORDER BY principal_id COLLATE \"C\""
+        ).scalars().all()
+        return tuple(self.principal(key) for key in rows)
+
+    def management_activity(self, scope, principal_id: str, authentication_digest: str) -> tuple[dict, ...]:
+        if scope.kind not in {"platform", "organization"}:
+            raise AuthorizationDenied("Unsupported identity activity scope")
+        value = self.run(
+            "SELECT audit.iam_p01_activity(:digest,:org,:target)",
+            {"digest": authentication_digest,
+             "org": scope.organization_id.value if scope.organization_id else None,
+             "target": principal_id},
+        ).scalar_one()
+        if type(value) is not dict or set(value) != {"items"} or type(value["items"]) is not list or len(value["items"]) > 25:
+            raise DependencyUnavailable("Invalid canonical identity activity projection")
+        allowed = {"auditEventId", "occurredAt", "action", "outcome", "scope"}
+        if any(type(row) is not dict or set(row) != allowed for row in value["items"]):
+            raise DependencyUnavailable("Unexpected canonical identity activity disclosure")
+        return tuple(value["items"])
+
+    def save_principal(self, principal: Principal, expected: int) -> None:
+        current = self.principal(principal.reference.principal_id)
+        if (
+            current is None or current.reference != principal.reference
+            or current.version.value != expected or principal.version.value != expected + 1
+        ):
+            raise ConcurrencyConflict("Principal version conflict")
+        if current.status != principal.status:
+            protected = self.run(
+                "SELECT principal_id FROM identity.installation WHERE singleton AND initialized"
+            ).scalar_one_or_none()
+            if protected == principal.reference.principal_id:
+                raise AuthorizationDenied("Platform administrator replacement is unavailable")
+        if current.status is AccountStatus.ACTIVE and principal.status is AccountStatus.DISABLED:
+            # Existing owning coordinator checks managed-Organization continuity.
+            self.run("SELECT identity.disable_coordinated(:id,:type,:version)", {
+                "id": principal.reference.principal_id,
+                "type": principal.reference.principal_type.value, "version": expected,
+            })
+            return
+        preferences_changed = principal.preferences != current.preferences
+        preference_sql = ",locale=:locale,business_timezone=:timezone" if preferences_changed else ""
+        result = self.run(
+            "UPDATE identity.principals SET display_name=:name,status=:status,version=:version " + preference_sql +
+            " WHERE principal_id=:id AND version=:expected",
+            {"id": principal.reference.principal_id, "name": principal.display_name.value,
+             "status": principal.status.value, "version": principal.version.value, "expected": expected,
+             "locale": principal.preferences.locale, "timezone": principal.preferences.timezone.value},
+        )
+        if result.rowcount != 1:
+            raise ConcurrencyConflict("Principal version conflict")
+
+    def sessions_for(self, principal_id: str) -> tuple[Session, ...]:
+        digests = self.run(
+            "SELECT digest FROM identity.sessions WHERE principal_id=:id ORDER BY session_id",
+            {"id": principal_id},
+        ).scalars().all()
+        return tuple(self.session(digest) for digest in digests)
+
+    def revoke_session_id(self, principal_id: str, session_id: str) -> None:
+        result = self.run(
+            "UPDATE identity.sessions SET revoked=true WHERE principal_id=:id AND session_id=:session",
+            {"id": principal_id, "session": session_id},
+        )
+        if result.rowcount != 1:
+            raise AuthorizationDenied("Session unavailable")
+
+    def management_receipt(self, actor_id: str, operation_id: str) -> dict | None:
+        return self.run(
+            "SELECT receipt FROM identity.iam_operation_receipts WHERE actor_id=:actor AND operation_id=:operation",
+            {"actor": actor_id, "operation": operation_id},
+        ).scalar_one_or_none()
+
+    def save_management_receipt(self, actor_id: str, operation_id: str, receipt: dict) -> None:
+        import json
+
+        self.run(
+            "INSERT INTO identity.iam_operation_receipts(actor_id,operation_id,receipt) "
+            "VALUES(:actor,:operation,CAST(:receipt AS jsonb))",
+            {"actor": actor_id, "operation": operation_id, "receipt": json.dumps(receipt)},
+        )
+
     def create_local(self, principal: Principal, verifier: SecretText) -> None:
         principal.require_active(human=True)
+        custom_preferences = principal.preferences != IdentityPreferences()
         self.run(
-            "INSERT INTO identity.principals VALUES (:id,:type,:name,:status,:version)",
+            "INSERT INTO identity.principals(principal_id,principal_type,display_name,status,version"
+            + (",locale,business_timezone" if custom_preferences else "")
+            + ") VALUES (:id,:type,:name,:status,:version"
+            + (",:locale,:timezone" if custom_preferences else "") + ")",
             {
                 "id": principal.reference.principal_id,
                 "type": principal.reference.principal_type.value,
                 "name": principal.display_name.value,
                 "status": principal.status.value,
                 "version": principal.version.value,
+                "locale": principal.preferences.locale,
+                "timezone": principal.preferences.timezone.value,
             },
         )
         self.run(
